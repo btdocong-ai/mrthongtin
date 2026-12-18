@@ -1,0 +1,10 @@
+---
+/** Ảnh đại diện anh Thông: lấy từ mục "Ảnh đại diện" (settings.author.avatar). Chưa có ảnh thì hiện ô chờ. */
+import { settings } from '@/lib/site';
+interface Props { size?: number; class?: string; label?: string }
+const { size = 64, class: cls, label = 'Ảnh thật của anh' } = Astro.props;
+const src = settings.author.avatar;
+---
+<span class:list={['avatar', cls]} style={`width:${size}px;height:${size}px`} aria-hidden={src ? undefined : 'true'}>
+  {src ? <img src={src} alt={settings.author.fullName} width={size} height={size} loading="lazy" decoding="async" /> : size >= 56 ? label : null}
+</span>

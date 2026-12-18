@@ -1,0 +1,52 @@
+---
+/** Trang nội bộ cho người dựng web: màu, chữ, nút, trạng thái. Gắn noindex, không vào sitemap. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import ExpertVerdict from '@/components/chung/ExpertVerdict.astro';
+import SampleBadge from '@/components/chung/SampleBadge.astro';
+import { routes } from '@/lib/routes';
+
+const swatches = [
+  ['--navy', '#0F172A', 'Chữ chính, footer'], ['--gold', '#C89B2B', 'Nền nút chính, vạch'], ['--champagne', '#E0B442', 'Rê chuột, nhấn trên nền tối'],
+  ['--slate', '#475569', 'Chữ phụ'], ['--gold-tint', '#FBF6E9', 'Ô điểm, nhận định'], ['--bg', '#F8FAFC', 'Nền trang'],
+  ['--ed-bg', '#F7F6F2', 'Đá Vôi (Góc nhìn)'], ['--ed-accent', '#B85D43', 'Đất Nung Trầm'], ['--ed-tint', '#F4E9E4', 'Nền nhạt biên tập'],
+  ['--pos', '#15803D', 'Dòng tiền dương'], ['--neg', '#B42318', 'Dòng tiền âm'], ['--gold-ink', '#8A6A1C', 'Chữ vàng trên nền sáng'],
+];
+---
+<BaseLayout title="Hệ thống giao diện" noindex>
+  <div class="wrap kit">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Hệ thống giao diện' }]} />
+    <div class="tool-head"><div><h1>Hệ thống giao diện</h1><p>Trang nội bộ cho người dựng web. Không hiện trên Google.</p></div></div>
+
+    <h2><span class="n">01</span>Màu</h2>
+    <div class="sw-row">{swatches.map(([v, hex, use]) => <div class="swatch"><i style={`background:${hex}`}></i><div><b>{hex}</b><span class="muted">{v} · {use}</span></div></div>)}</div>
+
+    <h2><span class="n">02</span>Chữ</h2>
+    <div class="type-row"><small>H1 · Plus Jakarta Sans 800 · 44/28</small><h1>Thông thị trường, vững dòng tiền</h1></div>
+    <div class="type-row"><small>H2 · 700 · 28/24</small><h2 style="margin:0">Bảng giá và dòng tiền</h2></div>
+    <div class="type-row"><small>H3 · 700 · 20/18</small><h3>Đặt lên bàn cân</h3></div>
+    <div class="type-row"><small>Thân bài · Be Vietnam Pro 18/17 · 1,7</small><p class="prose">Giá đã đi trước hạ tầng ở nhiều nơi. Câu hỏi không còn là mua hay không.</p></div>
+    <div class="type-row"><small>Số liệu · tabular-nums</small><p class="num" style="font-size:24px;font-weight:800">1.234.567 · 27,3 tr · −13,8 tr</p></div>
+    <div class="type-row"><small>Chữ ký tạm · Caveat</small><span class="sig">Minh Thông</span></div>
+
+    <h2><span class="n">03</span>Nút</h2>
+    <div class="states">
+      <div><small>Nút chính</small><button class="btn btn-gold">Hỏi qua Zalo</button><button class="btn btn-gold is-hover">Rê chuột</button><button class="btn btn-gold is-active">Bấm</button></div>
+      <div><small>Nút xanh than</small><button class="btn btn-navy">Tính dòng tiền</button><button class="btn btn-navy is-hover">Rê chuột</button></div>
+      <div><small>Nút viền</small><button class="btn btn-line">Xem dự án</button><button class="btn btn-line is-focus">Focus</button></div>
+      <div><small>Viên thuốc</small><button class="pill" aria-pressed="true">Đang chọn</button><button class="pill">Chưa chọn</button></div>
+      <div><small>Vô hiệu</small><button class="btn btn-gold" disabled>Đang gửi</button></div>
+    </div>
+
+    <h2><span class="n">04</span>Thành phần</h2>
+    <div class="kit-grid">
+      <div class="bento kit-box"><span class="st-lab">Nhãn</span><div class="pills"><span class="tag">Bài trụ cột</span><span class="tag navy">Case study</span><SampleBadge /><span class="chip-pos">+3,1 tr</span><span class="chip-neg">−6,2 tr</span></div></div>
+      <div class="bento kit-box"><span class="st-lab">Ô nhập</span><input class="inp" placeholder="Bình thường" /><input class="inp is-focus" value="Đang nhập" /><input class="inp is-error" value="Lỗi" /></div>
+      <div class="bento kit-box"><span class="st-lab">Chỉ số</span><div class="kpi"><span>Dòng tiền tháng đầu</span><b class="neg">−13,8 tr</b><small>Thuê ròng trừ khoản trả</small></div></div>
+    </div>
+    <div style="margin-top:20px"><ExpertVerdict quote="Mẫu khung nhận định: tối đa 3 câu, một kết luận được tô xanh than." conclusion="nen-mua-o" /></div>
+    <div class="quote" style="margin-top:28px">Mẫu trích dẫn trong bài.<cite>MR Minh Thông</cite></div>
+    <div class="takeaway"><h4><Icon name="bulb" />Điều cần nhớ</h4><ul><li>Hộp takeaway</li></ul></div>
+  </div>
+</BaseLayout>

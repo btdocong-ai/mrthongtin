@@ -1,0 +1,242 @@
+---
+/**
+ * Công cụ Tính dòng tiền (đầy đủ). Thanh trượt + ô nhập → 3 thẻ KPI, lời đọc kết quả, biểu đồ theo năm,
+ * bảng lịch trả nợ, và khối "3 cách đưa dòng tiền về 0" khi âm. Mặc định lấy từ mục "Giả định Tính dòng tiền".
+ * Trạng thái ghi lên URL (?gia=…) để chép đường dẫn gửi khách.
+ */
+import Icon from '@/components/chung/Icon.astro';
+import Avatar from '@/components/chung/Avatar.astro';
+import Signature from '@/components/chung/Signature.astro';
+import { settings, links } from '@/lib/site';
+import { routes } from '@/lib/routes';
+
+const c = settings.cashflow;
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+const defaults = {
+  gia: c.giaCan, tyLeVay: c.tyLeVay, laiUuDai: c.laiUuDai, thangUuDai: c.thangUuDai, laiThaNoi: c.laiThaNoi, soNam: c.soNam,
+  cachTra: 'goc-deu', tienThue: c.tienThue, soc: 0, thangTrong: c.thangTrong, chiPhiVanHanh: c.chiPhiVanHanh,
+  tangGiaThue: c.tangGiaThue, phiMua: c.phiMua, tinhThue: true,
+};
+const sliders = [
+  { k: 'gia', label: 'Giá căn', min: 1, max: 20, step: 0.1 },
+  { k: 'tyLeVay', label: 'Vay ngân hàng', min: 0, max: 80, step: 5 },
+  { k: 'tienThue', label: 'Tiền thuê mỗi tháng', min: 0, max: 80, step: 0.5, hint: 'Tỷ suất cho thuê: <b data-o="ys"></b>/năm trên giá căn' },
+  { k: 'soc', label: 'Thử sốc lãi suất', min: 0, max: 5, step: 0.5, hint: 'Cộng thêm vào lãi sau ưu đãi để xem sức chịu đựng' },
+];
+const nums = [
+  [{ k: 'laiUuDai', label: 'Lãi ưu đãi', u: '%/năm', step: 0.05 }, { k: 'thangUuDai', label: 'Số tháng ưu đãi', u: 'tháng', step: 1 }],
+  [{ k: 'laiThaNoi', label: 'Lãi sau ưu đãi', u: '%/năm', step: 0.05 }, { k: 'soNam', label: 'Thời hạn vay', u: 'năm', step: 1 }],
+];
+const adv = [
+  [{ k: 'thangTrong', label: 'Tháng trống mỗi năm', u: 'tháng', step: 1 }, { k: 'chiPhiVanHanh', label: 'Chi phí vận hành', u: '% tiền thuê', step: 1 }],
+  [{ k: 'tangGiaThue', label: 'Tăng giá thuê', u: '%/năm', step: 0.5 }, { k: 'phiMua', label: 'Phí khi mua', u: '% giá', step: 0.1 }],
+];
+---
+<div data-cf data-defaults={JSON.stringify(defaults)} data-zalo={links.zalo}>
+<div class="tool">
+  <form class="bento inputs" onsubmit="return false" aria-label="Thông số căn và khoản vay">
+    <h3>Thông số căn và khoản vay</h3>
+    {sliders.slice(0, 2).map((s) => (
+      <div class="ig sl"><div class="lab"><label for={`t-${s.k}`}>{s.label}</label><b class="num" data-o={`v-${s.k}`}></b></div>
+        <input id={`t-${s.k}`} type="range" min={s.min} max={s.max} step={s.step} data-k={s.k} /></div>
+    ))}
+    {nums.map((row) => (
+      <div class="duo">{row.map((n) => (
+        <div class="ig"><div class="lab"><label for={`t-${n.k}`}>{n.label}</label></div><div class="u"><input class="inp" id={`t-${n.k}`} type="number" inputmode="decimal" step={n.step} min="0" data-k={n.k} /><em>{n.u}</em></div></div>
+      ))}</div>
+    ))}
+    <div class="ig"><span class="lab">Cách trả nợ</span>
+      <div class="seg" role="group" aria-label="Cách trả nợ" style="width:100%">
+        <button type="button" aria-pressed="true" data-cach="goc-deu" style="flex:1">Gốc đều</button>
+        <button type="button" aria-pressed="false" data-cach="nien-kim" style="flex:1">Trả đều hằng tháng</button>
+      </div>
+      <small class="hint" data-o="cach-hint">Gốc đều: tháng đầu trả nhiều, giảm dần. Phổ biến ở ngân hàng Việt Nam.</small></div>
+    {sliders.slice(2).map((s) => (
+      <div class="ig sl"><div class="lab"><label for={`t-${s.k}`}>{s.label}</label><b class="num" data-o={`v-${s.k}`}></b></div>
+        <input id={`t-${s.k}`} type="range" min={s.min} max={s.max} step={s.step} data-k={s.k} />
+        {s.hint && <small class="hint" set:html={s.hint} />}</div>
+    ))}
+    <details class="adv"><summary>Giả định nâng cao <Icon name="chev" /></summary>
+      {adv.map((row) => (
+        <div class="duo">{row.map((n) => (
+          <div class="ig"><div class="lab"><label for={`t-${n.k}`}>{n.label}</label></div><div class="u"><input class="inp" id={`t-${n.k}`} type="number" inputmode="decimal" step={n.step} min="0" data-k={n.k} /><em>{n.u}</em></div></div>
+        ))}</div>
+      ))}
+      <label class="sw" style="margin-top:16px"><span>Thuế cho thuê 10%<small>Khi doanh thu cho thuê trên 100 triệu một năm</small></span><span class="tg"><input type="checkbox" data-k="tinhThue" aria-label="Tính thuế cho thuê" /><i></i></span></label>
+    </details>
+  </form>
+
+  <div class="out" aria-live="polite">
+    <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+      <div class="bento kpi hero-k" data-o="k1box"><span>Dòng tiền tháng đầu</span><b data-o="k1"></b><small data-o="k1s">Thuê ròng trừ khoản trả</small></div>
+      <div class="bento kpi"><span>Trả ngân hàng tháng đầu</span><b data-o="k2"></b><small data-o="k2s"></small></div>
+      <div class="bento kpi"><span>Tiền mặt cần có</span><b data-o="k4"></b><small data-o="k4s"></small></div>
+    </div>
+    <div class="bento expert-read"><span class="ico gold"><Icon name="bulb" /></span><div><b class="h">Em đọc kết quả</b><p data-o="read"></p></div></div>
+
+    <div class="bento chart-card"><div class="hd"><div><h3>Dòng tiền từng năm</h3><p>Cột là dòng tiền ròng của năm, đường vàng là luỹ kế.</p></div>
+      <div class="lg"><span><i style="background:#B42318"></i>Âm</span><span><i style="background:#15803D"></i>Dương</span><span><i class="ln" style="background:#C89B2B"></i>Luỹ kế</span></div></div>
+      <div data-o="chart"></div></div>
+
+    <div class="sched"><div class="sec-hl" style="margin-bottom:14px"><div><h3>Lịch trả nợ và dòng tiền theo năm</h3></div><span data-o="npos"></span></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Năm</th><th>Dư nợ cuối năm</th><th>Trả gốc</th><th>Trả lãi</th><th>Thuê ròng</th><th>Dòng tiền</th><th>Luỹ kế</th></tr></thead><tbody data-o="rows"></tbody></table></div>
+      <div class="more-row"><button class="btn btn-line btn-sm" type="button" data-more-btn>Xem đủ các năm <Icon name="chev" /></button></div></div>
+
+    <div class="out-acts">
+      <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}><Icon name="share" />Gửi kết quả cho em qua Zalo</a>
+      <a class="btn btn-gold" href={`${routes.home()}#tu-van`}>Nhờ em tính theo số thật</a>
+    </div>
+    <p class="disclaim">Kết quả chỉ để tham khảo, chưa gồm chiết khấu, ân hạn gốc, phí trả nợ trước hạn và biến động lãi suất thực tế. Lãi thả nổi thường bằng lãi tiết kiệm 12 tháng cộng biên độ 3,5–4,5 điểm, mỗi ngân hàng một khác.</p>
+  </div>
+</div>
+  <div data-o="fix" class="cf-fix"></div>
+
+  <template data-fx-who><span class="fx-who"><Avatar size={56} /><div><b>{settings.author.fullName}</b><span>{settings.author.title}</span><p><Signature /></p></div></span></template>
+</div>
+
+<script>
+  import { simulate, fixOptions, fmtTr, fmtTyFromTr, fmtMoney, fmtNum, type CFInput } from '@/lib/cashflow';
+
+  const root = document.querySelector<HTMLElement>('[data-cf]');
+  if (root) {
+    const defaults = JSON.parse(root.dataset.defaults!) as CFInput;
+    const zalo = root.dataset.zalo!;
+    const out = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
+    const state: CFInput = { ...defaults };
+    // Đọc tham số từ URL
+    const q = new URLSearchParams(location.search);
+    (Object.keys(defaults) as (keyof CFInput)[]).forEach((k) => {
+      const v = q.get(k);
+      if (v === null) return;
+      if (k === 'cachTra') state.cachTra = v === 'nien-kim' ? 'nien-kim' : 'goc-deu';
+      else if (k === 'tinhThue') state.tinhThue = v !== '0';
+      else if (!Number.isNaN(Number(v))) (state as any)[k] = Number(v);
+    });
+    let showAll = false;
+    // Sự kiện GA4: tương tác công cụ (lần đầu ngay, sau đó gộp 1,5 giây một lần)
+    let first = true; let tmr = 0;
+    const trackCf = (field: string) => {
+      const send = () => (window as any).mrtTrack?.('cashflow_interact', { field, gia_ty: state.gia, ty_le_vay: state.tyLeVay, tien_thue: state.tienThue, cach_tra: state.cachTra, page_path: location.pathname });
+      if (first) { first = false; send(); return; }
+      clearTimeout(tmr); tmr = window.setTimeout(send, 1500);
+    };
+
+    const inputs = root.querySelectorAll<HTMLInputElement>('[data-k]');
+    inputs.forEach((el) => {
+      const k = el.dataset.k as keyof CFInput;
+      if (el.type === 'checkbox') el.checked = Boolean(state[k]);
+      else el.value = String(state[k]);
+      el.addEventListener('input', () => {
+        (state as any)[k] = el.type === 'checkbox' ? el.checked : Number(el.value) || 0;
+        render();
+        trackCf(k);
+      });
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-cach]').forEach((b) =>
+      b.addEventListener('click', () => { state.cachTra = b.dataset.cach as CFInput['cachTra']; render(); trackCf('cachTra'); }));
+    root.querySelector('[data-more-btn]')?.addEventListener('click', (e) => {
+      showAll = !showAll;
+      (e.currentTarget as HTMLElement).firstChild!.textContent = showAll ? 'Thu gọn ' : 'Xem đủ các năm ';
+      render();
+    });
+
+    const chart = (years: ReturnType<typeof simulate>['years']) => {
+      const W = 760, H = 260, P = { l: 52, r: 12, t: 14, b: 28 };
+      const vals = years.flatMap((y) => [y.dongTien, y.luyKe]);
+      const max = Math.max(0, ...vals), min = Math.min(0, ...vals);
+      const span = max - min || 1;
+      const y = (v: number) => P.t + ((max - v) / span) * (H - P.t - P.b);
+      const bw = (W - P.l - P.r) / years.length;
+      const bars = years.map((r, i) => {
+        const x = P.l + i * bw + bw * 0.18, top = y(Math.max(0, r.dongTien)), h = Math.abs(y(r.dongTien) - y(0));
+        return `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="2" fill="${r.dongTien >= 0 ? '#15803D' : '#B42318'}"><title>Năm ${r.year}: ${fmtMoney(r.dongTien, true)}</title></rect>`;
+      }).join('');
+      const line = years.map((r, i) => `${i ? 'L' : 'M'}${(P.l + i * bw + bw / 2).toFixed(1)} ${y(r.luyKe).toFixed(1)}`).join(' ');
+      const ticks = [max, (max + min) / 2, min].map((v) => `<text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end">${fmtTyFromTr(v)}</text><line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(15,23,42,.06)"/>`).join('');
+      const xl = years.filter((_, i) => i % 5 === 0 || i === years.length - 1).map((r) => `<text x="${P.l + (r.year - 1) * bw + bw / 2}" y="${H - 8}" text-anchor="middle">N${r.year}</text>`).join('');
+      return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ dòng tiền ròng từng năm và luỹ kế">${ticks}<line x1="${P.l}" x2="${W - P.r}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(15,23,42,.25)"/>${bars}<path d="${line}" fill="none" stroke="#C89B2B" stroke-width="2.5"/>${xl}</svg>`;
+    };
+
+    const fixBlock = () => {
+      const f = fixOptions(state);
+      if (f.now >= 0) {
+        return `<section class="fx-s2"><div class="fx-pos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4.5 4.5L19 7"/></svg><div><b>Dòng tiền ròng ${fmtTr(f.now, true)}/tháng</b><span>Tiền thuê đã đủ trả ngân hàng, anh chị còn dư để dự phòng lãi suất tăng.</span></div><button class="btn btn-line btn-sm" type="button" data-shock>Thử sốc lãi suất</button></div></section>`;
+      }
+      const lo = Math.min(f.now, -1) * 1.3, hi = Math.max(4, -lo / 2);
+      const pos = (v: number) => Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100));
+      const g = (after: number, ok: boolean) => {
+        const a = pos(f.now), b = pos(after);
+        return `<div class="fx-g"><div class="tr"><i class="z" style="left:${pos(0)}%"></i><i class="mv ${ok ? 'ok' : 'half'}" style="left:${a}%;width:${Math.max(0, b - a)}%"></i><i class="a" style="left:${a}%"></i><i class="b ${ok ? 'ok' : ''}" style="left:${b}%"></i></div><div class="lb"><span>${fmtTr(lo)}</span><span style="left:${pos(0)}%">0</span><span>${fmtTr(hi, true)}</span></div></div>`;
+      };
+      const cls = (v: number) => (v >= 0 ? 'pos' : 'neg');
+      const who = root.querySelector<HTMLTemplateElement>('[data-fx-who]')!.innerHTML;
+      // Nhãn theo kết quả thật: cách đưa dòng tiền lên cao nhất là 'Hiệu quả nhất'
+      const afters = [f.giamVay.after, f.keoDai.after, f.tangThue.after];
+      const bestI = afters.indexOf(Math.max(...afters));
+      const badges: [string, string][] = [bestI === 0 ? ['ok', 'Hiệu quả nhất'] : ['mid', 'Cần thêm vốn'], bestI === 1 ? ['ok', 'Hiệu quả nhất'] : ['warn', 'Ít tác dụng'], bestI === 2 ? ['ok', 'Hiệu quả nhất'] : ['mid', 'Khó làm']];
+      const card = (n: number, badge: [string, string], title: string, sub: string, after: number, facts: [string, string][], note: string, cta: string, href: string) =>
+        `<div class="fx-c ${badge[0]}"><div class="hd"><span class="no">${n}</span><span class="bd ${badge[0]}">${badge[1]}</span></div><h3>${title}</h3><p class="sub">${sub}</p>
+        <div class="fx-ba"><div><span>Trước</span><b class="neg">${fmtTr(f.now, true)}</b></div><span aria-hidden="true">→</span><div><span>Sau</span><b class="${cls(after)}">${fmtTr(after, true)}</b></div></div>
+        ${g(after, after >= 0)}<div class="fx-f">${facts.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><p class="fx-n">${note}</p><a class="go" href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${cta} →</a></div>`;
+      return `<section class="fx"><div class="fx-h"><div class="l"><span class="fx-tag">Dòng tiền đang âm</span><h2>Anh chị đang phải bù <em>${fmtTr(-f.now)} mỗi tháng</em>.<br>Đây là 3 cách đưa về 0</h2><p>Em tính lại từng cách bằng đúng số của anh chị, kèm cái giá phải đánh đổi. Không có cách nào miễn phí.</p></div>${who}</div>
+      <div class="fx-3">
+      ${card(1, badges[0], 'Giảm tỷ lệ vay', `${state.tyLeVay}% xuống ${f.giamVay.ltv}%`, f.giamVay.after, [['Tiền mặt cần có', `${fmtTyFromTr(f.giamVay.tienMatTruoc)} → ${fmtTyFromTr(f.giamVay.tienMatSau)}`], ['Khoản trả tháng', `${fmtTr(f.giamVay.traTruoc)} → ${fmtTr(f.giamVay.traSau)}`]], `Cần thêm ${fmtMoney(f.giamVay.them)} tiền mặt.`, `Nhận phương án vay ${f.giamVay.ltv}%`, zalo)}
+      ${card(2, badges[1], 'Kéo dài kỳ hạn vay', `${state.soNam} năm lên 35 năm`, f.keoDai.after, [['Khoản trả tháng', `${fmtTr(f.giamVay.traTruoc)} → ${fmtTr(f.keoDai.traSau)}`], ['Tổng tiền lãi', `${fmtTyFromTr(f.keoDai.laiTruoc)} → ${fmtTyFromTr(f.keoDai.laiSau)}`]], `Tổng lãi tăng thêm ${fmtTyFromTr(f.keoDai.laiSau - f.keoDai.laiTruoc)}. Em không khuyên dùng một mình.`, 'Thử sốc lãi suất', '#t-soc')}
+      ${card(3, badges[2], 'Tăng tiền thuê', `${fmtNum(state.tienThue)} tr lên ${fmtNum(f.tangThue.rent)} tr mỗi tháng`, f.tangThue.after, [['Tỷ suất cho thuê', `${fmtNum(f.tangThue.ysTruoc, 2)}% → ${fmtNum(f.tangThue.ysSau, 2)}%`], ['Cách làm', 'Nội thất, thuê theo phòng']], 'Căn hộ Hà Nội hiếm khi đạt tỷ suất trên 8%. Chỉ hợp với căn góc, nội thất tốt hoặc cho thuê ngắn ngày.', 'Hỏi giá thuê thực tế', zalo)}
+      </div>
+      <div class="fx-combo"><div class="l"><span class="fx-pick">Phương án em hay đề xuất</span><h3>Kết hợp cách 1 và cách 3: vay ${f.ketHop.ltv}%, đầu tư nội thất để cho thuê ${fmtNum(f.ketHop.rent)} tr</h3>
+      <div class="fx-cn"><div><span>Dòng tiền ròng</span><b class="${cls(f.ketHop.dongTien)}">${fmtTr(f.ketHop.dongTien, true)}/tháng</b></div><div><span>Tiền mặt cần có</span><b>${fmtTyFromTr(f.ketHop.tienMat)}</b></div><div><span>Dương từ</span><b>${f.ketHop.namDuong ? `năm ${f.ketHop.namDuong}` : 'chưa dương'}</b></div></div></div>
+      <div class="r"><a class="btn btn-gold btn-lg btn-block" href="${zalo}"${zalo.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>Nhận phương án chi tiết qua Zalo</a><p>Em gửi bảng tính đầy đủ cho cả 3 cách và phương án kết hợp.</p></div></div></section>`;
+    };
+
+    function render() {
+      const r = simulate(state);
+      out('v-gia').textContent = `${fmtNum(state.gia)} tỷ`;
+      out('v-tyLeVay').textContent = `${state.tyLeVay}% · ${fmtTyFromTr(r.vay)}`;
+      out('v-tienThue').textContent = `${fmtNum(state.tienThue)} tr`;
+      out('v-soc').textContent = `+${fmtNum(state.soc)} điểm`;
+      out('ys').textContent = `${fmtNum(r.tySuat, 2)}%`;
+      root!.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((el) => {
+        const p = ((Number(el.value) - Number(el.min)) / (Number(el.max) - Number(el.min))) * 100;
+        el.style.setProperty('--p', `${p}%`);
+      });
+      root!.querySelectorAll<HTMLButtonElement>('[data-cach]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cach === state.cachTra)));
+      out('cach-hint').textContent = state.cachTra === 'goc-deu'
+        ? 'Gốc đều: tháng đầu trả nhiều, giảm dần. Phổ biến ở ngân hàng Việt Nam.'
+        : 'Trả đều: khoản trả bằng nhau, tính lại khi lãi đổi. Tổng lãi cao hơn gốc đều.';
+      const t1 = r.thang1;
+      out('k1').textContent = fmtTr(t1.dongTien, true);
+      out('k1').className = t1.dongTien >= 0 ? 'pos' : 'neg';
+      out('k1box').classList.toggle('ok', t1.dongTien >= 0);
+      out('k2').textContent = fmtTr(t1.tra);
+      out('k2s').textContent = `Gốc ${fmtTr(t1.goc)} · lãi ${fmtTr(t1.lai)}` + (state.thangUuDai > 0 && state.thangUuDai < state.soNam * 12 ? ` · tháng ${state.thangUuDai + 1}: ${fmtTr(r.thangSauUuDai.tra)}` : '');
+      out('k4').textContent = fmtTyFromTr(r.tienMat);
+      out('k4s').textContent = `Vốn tự có cộng phí ${fmtNum(state.phiMua)}%`;
+      const cover = t1.tra > 0 ? Math.round((t1.thueRong / t1.tra) * 100) : 100;
+      const gap = r.thangSauUuDai.tra - t1.thueRong;
+      out('read').textContent =
+        `Tiền thuê bù được ${cover}% khoản trả tháng đầu. ` +
+        (r.thangSauUuDai.tang > 0.05 ? `Hết ${state.thangUuDai} tháng ưu đãi, khoản trả tăng ${fmtTr(r.thangSauUuDai.tang)}${gap > 0 ? `, nên mỗi tháng anh chị cần dư ra khoảng ${fmtTr(gap)} từ thu nhập khác` : ''}. ` : '') +
+        (r.namDuong ? `Dòng tiền chuyển dương từ năm ${r.namDuong}. ` : 'Dòng tiền chưa dương trong suốt kỳ vay. ') +
+        (t1.dongTien < 0 ? 'Muốn dương sớm hơn: giảm vay hoặc chọn căn thuê được giá cao hơn.' : 'Anh chị vẫn nên giữ quỹ dự phòng 12 tháng trả nợ.');
+      out('fix').innerHTML = fixBlock();
+      out('fix').querySelector('[data-shock]')?.addEventListener('click', () => { state.soc = 2; syncInputs(); render(); document.getElementById('t-soc')?.focus(); });
+      out('chart').innerHTML = chart(r.years);
+      out('npos').innerHTML = r.namDuong ? `<span class="chip-pos">Dương từ năm ${r.namDuong}</span>` : '<span class="chip-neg">Chưa dương</span>';
+      out('rows').innerHTML = r.years
+        .filter((y) => showAll || y.year <= 10 || y.year === r.namDuong)
+        .map((y) => `<tr${y.year === r.namDuong ? ' class="hl"' : ''}><td>Năm ${y.year}</td><td>${fmtTyFromTr(y.duNo)}</td><td>${fmtTr(y.goc)}</td><td>${fmtTr(y.lai)}</td><td>${fmtTr(y.thueRong)}</td><td class="${y.dongTien >= 0 ? 'pos' : 'neg'}">${fmtTr(y.dongTien, true)}</td><td class="${y.luyKe >= 0 ? 'pos' : 'neg'}">${fmtTyFromTr(y.luyKe, true)}</td></tr>`)
+        .join('');
+      // Ghi trạng thái lên URL để chia sẻ
+      const p = new URLSearchParams();
+      (Object.keys(state) as (keyof CFInput)[]).forEach((k) => {
+        if (state[k] !== defaults[k]) p.set(k, typeof state[k] === 'boolean' ? (state[k] ? '1' : '0') : String(state[k]));
+      });
+      history.replaceState(null, '', location.pathname + (p.toString() ? `?${p}` : '') + location.hash);
+    }
+    function syncInputs() {
+      inputs.forEach((el) => { const k = el.dataset.k as keyof CFInput; if (el.type === 'checkbox') el.checked = Boolean(state[k]); else el.value = String(state[k]); });
+    }
+    render();
+  }
+</script>

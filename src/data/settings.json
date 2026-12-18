@@ -1,0 +1,43 @@
+{
+  "siteName": "Mr Thông tin",
+  "slogan": "Thông thị trường, vững dòng tiền",
+  "description": "Phân tích dự án và thị trường bất động sản Hà Nội bằng số liệu thật: pháp lý, hạ tầng và dòng tiền, để anh chị tự ra quyết định.",
+  "author": {
+    "name": "Minh Thông",
+    "fullName": "MR Minh Thông",
+    "title": "Giám Đốc Dự Án Mayhomes",
+    "bio": "Em phân tích dự án Hà Nội bằng ba cửa: pháp lý, hạ tầng, dòng tiền. Có câu hỏi, anh chị nhắn em qua Zalo.",
+    "avatar": "",
+    "signature": ""
+  },
+  "footer": {
+    "intro": "MR Minh Thông, Giám Đốc Dự Án Mayhomes. Phân tích dự án Hà Nội bằng ba cửa: pháp lý, hạ tầng và dòng tiền, để anh chị tự ra quyết định.",
+    "hotline": "",
+    "zalo": "",
+    "email": "lienhe@mrthongtin.com",
+    "newsletterTitle": "Bản tin thị trường mỗi thứ Hai",
+    "newsletterInvite": "Một email, năm phút đọc: giá, hạ tầng, lãi suất và một dự án đáng chú ý trong tuần."
+  },
+  "forms": {
+    "web3formsAccessKey": ""
+  },
+  "analytics": {
+    "ga4Id": "",
+    "clarityId": ""
+  },
+  "cashflow": {
+    "laiUuDai": 6.5,
+    "thangUuDai": 24,
+    "laiThaNoi": 10,
+    "soNam": 25,
+    "tyLeVay": 60,
+    "giaCan": 5.2,
+    "tienThue": 18,
+    "chiPhiVanHanh": 8,
+    "thangTrong": 1,
+    "tangGiaThue": 3,
+    "phiMua": 2.5,
+    "socLaiSuat": 2,
+    "laiNhanh": 8.5
+  }
+}

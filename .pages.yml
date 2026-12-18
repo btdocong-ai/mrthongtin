@@ -1,0 +1,513 @@
+# Pages CMS (https://app.pagescms.org) · quản trị nội dung mrthongtin.com
+# Khớp 100% với src/content.config.ts. Sửa schema ở đâu thì sửa cả hai nơi.
+# Tham chiếu lưu bằng trường slug (trùng tên file). Ảnh tải lên nằm ở public/uploads, lưu đường dẫn /uploads/...
+
+media:
+  input: public/uploads
+  output: /uploads
+
+components:
+  seo:
+    label: SEO và chia sẻ Zalo/Facebook (để trống thì tự lấy tiêu đề, sapo, ảnh bìa)
+    type: object
+    fields:
+      - { name: title, label: "seo_title: Tiêu đề Google (dưới 60 ký tự, có từ khoá như 'có nên mua', 'bảng giá thực tế')", type: string, options: { maxlength: 70 } }
+      - { name: description, label: "seo_description: Mô tả Google (140–160 ký tự, trả lời thẳng câu hỏi)", type: text, options: { maxlength: 170 } }
+      - { name: ogImage, label: "og_image: Ảnh chia sẻ 1200×630 (WebP hoặc JPG, tên file không dấu)", type: image }
+      - { name: noindex, label: Ẩn khỏi Google, type: boolean, default: false }
+  verdict:
+    label: Nhận định nhanh của chuyên gia
+    type: object
+    fields:
+      - { name: quote, label: Câu nhận định (tối đa 3 câu), type: text, required: true }
+      - name: conclusion
+        label: Kết luận
+        type: select
+        required: true
+        options:
+          values:
+            - { value: nen-mua-o, label: Nên mua ở }
+            - { value: mua-giu-tien, label: Mua giữ tiền }
+            - { value: cho-nhip-dieu-chinh, label: Chờ nhịp điều chỉnh }
+      - { name: updated, label: Ngày cập nhật, type: date, options: { format: yyyy-MM-dd } }
+  khu-ref:
+    label: Khu vực
+    type: reference
+    options: { collection: khu-vuc, value: '{fields.slug}', label: '{fields.name}', search: name }
+  du-an-ref:
+    label: Dự án
+    type: reference
+    options: { collection: du-an, value: '{fields.slug}', label: '{fields.name}', search: name }
+  bai-phan-tich-ref:
+    label: Bài phân tích
+    type: reference
+    options: { collection: bai-phan-tich, value: '{fields.slug}', label: '{fields.title}', search: title }
+
+content:
+  # ========== CÀI ĐẶT CHUNG ==========
+  - name: settings
+    label: Cài đặt chung (Ảnh đại diện, Hotline/Zalo, Chân trang, Biểu mẫu)
+    icon: Settings02
+    type: file
+    path: src/data/settings.json
+    fields:
+      - { name: siteName, label: Tên web, type: string, required: true }
+      - { name: slogan, label: Slogan, type: string, required: true }
+      - { name: description, label: Mô tả web (SEO), type: text }
+      - name: author
+        label: Ảnh đại diện và tác giả (dùng cho mọi chỗ có ảnh anh Thông)
+        type: object
+        fields:
+          - { name: name, label: Tên ký, type: string }
+          - { name: fullName, label: Tên đầy đủ, type: string }
+          - { name: title, label: Chức danh, type: string }
+          - { name: bio, label: Giới thiệu tác giả cuối bài, type: text }
+          - { name: avatar, label: Ảnh đại diện (ảnh vuông, hệ thống tự cắt tròn), type: image }
+          - { name: signature, label: Ảnh chữ ký (PNG nền trong, để trống thì dùng chữ Caveat), type: image }
+      - name: footer
+        label: Chân trang
+        type: object
+        fields:
+          - { name: intro, label: Đoạn giới thiệu dưới logo (khoảng 200 ký tự), type: text, options: { maxlength: 220 } }
+          - { name: hotline, label: Hotline (nút Gọi, mọi link tel:), type: string }
+          - { name: zalo, label: Số Zalo (mọi nút "qua Zalo"), type: string }
+          - { name: email, label: Email, type: string }
+          - { name: newsletterTitle, label: Tiêu đề bản tin, type: string }
+          - { name: newsletterInvite, label: Lời mời đăng ký bản tin thứ Hai, type: text }
+      - name: forms
+        label: Biểu mẫu
+        type: object
+        fields:
+          - { name: web3formsAccessKey, label: Web3Forms ACCESS_KEY (lấy miễn phí ở web3forms.com), type: string }
+      - name: analytics
+        label: Đo lường (Google Analytics 4, Microsoft Clarity)
+        type: object
+        fields:
+          - { name: ga4Id, label: 'GA4 Measurement ID (dạng G-XXXXXXXXXX)', type: string, pattern: '^(G-[A-Z0-9]+)?$' }
+          - { name: clarityId, label: Microsoft Clarity Project ID, type: string }
+      - name: cashflow
+        label: Giả định Tính dòng tiền
+        type: object
+        fields:
+          - { name: laiUuDai, label: Lãi ưu đãi (%/năm), type: number }
+          - { name: thangUuDai, label: Số tháng ưu đãi, type: number }
+          - { name: laiThaNoi, label: Lãi thả nổi sau ưu đãi (%/năm), type: number }
+          - { name: soNam, label: Số năm vay, type: number }
+          - { name: tyLeVay, label: Tỷ lệ vay mặc định (%), type: number }
+          - { name: giaCan, label: Giá căn mặc định (tỷ), type: number }
+          - { name: tienThue, label: Giá thuê mặc định (triệu/tháng), type: number }
+          - { name: chiPhiVanHanh, label: Chi phí vận hành (% tiền thuê), type: number }
+          - { name: thangTrong, label: Tháng trống mỗi năm, type: number }
+          - { name: tangGiaThue, label: Tăng giá thuê (%/năm), type: number }
+          - { name: phiMua, label: Phí khi mua (% giá), type: number }
+          - { name: socLaiSuat, label: Mức sốc lãi suất gợi ý (điểm %), type: number }
+          - { name: laiNhanh, label: Lãi cố định cho ô tính nhanh trang chủ (%/năm), type: number }
+
+  # ========== MENU ==========
+  - name: navigation
+    label: Menu (đầu trang, thanh tab điện thoại, menu 3 gạch, chân trang)
+    icon: Menu01
+    type: file
+    path: src/data/navigation.json
+    fields:
+      - name: main
+        label: Menu chính (theo thứ tự hiển thị, nên giữ 5 mục)
+        type: object
+        list: { min: 2, max: 6, collapsible: { collapsed: true, summary: '{index}. {label}' } }
+        fields:
+          - { name: label, label: Tên trên máy tính, type: string, required: true }
+          - { name: mobileLabel, label: Tên ngắn trên thanh tab điện thoại, type: string, required: true, options: { maxlength: 12 } }
+          - name: type
+            label: Loại
+            type: select
+            required: true
+            options:
+              values:
+                - { value: link, label: Liên kết thường }
+                - { value: hub, label: Bảng sổ 4 Hub khu vực }
+          - { name: href, label: Đường dẫn (ví dụ /goc-nhin/, để trống nếu là bảng sổ Hub), type: string }
+          - name: icon
+            label: Biểu tượng
+            type: select
+            required: true
+            options: { values: [home, book, pin, search, calc, doc, building, chart, compass, key] }
+      - { name: headerCta, label: Chữ nút vàng đầu trang (mở Zalo), type: string, required: true }
+      - name: drawerExtra
+        label: Mục thêm trong menu 3 gạch (điện thoại)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Tên, type: string, required: true }
+          - { name: href, label: Đường dẫn, type: string, required: true }
+          - name: icon
+            label: Biểu tượng
+            type: select
+            required: true
+            options: { values: [home, book, pin, search, calc, doc, building, chart, compass, key] }
+      - name: footerExplore
+        label: Cột "Khám phá" ở chân trang
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Tên, type: string, required: true }
+          - { name: href, label: Đường dẫn, type: string, required: true }
+
+  # ========== CHUYÊN ĐỀ GÓC NHÌN ==========
+  - name: chuyen-de
+    label: Chuyên đề Góc nhìn (chuyên mục con)
+    icon: Folder01
+    type: collection
+    path: src/content/chuyen-de
+    format: yaml
+    filename: '{slug}.yml'
+    view: { fields: [name, order], primary: name, default: { sort: order, order: asc } }
+    fields:
+      - { name: slug, label: Đường dẫn lọc (không dấu, ví dụ bai-toan-dong-tien), type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - { name: name, label: Tên chuyên đề, type: string, required: true }
+      - { name: desc, label: Mô tả ngắn, type: text }
+      - name: icon
+        label: Biểu tượng
+        type: select
+        options: { values: [pin, calc, building, doc, chart, shield, key, scale, bulb, compass] }
+      - { name: order, label: Thứ tự, type: number }
+
+  # ========== DỰ ÁN ==========
+  - name: du-an
+    label: Dự án
+    icon: Building03
+    type: collection
+    path: src/content/du-an
+    format: yaml-frontmatter
+    filename: '{slug}.md'
+    view: { fields: [name, district, status, updated], primary: name, default: { sort: updated, order: desc } }
+    fields:
+      - { name: slug, label: Đường dẫn (không dấu, nối gạch ngang), type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - { name: name, label: Tên dự án, type: string, required: true }
+      - { name: khu, component: khu-ref, required: true }
+      - { name: district, label: Huyện / quận, type: string, required: true }
+      - name: province
+        label: Tỉnh / thành
+        type: select
+        required: true
+        options: { values: [Hà Nội, Hưng Yên, Bắc Ninh] }
+      - { name: developer, label: Chủ đầu tư, type: string, default: Đang cập nhật }
+      - name: types
+        label: Loại hình
+        type: select
+        required: true
+        options: { multiple: true, values: [Chung cư, Liền kề, Biệt thự, Shophouse] }
+      - name: status
+        label: Tình trạng
+        type: select
+        required: true
+        options:
+          values:
+            - { value: mo, label: Đang mở bán }
+            - { value: sap, label: Sắp mở bán }
+            - { value: giao, label: Đã bàn giao }
+      - { name: priceFrom, label: Giá từ (tỷ), type: number, required: true }
+      - { name: pricePerM2, label: Giá trung bình (triệu/m²), type: number }
+      - { name: handover, label: Bàn giao, type: string }
+      - { name: area, label: Tổng diện tích, type: string }
+      - { name: density, label: Mật độ xây dựng, type: string }
+      - { name: legal, label: Pháp lý (ngắn), type: string }
+      - { name: score, label: Điểm Mr Thông tin (thang 10), type: number, options: { min: 0, max: 10 } }
+      - name: gates
+        label: Ba cửa thẩm định (1–5)
+        type: object
+        required: true
+        fields:
+          - { name: phapLy, label: Pháp lý, type: number, required: true, options: { min: 1, max: 5 } }
+          - { name: haTang, label: Hạ tầng, type: number, required: true, options: { min: 1, max: 5 } }
+          - { name: dongTien, label: Dòng tiền, type: number, required: true, options: { min: 1, max: 5 } }
+      - name: units
+        label: Bảng loại căn (tổng giá, trả trước 30%, trả mỗi tháng tự tính)
+        type: object
+        list: true
+        fields:
+          - { name: type, label: Loại căn, type: string, required: true }
+          - { name: area, label: Diện tích (m²), type: number, required: true }
+          - { name: pricePerM2, label: Giá (triệu/m²), type: number, required: true }
+      - { name: serviceFee, label: Phí dịch vụ (đồng/m²/tháng), type: number }
+      - { name: commuteMinutes, label: Đến phố cổ giờ cao điểm (phút), type: number }
+      - { name: sampleUnitPrice, label: Giá căn mẫu để tính dòng tiền (tỷ), type: number }
+      - { name: rentPerMonth, label: Giá thuê căn mẫu (triệu/tháng), type: number }
+      - { name: pros, label: Ưu điểm, type: string, list: true }
+      - { name: cons, label: Điểm trừ, type: string, list: true }
+      - name: progress
+        label: Tiến độ thực địa
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Hạng mục, type: string, required: true }
+          - { name: percent, label: Phần trăm, type: number, required: true, options: { min: 0, max: 100 } }
+      - { name: progressNote, label: Ghi chú thực địa, type: text }
+      - { name: siteVisit, label: Ngày đi xem, type: date, options: { format: yyyy-MM-dd } }
+      - { name: verdict, component: verdict }
+      - name: infra
+        label: Hạ tầng liên quan
+        type: reference
+        options: { collection: ha-tang, multiple: true, value: '{fields.slug}', label: '{fields.name}', search: name }
+      - name: compare
+        label: Đặt lên bàn cân (2 dự án cùng tầm tiền)
+        type: reference
+        options: { collection: du-an, multiple: true, max: 2, value: '{fields.slug}', label: '{fields.name}', search: name }
+      - { name: compareArticle, label: Bài so sánh đầy đủ, component: bai-phan-tich-ref }
+      - name: faq
+        label: Có nên mua giai đoạn này? (hỏi đáp)
+        type: object
+        list: true
+        fields:
+          - { name: q, label: Câu hỏi, type: string, required: true }
+          - { name: a, label: Trả lời, type: text, required: true }
+      - name: gallery
+        label: Ảnh (phối cảnh, căn mẫu, tiện ích, thực địa)
+        type: object
+        list: true
+        fields:
+          - { name: image, label: 'Ảnh (WebP, tên file không dấu, ví dụ tien-do-alluvia-city-t12-2026.webp)', type: image }
+          - { name: label, label: Chú thích, type: string, required: true }
+          - { name: alt, label: Mô tả ảnh (Alt) thật, type: string }
+      - { name: updated, label: Ngày cập nhật, type: date, options: { format: yyyy-MM-dd } }
+      - { name: seo, component: seo }
+      - { name: sample, label: Đang là số liệu mẫu, type: boolean, default: false }
+      - { name: body, label: Tổng quan và Pháp lý, type: rich-text }
+
+  # ========== KHU VỰC (HUB) ==========
+  - name: khu-vuc
+    label: Khu vực (Hub)
+    icon: MapsLocation01
+    type: collection
+    path: src/content/khu-vuc
+    format: yaml
+    filename: '{slug}.yml'
+    operations: { create: false, delete: false, rename: false }
+    view: { fields: [name, districts], primary: name }
+    fields:
+      - name: slug
+        label: Mã khu
+        type: select
+        required: true
+        readonly: true
+        options: { values: [khu-dong, khu-tay, khu-nam, khu-bac] }
+      - { name: name, label: Tên khu, type: string, required: true }
+      - { name: districts, label: Quận huyện (hiện ở menu, chân trang), type: string, required: true }
+      - { name: order, label: Thứ tự, type: number }
+      - { name: updatedLabel, label: Dòng cập nhật (ví dụ "cập nhật quý 4/2026"), type: string }
+      - { name: titleLead, label: Tiêu đề phần đầu, type: string, required: true }
+      - { name: titleEm, label: Tiêu đề phần nhấn, type: string }
+      - { name: titleTail, label: Tiêu đề phần cuối, type: string }
+      - { name: lede, label: Mô tả, type: text, required: true }
+      - name: stats
+        label: Chỉ số (giá trung bình, tuyến đường, số dự án, tỷ suất thuê)
+        type: object
+        list: { max: 4 }
+        fields:
+          - { name: label, label: Nhãn, type: string, required: true }
+          - { name: value, label: Giá trị, type: string, required: true }
+          - { name: note, label: Ghi chú, type: string }
+      - name: mapStyle
+        label: Kiểu sơ đồ
+        type: select
+        options:
+          values:
+            - { value: khu-dong, label: Sông chéo (Khu Đông) }
+            - { value: khu-nam, label: Sông dọc (Khu Nam) }
+      - name: capitalTiers
+        label: Phân luồng theo tầm vốn
+        type: object
+        list: { max: 3 }
+        fields:
+          - name: tamTien
+            label: Tầm tiền
+            type: select
+            required: true
+            options:
+              values:
+                - { value: duoi-4, label: Dưới 4 tỷ }
+                - { value: 4-8, label: 4–8 tỷ }
+                - { value: tren-8, label: Trên 8 tỷ }
+          - { name: title, label: Tiêu đề, type: string, required: true }
+          - { name: desc, label: Mô tả, type: text }
+          - name: projects
+            label: Dự án gợi ý
+            type: reference
+            options: { collection: du-an, multiple: true, value: '{fields.slug}', label: '{fields.name}', search: name }
+      - name: quarterlyPrices
+        label: Giá theo quý (triệu/m²)
+        type: object
+        list: true
+        fields:
+          - { name: quarter, label: Quý (ví dụ Q4/26), type: string, required: true }
+          - { name: price, label: Giá, type: number, required: true }
+      - name: expert
+        label: Nhận định khu vực
+        type: object
+        fields:
+          - { name: quote, label: Câu nhận định, type: text, required: true }
+          - { name: points, label: Ý chính, type: string, list: true }
+      - { name: seo, component: seo }
+      - { name: sample, label: Đang là số liệu mẫu, type: boolean, default: false }
+
+  # ========== HẠ TẦNG ==========
+  - name: ha-tang
+    label: Hạ tầng
+    icon: Road01
+    type: collection
+    path: src/content/ha-tang
+    format: yaml
+    filename: '{slug}.yml'
+    view: { fields: [name, khu, status, year], primary: name }
+    fields:
+      - { name: slug, label: Neo (không dấu, ví dụ cau-tran-hung-dao), type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - { name: name, label: Tên công trình, type: string, required: true }
+      - { name: khu, component: khu-ref, required: true }
+      - name: status
+        label: Trạng thái
+        type: select
+        required: true
+        options:
+          values:
+            - { value: da-xong, label: Đã xong }
+            - { value: dang-lam, label: Đang làm }
+            - { value: chuan-bi, label: Chuẩn bị }
+      - { name: desc, label: Mô tả, type: text, required: true }
+      - { name: year, label: Năm dự kiến, type: string }
+      - { name: order, label: Thứ tự trong Hub, type: number }
+      - name: projects
+        label: Dự án hưởng lợi
+        type: reference
+        options: { collection: du-an, multiple: true, value: '{fields.slug}', label: '{fields.name}', search: name }
+      - { name: sample, label: Đang là số liệu mẫu, type: boolean, default: false }
+
+  # ========== GÓC NHÌN MR.THÔNG TIN ==========
+  - name: goc-nhin
+    label: Góc nhìn Mr.Thông tin
+    icon: News01
+    type: collection
+    path: src/content/goc-nhin
+    format: yaml-frontmatter
+    filename: '{slug}.md'
+    view: { fields: [title, chuyenDe, date], primary: title, default: { sort: date, order: desc } }
+    fields:
+      - { name: slug, label: Đường dẫn (không dấu), type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - { name: title, label: Tiêu đề, type: string, required: true }
+      - { name: lede, label: Sapo, type: text, required: true }
+      - name: chuyenDe
+        label: Chuyên đề
+        type: reference
+        required: true
+        options: { collection: chuyen-de, value: '{fields.slug}', label: '{fields.name}', search: name }
+      - name: kind
+        label: Loại bài
+        type: select
+        options:
+          values:
+            - { value: bai-tru-cot, label: Bài trụ cột }
+            - { value: case-study, label: Case study }
+            - { value: phan-tich, label: Phân tích }
+            - { value: phuong-phap, label: Phương pháp }
+            - { value: so-sanh, label: So sánh }
+            - { value: diem-tru, label: Điểm trừ }
+      - { name: featured, label: Nổi bật, type: boolean, default: false }
+      - { name: verdict, label: Nhận định nhanh đầu bài (không bắt buộc), component: verdict }
+      - name: mucDich
+        label: Mục đích người đọc
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: de-o, label: Mua để ở }
+            - { value: cho-thue, label: Cho thuê lấy dòng tiền }
+            - { value: giu-tien, label: Giữ tiền chờ tăng giá }
+      - name: tamTien
+        label: Tầm tài chính
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: duoi-4, label: Dưới 4 tỷ }
+            - { value: 4-8, label: 4–8 tỷ }
+            - { value: tren-8, label: Trên 8 tỷ }
+      - name: khu
+        label: Khu vực liên quan
+        type: reference
+        options: { collection: khu-vuc, multiple: true, value: '{fields.slug}', label: '{fields.name}', search: name }
+      - { name: date, label: Ngày đăng, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: updated, label: Ngày cập nhật, type: date, options: { format: yyyy-MM-dd } }
+      - { name: readingTime, label: Thời gian đọc (phút), type: number }
+      - { name: cover, label: 'Ảnh bìa (WebP, tên file không dấu)', type: image }
+      - { name: coverLabel, label: Chú thích ảnh bìa, type: string }
+      - { name: coverAlt, label: Mô tả ảnh bìa (Alt), type: string }
+      - { name: summary, label: Tóm tắt 30 giây (mỗi dòng một ý), type: string, list: { max: 4 } }
+      - { name: takeaways, label: Điều cần nhớ, type: string, list: true }
+      - name: relatedProjects
+        label: Dự án trong bài
+        type: reference
+        options: { collection: du-an, multiple: true, value: '{fields.slug}', label: '{fields.name}', search: name }
+      - { name: seo, component: seo }
+      - { name: sample, label: Đang là số liệu mẫu, type: boolean, default: false }
+      - { name: body, label: 'Nội dung (tiêu đề cấp 2 sẽ thành mục lục; gắn link hạ tầng về Hub, cuối mục giá link sang So sánh và Tính dòng tiền)', type: rich-text }
+
+  # ========== BÀI PHÂN TÍCH DỰ ÁN ==========
+  - name: bai-phan-tich
+    label: Bài phân tích dự án
+    icon: Analytics01
+    type: collection
+    path: src/content/bai-phan-tich
+    format: yaml-frontmatter
+    filename: '{slug}.md'
+    view: { fields: [title, duAn, date], primary: title, default: { sort: date, order: desc } }
+    fields:
+      - { name: slug, label: Đường dẫn (không dấu), type: string, required: true, pattern: '^[a-z0-9-]+$' }
+      - { name: title, label: Tiêu đề, type: string, required: true }
+      - { name: lede, label: Sapo, type: text, required: true }
+      - { name: duAn, component: du-an-ref, required: true }
+      - { name: topic, label: Chủ đề (ví dụ Điểm trừ, So sánh), type: string }
+      - name: kind
+        label: Loại bài
+        type: select
+        options:
+          values:
+            - { value: bai-tru-cot, label: Bài trụ cột }
+            - { value: case-study, label: Case study }
+            - { value: phan-tich, label: Phân tích }
+            - { value: phuong-phap, label: Phương pháp }
+            - { value: so-sanh, label: So sánh }
+            - { value: diem-tru, label: Điểm trừ }
+      - { name: date, label: Ngày đăng, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: updated, label: Ngày cập nhật, type: date, options: { format: yyyy-MM-dd } }
+      - { name: readingTime, label: Thời gian đọc (phút), type: number }
+      - { name: visited, label: Đã đi xem tận nơi, type: boolean, default: false }
+      - name: khu
+        label: Khu vực
+        type: reference
+        options: { collection: khu-vuc, multiple: true, value: '{fields.slug}', label: '{fields.name}', search: name }
+      - name: series
+        label: Chuỗi bài
+        type: object
+        fields:
+          - { name: name, label: Tên chuỗi, type: string, required: true }
+          - { name: order, label: Thứ tự trong chuỗi, type: number, required: true }
+          - { name: total, label: Tổng số bài, type: number, required: true }
+      - { name: cover, label: 'Ảnh bìa (WebP, tên file không dấu)', type: image }
+      - { name: coverLabel, label: Chú thích ảnh bìa, type: string }
+      - { name: coverAlt, label: Mô tả ảnh bìa (Alt), type: string }
+      - { name: summary, label: Tóm tắt 30 giây, type: string, list: { max: 4 } }
+      - { name: takeaways, label: Điều cần nhớ, type: string, list: true }
+      - { name: verdict, component: verdict }
+      - name: readNext
+        label: Đọc tiếp 4 ô
+        type: object
+        fields:
+          - { name: next, label: Bài tiếp trong chuỗi, component: bai-phan-tich-ref }
+          - { name: sameTopic, label: Cùng chủ đề, component: bai-phan-tich-ref }
+          - { name: sameArea, label: Cùng khu vực, component: bai-phan-tich-ref }
+          - { name: compare, label: So sánh, component: bai-phan-tich-ref }
+      - name: relatedProjects
+        label: Dự án khác trong bài
+        type: reference
+        options: { collection: du-an, multiple: true, value: '{fields.slug}', label: '{fields.name}', search: name }
+      - { name: seo, component: seo }
+      - { name: sample, label: Đang là số liệu mẫu, type: boolean, default: false }
+      - { name: body, label: Nội dung, type: rich-text }

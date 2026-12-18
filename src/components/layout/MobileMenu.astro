@@ -1,0 +1,60 @@
+---
+/** Menu 3 gạch cho điện thoại (dưới 760px): đủ mục menu, 4 Hub, các trang phụ và liên hệ. */
+import Icon from '@/components/chung/Icon.astro';
+import { links, display } from '@/lib/site';
+import { getNav } from '@/lib/nav';
+
+const nav = await getNav(Astro.url.pathname);
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+---
+<div class="drawer" id="drawer" hidden data-drawer>
+  <div class="drawer-scrim" data-drawer-close></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="drawer-hd">
+      <img src="/assets/logo/header-logo-gon.svg" alt="Mr Thông tin" width="150" height="30" />
+      <button class="ibtn" type="button" data-drawer-close aria-label="Đóng menu"><Icon name="close" /></button>
+    </div>
+    <button class="spotbar sm" type="button" data-spot-open><Icon name="search" /><span>Tìm dự án, khu vực, bài viết</span></button>
+    <nav class="drawer-nav" aria-label="Menu đầy đủ">
+      {nav.main.map((m) =>
+        m.type === 'hub' ? (
+          <>
+            <p class="drawer-h">{m.label}</p>
+            <div class="drawer-hubs">
+              {nav.hubs.map((h) => (
+                <a href={h.href} aria-current={h.active ? 'page' : undefined}>
+                  <span class="ico"><Icon name={h.slug} /></span><span><b>{h.name}</b><small>{h.districts}</small></span>
+                </a>
+              ))}
+            </div>
+          </>
+        ) : (
+          <a href={m.href} aria-current={m.active ? 'page' : undefined}><Icon name={m.icon} />{m.label}</a>
+        ),
+      )}
+      {nav.drawerExtra.map((d) => <a href={d.href}><Icon name={d.icon} />{d.label}</a>)}
+    </nav>
+    <div class="drawer-ct">
+      <a class="btn btn-gold btn-block" href={links.zalo} data-zalo {...ext}>Hỏi qua Zalo</a>
+      <a class="btn btn-line btn-block" href={links.tel}><Icon name="phone" />Gọi {display.hotline}</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const drawer = document.querySelector<HTMLElement>('[data-drawer]');
+  const openers = document.querySelectorAll<HTMLElement>('[data-drawer-open]');
+  if (drawer) {
+    const set = (open: boolean) => {
+      drawer.hidden = !open;
+      document.documentElement.classList.toggle('no-scroll', open);
+      openers.forEach((b) => b.setAttribute('aria-expanded', String(open)));
+      if (open) drawer.querySelector<HTMLElement>('.drawer-hd .ibtn')?.focus();
+    };
+    openers.forEach((b) => b.addEventListener('click', () => set(true)));
+    drawer.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener('click', () => set(false)));
+    drawer.querySelectorAll('[data-spot-open]').forEach((b) => b.addEventListener('click', () => set(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) set(false); });
+    matchMedia('(min-width:761px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+  }
+</script>

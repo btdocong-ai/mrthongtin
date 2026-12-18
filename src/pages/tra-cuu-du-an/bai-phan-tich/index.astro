@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import ArticleCard from '@/components/bai-viet/ArticleCard.astro';
+import { routes } from '@/lib/routes';
+import { getBaiPhanTichList, getDuAnList } from '@/lib/data';
+
+const list = await getBaiPhanTichList();
+const projects = (await getDuAnList()).filter((p) => list.some((a) => a.data.duAn.id === p.id));
+---
+<BaseLayout title="Bài phân tích dự án: điểm trừ, so sánh, bảng giá thực tế" description="Bài phân tích từng dự án: điểm trừ sale ít nói, so sánh cùng tầm tiền, bảng giá thực tế và có nên mua.">
+  <div class="wrap"><Breadcrumb sep="›" items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Tra cứu dự án', href: routes.traCuu() }, { label: 'Bài phân tích dự án' }]} /></div>
+  <section class="hero" style="padding-top:28px"><div class="wrap">
+    <span class="kicker"><i></i>Bài phân tích dự án · {list.length} bài</span>
+    <h1>Điều sale ít nói, <em>em nói thẳng</em></h1>
+    <p class="lede">Mỗi bài là một câu hỏi của người sắp xuống tiền: có nên mua, điểm trừ ở đâu, vay 70% thì trả bao nhiêu.</p>
+  </div></section>
+  <section class="sec"><div class="wrap">
+    <div class="pills" role="group" aria-label="Lọc theo dự án" style="margin-bottom:20px" data-bpt-filter>
+      <button class="pill" type="button" aria-pressed="true" data-f="all">Tất cả <span class="c">{list.length}</span></button>
+      {projects.map((p) => <button class="pill" type="button" aria-pressed="false" data-f={p.id}>{p.data.name} <span class="c">{list.filter((a) => a.data.duAn.id === p.id).length}</span></button>)}
+    </div>
+    <div class="alist" data-bpt-grid>{list.map((a) => <div data-p={a.data.duAn.id} style="display:contents"><ArticleCard a={a} /></div>)}</div>
+  </div></section>
+</BaseLayout>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-bpt-filter]');
+  bar?.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
+    bar.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('[data-bpt-grid] > [data-p]').forEach((w) => {
+      w.querySelector('.acard')?.classList.toggle('hide', b.dataset.f !== 'all' && w.dataset.p !== b.dataset.f);
+    });
+  }));
+</script>

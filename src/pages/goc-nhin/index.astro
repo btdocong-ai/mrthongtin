@@ -1,0 +1,130 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import Avatar from '@/components/chung/Avatar.astro';
+import ArticleCard from '@/components/bai-viet/ArticleCard.astro';
+import LeadForm from '@/components/chung/LeadForm.astro';
+import { routes } from '@/lib/routes';
+import { settings } from '@/lib/site';
+import { getGocNhinList, getChuyenDeList } from '@/lib/data';
+import { MUC_DICH, MUC_DICH_LABEL, KIND_LABEL } from '@/lib/labels';
+
+const posts = await getGocNhinList();
+const cds = await getChuyenDeList();
+const count = (id: string) => posts.filter((p) => p.data.chuyenDe.id === id).length;
+const lead = posts.find((p) => p.data.featured) ?? posts[0];
+const side = posts.filter((p) => p !== lead).slice(0, 2);
+const cdName = new Map(cds.map((c) => [c.id, c.data.name]));
+const fmtD = (x: Date) => x.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+---
+<BaseLayout title="Góc nhìn Mr.Thông tin: nói thẳng về thị trường bằng số liệu" description="Quy hoạch và chu kỳ, bài toán dòng tiền, thẩm định thực địa, góc khuất và kinh nghiệm mua bất động sản Hà Nội." mode="editorial">
+  <div class="wrap"><Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Góc nhìn Mr.Thông tin' }]} /></div>
+  <section class="hero" style="padding-top:28px"><div class="wrap">
+    <span class="kicker"><i></i>Góc nhìn Mr.Thông tin · {posts.length} bài</span>
+    <h1>Nói thẳng về thị trường, <em>bằng số liệu</em></h1>
+    <p class="lede">Mỗi bài trả lời một câu hỏi thật của người mua. Không quảng cáo dự án, chỉ phân tích để anh chị tự quyết.</p>
+    <div class="topics" data-topics>
+      {cds.map((c) => (
+        <button type="button" aria-pressed="false" data-topic={c.id}>
+          <span class:list={['ico', { gold: c.data.icon === 'calc' }]}><Icon name={c.data.icon} /></span>
+          <b>{c.data.name}</b><p>{c.data.desc}</p><span class="c">{count(c.id)} bài</span>
+        </button>
+      ))}
+    </div>
+  </div></section>
+
+  {lead && (
+    <section class="sec"><div class="wrap">
+      <div class="sec-hl"><div><span class="eyebrow">Nổi bật</span><h2 style="margin-top:10px">Đọc trước {side.length + 1} bài này</h2></div></div>
+      <div class="feat">
+        <a class="bento b-lead" href={routes.baiViet(lead.data.slug)}>
+          <div class="ph">{lead.data.cover ? <img src={lead.data.cover} alt={lead.data.coverAlt || lead.data.title} loading="eager" fetchpriority="high" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /> : <span class="lb">Ảnh bìa bài viết</span>}</div>
+          <div class="in">
+            <div style="display:flex;gap:8px"><span class="tag">{KIND_LABEL[lead.data.kind]}</span><span class="tag navy">{cdName.get(lead.data.chuyenDe.id)}</span></div>
+            <h3>{lead.data.title}</h3><p>{lead.data.lede}</p>
+            <div class="meta"><span class="byline"><Avatar size={32} />{settings.author.fullName}</span><span><Icon name="clock" />{lead.data.readingTime} phút đọc</span><span>{fmtD(lead.data.date)}</span></div>
+          </div>
+        </a>
+        <div class="side">
+          {side.map((s) => (
+            <a class="bento" href={routes.baiViet(s.data.slug)}>
+              <span class:list={['tag', { navy: s.data.kind === 'case-study' }]} style="align-self:flex-start">{KIND_LABEL[s.data.kind]}</span>
+              <h3>{s.data.title}</h3>
+              <div class="ft"><span><Icon name="clock" /> {s.data.readingTime} phút</span><span class="go">Đọc <Icon name="arrow" /></span></div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div></section>
+  )}
+
+  <section class="sec" id="moi-nhat"><div class="wrap">
+    <div class="sec-hl"><div><span class="eyebrow">Mới nhất</span><h2 style="margin-top:10px" data-list-title>Tất cả bài</h2></div></div>
+    <div class="pills" data-filter="topic" role="group" aria-label="Lọc theo chuyên đề" style="margin-bottom:12px">
+      <button class="pill" type="button" aria-pressed="true" data-f="all">Tất cả</button>
+      {cds.map((c) => <button class="pill" type="button" aria-pressed="false" data-f={c.id}>{c.data.name}</button>)}
+    </div>
+    <div class="pills" data-filter="mucdich" role="group" aria-label="Lọc theo mục đích" style="margin-bottom:20px">
+      <button class="pill pill-sm" type="button" aria-pressed="true" data-f="all">Mọi mục đích</button>
+      {MUC_DICH.map((m) => <button class="pill pill-sm" type="button" aria-pressed="false" data-f={m}>{MUC_DICH_LABEL[m]}</button>)}
+    </div>
+    <div class="alist" data-agrid>{posts.map((p) => <ArticleCard a={p} />)}</div>
+    <p class="empty" data-aempty>Chưa có bài cho bộ lọc này. Anh chị gửi câu hỏi ở dưới, em viết thành bài.</p>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-hl"><div><span class="eyebrow">Mục lục</span><h2 style="margin-top:10px">Tất cả bài theo chuyên đề</h2></div></div>
+    <div class="dir">
+      {cds.map((c) => (
+        <div class="card"><h3>{c.data.name}</h3><small>{count(c.id)} bài</small>
+          <ul>{posts.filter((p) => p.data.chuyenDe.id === c.id).map((p) => <li><a href={routes.baiViet(p.data.slug)}>{p.data.title}</a></li>)}</ul>
+          <a class="go" href={routes.gocNhin({ chuyenDe: c.data.slug })}>Xem chuyên đề <Icon name="arrow" /></a></div>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="bento nl-card">
+      <div class="l"><span class="eyebrow" style="color:#CBD5E1">Bản tin và hỏi đáp</span><h2>Hỏi em một câu, nhận câu trả lời bằng một bài viết</h2>
+        <ul class="ticks"><li><Icon name="check" />Câu hỏi hay được em viết thành bài, giấu tên người hỏi</li><li><Icon name="check" />Bản tin thị trường mỗi thứ Hai qua email</li><li><Icon name="check" />Huỷ đăng ký bất cứ lúc nào</li></ul></div>
+      <div class="r"><LeadForm subject="Câu hỏi cho Góc nhìn Mr.Thông tin" submitLabel="Gửi câu hỏi" note="Em gọi lại trong giờ làm việc. Không chia sẻ số của anh chị cho bên thứ ba."
+        fields={[{ name: 'ten', label: 'Họ tên', required: true, placeholder: 'Nguyễn Văn A' }, { name: 'sdt', label: 'SĐT hoặc Zalo', type: 'tel', required: true, placeholder: '09xx xxx xxx' }, { name: 'cau_hoi', label: 'Câu hỏi cho em', type: 'textarea', full: true, placeholder: 'Ví dụ: căn 4 tỷ ở Hoàng Mai, vay 50%, có nên mua lúc này?' }]} /></div>
+    </div>
+  </div></section>
+</BaseLayout>
+
+<script>
+  const sel: Record<string, string> = {};
+  const p = new URLSearchParams(location.search);
+  if (p.get('chuyen-de')) sel.topic = p.get('chuyen-de')!;
+  if (p.get('muc-dich')) sel.mucdich = p.get('muc-dich')!;
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-agrid] .acard')];
+  function apply(scroll = false) {
+    let n = 0;
+    cards.forEach((c) => {
+      const ok = (!sel.topic || c.dataset.topic === sel.topic) && (!sel.mucdich || (c.dataset.mucdich ?? '').split(' ').includes(sel.mucdich));
+      c.classList.toggle('hide', !ok);
+      if (ok) n++;
+    });
+    document.querySelector('[data-aempty]')!.classList.toggle('show', n === 0);
+    document.querySelectorAll<HTMLElement>('[data-filter]').forEach((g) => g.querySelectorAll('[data-f]').forEach((b) =>
+      b.setAttribute('aria-pressed', String((sel[g.dataset.filter!] ?? 'all') === (b as HTMLElement).dataset.f))));
+    document.querySelectorAll<HTMLElement>('[data-topics] [data-topic]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === sel.topic)));
+    const q = new URLSearchParams();
+    if (sel.mucdich) q.set('muc-dich', sel.mucdich);
+    if (sel.topic) q.set('chuyen-de', sel.topic);
+    history.replaceState(null, '', location.pathname + (q.toString() ? `?${q}` : ''));
+    if (scroll) document.getElementById('moi-nhat')?.scrollIntoView({ behavior: 'smooth' });
+  }
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach((g) => g.querySelectorAll<HTMLElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
+    if (b.dataset.f === 'all') delete sel[g.dataset.filter!]; else sel[g.dataset.filter!] = b.dataset.f!;
+    apply();
+  })));
+  document.querySelectorAll<HTMLElement>('[data-topics] [data-topic]').forEach((b) => b.addEventListener('click', () => {
+    sel.topic = sel.topic === b.dataset.topic ? '' : b.dataset.topic!;
+    if (!sel.topic) delete sel.topic;
+    apply(true);
+  }));
+  apply(Boolean(sel.topic || sel.mucdich));
+</script>

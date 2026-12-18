@@ -1,0 +1,6 @@
+---
+/** Nhãn "Số liệu mẫu": chỉ hiện khi bản ghi còn cờ sample. */
+interface Props { show?: boolean; text?: string; note?: boolean }
+const { show = true, text = 'Số liệu mẫu', note = false } = Astro.props;
+---
+{show && (note ? <span class="sample-note">{text}</span> : <span class="sample">{text}</span>)}

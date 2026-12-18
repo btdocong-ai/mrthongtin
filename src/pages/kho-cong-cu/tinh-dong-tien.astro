@@ -1,0 +1,28 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import CashFlowWidget from '@/components/cong-cu/CashFlowWidget.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+---
+<BaseLayout title="Tính dòng tiền khi vay mua nhà" description="Nhập giá căn, tỷ lệ vay, tiền thuê. Xem dòng tiền từng năm, khoản trả khi hết ưu đãi lãi suất và thử sốc lãi suất.">
+  <div class="wrap">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Tính dòng tiền' }]} />
+    <div class="tool-head">
+      <div><h1>Tính dòng tiền <span class="v">Bản 2.0</span></h1><p>Một căn, một khoản vay, một hợp đồng thuê. Xem dòng tiền cả kỳ vay, cả lúc hết ưu đãi lãi suất.</p></div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+    <CashFlowWidget />
+  </div>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; } catch { prompt('Chép đường dẫn này:', location.href); }
+    }));
+</script>

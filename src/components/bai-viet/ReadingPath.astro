@@ -1,0 +1,19 @@
+---
+/** Lộ trình đọc 5 bước: Hồ sơ dự án → So sánh → Hub khu vực → Bài toán tiền → Nhận định. */
+export interface Step { kind: string; title: string; href: string; minutes?: number }
+interface Props { steps: Step[]; current: number; title?: string }
+const { steps, current, title = 'Hành trình đọc tiếp' } = Astro.props;
+const pct = Math.round(((current + 1) / steps.length) * 100);
+---
+<div class="bg">
+  <section class="card path" style="padding:24px 24px 8px" aria-label={title}>
+    <div class="sec-head" style="margin:0"><h2 style="font-size:20px">{title}</h2><span class="num muted" style="font-size:13px">{current + 1}/{steps.length}</span></div>
+    <div class="bar-bg"><div class="bar-fg" style={`width:${pct}%`}></div></div>
+    {steps.map((s, i) => (
+      <a class:list={['step', { on: i === current }]} href={s.href} aria-current={i === current ? 'page' : undefined}>
+        <span class="n">{i + 1}</span>
+        <span><span class="k">{s.kind}{i === current ? ' · Đang đọc' : s.minutes ? ` · ${s.minutes} phút` : ''}</span><br /><span class="t">{s.title}</span></span>
+      </a>
+    ))}
+  </section>
+</div>

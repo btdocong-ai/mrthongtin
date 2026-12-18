@@ -1,0 +1,50 @@
+/* Mr Thông tin · Design tokens v2 (chốt 18/12/2026). Giữ nguyên tên biến và mã màu. */
+:root{
+  /* Thương hiệu */
+  --navy:#0F172A; --gold:#C89B2B; --champagne:#E0B442; --slate:#475569; --white:#FFFFFF; --mist:#F8FAFC;
+  /* Chức năng */
+  --bg:#F8FAFC; --bg-2:#F1F5F9; --surface:#FFFFFF;
+  --ink:#0F172A; --ink-2:#475569; --muted:#64748B;
+  --line:rgba(15,23,42,.08); --line-2:rgba(15,23,42,.14);
+  --gold-ink:#8A6A1C;          /* chữ vàng đậm trên nền sáng, 5,2:1 trên nền trắng */
+  --gold-press:#B8891F;        /* nút vàng khi bấm */
+  --gold-tint:#FBF6E9; --gold-ring:rgba(200,155,43,.40);
+  --navy-tint:#EEF2F7;
+  --track:#E9EEF4;
+  --pos:#15803D; --pos-bg:#ECF7EF;
+  --neg:#B42318; --neg-bg:#FDF0EE;
+  --glass:rgba(248,250,252,.85);
+  /* Chế độ đọc biên tập (chỉ mục Góc nhìn) */
+  --ed-bg:#F7F6F2;             /* Đá Vôi Kiến Trúc */
+  --ed-accent:#B85D43;         /* Đất Nung Trầm */
+  --ed-tint:#F4E9E4;
+  /* Chữ */
+  --f-head:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --f-sign:'Caveat',cursive;
+  --h1:44px; --h2:28px; --h3:20px; --body:17px; --cap:13px;
+  /* Hình khối */
+  --r-bento:24px; --r-card:16px; --r-ctl:12px; --r-pill:999px;
+  --shadow:0 4px 20px rgba(15,23,42,.04);
+  --shadow-pop:0 18px 48px rgba(15,23,42,.14);
+  --blur:blur(12px);
+  /* Khoảng cách */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px; --s20:80px;
+  --container:1200px; --hdr:72px;
+}
+@media (max-width:760px){ :root{ --hdr:60px; } }
+
+/* Ánh xạ token sang Tailwind (dùng được class như bg-gold, text-ink-2, rounded-card, font-head) */
+@theme inline{
+  --color-navy:var(--navy); --color-gold:var(--gold); --color-champagne:var(--champagne);
+  --color-slate:var(--slate); --color-mist:var(--mist); --color-surface:var(--surface);
+  --color-ink:var(--ink); --color-ink-2:var(--ink-2); --color-muted:var(--muted);
+  --color-gold-ink:var(--gold-ink); --color-gold-tint:var(--gold-tint); --color-navy-tint:var(--navy-tint);
+  --color-pos:var(--pos); --color-pos-bg:var(--pos-bg); --color-neg:var(--neg); --color-neg-bg:var(--neg-bg);
+  --color-ed-bg:var(--ed-bg); --color-ed-accent:var(--ed-accent); --color-ed-tint:var(--ed-tint);
+  --color-line:var(--line); --color-line-2:var(--line-2);
+  --font-head:var(--f-head); --font-body:var(--f-body); --font-sign:var(--f-sign);
+  --radius-bento:var(--r-bento); --radius-card:var(--r-card); --radius-ctl:var(--r-ctl);
+  --shadow-soft:var(--shadow); --shadow-pop:var(--shadow-pop);
+  --breakpoint-m:761px;
+}

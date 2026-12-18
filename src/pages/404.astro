@@ -1,0 +1,37 @@
+---
+/** 404 giữ phễu: ô tìm dự án, nút Hỏi qua Zalo, lối vào các mục chính. */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/chung/Icon.astro';
+import ProjectCard from '@/components/du-an/ProjectCard.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import { getDuAnList } from '@/lib/data';
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+const top = (await getDuAnList()).slice(0, 3);
+---
+<BaseLayout title="Không tìm thấy trang" noindex>
+  <section class="hero wrap" style="padding-bottom:8px">
+    <span class="kicker"><i></i>Lỗi 404</span>
+    <h1>Trang này <em>đã đổi chỗ</em>, nhưng dự án anh chị cần vẫn ở đây</h1>
+    <p class="lede">Gõ tên dự án, huyện hoặc câu hỏi. Hoặc nhắn em, em gửi đúng link qua Zalo.</p>
+    <form class="spotbar nf-search" action={routes.traCuu()} method="get" role="search" style="max-width:620px;margin:28px auto 0">
+      <Icon name="search" /><label class="sr-only" for="nf-q">Tìm dự án</label>
+      <input id="nf-q" name="q" type="search" placeholder="Ví dụ: Alumi, Văn Giang, Vinhomes" autocomplete="off" />
+      <button class="btn btn-gold btn-sm" type="submit">Tìm dự án</button>
+    </form>
+    <div class="pills" style="justify-content:center;margin-top:18px">
+      <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>Hỏi qua Zalo</a>
+      <button class="btn btn-line" type="button" data-spot-open>Tìm cả bài viết (Ctrl K)</button>
+      <a class="btn btn-line" href={routes.tinhDongTien()}>Tính dòng tiền</a>
+    </div>
+  </section>
+  {top.length > 0 && (
+    <section class="sec"><div class="wrap">
+      <div class="sec-hl"><div><span class="eyebrow">Nhiều người xem</span><h2 style="margin-top:10px">Dự án em vừa cập nhật</h2></div><a class="btn btn-line" href={routes.traCuu()}>Tra cứu toàn bộ <Icon name="arrow" /></a></div>
+      <div class="pgrid">{top.map((p) => <ProjectCard p={p} />)}</div>
+    </div></section>
+  )}
+</BaseLayout>
+<style>
+  .nf-search input{flex:1;border:0;outline:0;background:none;font:500 15px/1.2 var(--f-head);min-width:0}
+</style>

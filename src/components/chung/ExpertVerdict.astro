@@ -1,0 +1,28 @@
+---
+/** Khung "Nhận định nhanh của chuyên gia": ảnh thật, câu nhận định, 3 nút kết luận, chữ ký, ngày cập nhật. */
+import Avatar from './Avatar.astro';
+import Signature from './Signature.astro';
+import { KET_LUAN, KET_LUAN_LABEL, type KetLuan } from '@/lib/labels';
+import { settings, links } from '@/lib/site';
+
+interface Props { quote: string; conclusion: KetLuan; updated?: Date; id?: string; title?: string }
+const { quote, conclusion, updated, id, title = 'Nhận định nhanh của chuyên gia' } = Astro.props;
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+const date = updated?.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+---
+<div class="bg">
+  <aside class="expert" id={id} aria-label={title}>
+    <Avatar size={72} class="slot" />
+    <div class="body">
+      <span class="eyebrow">{title}</span>
+      <p class="quote">{quote}</p>
+      <div class="verdict" aria-label="Kết luận">
+        {KET_LUAN.map((k) => <span class:list={{ on: k === conclusion }} aria-current={k === conclusion ? 'true' : undefined}>{KET_LUAN_LABEL[k]}</span>)}
+      </div>
+      <div class="sign-row">
+        <div><Signature /><div class="sig-meta">{settings.siteName}{date && ` · cập nhật ${date}`}</div></div>
+        <a class="btn btn-line btn-sm" href={links.zalo} data-zalo {...ext}>Hỏi anh qua Zalo</a>
+      </div>
+    </div>
+  </aside>
+</div>

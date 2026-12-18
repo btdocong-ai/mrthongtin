@@ -1,0 +1,9 @@
+---
+import Icon from '@/components/chung/Icon.astro';
+import { links } from '@/lib/site';
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+---
+<div class="fab" aria-label="Liên hệ nhanh">
+  <a class="call" href={links.tel} aria-label="Gọi điện"><Icon name="phone" /></a>
+  <a class="zalo" href={links.zalo} aria-label="Nhắn Zalo" data-zalo {...ext}><b>Zalo</b></a>
+</div>

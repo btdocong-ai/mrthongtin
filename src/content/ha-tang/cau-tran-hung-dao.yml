@@ -1,0 +1,9 @@
+slug: cau-tran-hung-dao
+name: "Cầu Trần Hưng Đạo"
+khu: khu-dong
+status: dang-lam
+desc: "Nối Hoàn Kiếm với Long Biên, rút ngắn đường vào trung tâm."
+year: "2027"
+order: 1
+projects: [alumi-alluvia-city, vinhomes-ocean-park, ecopark]
+sample: true

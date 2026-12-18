@@ -1,0 +1,42 @@
+slug: khu-tay
+name: Khu Tây
+districts: Nam Từ Liêm, Hà Đông, Hoài Đức
+order: 2
+updatedLabel: cập nhật quý 4/2026
+titleLead: "Khu Tây: hạ tầng đã có,"
+titleEm: giá đã ở mức cao
+titleTail: chọn kỹ từng dự án
+lede: Nam Từ Liêm, Hà Đông và Hoài Đức. Metro và Đại lộ Thăng Long đã chạy, cầu người thuê là dân văn phòng.
+stats:
+  - label: Giá căn hộ trung bình
+    value: 70 tr/m²
+    note: +9% trong 12 tháng
+  - label: Tuyến metro đang chạy
+    value: 2 tuyến
+    note: Cát Linh – Hà Đông, Nhổn – Ga Hà Nội
+  - label: Dự án đang theo dõi
+    value: 1 dự án
+    note: Nam Từ Liêm
+  - label: Tỷ suất cho thuê
+    value: 4,3%/năm
+    note: Căn hộ 2 phòng ngủ
+mapStyle: khu-dong
+capitalTiers:
+  - tamTien: duoi-4
+    title: Căn hộ studio, 1 phòng ngủ
+    desc: Cho thuê dân văn phòng gần trục metro.
+    projects: []
+  - tamTien: 4-8
+    title: Căn hộ 2–3 phòng ngủ
+    desc: Mua ở lâu dài, gần trường quốc tế và trung tâm hành chính.
+    projects: [sola-park-smart-city]
+  - tamTien: tren-8
+    title: Liền kề, biệt thự
+    desc: Hoài Đức, chờ Vành đai 3,5.
+    projects: []
+quarterlyPrices:
+  - { quarter: Q1/26, price: 64 }
+  - { quarter: Q2/26, price: 66 }
+  - { quarter: Q3/26, price: 68 }
+  - { quarter: Q4/26, price: 70 }
+sample: true

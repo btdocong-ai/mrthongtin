@@ -1,0 +1,11 @@
+---
+/** Đường dẫn ngắn dễ nhớ /du-an/{slug} → hồ sơ dự án chuẩn /tra-cuu-du-an/{slug}/ */
+import RedirectPage from '@/components/layout/RedirectPage.astro';
+import { getDuAnList } from '@/lib/data';
+import { routes } from '@/lib/routes';
+export async function getStaticPaths() {
+  return (await getDuAnList()).map((p) => ({ params: { slug: p.data.slug }, props: { name: p.data.name } }));
+}
+const { slug } = Astro.params;
+---
+<RedirectPage to={routes.duAn(slug!)} title={Astro.props.name} />

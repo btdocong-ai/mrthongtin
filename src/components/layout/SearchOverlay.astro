@@ -1,0 +1,78 @@
+---
+/**
+ * Tìm nhanh kiểu Spotlight (Ctrl K / kính lúp). Máy tính: hộp nổi giữa màn hình. Điện thoại: toàn màn hình.
+ * Dữ liệu lấy từ /search.json (tạo lúc build từ trang tĩnh và các content collection).
+ */
+import Icon from '@/components/chung/Icon.astro';
+---
+<div class="spot" data-spot role="dialog" aria-modal="true" aria-label="Tìm nhanh">
+  <div class="spot-panel">
+    <div class="spot-in">
+      <Icon name="search" />
+      <label class="sr-only" for="spot-q">Tìm dự án, khu vực, bài viết</label>
+      <input id="spot-q" type="search" placeholder="Tìm dự án, khu vực, bài viết" autocomplete="off" data-spot-input />
+      <kbd class="hide-m">Esc</kbd>
+      <button class="ibtn spot-x" type="button" data-spot-close aria-label="Đóng tìm kiếm"><Icon name="close" /></button>
+    </div>
+    <div class="spot-res" data-spot-res role="listbox" aria-label="Kết quả"></div>
+    <div class="spot-foot"><span><span class="kbd">↑</span> <span class="kbd">↓</span> chọn</span><span><span class="kbd">Enter</span> mở</span><span><span class="kbd">Ctrl K</span> mở nhanh</span></div>
+  </div>
+</div>
+
+<script>
+  type Item = { t: string; d?: string; u: string; g: string };
+  const root = document.querySelector<HTMLElement>('[data-spot]')!;
+  const input = root.querySelector<HTMLInputElement>('[data-spot-input]')!;
+  const res = root.querySelector<HTMLElement>('[data-spot-res]')!;
+  let items: Item[] | null = null;
+  let sel = 0;
+  const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'd').toLowerCase();
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+  async function load() {
+    if (items) return items;
+    try { items = await (await fetch('/search.json')).json(); } catch { items = []; }
+    return items!;
+  }
+  function render(list: Item[]) {
+    sel = 0;
+    if (!list.length) { res.innerHTML = '<div class="spot-empty">Chưa thấy kết quả. Anh chị thử từ khác, hoặc nhắn em qua Zalo.</div>'; return; }
+    const groups = new Map<string, Item[]>();
+    list.slice(0, 30).forEach((i) => groups.set(i.g, [...(groups.get(i.g) ?? []), i]));
+    let n = 0;
+    res.innerHTML = [...groups].map(([g, arr]) =>
+      `<div class="spot-grp">${esc(g)}</div>` + arr.map((i) =>
+        `<a class="spot-it${n === 0 ? ' sel' : ''}" role="option" data-i="${n++}" href="${esc(i.u)}"><span><b>${esc(i.t)}</b>${i.d ? `<small>${esc(i.d)}</small>` : ''}</span></a>`
+      ).join('')).join('');
+  }
+  async function update() {
+    const all = await load();
+    const q = norm(input.value.trim());
+    if (!q) return render(all.filter((i) => i.g === 'Trang' || i.g === 'Hub khu vực'));
+    const words = q.split(/\s+/);
+    render(all.filter((i) => { const h = norm(`${i.t} ${i.d ?? ''} ${i.g}`); return words.every((w) => h.includes(w)); }));
+  }
+  function move(d: number) {
+    const its = res.querySelectorAll<HTMLElement>('.spot-it');
+    if (!its.length) return;
+    its[sel]?.classList.remove('sel');
+    sel = (sel + d + its.length) % its.length;
+    its[sel].classList.add('sel');
+    its[sel].scrollIntoView({ block: 'nearest' });
+  }
+  function open() { root.classList.add('open'); document.documentElement.classList.add('no-scroll'); input.value = ''; update(); setTimeout(() => input.focus(), 0); }
+  function close() { root.classList.remove('open'); document.documentElement.classList.remove('no-scroll'); }
+
+  document.querySelectorAll('[data-spot-open]').forEach((b) => b.addEventListener('click', open));
+  root.querySelector('[data-spot-close]')!.addEventListener('click', close);
+  root.addEventListener('click', (e) => { if (e.target === root) close(); });
+  input.addEventListener('input', update);
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); root.classList.contains('open') ? close() : open(); return; }
+    if (!root.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowDown') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); move(-1); }
+    else if (e.key === 'Enter') { const a = res.querySelectorAll<HTMLAnchorElement>('.spot-it')[sel]; if (a) { e.preventDefault(); location.href = a.href; } }
+  });
+</script>

@@ -1,0 +1,103 @@
+/* Bổ sung ngoài bản giao diện: menu 3 gạch, tìm kiếm toàn màn hình, biểu mẫu Web3Forms, chế độ đọc biên tập. */
+
+/* ===== Chung ===== */
+html.no-scroll{overflow:hidden}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;padding:10px 14px;border-radius:10px;background:var(--navy);color:#fff;font:600 14px/1 var(--f-head)}
+.skip:focus{top:12px}
+.burger,.spot-x{display:none}
+.hide-m{}
+.sample{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:var(--r-pill);background:var(--gold-tint);border:1px solid rgba(200,155,43,.30);color:var(--gold-ink);font:700 11.5px/1 var(--f-head);letter-spacing:.03em}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.crumb{flex-wrap:wrap;line-height:1.5}
+
+/* ===== Menu 3 gạch (drawer) ===== */
+.drawer{position:fixed;inset:0;z-index:90}
+.drawer[hidden]{display:none}
+.drawer-scrim{position:absolute;inset:0;background:rgba(15,23,42,.32);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(88vw,380px);background:var(--bg);box-shadow:var(--shadow-pop);display:flex;flex-direction:column;gap:14px;padding:12px 16px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;animation:drawer-in .2s ease-out}
+@keyframes drawer-in{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.drawer-hd{display:flex;justify-content:space-between;align-items:center;height:48px}
+.drawer-hd img{height:30px;width:auto}
+.drawer .spotbar{width:100%}
+.drawer-nav{display:flex;flex-direction:column;gap:2px}
+.drawer-nav>a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;font:600 16px/1.2 var(--f-head);color:var(--ink)}
+.drawer-nav>a svg{width:20px;height:20px;color:var(--muted);flex:none}
+.drawer-nav>a[aria-current]{background:var(--white);box-shadow:0 1px 3px rgba(15,23,42,.08)}
+.drawer-nav>a[aria-current] svg{color:var(--gold)}
+.drawer-h{margin:10px 12px 4px;font:700 12px/1 var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.drawer-hubs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.drawer-hubs a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--white);border:1px solid var(--line)}
+.drawer-hubs a[aria-current]{border-color:var(--gold)}
+.drawer-hubs .ico{flex:none;width:34px;height:34px;border-radius:10px;background:#FBF5E6;color:var(--gold)}
+.drawer-hubs .ico svg{width:18px;height:18px}
+.drawer-hubs b{display:block;font:700 14px/1.2 var(--f-head)}
+.drawer-hubs small{display:block;font-size:11.5px;line-height:1.3;color:var(--muted);margin-top:2px}
+.drawer-ct{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+
+/* ===== Biểu mẫu ===== */
+.lead-acts{display:flex;flex-direction:column;gap:10px}
+.form-fallback{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--gold-tint);color:var(--ink);font:600 14px/1.4 var(--f-head)}
+.form-fallback[hidden]{display:none}
+.ftr .form-fallback{background:rgba(255,255,255,.06);color:#fff}
+.ftr .form-ok{margin-top:14px}
+
+/* ===== Công cụ Tính dòng tiền ===== */
+.cf-fix:not(:empty){margin-top:28px}
+[hidden]{display:none!important}
+a.pa-row{color:inherit;transition:border-color .15s}
+a.pa-row:hover{border-color:rgba(224,180,66,.6)}
+.pcard.hide,.acard.hide{display:none}
+.sig-img{height:36px;width:auto}
+
+/* ===== Thân bài Markdown (soạn trong Pages CMS) ===== */
+.prose a{color:var(--ink);font-weight:600;border-bottom:2px solid var(--gold);text-decoration:none}
+.prose a:hover{background:var(--gold-tint)}
+.prose ol{padding-left:22px;margin:0 0 16px}
+.prose img{border-radius:var(--r-card);margin:20px 0;height:auto}
+.prose blockquote{border-left:3px solid var(--gold);padding:4px 0 4px 22px;margin:28px 0;font:500 21px/1.5 var(--f-head);color:var(--ink)}
+.prose blockquote p{margin:0}
+.prose table{width:100%;border-collapse:collapse;font-size:14px;margin:20px 0;display:block;overflow-x:auto;border:1px solid var(--line);border-radius:var(--r-card);background:var(--white)}
+.prose th{font:700 12px/1.2 var(--f-head);letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);text-align:left;padding:12px 14px;background:var(--bg);border-bottom:1px solid var(--line);white-space:nowrap}
+.prose td{padding:12px 14px;border-bottom:1px solid var(--line);font-family:var(--f-head);font-variant-numeric:tabular-nums}
+.prose tr:last-child td{border-bottom:0}
+.mode-editorial .prose a{border-bottom-color:var(--ed-accent)}
+.mode-editorial .prose a:hover{background:var(--ed-tint)}
+.mode-editorial .prose blockquote{border-left-color:var(--ed-accent)}
+.mode-editorial .bg .expert{border-left-color:var(--ed-accent)}
+.mode-editorial .tag{background:var(--ed-tint);color:#8F4632}
+
+/* ===== Chế độ đọc biên tập (Góc nhìn) =====
+   Giữ đầu trang, chân trang, nút vàng; vùng đọc nền Đá Vôi, chi tiết biên tập Đất Nung Trầm. */
+.mode-editorial{background:var(--ed-bg)}
+.mode-editorial .site-main{background:var(--ed-bg)}
+.mode-editorial .readbar{background:var(--ed-accent)}
+.mode-editorial .quote{border-left-color:var(--ed-accent)}
+.mode-editorial .takeaway{background:var(--ed-tint);border-color:rgba(184,93,67,.28)}
+.mode-editorial .takeaway h4,.mode-editorial .tldr b{color:var(--ed-accent)}
+.mode-editorial .toc a.on{border-color:var(--ed-accent)}
+.mode-editorial .eyebrow::before{background:var(--ed-accent)}
+.mode-editorial .card,.mode-editorial .bento,.mode-editorial .tldr{background:#FFFEFB}
+
+@media (max-width:760px){
+  .burger{display:grid}
+  .hdr .acts .ibtn{width:36px;height:36px}
+  .hide-m{display:none}
+  .spot-x{display:grid;flex:none}
+  .spot-in{height:60px;padding:0 12px 0 16px}
+  .spot-in input{font-size:17px}
+  .site-main{min-height:60vh}
+  .tool,.cf,.conv,.feat-tool,.nl-card,.pa-hero .in,.pa-two,.mapgrid,.two-col{grid-template-columns:minmax(0,1fr)!important}
+  .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .inp,.duo>*,.out,.inputs{min-width:0}
+  .pa-paths,.pa-vcs{grid-template-columns:minmax(0,1fr)}
+  .pa-row{grid-template-columns:56px minmax(0,1fr) auto}
+  .pa-bars li{grid-template-columns:110px minmax(0,1fr) 52px}
+  .hdr .acts{margin-left:auto;gap:6px}
+  .brand{flex-shrink:1;min-width:0}
+}
+/* Màn rất hẹp (dưới 380px): logo gọn nhỏ lại, nút "Liên hệ" rút gọn để đủ chỗ cho kính lúp và menu 3 gạch */
+@media (max-width:379px){
+  .brand .gon{height:26px}
+  .xs-hide{display:none}
+  .hdr .acts .btn{padding:0 12px}
+}

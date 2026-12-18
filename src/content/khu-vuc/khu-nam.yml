@@ -1,0 +1,46 @@
+slug: khu-nam
+name: Khu Nam
+districts: Hoàng Mai, Thanh Trì, Thường Tín
+order: 3
+updatedLabel: cập nhật quý 4/2026
+titleLead: "Khu Nam: giá còn mềm,"
+titleEm: hạ tầng đang mở
+titleTail: từng đoạn
+lede: Hoàng Mai, Thanh Trì và Thường Tín. Khu dân cư hiện hữu đông, căn hộ cho thuê nhanh, đất xa hơn chờ đường mới.
+stats:
+  - label: Giá căn hộ trung bình
+    value: 58 tr/m²
+    note: +8% trong 12 tháng
+  - label: Tuyến đường lớn đang làm
+    value: 2 tuyến
+    note: Vành đai 3,5 và cầu Ngọc Hồi
+  - label: Dự án đang theo dõi
+    value: 1 dự án
+    note: Hoàng Mai
+  - label: Tỷ suất cho thuê
+    value: 4,6%/năm
+    note: Căn hộ 2 phòng ngủ
+mapStyle: khu-nam
+capitalTiers:
+  - tamTien: duoi-4
+    title: Căn hộ 1–2 phòng ngủ
+    desc: Khách thuê sẵn từ khu dân cư cũ, dòng tiền nhanh nhất.
+    projects: []
+  - tamTien: 4-8
+    title: Căn hộ lớn, liền kề nhỏ
+    desc: Ở thật, gần trường và bệnh viện hiện có.
+    projects: [the-manor-central-park]
+  - tamTien: tren-8
+    title: Liền kề, biệt thự
+    desc: Đất rộng ở Thường Tín, chờ cầu Ngọc Hồi.
+    projects: [the-manor-central-park]
+quarterlyPrices:
+  - { quarter: Q1/25, price: 50 }
+  - { quarter: Q2/25, price: 51 }
+  - { quarter: Q3/25, price: 52.5 }
+  - { quarter: Q4/25, price: 53.5 }
+  - { quarter: Q1/26, price: 54.5 }
+  - { quarter: Q2/26, price: 55.5 }
+  - { quarter: Q3/26, price: 57 }
+  - { quarter: Q4/26, price: 58 }
+sample: true

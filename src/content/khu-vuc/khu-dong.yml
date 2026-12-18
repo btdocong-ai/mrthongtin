@@ -1,0 +1,52 @@
+slug: khu-dong
+name: Khu Đông
+districts: Gia Lâm, Long Biên, Văn Giang
+order: 1
+updatedLabel: cập nhật quý 4/2026
+titleLead: "Khu Đông: hạ tầng đi trước,"
+titleEm: giá đi sau
+titleTail: khoảng hai quý
+lede: Gia Lâm, Long Biên và Văn Giang của Hưng Yên. Em theo dõi từng cây cầu, từng nút giao, và giá căn hộ theo quý.
+stats:
+  - label: Giá căn hộ trung bình
+    value: 62 tr/m²
+    note: +11% trong 12 tháng
+  - label: Cầu sông Hồng đang làm
+    value: 3 cầu
+    note: Trần Hưng Đạo, Tứ Liên, Ngọc Hồi
+  - label: Dự án đang theo dõi
+    value: 4 dự án
+    note: Hưng Yên, Hà Nội, Bắc Ninh
+  - label: Tỷ suất cho thuê
+    value: 4,1%/năm
+    note: Căn hộ 2 phòng ngủ
+mapStyle: khu-dong
+capitalTiers:
+  - tamTien: duoi-4
+    title: Căn hộ 1–2 phòng ngủ
+    desc: Mua ở hoặc cho thuê, ưu tiên gần trục cầu đã thông xe.
+    projects: [vinhomes-ocean-park, du-an-mau-tu-son]
+  - tamTien: 4-8
+    title: Căn hộ lớn, liền kề nhỏ
+    desc: Giữ tài sản 3–5 năm, đón Vành đai 4 và cầu Trần Hưng Đạo.
+    projects: [alumi-alluvia-city, ecopark]
+  - tamTien: tren-8
+    title: Liền kề, biệt thự, shophouse
+    desc: Dòng tiền kinh doanh, cần vốn tự có trên 50%.
+    projects: [ecopark]
+quarterlyPrices:
+  - { quarter: Q1/25, price: 52 }
+  - { quarter: Q2/25, price: 53.5 }
+  - { quarter: Q3/25, price: 55 }
+  - { quarter: Q4/25, price: 56 }
+  - { quarter: Q1/26, price: 57.5 }
+  - { quarter: Q2/26, price: 59 }
+  - { quarter: Q3/26, price: 60.5 }
+  - { quarter: Q4/26, price: 62 }
+expert:
+  quote: Khu Đông vẫn là nơi hạ tầng chạy thật nhiều nhất, nhưng giá đã đi trước một nhịp.
+  points:
+    - Ưu tiên dự án gần cầu đã thông xe, không mua theo cầu còn trên giấy
+    - Căn 2 phòng ngủ cho thuê tốt nhất, tỷ suất quanh 4%
+    - Vay không quá 60% nếu mua để cho thuê
+sample: true

@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /he-thong-giao-dien/
+
+Sitemap: https://mrthongtin.com/sitemap-index.xml

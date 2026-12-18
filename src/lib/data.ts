@@ -1,0 +1,76 @@
+/** Đọc dữ liệu từ content collections, có sẵn sắp xếp và giải tham chiếu. */
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { routes, type KhuSlug } from './routes';
+import settings from '@/data/settings.json';
+import { quick } from './cashflow';
+
+export type DuAn = CollectionEntry<'du-an'>;
+export type KhuVuc = CollectionEntry<'khu-vuc'>;
+export type HaTang = CollectionEntry<'ha-tang'>;
+export type GocNhin = CollectionEntry<'goc-nhin'>;
+export type BaiPhanTich = CollectionEntry<'bai-phan-tich'>;
+
+const byDateDesc = <T extends { data: { date: Date } }>(a: T, b: T) => b.data.date.getTime() - a.data.date.getTime();
+
+export const getKhuList = async () => (await getCollection('khu-vuc')).sort((a, b) => a.data.order - b.data.order);
+export const getKhu = (slug: KhuSlug) => getEntry('khu-vuc', slug);
+export const getDuAnList = async () =>
+  (await getCollection('du-an')).sort((a, b) => (b.data.updated?.getTime() ?? 0) - (a.data.updated?.getTime() ?? 0));
+export const getHaTangList = async () => (await getCollection('ha-tang')).sort((a, b) => a.data.order - b.data.order);
+export const getChuyenDeList = async () => (await getCollection('chuyen-de')).sort((a, b) => a.data.order - b.data.order);
+export const getChuyenDeMap = async () => new Map((await getCollection('chuyen-de')).map((c) => [c.id, c.data]));
+export const getGocNhinList =async () => (await getCollection('goc-nhin')).sort(byDateDesc);
+export const getBaiPhanTichList = async () => (await getCollection('bai-phan-tich')).sort(byDateDesc);
+
+/** Giải danh sách tham chiếu {collection,id}[] thành bản ghi, bỏ bản ghi không còn tồn tại. */
+export async function resolveMany<C extends 'du-an' | 'ha-tang' | 'khu-vuc' | 'goc-nhin' | 'bai-phan-tich'>(refs: { collection: C; id: string }[] | undefined) {
+  if (!refs?.length) return [] as CollectionEntry<C>[];
+  const out = await Promise.all(refs.map((r) => getEntry(r.collection, r.id) as Promise<CollectionEntry<C> | undefined>));
+  return out.filter(Boolean) as CollectionEntry<C>[];
+}
+
+/** Dòng tiền căn mẫu của dự án ở 2 mức vay (trang chủ, thẻ kết quả). */
+export function projectCashflow(p: DuAn, ltv: number) {
+  const gia = p.data.sampleUnitPrice ?? p.data.priceFrom;
+  const thue = p.data.rentPerMonth ?? 0;
+  const c = settings.cashflow;
+  const r = quick(gia, ltv, c.laiNhanh, c.soNam, thue, { thangTrong: c.thangTrong, chiPhiVanHanh: c.chiPhiVanHanh, tangGiaThue: c.tangGiaThue, tinhThue: true });
+  return { gia, thue, dongTien: r.thang1.dongTien, tra: r.thang1.tra, tienMat: gia * 1000 * (1 - ltv / 100), namDuong: r.namDuong };
+}
+
+/** Lộ trình đọc 5 bước dựa trên một dự án: Hồ sơ → So sánh → Hub → Bài toán tiền → Nhận định. */
+export async function readingPathFor(p: DuAn) {
+  const bpt = await getBaiPhanTichList();
+  const gn = await getGocNhinList();
+  const khu = await getEntry('khu-vuc', p.data.khu.id);
+  const cmp =
+    (p.data.compareArticle && bpt.find((b) => b.id === p.data.compareArticle!.id)) ||
+    bpt.find((b) => b.data.duAn.id === p.id && b.data.kind === 'so-sanh') ||
+    bpt.find((b) => b.data.duAn.id === p.id);
+  const view =
+    gn.find((g) => g.data.relatedProjects.some((r) => r.id === p.id)) ||
+    gn.find((g) => g.data.khu.some((k) => k.id === p.data.khu.id)) ||
+    gn[0];
+  const steps = [
+    { kind: 'Hồ sơ dự án', title: `Hồ sơ ${p.data.name}: bảng giá và dòng tiền`, href: routes.duAn(p.data.slug) },
+    cmp
+      ? { kind: 'So sánh', title: cmp.data.title, href: routes.baiPhanTich(cmp.data.slug), minutes: cmp.data.readingTime }
+      : { kind: 'So sánh', title: 'Bài phân tích dự án', href: routes.baiPhanTichList() },
+    { kind: 'Hub khu vực', title: khu ? `Hub ${khu.data.name}: hạ tầng và giá theo quý` : 'Hub khu vực', href: routes.hub(p.data.khu.id as KhuSlug) },
+    { kind: 'Bài toán tiền', title: `Tính dòng tiền căn ${(p.data.sampleUnitPrice ?? p.data.priceFrom).toLocaleString('vi-VN')} tỷ`, href: routes.tinhDongTien() },
+    view
+      ? { kind: 'Nhận định', title: view.data.title, href: routes.baiViet(view.data.slug), minutes: view.data.readingTime }
+      : { kind: 'Nhận định', title: 'Góc nhìn Mr.Thông tin', href: routes.gocNhin() },
+  ];
+  return steps;
+}
+
+/** Trả góp mỗi tháng cho bảng giá dự án: vay 70%, 20 năm, lãi 9%, trả đều (theo ghi chú bản vẽ). */
+export function unitRow(u: { type: string; area: number; pricePerM2: number }) {
+  const tong = (u.area * u.pricePerM2) / 1000; // tỷ
+  const vay = tong * 1000 * 0.7;
+  const r = 0.09 / 12;
+  const n = 240;
+  const thang = (vay * r) / (1 - Math.pow(1 + r, -n));
+  return { ...u, tong, traTruoc: tong * 0.3, thang };
+}

@@ -1,0 +1,11 @@
+---
+/** Đường dẫn ngắn /so-sanh/{slug} → bài so sánh trong Bài phân tích dự án */
+import RedirectPage from '@/components/layout/RedirectPage.astro';
+import { getBaiPhanTichList } from '@/lib/data';
+import { routes } from '@/lib/routes';
+export async function getStaticPaths() {
+  return (await getBaiPhanTichList()).filter((a) => a.data.kind === 'so-sanh').map((a) => ({ params: { slug: a.data.slug }, props: { title: a.data.title } }));
+}
+const { slug } = Astro.params;
+---
+<RedirectPage to={routes.baiPhanTich(slug!)} title={Astro.props.title} />

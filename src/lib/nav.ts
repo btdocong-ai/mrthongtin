@@ -1,0 +1,38 @@
+/**
+ * Menu lấy từ src/data/navigation.json (Pages CMS: mục "Menu"),
+ * 4 Hub lấy từ collection khu-vuc (tên + quận huyện sửa trong mục "Khu vực").
+ * Tab đang sáng tự tính theo đường dẫn trang.
+ */
+import nav from '@/data/navigation.json';
+import { getKhuList } from './data';
+import { routes, type KhuSlug } from './routes';
+
+export type NavIcon = 'home' | 'book' | 'pin' | 'search' | 'calc' | 'doc' | 'building' | 'chart' | 'compass' | 'key';
+
+const norm = (p: string) => (p.endsWith('/') ? p : p + '/');
+
+export async function getNav(pathname: string) {
+  const path = norm(pathname);
+  const khu = await getKhuList();
+  const hubs = khu.map((k) => {
+    const href = routes.hub(k.data.slug as KhuSlug);
+    return { slug: k.data.slug as KhuSlug, name: k.data.name, districts: k.data.districts, href, active: path === href };
+  });
+  const isActive = (type: string, href: string) => {
+    if (type === 'hub') return path.startsWith('/hub/');
+    if (!href) return false;
+    const h = norm(href.split(/[?#]/)[0]);
+    return h === '/' ? path === '/' : path.startsWith(h);
+  };
+  const main = nav.main.map((m) => ({ ...m, icon: m.icon as NavIcon, active: isActive(m.type, m.href) }));
+  // Chỉ một tab sáng: ưu tiên đường dẫn dài nhất
+  const act = main.filter((m) => m.active).sort((a, b) => b.href.length - a.href.length)[0];
+  main.forEach((m) => (m.active = m === act));
+  return {
+    main,
+    hubs,
+    headerCta: nav.headerCta,
+    drawerExtra: nav.drawerExtra.map((d) => ({ ...d, icon: d.icon as NavIcon })),
+    footerExplore: nav.footerExplore,
+  };
+}

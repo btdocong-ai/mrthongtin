@@ -1,0 +1,42 @@
+slug: khu-bac
+name: Khu Bắc
+districts: Đông Anh, Mê Linh, Sóc Sơn
+order: 4
+updatedLabel: cập nhật quý 4/2026
+titleLead: "Khu Bắc: kỳ vọng lớn,"
+titleEm: cần nhìn tiến độ thật
+titleTail: trước khi xuống tiền
+lede: Đông Anh, Mê Linh và Sóc Sơn. Cầu Tứ Liên và trục Nhật Tân – Nội Bài là hai biến số lớn nhất của khu này.
+stats:
+  - label: Giá căn hộ trung bình
+    value: 48 tr/m²
+    note: +14% trong 12 tháng
+  - label: Cầu đang làm
+    value: 1 cầu
+    note: Cầu Tứ Liên
+  - label: Dự án đang theo dõi
+    value: 1 dự án
+    note: Đông Anh
+  - label: Tỷ suất cho thuê
+    value: 3,8%/năm
+    note: Căn hộ 2 phòng ngủ
+mapStyle: khu-dong
+capitalTiers:
+  - tamTien: duoi-4
+    title: Căn hộ 1–2 phòng ngủ
+    desc: Giá vào thấp, cho thuê chuyên gia khu công nghiệp.
+    projects: [du-an-mau-dong-anh]
+  - tamTien: 4-8
+    title: Liền kề nhỏ
+    desc: Giữ tiền 5 năm, đón cầu Tứ Liên.
+    projects: []
+  - tamTien: tren-8
+    title: Biệt thự, đất nền
+    desc: Chỉ khi vốn tự có trên 70%, thanh khoản chậm.
+    projects: []
+quarterlyPrices:
+  - { quarter: Q1/26, price: 43 }
+  - { quarter: Q2/26, price: 45 }
+  - { quarter: Q3/26, price: 46.5 }
+  - { quarter: Q4/26, price: 48 }
+sample: true

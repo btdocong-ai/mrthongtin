@@ -1,0 +1,105 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import ExpertVerdict from '@/components/chung/ExpertVerdict.astro';
+import Avatar from '@/components/chung/Avatar.astro';
+import SampleBadge from '@/components/chung/SampleBadge.astro';
+import ReadingPath from '@/components/bai-viet/ReadingPath.astro';
+import { routes, type KhuSlug } from '@/lib/routes';
+import { settings, links } from '@/lib/site';
+import { getBaiPhanTichList, getKhu, readingPathFor, projectCashflow, type BaiPhanTich } from '@/lib/data';
+import { getEntry } from 'astro:content';
+import { fmtNum, fmtTr } from '@/lib/cashflow';
+import { seoProps, articleLd } from '@/lib/seo';
+
+export async function getStaticPaths() {
+  return (await getBaiPhanTichList()).map((a) => ({ params: { slug: a.data.slug }, props: { a } }));
+}
+const { a } = Astro.props as { a: BaiPhanTich };
+const d = a.data;
+const { Content, headings } = await render(a);
+const toc = headings.filter((h) => h.depth === 2);
+const p = (await getEntry('du-an', d.duAn.id))!;
+const khu = await getKhu(p.data.khu.id as KhuSlug);
+const all = await getBaiPhanTichList();
+const series = d.series ? all.filter((x) => x.data.series?.name === d.series!.name).sort((x, y) => x.data.series!.order - y.data.series!.order) : [];
+const pick = (ref?: { id: string }) => (ref ? all.find((x) => x.id === ref.id) : undefined);
+const next = pick(d.readNext.next) ?? series.find((x) => x.data.series!.order === (d.series?.order ?? 0) + 1);
+const sameTopic = pick(d.readNext.sameTopic) ?? all.find((x) => x.id !== a.id && x.data.topic === d.topic && x.id !== next?.id);
+const sameArea = pick(d.readNext.sameArea) ?? all.find((x) => x.id !== a.id && x.data.khu.some((k) => d.khu.some((kk) => kk.id === k.id)) && ![next?.id, sameTopic?.id].includes(x.id));
+const compare = pick(d.readNext.compare) ?? all.find((x) => x.id !== a.id && x.data.kind === 'so-sanh');
+const readNext = [
+  [next, d.series && next ? `Bài tiếp theo trong chuỗi · ${next.data.series?.order}/${d.series.total}` : 'Bài tiếp theo'],
+  [sameTopic, 'Cùng chủ đề'], [sameArea, 'Cùng khu vực'], [compare, 'So sánh'],
+].filter(([x]) => x) as [BaiPhanTich, string][];
+const steps = await readingPathFor(p);
+const cf = projectCashflow(p, 70);
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+const fmtD = (x: Date) => x.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const url = routes.baiPhanTich(d.slug);
+const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imageAlt: d.coverAlt, seo: d.seo });
+---
+<BaseLayout {...seo} type="article" publishedTime={d.date} modifiedTime={d.updated} jsonLd={[articleLd({ title: d.title, description: seo.description, url, image: d.seo.ogImage || d.cover, date: d.date, updated: d.updated })]}>
+  <div class="readbar" aria-hidden="true" data-readbar></div>
+  <div class="bg wrap page">
+    <Breadcrumb sep="›" items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Tra cứu dự án', href: routes.traCuu() }, { label: 'Bài phân tích dự án', href: routes.baiPhanTichList() }, { label: p.data.name, href: routes.duAn(p.data.slug) }, { label: d.title }]} />
+    <div class="art" style="margin-top:-24px">
+      <div class="toc-col">
+        <nav class="toc" aria-label="Trong bài" data-toc>
+          <span class="eyebrow">Trong bài</span>
+          <a href="#tom-tat">Tóm tắt 30 giây</a>
+          {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+          {d.verdict && <a href="#nhan-dinh">Nhận định của anh</a>}
+          {series.length > 1 && (
+            <div class="series"><span class="eyebrow plain" style="color:var(--muted)">{d.series!.name} · bài {d.series!.order}/{d.series!.total}</span>
+              {series.map((s) => <a href={routes.baiPhanTich(s.data.slug)} aria-current={s.id === a.id ? 'true' : undefined}>{s.data.series!.order}. {s.data.title}</a>)}</div>
+          )}
+        </nav>
+      </div>
+
+      <article class="article">
+        <div class="tags"><a class="tag" href={routes.duAn(p.data.slug)}>{p.data.name}</a>{d.topic && <span class="tag">{d.topic}</span>}<span class="tag">{p.data.district}</span><SampleBadge show={d.sample} /></div>
+        <h1>{d.title}</h1>
+        <div class="byline"><Avatar size={44} class="slot av" label="Ảnh" /><div><b>{settings.author.fullName}</b><br /><span>{fmtD(d.date)} · {d.readingTime} phút đọc{d.visited && ' · đã đi xem tận nơi'}</span></div></div>
+        <div class="tldr" id="tom-tat"><span class="eyebrow">Tóm tắt 30 giây</span>{d.summary.length ? <ul style="margin:8px 0 0;padding-left:20px">{d.summary.map((s) => <li>{s}</li>)}</ul> : <p>{d.lede}</p>}</div>
+        {d.verdict && <div style="margin-top:20px"><ExpertVerdict quote={d.verdict.quote} conclusion={d.verdict.conclusion} updated={d.verdict.updated} /></div>}
+        {d.cover && <figure style="margin:24px 0 0"><img src={d.cover} alt={d.coverAlt || d.title} loading="eager" fetchpriority="high" decoding="async" style="width:100%;border-radius:16px" />{d.coverLabel && <figcaption class="note">{d.coverLabel}</figcaption>}</figure>}
+        <div class="prose"><Content /></div>
+        {d.takeaways.length > 0 && <div class="takeaway"><h4>Điều cần nhớ</h4><ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul></div>}
+        <div id="nhan-dinh" style="margin-top:32px">
+          <div class="cta" style="padding:24px"><div><h2 style="font-size:20px">Muốn em tính cho căn {p.data.name} của anh chị?</h2><p>Gửi tầng, hướng và số vốn, em gửi lại bảng dòng tiền qua Zalo.</p></div><a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Nhắn Zalo cho anh</a></div>
+        </div>
+        {readNext.length > 0 && (
+          <section style="margin-top:32px"><span class="eyebrow">Đọc tiếp</span>
+            <div class="next-grid">{readNext.map(([x, l]) => <a href={routes.baiPhanTich(x.data.slug)}><span class="eyebrow plain" style="color:var(--muted)">{l}</span><b>{x.data.title}</b></a>)}</div>
+          </section>
+        )}
+        <div style="margin-top:32px"><ReadingPath steps={steps} current={1} title="Lộ trình đọc 5 bước" /></div>
+      </article>
+
+      <aside class="rail">
+        <section class="card" style="padding:20px">
+          <span class="eyebrow">Dự án trong bài</span>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px"><b style="font-family:var(--font-head);font-size:18px">{p.data.name}</b>{p.data.score && <span class="score">{fmtNum(p.data.score)}<small>/10</small></span>}</div>
+          <p class="muted" style="font-size:14px;margin-top:6px">{khu?.data.name} · giá từ <span class="num" style="color:var(--ink);font-weight:700">{fmtNum(p.data.priceFrom)} tỷ</span>{p.data.pricePerM2 && <> · {fmtNum(p.data.pricePerM2)} tr/m²</>}</p>
+          <a class="more" href={routes.duAn(p.data.slug)} style="display:inline-block;margin-top:12px">Mở hồ sơ dự án</a>
+        </section>
+        <section class="card calc" style="padding:20px">
+          <span class="eyebrow">Tính vay căn này</span>
+          <label>Giá căn (tỷ)</label><div class="field">{fmtNum(cf.gia)}</div>
+          <label>Vay</label><div class="field">70% · {settings.cashflow.soNam} năm · {fmtNum(settings.cashflow.laiNhanh)}%/năm</div>
+          <div class="out">Mỗi tháng khoảng<b class="num">{fmtTr(cf.tra)}</b><a href={routes.tinhDongTien()} class="more">Tính với số của anh chị</a></div>
+        </section>
+        <section class="cta" style="padding:22px;flex-direction:column;align-items:flex-start">
+          <h2 style="font-size:18px">Muốn đi xem {p.data.name} cùng em?</h2>
+          <a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Nhắn Zalo cho anh</a>
+        </section>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import '@/lib/reading.ts';
+</script>

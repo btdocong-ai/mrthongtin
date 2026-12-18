@@ -1,0 +1,17 @@
+---
+/** Trang chuyển hướng tĩnh (GitHub Pages không có redirect phía máy chủ): canonical + meta refresh, noindex. */
+interface Props { to: string; title: string }
+const { to, title } = Astro.props;
+const abs = new URL(to, 'https://mrthongtin.com').href;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <link rel="canonical" href={abs} />
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content={`0;url=${to}`} />
+  </head>
+  <body><p>Đang chuyển tới <a href={to}>{title}</a>…</p></body>
+</html>

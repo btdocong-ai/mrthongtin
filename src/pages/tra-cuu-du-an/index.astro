@@ -1,0 +1,117 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import ProjectCard from '@/components/du-an/ProjectCard.astro';
+import SampleBadge from '@/components/chung/SampleBadge.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import ArticleCard from '@/components/bai-viet/ArticleCard.astro';
+import { getDuAnList, getKhuList, getBaiPhanTichList } from '@/lib/data';
+import { TAM_TIEN, TAM_TIEN_LABEL, STATUS_LABEL } from '@/lib/labels';
+
+const projects = await getDuAnList();
+const khu = await getKhuList();
+const provinces = [...new Set(projects.map((p) => p.data.province))];
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+const groups = [
+  { key: 'khu', label: 'Khu vực', opts: khu.map((k) => [k.data.slug, k.data.name]) },
+  { key: 'tinh', label: 'Tỉnh', opts: provinces.map((p) => [p, p]) },
+  { key: 'loai', label: 'Loại hình', opts: ['Chung cư', 'Liền kề', 'Biệt thự', 'Shophouse'].map((t) => [t, t]) },
+  { key: 'gia', label: 'Khoảng giá', opts: TAM_TIEN.map((t) => [t, TAM_TIEN_LABEL[t]]) },
+  { key: 'tt', label: 'Tình trạng', opts: (['mo', 'sap', 'giao'] as const).map((s) => [s, STATUS_LABEL[s]]) },
+];
+const bpt = (await getBaiPhanTichList()).slice(0, 3);
+const anySample = projects.some((p) => p.data.sample);
+---
+<BaseLayout title="Tra cứu dự án bất động sản Hà Nội, Hưng Yên, Bắc Ninh" description="Lọc dự án theo khu vực, tầm tiền, loại hình. Mỗi dự án có điểm ba cửa: pháp lý, hạ tầng, dòng tiền.">
+  <div class="wrap">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Tra cứu dự án' }]} />
+    <div class="tool-head">
+      <div><h1>Tra cứu dự án</h1><p>{projects.length} dự án ở Hà Nội, Hưng Yên và Bắc Ninh. Mỗi thẻ có điểm ba cửa: pháp lý, hạ tầng, dòng tiền. {anySample && <SampleBadge />}</p></div>
+      <label class="spotbar" style="min-width:380px"><Icon name="search" /><span class="sr-only">Tìm trong danh sách</span>
+        <input class="q" type="search" placeholder="Tên dự án, huyện hoặc chủ đầu tư" data-q style="flex:1;border:0;outline:0;background:none;font:500 15px/1.2 var(--f-head);min-width:0" /><span class="kbd hide-m">/</span></label>
+    </div>
+  </div>
+
+  <div class="fbar"><div class="wrap in">
+    {groups.map((g) => (
+      <div class="frow" role="group" aria-label={g.label} data-filter={g.key}>
+        <span>{g.label}</span>
+        <button class="pill pill-sm" type="button" aria-pressed="true" data-f="all">Tất cả</button>
+        {g.opts.map(([v, l]) => <button class="pill pill-sm" type="button" aria-pressed="false" data-f={v}>{l}</button>)}
+      </div>
+    ))}
+  </div></div>
+
+  <div class="wrap">
+    <div class="resbar"><span>Hiển thị <b data-count>{projects.length}</b> dự án</span>
+      <label><span class="sr-only">Sắp xếp</span><select class="inp" data-sort><option value="new">Mới cập nhật</option><option value="price">Giá thấp đến cao</option><option value="score">Điểm ba cửa cao nhất</option></select></label></div>
+    <div class="pgrid" data-grid>{projects.map((p) => <ProjectCard p={p} />)}</div>
+    <div class="empty" data-empty><b style="font:700 18px/1.3 var(--f-head);color:var(--ink)">Chưa có dự án khớp bộ lọc</b><p style="margin:8px 0 16px">Bỏ bớt một điều kiện, hoặc gửi tên dự án để em làm hồ sơ.</p><button class="btn btn-line" type="button" data-reset>Xoá bộ lọc</button></div>
+
+    <section class="sec"><div class="sec-hl"><div><span class="eyebrow">Bài phân tích dự án</span><h2 style="margin-top:10px">Điểm trừ, so sánh, bảng giá thực tế</h2></div><a class="btn btn-line" href={routes.baiPhanTichList()}>Xem tất cả bài <Icon name="arrow" /></a></div>
+      <div class="alist">{bpt.map((a) => <ArticleCard a={a} />)}</div></section>
+
+    <section class="sec"><div class="band"><div><h2>Không thấy dự án anh chị cần?</h2><p>Gửi tên dự án, em thẩm định ba cửa và gửi hồ sơ qua Zalo.</p></div>
+      <div class="acts"><a class="btn btn-gold btn-lg" href={links.zalo} data-zalo {...ext}>Gửi tên qua Zalo</a></div></div></section>
+  </div>
+</BaseLayout>
+
+<script>
+  const grid = document.querySelector<HTMLElement>('[data-grid]')!;
+  const cards = [...grid.querySelectorAll<HTMLElement>('.pcard')];
+  const q = document.querySelector<HTMLInputElement>('[data-q]')!;
+  const sort = document.querySelector<HTMLSelectElement>('[data-sort]')!;
+  const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+  const sel: Record<string, string> = {};
+  const params = new URLSearchParams(location.search);
+  // Nhận bộ lọc từ trang chủ / Hub: ?khu=khu-dong&tam-tien=4-8&muc-dich=cho-thue
+  if (params.get('khu')) sel.khu = params.get('khu')!;
+  if (params.get('tam-tien')) sel.gia = params.get('tam-tien')!;
+  if (params.get('q')) q.value = params.get('q')!;
+
+  function apply() {
+    const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
+    let n = 0;
+    cards.forEach((c) => {
+      const d = c.dataset;
+      const ok =
+        (!sel.khu || d.khu === sel.khu) &&
+        (!sel.tinh || d.tinh === sel.tinh) &&
+        (!sel.loai || (d.loai ?? '').split('|').includes(sel.loai)) &&
+        (!sel.gia || d.gia === sel.gia) &&
+        (!sel.tt || d.tt === sel.tt) &&
+        words.every((w) => norm(d.search ?? '').includes(w));
+      c.classList.toggle('hide', !ok);
+      if (ok) n++;
+    });
+    document.querySelector('[data-count]')!.textContent = String(n);
+    document.querySelector('[data-empty]')!.classList.toggle('show', n === 0);
+    document.querySelectorAll<HTMLElement>('[data-filter]').forEach((g) =>
+      g.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.setAttribute('aria-pressed', String((sel[g.dataset.filter!] ?? 'all') === b.dataset.f))));
+    const p = new URLSearchParams();
+    if (sel.khu) p.set('khu', sel.khu);
+    if (sel.gia) p.set('tam-tien', sel.gia);
+    if (q.value.trim()) p.set('q', q.value.trim());
+    history.replaceState(null, '', location.pathname + (p.toString() ? `?${p}` : ''));
+  }
+  function doSort() {
+    const key = sort.value;
+    const val = (c: HTMLElement) => (key === 'price' ? Number(c.dataset.tu) : key === 'score' ? -Number(c.dataset.score) : -Number(c.dataset.updated));
+    cards.sort((a, b) => val(a) - val(b)).forEach((c) => grid.appendChild(c));
+  }
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach((g) =>
+    g.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
+      const k = g.dataset.filter!;
+      if (b.dataset.f === 'all') delete sel[k]; else sel[k] = b.dataset.f!;
+      apply();
+    })));
+  q.addEventListener('input', apply);
+  sort.addEventListener('change', doSort);
+  document.querySelector('[data-reset]')?.addEventListener('click', () => { Object.keys(sel).forEach((k) => delete sel[k]); q.value = ''; apply(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') { e.preventDefault(); q.focus(); }
+  });
+  apply();
+</script>

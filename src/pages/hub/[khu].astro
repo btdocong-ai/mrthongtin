@@ -1,0 +1,158 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import SampleBadge from '@/components/chung/SampleBadge.astro';
+import ProjectCard from '@/components/du-an/ProjectCard.astro';
+import LeadForm from '@/components/chung/LeadForm.astro';
+import Avatar from '@/components/chung/Avatar.astro';
+import Signature from '@/components/chung/Signature.astro';
+import { routes, type KhuSlug } from '@/lib/routes';
+import { getKhuList, getDuAnList, getHaTangList, getGocNhinList, getChuyenDeList, resolveMany } from '@/lib/data';
+import { HA_TANG_STATUS, TAM_TIEN_LABEL } from '@/lib/labels';
+import { seoProps } from '@/lib/seo';
+import mapDong from '@/assets/maps/khu-dong.svg?raw';
+import mapNam from '@/assets/maps/khu-nam.svg?raw';
+
+export async function getStaticPaths() {
+  const khu = await getKhuList();
+  return khu.map((k) => ({ params: { khu: k.data.slug }, props: { k } }));
+}
+const { k } = Astro.props;
+const d = k.data;
+const slug = d.slug as KhuSlug;
+const allKhu = await getKhuList();
+const projects = (await getDuAnList()).filter((p) => p.data.khu.id === slug);
+const infra = (await getHaTangList()).filter((h) => h.data.khu.id === slug);
+const tiers = await Promise.all(d.capitalTiers.map(async (t) => ({ ...t, list: await resolveMany(t.projects) })));
+const types = ['Chung cư', 'Liền kề', 'Biệt thự', 'Shophouse'] as const;
+const counts = Object.fromEntries(types.map((t) => [t, projects.filter((p) => p.data.types.includes(t)).length]));
+const cds = await getChuyenDeList();
+const posts = await getGocNhinList();
+const local = posts.filter((p) => p.data.khu.some((x) => x.id === slug));
+const spokes = cds.map((c) => ({ c, list: (local.filter((p) => p.data.chuyenDe.id === c.id).length ? local : posts).filter((p) => p.data.chuyenDe.id === c.id).slice(0, 3) }));
+const other = allKhu.find((x) => x.data.slug !== slug && x.data.order === (d.order % allKhu.length) + 1) ?? allKhu.find((x) => x.data.slug !== slug)!;
+const map = d.mapStyle === 'khu-nam' ? mapNam : mapDong;
+const prices = d.quarterlyPrices;
+const pMax = Math.max(...prices.map((p) => p.price), 1), pMin = Math.min(...prices.map((p) => p.price), 0);
+const seo = seoProps({ title: `Hub ${d.name}: hạ tầng, giá theo quý và dự án đáng chú ý`, description: d.lede, seo: d.seo });
+---
+<BaseLayout {...seo}>
+  <div class="wrap"><Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: `Hub ${d.name}` }]} /></div>
+
+  <section class="hero" style="padding-top:28px"><div class="wrap">
+    <span class="kicker"><i></i>Hub {d.name}{d.updatedLabel && ` · ${d.updatedLabel}`}</span>
+    <h1>{d.titleLead} {d.titleEm && <em>{d.titleEm}</em>} {d.titleTail}</h1>
+    <p class="lede">{d.lede}</p>
+    <div class="stats">{d.stats.map((s) => <div class="bento"><span>{s.label}</span><b>{s.value}</b>{s.note && <small>{s.note}</small>}</div>)}</div>
+    {d.sample && <p style="margin-top:14px"><SampleBadge note text="Số liệu mẫu, thay bằng số thật" /></p>}
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-hl"><div><span class="eyebrow">Bản đồ và hạ tầng</span><h2 style="margin-top:10px">Đường đi trước, giá đi sau</h2><p>Sơ đồ minh hoạ. Nét vàng đứt là công trình đang làm, số là dự án em đang theo dõi.</p></div><a class="btn btn-line" href="#du-an">Xem dự án <Icon name="arrow" /></a></div>
+    <div class="mapgrid">
+      <div class="bento map">
+        <Fragment set:html={map} />
+        <div class="legend"><span><i style="background:#0F172A"></i>Đã khai thác</span><span><i style="background:#C89B2B"></i>Đang làm hoặc trên giấy</span><span><i style="background:#D3E0EE;height:8px"></i>Sông</span></div>
+        <ol class="pinlist">{projects.map((p, i) => <li><a href={routes.duAn(p.data.slug)}><b class="n">{i + 1}</b>{p.data.name}</a></li>)}</ol>
+      </div>
+      <div class="bento clock">
+        <h3>Đồng hồ hạ tầng</h3>
+        <p class="ink2" style="font-size:14px">Em chỉ tính một công trình là xong khi xe đã chạy được.</p>
+        {infra.map((h) => {
+          const st = HA_TANG_STATUS[h.data.status];
+          return (
+            <div class="ms" id={h.data.slug}>
+              <span class:list={['dot', st.cls]}>{st.dot}</span>
+              <div><b>{h.data.name}</b><small>{h.data.desc}{h.data.year && ` Dự kiến ${h.data.year}.`}</small><br /><span class:list={['st', st.cls]}>{st.label}</span>
+                {h.data.projects.length > 0 && <small style="display:block;margin-top:4px">{h.data.projects.length} dự án hưởng lợi</small>}</div>
+            </div>
+          );
+        })}
+        {infra.length === 0 && <p class="muted">Chưa có mốc hạ tầng. Thêm trong mục Hạ tầng của trang quản trị.</p>}
+      </div>
+    </div>
+  </div></section>
+
+  {prices.length > 1 && (
+    <section class="sec"><div class="wrap">
+      <div class="sec-hl"><div><span class="eyebrow">Giá theo quý</span><h2 style="margin-top:10px">Giá căn hộ trung bình {d.name}</h2><p>Triệu đồng mỗi mét vuông, căn hộ sơ cấp.</p></div></div>
+      <div class="bento chart-card">
+        <svg class="ch" viewBox={`0 0 760 220`} role="img" aria-label={`Giá theo quý ${d.name}`}>
+          {prices.map((p, i) => {
+            const bw = 700 / prices.length, x = 40 + i * bw + bw * 0.2, h = ((p.price - pMin * 0.9) / (pMax - pMin * 0.9)) * 160;
+            return (<g><rect x={x} y={190 - h} width={bw * 0.6} height={h} rx="4" fill={i === prices.length - 1 ? '#C89B2B' : '#0F172A'} /><text x={x + bw * 0.3} y={184 - h} text-anchor="middle">{p.price.toLocaleString('vi-VN')}</text><text x={x + bw * 0.3} y="210" text-anchor="middle">{p.quarter}</text></g>);
+          })}
+        </svg>
+      </div>
+    </div></section>
+  )}
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-hl"><div><span class="eyebrow">Theo số vốn</span><h2 style="margin-top:10px">Với số vốn của anh chị, {d.name} có gì</h2></div></div>
+    <div class="cap3">
+      {tiers.map((t) => (
+        <a class="bento" href={routes.traCuu({ khu: slug, tamTien: t.tamTien })}>
+          <span class="cap">{TAM_TIEN_LABEL[t.tamTien]}</span><h3>{t.title}</h3><p>{t.desc}</p>
+          {t.list.length > 0 && <div class="pnames">{t.list.map((p) => <span>{p.data.name}</span>)}</div>}
+          <span class="go">Xem dự án phù hợp <Icon name="arrow" /></span>
+        </a>
+      ))}
+    </div>
+  </div></section>
+
+  {d.expert && (
+    <section class="sec"><div class="wrap">
+      <div class="bento expert-read" style="align-items:center"><Avatar size={64} /><div><b class="h">Nhận định {d.name}</b><p>{d.expert.quote}</p>
+        {d.expert.points.length > 0 && <ul class="ticks" style="margin-top:10px">{d.expert.points.map((x) => <li><Icon name="check" />{x}</li>)}</ul>}<Signature style="margin-top:8px" /></div></div>
+    </div></section>
+  )}
+
+  <section class="sec" id="du-an"><div class="wrap">
+    <div class="sec-hl"><div><span class="eyebrow">Dự án</span><h2 style="margin-top:10px">Dự án em đang theo dõi</h2><p>Mỗi dự án có điểm ba cửa: pháp lý, hạ tầng, dòng tiền.</p></div><a class="btn btn-line" href={routes.traCuu({ khu: slug })}>Tra cứu toàn bộ <Icon name="arrow" /></a></div>
+    <div class="pills" data-hub-filter role="group" aria-label="Lọc theo loại hình" style="margin-bottom:20px">
+      <button class="pill" type="button" aria-pressed="true" data-f="all">Tất cả <span class="c">{projects.length}</span></button>
+      {types.filter((t) => counts[t] > 0).map((t) => <button class="pill" type="button" aria-pressed="false" data-f={t}>{t} <span class="c">{counts[t]}</span></button>)}
+    </div>
+    <div class="pgrid" data-hub-grid>{projects.map((p) => <ProjectCard p={p} />)}</div>
+    {projects.length === 0 && <p class="empty show">Chưa có dự án ở khu này. Thêm trong mục Dự án của trang quản trị.</p>}
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="sec-hl"><div><span class="eyebrow">Ma trận bài viết</span><h2 style="margin-top:10px">Đọc theo câu hỏi của anh chị</h2></div><a class="btn btn-line" href={routes.gocNhin()}>Góc nhìn Mr.Thông tin <Icon name="arrow" /></a></div>
+    <div class="spokes">
+      {spokes.map(({ c, list }) => (
+        <div class="card"><h3>{c.data.name}</h3>
+          <ol>{list.length ? list.map((p, i) => <li><a href={routes.baiViet(p.data.slug)}><em>{String(i + 1).padStart(2, '0')}</em>{p.data.title}</a></li>) : <li><a href={routes.gocNhin({ chuyenDe: c.data.slug })}><em>—</em>Bài đang viết, xem chuyên đề</a></li>}</ol>
+          <a class="go" href={routes.gocNhin({ chuyenDe: c.data.slug })}>Tất cả bài <Icon name="arrow" /></a>
+        </div>
+      ))}
+    </div>
+  </div></section>
+
+  <section class="sec"><div class="wrap">
+    <div class="bento conv">
+      <div class="l">
+        <span class="eyebrow">Khảo sát thực địa</span>
+        <h2>Đi xem {d.name} cùng em một buổi sáng</h2>
+        <p class="ink2">Em đưa anh chị qua hai đến ba dự án hợp số vốn, chạy thử quãng đường đi làm, xem cả hàng xóm và hạ tầng thật quanh dự án.</p>
+        <ul class="ticks"><li><Icon name="check" />Lịch sáng thứ Bảy hoặc Chủ nhật</li><li><Icon name="check" />Bảng so sánh in sẵn cho từng dự án</li><li><Icon name="check" />Không mất phí</li></ul>
+        <a class="go" href={routes.hub(other.data.slug as KhuSlug)}>Hoặc xem Hub {other.data.name} <Icon name="arrow" /></a>
+      </div>
+      <div class="r">
+        <LeadForm subject={`Đặt lịch khảo sát ${d.name}`} submitLabel="Đặt lịch khảo sát" note="Em gọi lại trong giờ làm việc. Không chia sẻ số của anh chị cho bên thứ ba."
+          fields={[{ name: 'ten', label: 'Họ tên', required: true, placeholder: 'Nguyễn Văn A' }, { name: 'sdt', label: 'SĐT hoặc Zalo', type: 'tel', required: true, placeholder: '09xx xxx xxx' }, { name: 'du_an', label: 'Dự án quan tâm', full: true, placeholder: projects[0] ? `Ví dụ: ${projects[0].data.name}` : '' }]} />
+      </div>
+    </div>
+  </div></section>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-hub-filter]').forEach((bar) => {
+    const grid = bar.parentElement!.querySelector<HTMLElement>('[data-hub-grid]')!;
+    bar.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
+      bar.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      grid.querySelectorAll<HTMLElement>('.pcard').forEach((c) => c.classList.toggle('hide', b.dataset.f !== 'all' && !(c.dataset.loai ?? '').split('|').includes(b.dataset.f!)));
+    }));
+  });
+</script>

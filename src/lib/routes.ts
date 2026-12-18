@@ -1,0 +1,65 @@
+/**
+ * Mọi đường dẫn nội bộ của web đều tạo từ file này. Nút và thẻ chỉ gọi hàm ở đây,
+ * không viết tay chuỗi "/..." trong component để tránh link chết.
+ */
+
+export type KhuSlug = 'khu-dong' | 'khu-tay' | 'khu-nam' | 'khu-bac';
+
+export interface HubInfo {
+  slug: KhuSlug;
+  name: string;
+  districts: string;
+}
+
+/** 4 Hub khu vực theo menu đã chốt 18/12/2026. */
+export const HUBS: HubInfo[] = [
+  { slug: 'khu-dong', name: 'Khu Đông', districts: 'Gia Lâm, Long Biên, Văn Giang' },
+  { slug: 'khu-tay', name: 'Khu Tây', districts: 'Nam Từ Liêm, Hà Đông, Hoài Đức' },
+  { slug: 'khu-nam', name: 'Khu Nam', districts: 'Hoàng Mai, Thanh Trì, Thường Tín' },
+  { slug: 'khu-bac', name: 'Khu Bắc', districts: 'Đông Anh, Mê Linh, Sóc Sơn' },
+];
+
+export type MucDich = 'de-o' | 'cho-thue' | 'giu-tien';
+
+export const routes = {
+  home: () => '/',
+  gocNhin: (q?: { mucDich?: MucDich; chuyenDe?: string }) => {
+    const p = new URLSearchParams();
+    if (q?.mucDich) p.set('muc-dich', q.mucDich);
+    if (q?.chuyenDe) p.set('chuyen-de', q.chuyenDe);
+    const s = p.toString();
+    return '/goc-nhin/' + (s ? `?${s}` : '');
+  },
+  baiViet: (slug: string, anchor?: string) => `/goc-nhin/${slug}/` + (anchor ? `#${anchor}` : ''),
+  hub: (khu: KhuSlug, moc?: string) => `/hub/${khu}/` + (moc ? `#${moc}` : ''),
+  traCuu: (q?: { khu?: KhuSlug; tamTien?: string; mucDich?: MucDich }) => {
+    const p = new URLSearchParams();
+    if (q?.khu) p.set('khu', q.khu);
+    if (q?.tamTien) p.set('tam-tien', q.tamTien);
+    if (q?.mucDich) p.set('muc-dich', q.mucDich);
+    const s = p.toString();
+    return '/tra-cuu-du-an/' + (s ? `?${s}` : '');
+  },
+  duAn: (slug: string, section?: string) => `/tra-cuu-du-an/${slug}/` + (section ? `#${section}` : ''),
+  baiPhanTichList: () => '/tra-cuu-du-an/bai-phan-tich/',
+  baiPhanTich: (slug: string, anchor?: string) =>
+    `/tra-cuu-du-an/bai-phan-tich/${slug}/` + (anchor ? `#${anchor}` : ''),
+  khoCongCu: () => '/kho-cong-cu/',
+  tinhDongTien: (q?: { cachTra?: 'nien-kim' | 'goc-deu' }) =>
+    '/kho-cong-cu/tinh-dong-tien/' + (q?.cachTra ? `?cachTra=${q.cachTra}` : ''),
+  heThongGiaoDien: () => '/he-thong-giao-dien/',
+  mienTru: () => '/mien-tru-trach-nhiem/',
+  baoMat: () => '/chinh-sach-bao-mat/',
+  lienHe: () => '#lien-he',
+} as const;
+
+/** Tab đang sáng trên menu chính. */
+export type NavKey = 'home' | 'goc-nhin' | 'hub' | 'tra-cuu' | 'kho-cong-cu' | null;
+
+/** Liên kết ngoài lấy từ mục "Chân trang" trong quản trị. Chưa có số thì về ô liên hệ ở chân trang. */
+const digits = (s: string) => s.replace(/[^\d+]/g, '');
+export const contact = {
+  zalo: (zalo: string) => (digits(zalo) ? `https://zalo.me/${digits(zalo).replace(/^\+84/, '0')}` : '#lien-he'),
+  tel: (hotline: string) => (digits(hotline) ? `tel:${digits(hotline)}` : '#lien-he'),
+  mail: (email: string) => (email.trim() ? `mailto:${email.trim()}` : '#lien-he'),
+};

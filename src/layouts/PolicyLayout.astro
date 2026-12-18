@@ -1,0 +1,19 @@
+---
+/** Khung gọn cho trang chính sách (Miễn trừ trách nhiệm, Chính sách bảo mật). */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import { routes } from '@/lib/routes';
+interface Props { title: string; description: string; updated: string }
+const { title, description, updated } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <div class="wrap policy">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: title }]} />
+    <header class="a-head" style="text-align:left;margin:0;max-width:760px"><h1>{title}</h1><p class="lede">{description}</p><p class="meta" style="justify-content:flex-start">Cập nhật {updated}</p></header>
+    <article class="prose policy-body"><slot /></article>
+  </div>
+</BaseLayout>
+<style>
+  .policy-body{max-width:760px;padding-bottom:16px}
+  .policy-body :global(h2){font-size:22px;margin:32px 0 10px}
+</style>

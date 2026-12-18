@@ -1,0 +1,8 @@
+---
+/** Chữ ký "Minh Thông": ảnh chữ ký trong quản trị, chưa có thì dùng font Caveat tạm. */
+import { settings } from '@/lib/site';
+interface Props { class?: string; style?: string }
+const { class: cls, style } = Astro.props;
+const img = settings.author.signature;
+---
+{img ? <img class:list={['sig-img', cls]} src={img} alt={`Chữ ký ${settings.author.name}`} height="36" style={style} loading="lazy" /> : <span class:list={['sig', cls]} style={style}>{settings.author.name}</span>}

@@ -1,0 +1,27 @@
+---
+import Icon from '@/components/chung/Icon.astro';
+import { getNav } from '@/lib/nav';
+const nav = await getNav(Astro.url.pathname);
+---
+<nav class="tabbar" aria-label="Chuyên mục chính (điện thoại)">
+  {nav.main.map((m) =>
+    m.type === 'hub' ? (
+      <div class="tb-dd" data-dd>
+        <button type="button" class="tb-btn" aria-haspopup="true" aria-expanded="false" aria-current={m.active ? 'page' : undefined}>
+          <Icon name={m.icon} /><span>{m.mobileLabel}</span>
+        </button>
+        <div class="tb-sheet" role="menu" aria-label={m.label}>
+          <p class="tb-sheet-h">{m.label}</p>
+          {nav.hubs.map((h) => (
+            <a href={h.href} role="menuitem" aria-current={h.active ? 'page' : undefined}>
+              <span class="ico"><Icon name={h.slug} /></span>
+              <span><b>{h.name}</b><small>{h.districts}</small></span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <a href={m.href} aria-current={m.active ? 'page' : undefined}><Icon name={m.icon} /><span>{m.mobileLabel}</span></a>
+    ),
+  )}
+</nav>

@@ -1,0 +1,161 @@
+---
+/**
+ * Trang chủ · Phương án A "Bắt đầu từ con số của anh chị": 3 câu (tầm tiền, mục đích, khu vực), bỏ qua được,
+ * kết quả 3 dự án hợp tầm tiền kèm dòng tiền ở 2 mức vay 65% và 50%. Câu trả lời lưu sessionStorage để
+ * các form tư vấn gửi kèm (anh biết khách trước khi gọi).
+ */
+import Icon from '@/components/chung/Icon.astro';
+import Avatar from '@/components/chung/Avatar.astro';
+import Signature from '@/components/chung/Signature.astro';
+import { getDuAnList, getKhuList, projectCashflow } from '@/lib/data';
+import { tamTienOf, TAM_TIEN, TAM_TIEN_LABEL, MUC_DICH, MUC_DICH_LABEL, STATUS_LABEL } from '@/lib/labels';
+import { routes } from '@/lib/routes';
+import { settings } from '@/lib/site';
+
+const khu = await getKhuList();
+const projects = (await getDuAnList()).filter((p) => p.data.rentPerMonth);
+const data = projects.map((p) => {
+  const a = projectCashflow(p, 65), b = projectCashflow(p, 50);
+  return {
+    slug: p.data.slug, name: p.data.name, khu: p.data.khu.id, district: p.data.district, status: STATUS_LABEL[p.data.status].toLowerCase(),
+    gia: a.gia, tam: tamTienOf(a.gia), gates: p.data.gates, img: p.data.gallery.find((g) => g.image)?.image ?? '',
+    cf65: a.dongTien, cf50: b.dongTien, tra65: a.tra, tra50: b.tra, von65: a.tienMat, von50: b.tienMat, nam65: a.namDuong, nam50: b.namDuong,
+  };
+});
+const questions = [
+  { key: 'tam', title: 'Tầm tài chính', q: 'Anh chị dự định xuống tiền khoảng bao nhiêu?', opts: TAM_TIEN.map((t) => ({ v: t, b: TAM_TIEN_LABEL[t], s: t === 'duoi-4' ? 'Căn 1–2 phòng ngủ' : t === '4-8' ? 'Căn 2–3 phòng ngủ, liền kề nhỏ' : 'Liền kề, biệt thự, shophouse' })) },
+  { key: 'md', title: 'Mua để làm gì', q: 'Anh chị mua để làm gì?', opts: MUC_DICH.map((m) => ({ v: m, b: MUC_DICH_LABEL[m], s: m === 'de-o' ? 'Trường, đường đi làm, khoản trả' : m === 'cho-thue' ? 'Giá thuê thật, tỷ suất, dòng tiền' : 'Hạ tầng thật, dư địa tăng giá' })) },
+  { key: 'khu', title: 'Khu vực', q: 'Anh chị quan tâm khu nào?', opts: khu.map((k) => ({ v: k.data.slug, b: k.data.name, s: k.data.districts })) },
+];
+const khuName = Object.fromEntries(khu.map((k) => [k.data.slug, k.data.name]));
+const c = settings.cashflow;
+---
+<div class="pa-hero" data-quiz data-projects={JSON.stringify(data)} data-questions={JSON.stringify(questions)} data-khu={JSON.stringify(khuName)}>
+  <div class="wrap in">
+    <div class="l">
+      <span class="eyebrow">Trang chủ · Bắt đầu từ con số của anh chị</span>
+      <h1>Bắt đầu từ <em>con số của anh chị</em>, không phải từ dự án</h1>
+      <p class="lede">Trả lời 3 câu, mất khoảng 20 giây. Trang đổi theo đúng tầm tiền và mục đích của anh chị, kèm dòng tiền tính sẵn.</p>
+      <div class="pa-quiz bento">
+        <div class="pa-pg"><span data-step>Bước 1 trên 3</span><div class="bar"><i data-bar style="width:8%"></i></div><b data-left>Còn 3 câu</b></div>
+        <div data-done></div>
+        <div class="pa-qa" data-qa>
+          <span class="q" data-q>{questions[0].q}</span>
+          <div class="pa-ops" data-ops>
+            {questions[0].opts.map((o) => <button type="button" class="pa-op" aria-pressed="false" data-v={o.v}><span class="tx"><b>{o.b}</b><span>{o.s}</span></span></button>)}
+          </div>
+          <button type="button" class="btn btn-text" data-skip style="margin-top:10px">Bỏ qua câu này →</button>
+        </div>
+        <a class="btn btn-gold btn-lg btn-block" href={routes.traCuu()} data-go>Xem 3 dự án hợp với anh chị <Icon name="arrow" /></a>
+      </div>
+    </div>
+    <div class="r">
+      <div class="pa-res">
+        <div class="hd"><span class="pa-live"><i></i>Kết quả xem trước</span><span class="ch" data-chip>Chưa chọn</span></div>
+        <h3>3 dự án hợp tầm tiền của anh chị</h3>
+        <p class="pa-note">Căn mẫu, lãi {c.laiNhanh.toLocaleString('vi-VN')}%, vay {c.soNam} năm. Dòng tiền là tiền thuê ròng trừ khoản trả ngân hàng mỗi tháng.</p>
+        <div data-rows></div>
+        <div class="pa-more" data-more></div>
+        <div class="pa-say"><Avatar size={56} /><div><b>Nhận định của {settings.author.name}</b><p data-say>Trả lời 3 câu bên trái, em gợi ý dự án và mức vay an toàn cho đúng trường hợp của anh chị.</p><Signature /></div></div>
+      </div>
+    </div>
+  </div>
+  <p class="pa-small wrap" style="justify-content:flex-start;margin-top:14px"><Icon name="lock" size={14} />Không cần đăng nhập. Câu trả lời chỉ lưu trên máy của anh chị.</p>
+</div>
+
+<script>
+  import { fmtTr, fmtTyFromTr, fmtNum } from '@/lib/cashflow';
+  type P = { slug: string; name: string; khu: string; district: string; status: string; gia: number; tam: string; gates: { phapLy: number; haTang: number; dongTien: number }; img: string; cf65: number; cf50: number; tra65: number; tra50: number; von65: number; von50: number; nam65: number | null; nam50: number | null };
+  type Q = { key: 'tam' | 'md' | 'khu'; title: string; q: string; opts: { v: string; b: string; s: string }[] };
+  const root = document.querySelector<HTMLElement>('[data-quiz]');
+  if (root) {
+    const projects: P[] = JSON.parse(root.dataset.projects!);
+    const qs: Q[] = JSON.parse(root.dataset.questions!);
+    const khuName: Record<string, string> = JSON.parse(root.dataset.khu!);
+    const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
+    const ans: Record<string, string> = JSON.parse(sessionStorage.getItem('mrt-quiz') || '{}');
+    let cur = qs.findIndex((q) => !(q.key in ans));
+    const label = (q: Q, v: string) => (v === '' ? 'Bỏ qua' : v === 'chua-biet' ? 'Chưa biết khu nào' : q.opts.find((o) => o.v === v)?.b ?? v);
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+
+    // Điểm xếp hạng: khớp tầm tiền và khu vực nặng nhất, cửa thẩm định theo mục đích làm tiêu chí phụ
+    function rank(p: P) {
+      const g = ans.md === 'cho-thue' ? p.gates.dongTien : ans.md === 'de-o' ? p.gates.phapLy : ans.md === 'giu-tien' ? p.gates.haTang : (p.gates.phapLy + p.gates.haTang + p.gates.dongTien) / 3;
+      return (ans.tam && p.tam === ans.tam ? 4 : 0) + (ans.khu && ans.khu !== 'chua-biet' && p.khu === ans.khu ? 4 : 0) + g;
+    }
+    function fit(p: P) {
+      const max = (ans.tam ? 4 : 0) + (ans.khu && ans.khu !== 'chua-biet' ? 4 : 0) + 5;
+      return Math.max(1, Math.min(5, Math.round((rank(p) / max) * 5)));
+    }
+    function pick() {
+      return [...projects].sort((a, b) => rank(b) - rank(a) || b.cf50 - a.cf50).slice(0, 3);
+    }
+    function renderQuiz() {
+      const done = qs.filter((q) => q.key in ans);
+      $('[data-done]').innerHTML = done.map((q) => `<div class="pa-qd"><span class="ck">✓</span><div><span>${q.title}</span><b>${esc(label(q, ans[q.key]))}</b></div><a href="#" data-edit="${q.key}">Sửa</a></div>`).join('');
+      const left = qs.length - done.length;
+      $('[data-step]').textContent = cur >= 0 ? `Bước ${cur + 1} trên ${qs.length}` : 'Đã trả lời xong';
+      $('[data-left]').textContent = left ? `Còn ${left} câu` : 'Xong';
+      $('[data-bar]').style.width = `${Math.max(8, (done.length / qs.length) * 100)}%`;
+      const qa = $('[data-qa]');
+      qa.hidden = cur < 0;
+      if (cur >= 0) {
+        const q = qs[cur];
+        $('[data-q]').textContent = q.q;
+        const opts = q.opts.map((o) => `<button type="button" class="pa-op${ans[q.key] === o.v ? ' on' : ''}" aria-pressed="${ans[q.key] === o.v}" data-v="${o.v}"><span class="tx"><b>${esc(o.b)}</b><span>${esc(o.s)}</span></span>${ans[q.key] === o.v ? '<span class="pa-tick">✓</span>' : ''}</button>`);
+        if (q.key === 'khu') opts.push(`<button type="button" class="pa-op pa-unk" aria-pressed="false" data-v="chua-biet"><span class="ico">?</span><span class="tx"><b>Chưa biết khu nào</b><span>Em gợi ý khu hợp với tầm tiền và mục đích của anh chị</span></span></button>`);
+        $('[data-ops]').innerHTML = opts.join('');
+      }
+      $('[data-edit]') && root!.querySelectorAll<HTMLElement>('[data-edit]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); cur = qs.findIndex((q) => q.key === a.dataset.edit); renderQuiz(); }));
+      const p = new URLSearchParams();
+      if (ans.khu && ans.khu !== 'chua-biet') p.set('khu', ans.khu);
+      if (ans.tam) p.set('tam-tien', ans.tam);
+      if (ans.md) p.set('muc-dich', ans.md);
+      ($('[data-go]') as HTMLAnchorElement).href = `/tra-cuu-du-an/${p.toString() ? `?${p}` : ''}`;
+      sessionStorage.setItem('mrt-quiz', JSON.stringify(ans));
+      sessionStorage.setItem('mrt-answers', qs.filter((q) => q.key in ans).map((q) => `${q.title}: ${label(q, ans[q.key])}`).join(' · '));
+      renderRes();
+    }
+    function renderRes() {
+      const top = pick();
+      const chip = qs.filter((q) => ans[q.key]).map((q) => label(q, ans[q.key]).replace('Cho thuê lấy dòng tiền', 'Cho thuê')).join(' · ');
+      $('[data-chip]').textContent = chip || 'Chưa chọn';
+      const dots = (n: number) => `<span class="dots">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>`;
+      const cls = (x: number) => (x >= 0 ? 'pos' : 'neg');
+      $('[data-rows]').innerHTML = top.map((p, i) => `<a class="pa-row${i === 0 ? ' top' : ''}" href="/tra-cuu-du-an/${p.slug}/">
+        <div class="ph pa-th">${p.img ? `<img src="${p.img}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:12px">` : ''}</div>
+        <div class="nm"><b>${esc(p.name)}</b><span>${esc(p.district)} · ${p.status} · căn mẫu ${fmtNum(p.gia)} tỷ</span><span class="fit">Hợp với anh chị ${dots(fit(p))}</span></div>
+        <div class="cf"><span>Vay 65%</span><b class="${cls(p.cf65)}">${fmtTr(p.cf65, true)}</b><span>Vay 50%</span><b class="${cls(p.cf50)}">${fmtTr(p.cf50, true)}</b></div></a>`).join('');
+      const t = top[0];
+      if (t) {
+        const bars = top.map((p) => `<li><span class="n">${esc(p.name)}</span><span class="tr"><i style="width:${p.nam65 ? Math.min(100, (p.nam65 / 25) * 100) : 100}%"></i></span><b>${p.nam65 ? `Năm ${p.nam65}` : 'Chưa'}</b></li>`).join('');
+        $('[data-more]').innerHTML = `<div class="pa-sub"><span>Nên vay bao nhiêu? Ví dụ căn ${fmtNum(t.gia)} tỷ</span></div>
+          <div class="pa-vcs"><div class="pa-vc${t.cf65 >= 0 ? ' on' : ''}"><div class="t"><b>Vay 65%</b></div><dl><div><dt>Vốn tự có</dt><dd>${fmtTyFromTr(t.von65)}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(t.tra65)}/tháng</dd></div><div><dt>Dòng tiền dương</dt><dd class="${t.nam65 === 1 ? 'pos' : 'neg'}">${t.nam65 === 1 ? 'ngay năm đầu' : t.nam65 ? `từ năm thứ ${t.nam65}` : 'chưa dương'}</dd></div></dl></div>
+          <div class="pa-vc${t.cf65 < 0 ? ' on' : ''}"><div class="t"><b>Vay 50%</b>${t.cf65 < 0 ? '<span class="tg">Em gợi ý</span>' : ''}</div><dl><div><dt>Vốn tự có</dt><dd>${fmtTyFromTr(t.von50)}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(t.tra50)}/tháng</dd></div><div><dt>Dòng tiền dương</dt><dd class="${t.nam50 === 1 ? 'pos' : 'neg'}">${t.nam50 === 1 ? 'ngay năm đầu' : t.nam50 ? `từ năm thứ ${t.nam50}` : 'chưa dương'}</dd></div></dl></div></div>
+          <div class="pa-sub"><span>Bao lâu thì dòng tiền dương khi vay 65%</span><small>trên 25 năm vay</small></div><ul class="pa-bars">${bars}</ul>`;
+        const negAll = top.every((p) => p.cf65 < 0);
+        const best = [...top].sort((a, b) => b.cf50 - a.cf50)[0];
+        $('[data-say]').textContent = Object.keys(ans).length === 0
+          ? 'Trả lời 3 câu bên trái, em gợi ý dự án và mức vay an toàn cho đúng trường hợp của anh chị.'
+          : `${negAll ? `Vay 65% thì cả ${top.length} căn đều phải bù hằng tháng.` : 'Có căn đã tự nuôi được khoản vay 65%.'} Nếu anh chị chuẩn bị được 50% vốn, ${best.name} là lựa chọn em ưu tiên${ans.md === 'de-o' ? ' cho gia đình ở thật' : ''}.`;
+      }
+      document.querySelectorAll<HTMLElement>('[data-path]').forEach((el) => el.classList.toggle('on', el.dataset.path === ans.md));
+      document.dispatchEvent(new CustomEvent('mrt:quiz', { detail: { ...ans } }));
+    }
+    root.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLElement>('[data-ops] [data-v]');
+      if (b && cur >= 0) {
+        ans[qs[cur].key] = b.dataset.v!;
+        cur = qs.findIndex((q) => !(q.key in ans));
+        renderQuiz();
+        if (cur < 0) (window as any).mrtTrack?.('quiz_complete', { tam: ans.tam, muc_dich: ans.md, khu: ans.khu });
+      }
+      if ((e.target as HTMLElement).closest('[data-skip]') && cur >= 0) {
+        ans[qs[cur].key] = '';
+        cur = qs.findIndex((q) => !(q.key in ans));
+        renderQuiz();
+      }
+    });
+    renderQuiz();
+  }
+</script>

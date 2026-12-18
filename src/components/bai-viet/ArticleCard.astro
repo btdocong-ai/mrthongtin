@@ -1,0 +1,29 @@
+---
+/** Thẻ bài (Góc nhìn, Đọc tiếp, Bài phân tích dự án). */
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { KIND_LABEL } from '@/lib/labels';
+import { getEntry } from 'astro:content';
+import type { GocNhin, BaiPhanTich } from '@/lib/data';
+
+interface Props { a: GocNhin | BaiPhanTich }
+const { a } = Astro.props;
+const isGN = a.collection === 'goc-nhin';
+const href = isGN ? routes.baiViet(a.data.slug) : routes.baiPhanTich(a.data.slug);
+const cd = isGN ? await getEntry('chuyen-de', (a as GocNhin).data.chuyenDe.id) : undefined;
+const tag = isGN ? cd?.data.name ?? '' : (a as BaiPhanTich).data.topic || KIND_LABEL[a.data.kind];
+const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+---
+<a class="card acard" href={href}
+  data-topic={isGN ? (a as GocNhin).data.chuyenDe.id : 'phan-tich'}
+  data-mucdich={isGN ? (a as GocNhin).data.mucDich.join(' ') : ''}
+  data-search={`${a.data.title} ${a.data.lede}`}>
+  <div class="ph">
+    {a.data.cover ? <img src={a.data.cover} alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /> : <span class="lb">Ảnh bìa bài viết</span>}
+  </div>
+  <div class="in">
+    <span class:list={['tag', { navy: a.data.kind === 'case-study' }]} style="align-self:flex-start">{tag}</span>
+    <h3>{a.data.title}</h3>
+    <div class="meta"><span><Icon name="clock" />{a.data.readingTime} phút</span><span>{fmt(a.data.date)}</span></div>
+  </div>
+</a>

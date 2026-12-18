@@ -1,0 +1,56 @@
+---
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import { getNav } from '@/lib/nav';
+
+const nav = await getNav(Astro.url.pathname);
+const cta = nav.headerCta.split(' ');
+---
+<header class="hdr">
+  <div class="wrap in">
+    <a class="brand" href={routes.home()} aria-label="Mr Thông tin, về trang chủ">
+      <img class="full" src="/assets/logo/header-logo.svg" alt="Mr Thông tin. Thông thị trường, vững dòng tiền" width="229" height="46" />
+      <img class="gon" src="/assets/logo/header-logo-gon.svg" alt="Mr Thông tin" width="150" height="30" />
+    </a>
+
+    <nav class="tabs" aria-label="Chuyên mục chính">
+      {nav.main.map((m) =>
+        m.type === 'hub' ? (
+          <div class="tab-dd" data-dd>
+            <button type="button" class="tab-dd-btn" aria-haspopup="true" aria-expanded="false" aria-current={m.active ? 'page' : undefined}>
+              {m.label}<Icon name="chev" class="chev" size={14} />
+            </button>
+            <div class="tab-menu" role="menu" aria-label={m.label}>
+              {nav.hubs.map((h) => (
+                <a href={h.href} role="menuitem" aria-current={h.active ? 'page' : undefined}>
+                  <span class="ico"><Icon name={h.slug} /></span>
+                  <span><b>{h.name}</b><small>{h.districts}</small></span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a href={m.href} aria-current={m.active ? 'page' : undefined}>{m.label}</a>
+        ),
+      )}
+    </nav>
+
+    <div class="acts">
+      <button class="ibtn" type="button" data-spot-open aria-label="Tìm nhanh (Ctrl K)"><Icon name="search" /></button>
+      <a class="btn btn-gold" href={links.zalo} data-zalo {...(links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {})}><span>{cta[0]}{cta.length > 1 && <span class="xs-hide"> {cta.slice(1).join(' ')}</span>}</span></a>
+      <button class="ibtn burger" type="button" data-drawer-open aria-label="Mở menu" aria-controls="drawer" aria-expanded="false"><Icon name="menu" /></button>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Bảng sổ Hub khu vực (máy tính và thanh tab điện thoại): bấm để mở/đóng, Esc hoặc bấm ra ngoài để đóng.
+  document.querySelectorAll<HTMLElement>('[data-dd]').forEach((dd) => {
+    const btn = dd.querySelector('button')!;
+    const set = (open: boolean) => { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); set(!dd.classList.contains('open')); });
+    document.addEventListener('click', (e) => { if (!dd.contains(e.target as Node)) set(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+  });
+</script>

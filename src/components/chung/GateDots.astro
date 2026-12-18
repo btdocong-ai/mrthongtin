@@ -1,0 +1,15 @@
+---
+/** Ba cửa thẩm định: pháp lý, hạ tầng, dòng tiền (thang 5). */
+interface Props { gates: { phapLy: number; haTang: number; dongTien: number } }
+const { gates } = Astro.props;
+const rows = [
+  ['Pháp lý', gates.phapLy],
+  ['Hạ tầng', gates.haTang],
+  ['Dòng tiền', gates.dongTien],
+] as const;
+---
+<div class="gate" aria-label={`Ba cửa thẩm định: pháp lý ${gates.phapLy} trên 5, hạ tầng ${gates.haTang} trên 5, dòng tiền ${gates.dongTien} trên 5`}>
+  {rows.map(([l, v]) => (
+    <div><span>{l}</span><span class="dots">{[1, 2, 3, 4, 5].map((i) => <i class:list={{ f: i <= v }} />)}</span></div>
+  ))}
+</div>

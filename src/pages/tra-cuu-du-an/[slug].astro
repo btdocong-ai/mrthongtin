@@ -1,0 +1,217 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import SampleBadge from '@/components/chung/SampleBadge.astro';
+import ExpertVerdict from '@/components/chung/ExpertVerdict.astro';
+import ReadingPath from '@/components/bai-viet/ReadingPath.astro';
+import { routes, type KhuSlug } from '@/lib/routes';
+import { links } from '@/lib/site';
+import { getDuAnList, getKhu, resolveMany, readingPathFor, unitRow, projectCashflow, getBaiPhanTichList, type DuAn } from '@/lib/data';
+import { STATUS_LABEL, HA_TANG_STATUS, tamTienOf, TAM_TIEN_LABEL } from '@/lib/labels';
+import { fmtNum, fmtTr } from '@/lib/cashflow';
+import { seoProps, faqLd } from '@/lib/seo';
+
+export async function getStaticPaths() {
+  return (await getDuAnList()).map((p) => ({ params: { slug: p.data.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: DuAn };
+const d = p.data;
+const { Content } = await render(p);
+const khu = await getKhu(d.khu.id as KhuSlug);
+const infra = await resolveMany(d.infra);
+const all = await getDuAnList();
+const picked = await resolveMany(d.compare);
+// Chưa chọn dự án so sánh trong CMS thì tự lấy 2 dự án gần giá nhất
+const compare = picked.length ? picked : all.filter((x) => x.id !== p.id).sort((x, y) => Math.abs(x.data.priceFrom - d.priceFrom) - Math.abs(y.data.priceFrom - d.priceFrom)).slice(0, 2);
+const same = all.filter((x) => x.data.khu.id === d.khu.id && x.id !== p.id).slice(0, 4);
+const steps = await readingPathFor(p);
+const bpt = (await getBaiPhanTichList()).filter((b) => b.data.duAn.id === p.id);
+const cmpArticle = d.compareArticle ? bpt.find((b) => b.id === d.compareArticle!.id) ?? (await getBaiPhanTichList()).find((b) => b.id === d.compareArticle!.id) : bpt.find((b) => b.data.kind === 'so-sanh');
+const rows = d.units.map(unitRow);
+const cf65 = projectCashflow(p, 65), cf50 = projectCashflow(p, 50);
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+const hubHref = routes.hub(d.khu.id as KhuSlug);
+const cols = [p, ...compare];
+const unit2 = (x: DuAn) => { const u = x.data.units.find((u) => /2PN/i.test(u.type)) ?? x.data.units[0]; return u ? `${fmtNum((u.area * u.pricePerM2) / 1000, 2)} tỷ` : '—'; };
+const tabs = [['tong-quan', 'Tổng quan và Pháp lý'], ['bang-gia', 'Bảng giá và Dòng tiền'], ['uu-nhuoc', 'Ưu, nhược điểm'], ['tien-do', 'Tiến độ thực địa'], ['co-nen-mua', 'Có nên mua giai đoạn này?']];
+const hero = d.gallery.find((g) => g.image);
+const faq = d.faq.length ? d.faq : d.verdict ? [{ q: `Có nên mua ${d.name} giai đoạn này?`, a: d.verdict.quote }] : [];
+const seo = seoProps({ title: `${d.name}: bảng giá, pháp lý, có nên mua?`, description: `${d.name} ở ${d.district}, ${d.province}. Giá từ ${fmtNum(d.priceFrom)} tỷ, ${d.legal}. Bảng giá theo loại căn, dòng tiền khi vay, ưu nhược điểm và nhận định có nên mua.`, image: hero?.image, imageAlt: hero?.alt || hero?.label, seo: d.seo });
+---
+<BaseLayout {...seo} jsonLd={faq.length ? [faqLd(faq)] : []} modifiedTime={d.updated}>
+  <div class="bg wrap page">
+    <Breadcrumb sep="›" items={[{ label: 'Trang chủ', href: routes.home() }, { label: khu?.data.name ?? 'Khu vực', href: hubHref }, { label: d.district, href: hubHref }, { label: d.name }]} />
+    <div class="v2h">
+      <div class="p-head">
+        <div><h1>{d.name}</h1><span class="loc"><Icon name="pin" />{d.district}, {d.province} · Chủ đầu tư: {d.developer}</span></div>
+        <div style="display:flex;gap:10px"><a class="btn btn-line" href="#so-sanh"><Icon name="scale" />So sánh</a><a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Hỏi qua Zalo</a></div>
+      </div>
+      <div class="gal">
+        {(d.gallery.length ? d.gallery : [{ image: '', label: 'Phối cảnh tổng', alt: '' }]).slice(0, 5).map((g, i) => (
+          <div class="ph">
+            {g.image && <img src={g.image} alt={g.alt || `${g.label} ${d.name}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />}
+            {i === 0 && <span class:list={['badge', d.status]}>{STATUS_LABEL[d.status]}</span>}
+            <span class="lb">{g.label}</span>
+          </div>
+        ))}
+      </div>
+      <div class="spec">
+        <div class="bento"><span class="ico"><Icon name="ruler" /></span><div><span>Tổng diện tích</span><b>{d.area || '—'}</b></div></div>
+        <div class="bento"><span class="ico"><Icon name="building" /></span><div><span>Mật độ xây dựng</span><b>{d.density || '—'}</b></div></div>
+        <div class="bento"><span class="ico gold"><Icon name="shield" /></span><div><span>Pháp lý</span><b>{d.legal || '—'}</b></div></div>
+        <div class="bento"><span class="ico"><Icon name="calendar" /></span><div><span>Bàn giao</span><b>{d.handover || '—'}</b></div></div>
+      </div>
+      {d.sample && <div style="margin-top:10px"><SampleBadge /></div>}
+    </div>
+
+    {d.verdict && <ExpertVerdict id="nhan-dinh" quote={d.verdict.quote} conclusion={d.verdict.conclusion} updated={d.verdict.updated} />}
+
+    <nav class="seg tabs-sticky" aria-label="Mục trong hồ sơ" data-ptabs>
+      {tabs.map(([id, l], i) => <a href={`#${id}`} aria-current={i === 0 ? 'true' : undefined}>{l}</a>)}
+    </nav>
+
+    <div class="grid-2">
+      <div class="stack" style="gap:24px">
+        <section class="card box" id="tong-quan">
+          <span class="eyebrow">Mục 1 · Tổng quan và Pháp lý</span>
+          <h2 style="margin-top:8px">{d.name} trong một phút</h2>
+          <div class="intro prose-sm"><Content /></div>
+          <div class="tbl-wrap" style="margin-top:16px"><table class="tbl"><tbody>
+            <tr><td>Vị trí</td><td>{d.district}, {d.province} · <a class="anchor" href={hubHref}>Hub {khu?.data.name}</a></td></tr>
+            <tr><td>Chủ đầu tư</td><td>{d.developer}</td></tr>
+            <tr><td>Loại hình</td><td>{d.types.join(', ')}</td></tr>
+            <tr><td>Pháp lý</td><td>{d.legal}</td></tr>
+            <tr><td>Tình trạng</td><td>{STATUS_LABEL[d.status]}</td></tr>
+            {d.serviceFee && <tr><td>Phí dịch vụ</td><td>{d.serviceFee.toLocaleString('vi-VN')} đ/m²/tháng</td></tr>}
+          </tbody></table></div>
+        </section>
+
+        <section class="card box" id="bang-gia">
+          <span class="eyebrow">Mục 2 · Tầng 1 · Hồ sơ dự án</span>
+          <h2 style="margin-top:8px">Giá theo loại căn và số tiền phải trả mỗi tháng</h2>
+          <p class="intro">Giá chịu ảnh hưởng trực tiếp từ hạ tầng:
+            {infra.map((h, i) => <>{i > 0 && ', '}<a class="anchor" href={routes.hub(h.data.khu.id as KhuSlug, h.data.slug)}>{h.data.name}</a></>)}
+            {infra.length > 0 && '. '}Nhìn theo <a class="anchor" href={hubHref}>chu kỳ dòng tiền {khu?.data.name}</a> để biết phần tăng nhanh nhất đã qua chưa.</p>
+          {rows.length > 0 && (
+            <div class="tbl-wrap" style="margin-top:16px"><table class="tbl">
+              <thead><tr><th>Loại căn</th><th>Diện tích</th><th>Giá/m²</th><th>Tổng giá</th><th>Trả trước 30%</th><th>Trả mỗi tháng</th></tr></thead>
+              <tbody>{rows.map((r) => <tr><td>{r.type}</td><td>{fmtNum(r.area)} m²</td><td>{fmtNum(r.pricePerM2)} tr</td><td>{fmtNum(r.tong, 2)} tỷ</td><td>{fmtNum(r.traTruoc, 2)} tỷ</td><td>{fmtNum(r.thang)} tr</td></tr>)}</tbody>
+            </table></div>
+          )}
+          <p class="note">Vay 70%, 20 năm, lãi giả định 9%/năm, trả đều gốc và lãi.{d.sample && ' Số liệu mẫu.'}</p>
+          {d.rentPerMonth && (
+            <div class="tbl-wrap" style="margin-top:14px"><table class="tbl">
+              <thead><tr><th>Căn mẫu {fmtNum(cf65.gia)} tỷ, thuê {fmtNum(cf65.thue)} tr</th><th>Vay 65%</th><th class="hl">Vay 50%</th></tr></thead>
+              <tbody>
+                <tr><td>Trả ngân hàng mỗi tháng</td><td>{fmtTr(cf65.tra)}</td><td class="hl">{fmtTr(cf50.tra)}</td></tr>
+                <tr><td>Dòng tiền ròng mỗi tháng</td><td class={cf65.dongTien < 0 ? 'neg' : 'pos'}>{fmtTr(cf65.dongTien, true)}</td><td class:list={['hl', cf50.dongTien < 0 ? 'neg' : 'pos']}>{fmtTr(cf50.dongTien, true)}</td></tr>
+                <tr><td>Dòng tiền dương từ</td><td>{cf65.namDuong ? `Năm ${cf65.namDuong}` : 'Chưa dương'}</td><td class="hl">{cf50.namDuong ? `Năm ${cf50.namDuong}` : 'Chưa dương'}</td></tr>
+              </tbody></table></div>
+          )}
+          <div class="vs-actions" style="margin-top:14px"><a class="btn btn-navy btn-sm" href={routes.tinhDongTien()}>Tính với số của anh chị</a></div>
+        </section>
+
+        {compare.length > 0 && (
+          <section class="card box vs-box" id="so-sanh">
+            <div class="sec-head" style="margin-bottom:8px"><span class="eyebrow">Tầng 2 · Đặt lên bàn cân</span><SampleBadge show={d.sample} /></div>
+            <h2>Với {TAM_TIEN_LABEL[tamTienOf(d.sampleUnitPrice ?? d.priceFrom)].toLowerCase()}, {d.name} chênh gì so với {compare.map((c) => c.data.name).join(' và ')}?</h2>
+            <div class="tbl-wrap" style="margin-top:16px"><table class="tbl">
+              <thead><tr><th>Chỉ số</th>{cols.map((c, i) => <th class:list={{ hl: i === 0 }}>{c.data.name}</th>)}</tr></thead>
+              <tbody>
+                <tr><td>Vị trí</td>{cols.map((c, i) => <td class:list={{ hl: i === 0 }}>{i === 0 ? 'Đang xem' : `${c.data.district}`}</td>)}</tr>
+                <tr><td>Giá trung bình/m²</td>{cols.map((c, i) => <td class:list={{ hl: i === 0 }}>{c.data.pricePerM2 ? `${fmtNum(c.data.pricePerM2)} tr` : '—'}</td>)}</tr>
+                <tr><td>Căn 2PN</td>{cols.map((c, i) => <td class:list={{ hl: i === 0 }}>{unit2(c)}</td>)}</tr>
+                <tr><td>Phí dịch vụ/m²/tháng</td>{cols.map((c, i) => <td class:list={{ hl: i === 0 }}>{c.data.serviceFee ? `${c.data.serviceFee.toLocaleString('vi-VN')} đ` : '—'}</td>)}</tr>
+                <tr><td>Đến phố cổ giờ cao điểm</td>{cols.map((c, i) => <td class:list={{ hl: i === 0 }}>{c.data.commuteMinutes ? `${c.data.commuteMinutes} phút` : '—'}</td>)}</tr>
+                <tr><td>Ba cửa (pháp lý · hạ tầng · dòng tiền)</td>{cols.map((c, i) => <td class:list={{ hl: i === 0 }}>{c.data.gates.phapLy} · {c.data.gates.haTang} · {c.data.gates.dongTien}</td>)}</tr>
+              </tbody></table></div>
+            <div class="vs-actions">
+              {cmpArticle && <a class="btn btn-navy btn-sm" href={routes.baiPhanTich(cmpArticle.data.slug)}>Đọc bài so sánh đầy đủ</a>}
+              <details class="vs-pick"><summary class="btn btn-line btn-sm">Đổi dự án so sánh</summary>
+                <div class="vs-list">{all.filter((x) => x.id !== p.id).map((x) => <a href={routes.duAn(x.data.slug, 'so-sanh')}>{x.data.name} <small>{fmtNum(x.data.priceFrom)} tỷ</small></a>)}</div></details>
+              <a class="btn btn-line btn-sm" href={routes.tinhDongTien()}>Đổi tầm tài chính</a>
+            </div>
+          </section>
+        )}
+
+        <section class="card box" id="uu-nhuoc">
+          <span class="eyebrow">Mục 3 · Nói thẳng</span>
+          <h2 style="margin-top:8px">Ưu điểm và điểm trừ</h2>
+          <div class="proscons">
+            <div class="pc pro"><h3>Điểm cộng</h3><ul>{d.pros.map((x) => <li>{x}</li>)}</ul></div>
+            <div class="pc con"><h3>Điểm trừ</h3><ul>{d.cons.map((x) => <li>{x}</li>)}</ul></div>
+          </div>
+        </section>
+
+        <section class="card box" id="tien-do">
+          <span class="eyebrow">Mục 4 · Tiến độ thực địa{d.siteVisit && ` · đi xem ${d.siteVisit.toLocaleDateString('vi-VN')}`}</span>
+          <h2 style="margin-top:8px">Em đi xem tận nơi: đang tới đâu</h2>
+          {d.progress.length > 0 && <div class="prog" style="margin-top:14px">{d.progress.map((x) => <div><span>{x.label}</span><i style={`--w:${x.percent}%`}></i><b class="num">{x.percent}%</b></div>)}</div>}
+          {d.progressNote && <p class="intro">{d.progressNote}</p>}
+          <div class="sec-head" style="margin:20px 0 0"><div><span class="eyebrow">Tầng 3 · Hạ tầng và vĩ mô khu vực</span><h3 style="margin-top:6px">Dự án này nằm trong Hub {khu?.data.name}</h3></div><a class="more" href={hubHref}>Mở Hub {khu?.data.name}</a></div>
+          <div class="infra">
+            {infra.map((h) => <a href={routes.hub(h.data.khu.id as KhuSlug, h.data.slug)}><b>{h.data.name}</b><span>{h.data.desc}</span><i>{HA_TANG_STATUS[h.data.status].label}{h.data.projects.length ? ` · ${h.data.projects.length} dự án hưởng lợi` : ''} →</i></a>)}
+            <a href={hubHref}><b>Chu kỳ dòng tiền {khu?.data.name}</b><span>Tiền đang chảy vào đâu, phân khúc nào tăng trước.</span><i>Cập nhật theo quý →</i></a>
+          </div>
+        </section>
+
+        <section class="card box" id="co-nen-mua">
+          <span class="eyebrow">Mục 5 · Có nên mua giai đoạn này?</span>
+          <h2 style="margin-top:8px">Câu hỏi khách hay hỏi em về {d.name}</h2>
+          <div class="faq">{faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+          <div class="vs-actions" style="margin-top:16px"><a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Hỏi anh qua Zalo</a><a class="btn btn-line" href="#nhan-dinh">Xem nhận định nhanh</a></div>
+        </section>
+      </div>
+
+      <aside class="stack">
+        <ReadingPath steps={steps} current={0} />
+        {same.length > 0 && (
+          <section class="card" style="padding:20px 24px">
+            <span class="eyebrow">Dự án cùng khu</span>
+            <div class="near" style="margin-top:8px">{same.map((x) => <a href={routes.duAn(x.data.slug)}><span>{x.data.name}</span><span class="num muted">{x.data.pricePerM2 ? `${fmtNum(x.data.pricePerM2)} tr/m²` : `${fmtNum(x.data.priceFrom)} tỷ`}</span></a>)}</div>
+          </section>
+        )}
+        {bpt.length > 0 && (
+          <section class="card" style="padding:20px 24px">
+            <span class="eyebrow">Bài phân tích {d.name}</span>
+            <div class="near" style="margin-top:8px">{bpt.map((b) => <a href={routes.baiPhanTich(b.data.slug)}><span>{b.data.title}</span></a>)}</div>
+          </section>
+        )}
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .vs-pick{position:relative}
+  .vs-pick summary{list-style:none;cursor:pointer}
+  .vs-pick summary::-webkit-details-marker{display:none}
+  .vs-list{position:absolute;z-index:20;top:calc(100% + 6px);left:0;min-width:260px;max-height:280px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-pop);padding:6px}
+  .vs-list a{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;font:600 14px/1.3 var(--f-head)}
+  .vs-list a:hover{background:var(--gold-tint)}
+  .vs-list small{color:var(--muted);font-weight:500}
+  .faq details{border-top:1px solid var(--line);padding:14px 0}
+  .faq summary{cursor:pointer;font:700 16px/1.4 var(--f-head)}
+  .faq p{margin-top:8px;color:var(--ink-2)}
+  .prose-sm :global(p){margin:0 0 10px}
+  .tabs-sticky a[aria-current]{background:var(--navy);color:#fff}
+</style>
+
+<script>
+  // Thanh 5 mục: sáng mục đang đọc khi cuộn
+  const nav = document.querySelector<HTMLElement>('[data-ptabs]');
+  if (nav) {
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a')];
+    const secs = links.map((a) => document.querySelector<HTMLElement>(a.hash)).filter(Boolean) as HTMLElement[];
+    const io = new IntersectionObserver((es) => {
+      es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((a) => a.toggleAttribute('aria-current', a.hash === `#${e.target.id}`));
+        nav.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+    secs.forEach((s) => io.observe(s));
+  }
+</script>

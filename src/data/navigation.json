@@ -1,0 +1,21 @@
+{
+  "main": [
+    { "label": "Trang chủ", "mobileLabel": "Trang chủ", "href": "/", "icon": "home", "type": "link" },
+    { "label": "Góc nhìn Mr.Thông tin", "mobileLabel": "Góc nhìn", "href": "/goc-nhin/", "icon": "book", "type": "link" },
+    { "label": "Hub khu vực", "mobileLabel": "Khu vực", "href": "", "icon": "pin", "type": "hub" },
+    { "label": "Tra cứu dự án", "mobileLabel": "Tra cứu", "href": "/tra-cuu-du-an/", "icon": "search", "type": "link" },
+    { "label": "Kho công cụ", "mobileLabel": "Công cụ", "href": "/kho-cong-cu/", "icon": "calc", "type": "link" }
+  ],
+  "headerCta": "Liên hệ nhanh",
+  "drawerExtra": [
+    { "label": "Bài phân tích dự án", "href": "/tra-cuu-du-an/bai-phan-tich/", "icon": "doc" },
+    { "label": "Tính dòng tiền", "href": "/kho-cong-cu/tinh-dong-tien/", "icon": "calc" }
+  ],
+  "footerExplore": [
+    { "label": "Trang chủ", "href": "/" },
+    { "label": "Góc nhìn Mr.Thông tin", "href": "/goc-nhin/" },
+    { "label": "Tra cứu dự án", "href": "/tra-cuu-du-an/" },
+    { "label": "Kho công cụ", "href": "/kho-cong-cu/" },
+    { "label": "Tính dòng tiền", "href": "/kho-cong-cu/tinh-dong-tien/" }
+  ]
+}

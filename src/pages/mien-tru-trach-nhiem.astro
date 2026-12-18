@@ -1,0 +1,19 @@
+---
+import PolicyLayout from '@/layouts/PolicyLayout.astro';
+import { routes } from '@/lib/routes';
+import { settings, links, display } from '@/lib/site';
+---
+<PolicyLayout title="Miễn trừ trách nhiệm" description="Số liệu trên mrthongtin.com để tham khảo, không thay thế tư vấn pháp lý, tư vấn tài chính hay cam kết lợi nhuận." updated="19/12/2026">
+  <h2>1. Thông tin để tham khảo</h2>
+  <p>Mọi giá bán, giá thuê, lãi suất, điểm thẩm định, mốc hạ tầng và kết quả dòng tiền trên {settings.siteName} là <b>dữ liệu tham khảo tại thời điểm phân tích</b>. Thị trường, chính sách tín dụng và tiến độ dự án có thể thay đổi sau ngày đăng bài.</p>
+  <h2>2. Không phải tư vấn pháp lý hay tài chính</h2>
+  <p>Nội dung trên web là góc nhìn cá nhân của {settings.author.fullName}, không thay thế tư vấn của luật sư, ngân hàng, đơn vị thẩm định giá hay cơ quan nhà nước. Trước khi đặt cọc hoặc ký hợp đồng, anh chị nên kiểm tra pháp lý dự án tại cơ quan có thẩm quyền và đọc kỹ hợp đồng.</p>
+  <h2>3. Không cam kết lợi nhuận</h2>
+  <p>Các nhận định "Nên mua ở", "Mua giữ tiền", "Chờ nhịp điều chỉnh" và kết quả <a href={routes.tinhDongTien()}>Tính dòng tiền</a> không phải cam kết về giá, lợi nhuận hay khả năng cho thuê. Kết quả công cụ chưa gồm chiết khấu, ân hạn gốc, phí trả nợ trước hạn và biến động lãi suất thực tế.</p>
+  <h2>4. Số liệu mẫu</h2>
+  <p>Nội dung gắn nhãn "Số liệu mẫu" là dữ liệu minh hoạ, không phản ánh giá hay tiến độ thật của dự án.</p>
+  <h2>5. Quyết định là của anh chị</h2>
+  <p>Anh chị tự chịu trách nhiệm với quyết định mua, bán, vay của mình. {settings.siteName} không chịu trách nhiệm với thiệt hại phát sinh từ việc sử dụng thông tin trên web.</p>
+  <h2>6. Liên hệ</h2>
+  <p>Thấy số liệu sai hoặc đã cũ, anh chị báo em qua <a href={links.zalo}>Zalo</a> hoặc email <a href={links.mail}>{display.email}</a>, em cập nhật sớm nhất.</p>
+</PolicyLayout>

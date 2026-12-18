@@ -1,0 +1,67 @@
+---
+/** Ô tính nhanh dòng tiền (trang chủ): 3 thanh trượt, kết quả 2 mức vay, dẫn sang công cụ đầy đủ. */
+import Icon from '@/components/chung/Icon.astro';
+import { settings } from '@/lib/site';
+import { routes } from '@/lib/routes';
+const c = settings.cashflow;
+const base = { lai: c.laiNhanh, soNam: c.soNam, thangTrong: c.thangTrong, chiPhiVanHanh: c.chiPhiVanHanh, tangGiaThue: c.tangGiaThue };
+---
+<div class="bento cf" data-cfq data-base={JSON.stringify(base)}>
+  <div class="l">
+    <span class="eyebrow">Tính nhanh trong 10 giây</span>
+    <h3>Căn của anh chị, dòng tiền mỗi tháng là bao nhiêu?</h3>
+    <p>Lãi cố định {c.laiNhanh.toLocaleString('vi-VN')}%, vay {c.soNam} năm, trả đều hằng tháng, đã trừ thuế và 1 tháng trống.</p>
+    <div class="sl"><div class="top"><label for="q-gia">Giá căn</label><b data-v="gia"></b></div><input id="q-gia" type="range" min="1" max="15" step="0.1" value={c.giaCan} data-q="gia" /></div>
+    <div class="sl"><div class="top"><label for="q-vay">Vay ngân hàng</label><b data-v="vay"></b></div><input id="q-vay" type="range" min="0" max="80" step="5" value="65" data-q="vay" /></div>
+    <div class="sl"><div class="top"><label for="q-thue">Tiền thuê mỗi tháng</label><b data-v="thue"></b></div><input id="q-thue" type="range" min="0" max="60" step="0.5" value="28" data-q="thue" /></div>
+  </div>
+  <div class="r" aria-live="polite">
+    <div class="row-kv"><span>Trả ngân hàng mỗi tháng</span><b data-v="tra"></b></div>
+    <div class="row-kv"><span>Tiền thuê ròng mỗi tháng</span><b data-v="rong"></b></div>
+    <div class="row-kv big" data-v="box"><span>Dòng tiền ròng</span><b data-v="cf"></b></div>
+    <div class="cmp" data-v="cmp"></div>
+    <p class="read" data-v="read"></p>
+    <a class="btn btn-gold btn-block" href={routes.tinhDongTien()} data-full>Mở công cụ đầy đủ <Icon name="arrow" /></a>
+    <p class="assume">Số tính bằng công thức thật. Kết quả để tham khảo.</p>
+  </div>
+</div>
+
+<script>
+  import { quick, fmtTr, fmtNum } from '@/lib/cashflow';
+  document.querySelectorAll<HTMLElement>('[data-cfq]').forEach((root) => {
+    const b = JSON.parse(root.dataset.base!);
+    const v = (k: string) => root.querySelector<HTMLElement>(`[data-v="${k}"]`)!;
+    const inp = (k: string) => root.querySelector<HTMLInputElement>(`[data-q="${k}"]`)!;
+    let tracked = false;
+    const run = () => {
+      const gia = Number(inp('gia').value), vay = Number(inp('vay').value), thue = Number(inp('thue').value);
+      const base = { thangTrong: b.thangTrong, chiPhiVanHanh: b.chiPhiVanHanh, tangGiaThue: b.tangGiaThue, tinhThue: true };
+      const r = quick(gia, vay, b.lai, b.soNam, thue, base);
+      const r50 = quick(gia, Math.min(vay, 50), b.lai, b.soNam, thue, base);
+      root.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((el) => el.style.setProperty('--p', `${((Number(el.value) - Number(el.min)) / (Number(el.max) - Number(el.min))) * 100}%`));
+      v('gia').textContent = `${fmtNum(gia)} tỷ`;
+      v('vay').textContent = `${vay}% · ${fmtNum((gia * vay) / 100, 2)} tỷ`;
+      v('thue').textContent = `${fmtNum(thue)} tr`;
+      v('tra').textContent = fmtTr(r.thang1.tra);
+      v('rong').textContent = fmtTr(r.thang1.thueRong);
+      const cf = r.thang1.dongTien;
+      v('cf').textContent = `${fmtTr(cf, true)}/tháng`;
+      v('cf').className = cf >= 0 ? 'pos' : 'neg';
+      v('box').classList.toggle('neg-box', cf < 0);
+      v('box').classList.toggle('pos-box', cf >= 0);
+      const mx = Math.max(Math.abs(cf), Math.abs(r50.thang1.dongTien), 1);
+      v('cmp').innerHTML = [[`Vay ${vay}%`, cf, ''], ['Vay 50%', r50.thang1.dongTien, 'g']]
+        .map(([l, x, g]) => `<div class="bar"><span>${l}</span><i class="${g}" style="width:${Math.max(4, (Math.abs(x as number) / mx) * 100)}%"></i><em class="${(x as number) >= 0 ? 'pos' : 'neg'}">${fmtTr(x as number, true)}</em></div>`).join('');
+      v('read').textContent = cf >= 0
+        ? `Tiền thuê đủ trả ngân hàng. ${r.namDuong === 1 ? 'Dòng tiền dương ngay năm đầu.' : ''} Vẫn nên giữ quỹ dự phòng 12 tháng trả nợ.`
+        : `Anh chị phải bù ${fmtTr(-cf)} mỗi tháng. ${vay > 50 ? `Giảm vay xuống 50% thì còn ${fmtTr(r50.thang1.dongTien, true)}.` : ''} ${r.namDuong ? `Dòng tiền dương từ năm ${r.namDuong}.` : ''}`;
+      const full = root.querySelector<HTMLAnchorElement>('[data-full]')!;
+      full.href = `/kho-cong-cu/tinh-dong-tien/?gia=${gia}&tyLeVay=${vay}&tienThue=${thue}&cachTra=nien-kim&laiUuDai=${b.lai}&laiThaNoi=${b.lai}&thangUuDai=0`;
+    };
+    root.querySelectorAll('input').forEach((el) => el.addEventListener('input', () => {
+      run();
+      if (!tracked) { tracked = true; (window as any).mrtTrack?.('cashflow_interact', { field: 'quick', page_path: location.pathname }); }
+    }));
+    run();
+  });
+</script>

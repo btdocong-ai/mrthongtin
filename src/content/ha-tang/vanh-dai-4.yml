@@ -1,0 +1,9 @@
+slug: vanh-dai-4
+name: "Vành đai 4 đoạn qua Hưng Yên"
+khu: khu-dong
+status: dang-lam
+desc: "Mở đường đi các tỉnh phía Đông và khu công nghiệp. Đang thi công."
+year: "2027"
+order: 2
+projects: [alumi-alluvia-city, ecopark, du-an-mau-tu-son]
+sample: true

@@ -1,0 +1,110 @@
+---
+import { render, getEntry } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import Avatar from '@/components/chung/Avatar.astro';
+import Signature from '@/components/chung/Signature.astro';
+import SampleBadge from '@/components/chung/SampleBadge.astro';
+import ExpertVerdict from '@/components/chung/ExpertVerdict.astro';
+import ArticleCard from '@/components/bai-viet/ArticleCard.astro';
+import ReadingPath from '@/components/bai-viet/ReadingPath.astro';
+import LeadForm from '@/components/chung/LeadForm.astro';
+import { routes } from '@/lib/routes';
+import { settings, links } from '@/lib/site';
+import { getGocNhinList, getDuAnList, resolveMany, readingPathFor, type GocNhin } from '@/lib/data';
+import { KIND_LABEL } from '@/lib/labels';
+import { seoProps, articleLd } from '@/lib/seo';
+
+export async function getStaticPaths() {
+  return (await getGocNhinList()).map((a) => ({ params: { slug: a.data.slug }, props: { a } }));
+}
+const { a } = Astro.props as { a: GocNhin };
+const d = a.data;
+const { Content, headings } = await render(a);
+const toc = headings.filter((h) => h.depth === 2);
+const cd = await getEntry('chuyen-de', d.chuyenDe.id);
+const all = await getGocNhinList();
+const related = [
+  ...all.filter((x) => x.id !== a.id && x.data.chuyenDe.id === d.chuyenDe.id),
+  ...all.filter((x) => x.id !== a.id && x.data.chuyenDe.id !== d.chuyenDe.id),
+].slice(0, 3);
+const projects = await resolveMany(d.relatedProjects);
+const anchorProject = projects[0] ?? (await getDuAnList()).find((p) => d.khu.some((k) => k.id === p.data.khu.id)) ?? (await getDuAnList())[0];
+const steps = anchorProject ? await readingPathFor(anchorProject) : [];
+if (steps.length) steps[4] = { kind: 'Nhận định', title: d.title, href: routes.baiViet(d.slug), minutes: d.readingTime };
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+const fmtD = (x: Date) => x.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
+const url = routes.baiViet(d.slug);
+const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imageAlt: d.coverAlt, seo: d.seo });
+---
+<BaseLayout {...seo} mode="editorial" type="article" publishedTime={d.date} modifiedTime={d.updated} jsonLd={[articleLd({ title: d.title, description: seo.description, url, image: d.seo.ogImage || d.cover, date: d.date, updated: d.updated })]}>
+  <div class="readbar" aria-hidden="true" data-readbar></div>
+  <div class="wrap">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Góc nhìn Mr.Thông tin', href: routes.gocNhin() }, { label: cd?.data.name ?? 'Chuyên đề', href: routes.gocNhin({ chuyenDe: d.chuyenDe.id }) }, { label: d.title }]} />
+    <header class="a-head">
+      <div style="display:flex;gap:8px;justify-content:inherit;flex-wrap:wrap"><span class="tag">{KIND_LABEL[d.kind]}</span><a class="tag navy" href={routes.gocNhin({ chuyenDe: d.chuyenDe.id })}>{cd?.data.name}</a><SampleBadge show={d.sample} /></div>
+      <h1>{d.title}</h1>
+      <p class="lede">{d.lede}</p>
+      <div class="meta"><span class="byline"><Avatar size={32} />{settings.author.fullName}</span><span><Icon name="clock" />{d.readingTime} phút đọc</span><span>{d.updated ? `Cập nhật ${fmtD(d.updated)}` : fmtD(d.date)}</span></div>
+    </header>
+    <div class="a-cover"><div class="ph">
+      {d.cover ? <img src={d.cover} alt={d.coverAlt || d.title} loading="eager" fetchpriority="high" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /> : <span class="lb">{d.coverLabel || 'Ảnh bìa bài viết'}</span>}
+    </div></div>
+
+    <div class="a-grid">
+      <nav class="toc" aria-label="Mục lục" data-toc>
+        <b>Trong bài</b>
+        <a href="#tom-tat">Tóm tắt 30 giây</a>
+        {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+      </nav>
+
+      <article>
+        <details class="toc-m"><summary>Mục lục bài viết</summary><a href="#tom-tat">Tóm tắt 30 giây</a>{toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</details>
+        <div class="tldr" id="tom-tat"><b>Tóm tắt 30 giây</b>{d.summary.length ? <ul>{d.summary.map((s) => <li>{s}</li>)}</ul> : <p>{d.lede}</p>}</div>
+        {d.verdict && <div style="margin-bottom:28px"><ExpertVerdict quote={d.verdict.quote} conclusion={d.verdict.conclusion} updated={d.verdict.updated} /></div>}
+        <div class="prose"><Content /></div>
+        {d.takeaways.length > 0 && <div class="takeaway"><h4><Icon name="bulb" />Điều cần nhớ</h4><ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul></div>}
+
+        {projects.length > 0 && (
+          <div class="bento" style="margin-top:28px"><span class="eyebrow">Dự án nhắc trong bài</span>
+            <div class="pnames" style="margin-top:12px">{projects.map((p) => <a class="anc" href={routes.duAn(p.data.slug)}>{p.data.name}</a>)}</div></div>
+        )}
+
+        {steps.length > 0 && <div style="margin-top:28px"><ReadingPath steps={steps} current={4} title="Lộ trình đọc 5 bước" /></div>}
+
+        <div class="bento author">
+          <Avatar size={88} />
+          <div><span class="eyebrow">Tác giả</span><div style="margin-top:8px"><Signature /></div>
+            <b style="font:700 16px/1.3 var(--f-head);display:block;margin-top:6px">{settings.author.fullName} · {settings.author.title}</b>
+            <p>{settings.author.bio}</p></div>
+        </div>
+
+        <div class="bento" style="margin-top:20px" id="tu-van">
+          <h3>Muốn em tính cho trường hợp của anh chị?</h3>
+          <p class="ink2" style="font-size:15px;margin:6px 0 16px">Để lại số, em gọi lại trong giờ làm việc.</p>
+          <LeadForm subject={`Tư vấn từ bài: ${d.title}`} submitLabel="Nhận tư vấn" note="Em gọi lại trong giờ làm việc. Không chia sẻ số của anh chị cho bên thứ ba."
+            fields={[{ name: 'ten', label: 'Họ tên', required: true, placeholder: 'Nguyễn Văn A' }, { name: 'sdt', label: 'SĐT hoặc Zalo', type: 'tel', required: true, placeholder: '09xx xxx xxx' }, { name: 'du_an', label: 'Dự án quan tâm', full: true, placeholder: projects[0] ? `Ví dụ: ${projects[0].data.name}` : '' }]} />
+        </div>
+      </article>
+
+      <aside class="a-rail">
+        <div class="card"><span class="ico gold"><Icon name="calc" /></span><h4 style="margin-top:12px">Thử với số của anh chị</h4><p>Kéo thanh trượt, xem khoản trả khi hết ưu đãi.</p>
+          <a class="btn btn-navy btn-sm btn-block" style="margin-top:12px" href={routes.tinhDongTien()}>Tính dòng tiền</a></div>
+        <div class="card"><h4>Chia sẻ bài</h4><div style="display:flex;gap:8px;margin-top:10px">
+          <button class="ibtn" type="button" data-share aria-label="Chép đường dẫn"><Icon name="share" /></button>
+          <a class="ibtn" href={links.zalo} data-zalo aria-label="Gửi qua Zalo" {...ext}><b style="font:800 9px/1 var(--f-head)">Zalo</b></a>
+          <button class="ibtn" type="button" data-print aria-label="In bài"><Icon name="print" /></button></div></div>
+      </aside>
+    </div>
+
+    {related.length > 0 && (
+      <section class="sec"><div class="sec-hl"><div><span class="eyebrow">Đọc tiếp</span><h2 style="margin-top:10px">Bài liên quan</h2></div></div>
+        <div class="alist">{related.map((r) => <ArticleCard a={r} />)}</div></section>
+    )}
+  </div>
+</BaseLayout>
+
+<script>
+  import '@/lib/reading.ts';
+</script>
