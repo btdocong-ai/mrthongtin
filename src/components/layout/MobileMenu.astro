@@ -55,6 +55,6 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     drawer.querySelectorAll('[data-drawer-close]').forEach((b) => b.addEventListener('click', () => set(false)));
     drawer.querySelectorAll('[data-spot-open]').forEach((b) => b.addEventListener('click', () => set(false)));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !drawer.hidden) set(false); });
-    matchMedia('(min-width:761px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+    matchMedia('(min-width:961px)').addEventListener('change', (m) => { if (m.matches) set(false); });
   }
 </script>

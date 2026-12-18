@@ -95,6 +95,25 @@ a.pa-row:hover{border-color:rgba(224,180,66,.6)}
   .hdr .acts{margin-left:auto;gap:6px}
   .brand{flex-shrink:1;min-width:0}
 }
+/* Máy tính bảng (761–1180px): bản vẽ chỉ có 1440 và 390, đầu trang đủ 5 tab cần ~1100px */
+@media (min-width:761px) and (max-width:1180px){
+  .hdr .in{gap:12px}
+  .brand .full{display:none}
+  .brand .gon{display:block;height:32px}
+  .tabs a,.tab-dd-btn{font-size:13px;padding:9px 10px}
+  .hdr .acts .btn{padding:0 14px}
+  .xs-hide{display:none}
+}
+@media (min-width:761px) and (max-width:1024px){
+  .pa-hero .in,.pa-two{grid-template-columns:minmax(0,1fr)}
+  .pa-hero .in>*,.pa-two>*{min-width:0}
+}
+@media (min-width:761px) and (max-width:960px){
+  .tabs{display:none}
+  .burger{display:grid}
+  .hdr .acts{margin-left:auto}
+}
+
 /* Màn rất hẹp (dưới 380px): logo gọn nhỏ lại, nút "Liên hệ" rút gọn để đủ chỗ cho kính lúp và menu 3 gạch */
 @media (max-width:379px){
   .brand .gon{height:26px}
