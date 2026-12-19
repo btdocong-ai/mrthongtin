@@ -30,12 +30,32 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 
         <p class="tk-step">1. Hai bên</p>
         <div class="ig">
-          <div class="lab"><label for="hd-a">Bên cho thuê</label></div>
+          <div class="lab"><label for="hd-a">Bên cho thuê (Bên A)</label></div>
           <input class="inp" id="hd-a" type="text" placeholder="Họ tên chủ nhà" />
         </div>
+        <div class="duo">
+          <div class="ig">
+            <div class="lab"><label for="hd-a-cccd">CCCD Bên A</label></div>
+            <input class="inp" id="hd-a-cccd" type="text" inputmode="numeric" placeholder="Số căn cước" />
+          </div>
+          <div class="ig">
+            <div class="lab"><label for="hd-a-sdt">SĐT Bên A</label></div>
+            <input class="inp" id="hd-a-sdt" type="tel" placeholder="Số điện thoại" />
+          </div>
+        </div>
         <div class="ig">
-          <div class="lab"><label for="hd-b">Bên thuê</label></div>
+          <div class="lab"><label for="hd-b">Bên thuê (Bên B)</label></div>
           <input class="inp" id="hd-b" type="text" placeholder="Họ tên người thuê" />
+        </div>
+        <div class="duo">
+          <div class="ig">
+            <div class="lab"><label for="hd-b-cccd">CCCD Bên B</label></div>
+            <input class="inp" id="hd-b-cccd" type="text" inputmode="numeric" placeholder="Số căn cước" />
+          </div>
+          <div class="ig">
+            <div class="lab"><label for="hd-b-sdt">SĐT Bên B</label></div>
+            <input class="inp" id="hd-b-sdt" type="tel" placeholder="Số điện thoại" />
+          </div>
         </div>
 
         <p class="tk-step">2. Căn cho thuê</p>
@@ -83,6 +103,10 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
           <span>Người thuê đăng ký tạm trú<small>Chủ nhà hỗ trợ giấy tờ</small></span>
           <span class="tg"><input id="hd-res" type="checkbox" checked aria-label="Người thuê đăng ký tạm trú" /><i></i></span>
         </label>
+        <div class="ig">
+          <div class="lab"><label for="hd-note">Điều khoản thỏa thuận thêm (nếu có)</label></div>
+          <textarea class="inp" id="hd-note" rows="2" placeholder="Ví dụ: Bên A giữ 01 bộ chìa khóa dự phòng; phí gửi xe theo quy định BQL..." style="height:auto;padding:10px 14px;resize:vertical;font-family:var(--f-body);font-weight:400"></textarea>
+        </div>
 
         <button class="btn btn-gold btn-lg btn-block tk-calc" type="button" id="hd-btn">Cập nhật bản xem trước</button>
       </form>
@@ -128,16 +152,16 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
         <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
       </div>
       <div class="tk-sibs">
-        <div class="bento tk-sib tk-sib-soon">
+        <a class="bento tk-sib" href={routes.tinhDongTien()}>
           <span class="ico"><Icon name="chart" /></span>
-          <span><b>Lợi suất cho thuê</b><small>Tỷ suất cho thuê gộp và ròng, so với gửi tiết kiệm.</small></span>
-          <span class="soon">Sắp có</span>
-        </div>
-        <div class="bento tk-sib tk-sib-soon">
+          <span><b>Lợi suất cho thuê</b><small>Tính dòng tiền và tỷ suất cho thuê gộp, ròng khi vay mua nhà.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/goi-y-gia-cho-thue/">
           <span class="ico"><Icon name="key" /></span>
           <span><b>Gợi ý giá cho thuê</b><small>Nên đăng cho thuê bao nhiêu để cho thuê nhanh mà không hụt tiền.</small></span>
-          <span class="soon">Sắp có</span>
-        </div>
+          <Icon name="arrow" />
+        </a>
       </div>
     </section>
   </div>
@@ -152,7 +176,11 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
   const fmtVnd = (tr: number) => `${Math.round(tr * 1_000_000).toLocaleString('vi-VN')} đồng`;
 
   const elA = document.getElementById('hd-a') as HTMLInputElement;
+  const elACccd = document.getElementById('hd-a-cccd') as HTMLInputElement;
+  const elASdt = document.getElementById('hd-a-sdt') as HTMLInputElement;
   const elB = document.getElementById('hd-b') as HTMLInputElement;
+  const elBCccd = document.getElementById('hd-b-cccd') as HTMLInputElement;
+  const elBSdt = document.getElementById('hd-b-sdt') as HTMLInputElement;
   const elCan = document.getElementById('hd-can') as HTMLInputElement;
   const elGia = document.getElementById('hd-gia') as HTMLInputElement;
   const elCoc = document.getElementById('hd-coc') as HTMLInputElement;
@@ -162,6 +190,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
   const elPet = document.getElementById('hd-pet') as HTMLInputElement;
   const elInc = document.getElementById('hd-inc') as HTMLInputElement;
   const elRes = document.getElementById('hd-res') as HTMLInputElement;
+  const elNote = document.getElementById('hd-note') as HTMLTextAreaElement;
   const previewEl = document.getElementById('hd-preview')!;
   const toggleBtn = document.getElementById('hd-toggle') as HTMLButtonElement;
 
@@ -176,7 +205,11 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 
   const getValues = () => ({
     a: elA.value.trim(),
+    aCccd: elACccd.value.trim(),
+    aSdt: elASdt.value.trim(),
     b: elB.value.trim(),
+    bCccd: elBCccd.value.trim(),
+    bSdt: elBSdt.value.trim(),
     can: elCan.value.trim(),
     gia: parseNum(elGia.value, 12),
     coc: parseNum(elCoc.value, 2),
@@ -186,6 +219,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     pet: elPet.checked,
     inc: elInc.checked,
     res: elRes.checked,
+    note: elNote.value.trim(),
   });
 
   const buildContractHtml = (forWord = false) => {
@@ -207,8 +241,8 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     const head = `<p class="c" style="text-align:center;font-weight:bold">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>Độc lập – Tự do – Hạnh phúc</p>
 <h4 style="text-align:center;text-transform:uppercase">Hợp đồng thuê căn hộ</h4>
 <p><i>Hôm nay, ngày … tháng … năm …, chúng tôi gồm có:</i></p>
-<p><b>Bên cho thuê (Bên A):</b> ${benA}, căn cước số ${m('[số căn cước]')}, điện thoại ${m('[số điện thoại]')}.</p>
-<p><b>Bên thuê (Bên B):</b> ${benB}, căn cước số ${m('[số căn cước]')}, điện thoại ${m('[số điện thoại]')}.</p>
+<p><b>Bên cho thuê (Bên A):</b> ${benA}, căn cước số ${m(v.aCccd || '[số căn cước]')}, điện thoại ${m(v.aSdt || '[số điện thoại]')}.</p>
+<p><b>Bên thuê (Bên B):</b> ${benB}, căn cước số ${m(v.bCccd || '[số căn cước]')}, điện thoại ${m(v.bSdt || '[số điện thoại]')}.</p>
 <p>Hai bên thống nhất ký kết hợp đồng thuê căn hộ với các điều khoản sau:</p>
 <p><b>Điều 1. Căn hộ cho thuê.</b> Căn ${can}, sử dụng để ở, kèm nội thất theo biên bản bàn giao có chữ ký hai bên.</p>
 <p><b>Điều 2. Giá thuê và thanh toán.</b> Giá thuê ${m(`${fmtVnd(v.gia)}/tháng`)}, trả mỗi ${m(`${v.ky} tháng`)} một lần, trong 5 ngày đầu kỳ, chuyển khoản vào tài khoản đứng tên Bên A.</p>
@@ -221,6 +255,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 <p><b>Điều 7. Chấm dứt hợp đồng trước hạn.</b> Bên muốn chấm dứt trước hạn phải báo trước ít nhất 30 ngày bằng văn bản. Nếu Bên B tự ý chấm dứt không đúng hạn sẽ mất tiền cọc; nếu Bên A lấy lại nhà trước hạn phải hoàn trả tiền cọc và bồi thường 01 tháng tiền cọc (trừ trường hợp bất khả kháng).</p>
 <p><b>Điều 8. Đăng ký tạm trú.</b> ${resText}</p>
 <p><b>Điều 9. Giải quyết tranh chấp và hiệu lực.</b> Hai bên ưu tiên thương lượng nếu phát sinh tranh chấp; trường hợp không thống nhất được sẽ đưa ra Tòa án có thẩm quyền giải quyết. Hợp đồng lập thành 02 bản có giá trị pháp lý như nhau, mỗi bên giữ 01 bản.</p>
+${v.note ? `<p><b>Thỏa thuận bổ sung:</b> ${m(v.note)}</p>` : ''}
 ${forWord
   ? `<table style="width:100%;margin-top:36px;text-align:center;border-collapse:collapse"><tr><td style="width:50%;vertical-align:top"><b>BÊN CHO THUÊ (BÊN A)</b><br><i>(Ký và ghi rõ họ tên)</i><br><br><br><br>${esc(v.a || '…………………………')}</td><td style="width:50%;vertical-align:top"><b>BÊN THUÊ (BÊN B)</b><br><i>(Ký và ghi rõ họ tên)</i><br><br><br><br>${esc(v.b || '…………………………')}</td></tr></table>`
   : `<div class="tk-doc-sig"><div><b>BÊN CHO THUÊ (BÊN A)</b><br><i>(Ký và ghi rõ họ tên)</i><br><br><br><br>${esc(v.a || '…………………………')}</div><div><b>BÊN THUÊ (BÊN B)</b><br><i>(Ký và ghi rõ họ tên)</i><br><br><br><br>${esc(v.b || '…………………………')}</div></div>`}
@@ -239,7 +274,7 @@ ${forWord
     toggleBtn.setAttribute('aria-expanded', String(expanded));
   };
 
-  [elA, elB, elCan, elGia, elCoc, elKy, elHan, elNgay].forEach((el) => el.addEventListener('input', update));
+  [elA, elACccd, elASdt, elB, elBCccd, elBSdt, elCan, elGia, elCoc, elKy, elHan, elNgay, elNote].forEach((el) => el.addEventListener('input', update));
   [elPet, elInc, elRes].forEach((el) => el.addEventListener('change', update));
   document.getElementById('hd-btn')?.addEventListener('click', () => {
     update();
@@ -265,12 +300,22 @@ ${forWord
     URL.revokeObjectURL(url);
   });
 
+  let wasExpandedBeforePrint = false;
+  window.addEventListener('beforeprint', () => {
+    wasExpandedBeforePrint = expanded;
+    expanded = true;
+    update();
+  });
+  window.addEventListener('afterprint', () => {
+    expanded = wasExpandedBeforePrint;
+    update();
+  });
   document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => {
-    const wasExpanded = expanded;
+    const prev = expanded;
     expanded = true;
     update();
     print();
-    expanded = wasExpanded;
+    expanded = prev;
     update();
   }));
 

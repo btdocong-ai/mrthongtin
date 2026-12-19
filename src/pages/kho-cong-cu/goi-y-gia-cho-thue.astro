@@ -1,0 +1,383 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { getCollection } from 'astro:content';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import extraData from '@/data/cong-cu-gia.json';
+import './_tk.css';
+
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+
+const priorityOrder = ['vinhomes-ocean-park', 'ecopark', 'alumi-alluvia-city'];
+const allProjects = (await getCollection('du-an')).sort((a, b) => {
+  const ia = priorityOrder.indexOf(a.data.slug);
+  const ib = priorityOrder.indexOf(b.data.slug);
+  if (ia !== -1 && ib !== -1) return ia - ib;
+  if (ia !== -1) return -1;
+  if (ib !== -1) return 1;
+  return a.data.name.localeCompare(b.data.name, 'vi');
+});
+
+const rentMap = extraData.rentByProject as Record<
+  string,
+  { base2PN: number; comps: { can: string; dt: number; tang: number; noiThat: string; gia: number; trangThai: string }[] }
+>;
+
+const projectsPayload = allProjects.map((p) => {
+  const slug = p.data.slug;
+  const fallbackBase = p.data.rentPerMonth ? Math.max(8, Math.round(p.data.rentPerMonth * 0.45 * 2) / 2) : Math.max(8, Math.round(p.data.priceFrom * 3 * 2) / 2);
+  const meta = rentMap[slug];
+  return {
+    slug,
+    name: p.data.name,
+    displayName: slug === 'vinhomes-ocean-park' ? 'Vinhomes Ocean Park 1' : p.data.name,
+    isSample: true,
+    base2PN: meta?.base2PN ?? fallbackBase,
+    comps: meta?.comps ?? [
+      { can: '2PN', dt: 65, tang: 10, noiThat: 'đủ nội thất', gia: fallbackBase, trangThai: 'Ước tính theo khu' },
+      { can: '2PN', dt: 68, tang: 15, noiThat: 'cao cấp', gia: fallbackBase + 1.5, trangThai: 'Ước tính theo khu' },
+      { can: '1PN', dt: 45, tang: 8, noiThat: 'đủ nội thất', gia: Math.round(fallbackBase * 0.76 * 2) / 2, trangThai: 'Ước tính theo khu' },
+    ],
+  };
+});
+
+const clientPayload = {
+  isSample: extraData.isSample,
+  unitTypes: extraData.unitTypes,
+  projects: projectsPayload,
+};
+---
+<BaseLayout title="Gợi ý giá cho thuê" description="Nên đăng cho thuê bao nhiêu để có khách nhanh mà không bán rẻ, theo căn tương tự gần đây tại các dự án Hà Nội.">
+  <div class="wrap">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Gợi ý giá cho thuê' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Môi giới và chủ nhà</span>
+        <h1 style="margin-top:12px">Gợi ý giá cho thuê</h1>
+        <p>Nên đăng cho thuê bao nhiêu để có khách nhanh mà không bán rẻ, theo căn tương tự gần đây.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tool">
+      <form class="bento inputs" id="rt-form" onsubmit="return false">
+        <h3>Căn của anh chị</h3>
+
+        <div class="ig">
+          <div class="lab"><label for="rt-da">Dự án</label></div>
+          <select class="tk-sel" id="rt-da">
+            {projectsPayload.map((p, idx) => (
+              <option value={p.slug} selected={idx === 0}>{p.displayName}</option>
+            ))}
+          </select>
+        </div>
+
+        <div class="ig">
+          <span class="lab">Loại căn</span>
+          <div class="tk-types" role="radiogroup" aria-label="Loại căn" id="rt-types">
+            {extraData.unitTypes.map((t) => (
+              <button type="button" role="radio" data-code={t.code} aria-checked={t.code === '2PN' ? 'true' : 'false'}>
+                <b>{t.label}</b>
+                <small>{t.areaHint}</small>
+              </button>
+            ))}
+          </div>
+          <small class="hint tk-swipe">Vuốt ngang để xem thêm loại căn ›</small>
+        </div>
+
+        <div class="duo">
+          <div class="ig">
+            <div class="lab"><label for="rt-dt">Diện tích</label></div>
+            <div class="u"><input class="inp" id="rt-dt" type="text" inputmode="decimal" value="65" /><em>m²</em></div>
+          </div>
+          <div class="ig">
+            <div class="lab"><label for="rt-tang">Tầng</label></div>
+            <div class="u"><input class="inp" id="rt-tang" type="text" inputmode="decimal" value="12" /><em></em></div>
+          </div>
+        </div>
+
+        <div class="ig">
+          <span class="lab">Nội thất</span>
+          <div class="seg" role="group" aria-label="Nội thất" style="width:100%" id="rt-nt">
+            <button type="button" data-val="co-ban" aria-pressed="false" style="flex:1">Cơ bản</button>
+            <button type="button" data-val="du" aria-pressed="true" style="flex:1">Đủ</button>
+            <button type="button" data-val="cao-cap" aria-pressed="false" style="flex:1">Cao cấp</button>
+          </div>
+        </div>
+
+        <div class="ig">
+          <span class="lab">Điểm cộng</span>
+          <div class="tk-chips" role="group" aria-label="Điểm cộng" id="rt-bonus">
+            <button type="button" class="tk-chip" data-bonus="nam" aria-pressed="true">Ban công hướng Nam</button>
+            <button type="button" class="tk-chip" data-bonus="ho" aria-pressed="false">View hồ</button>
+            <button type="button" class="tk-chip" data-bonus="oto" aria-pressed="false">Có chỗ đỗ ô tô</button>
+            <button type="button" class="tk-chip" data-bonus="pet" aria-pressed="false">Cho nuôi thú cưng</button>
+          </div>
+        </div>
+
+        <button class="btn btn-gold btn-lg btn-block tk-calc" type="button" id="rt-btn">Gợi ý giá</button>
+      </form>
+
+      <div class="out">
+        <div class="bento tk-big">
+          <div class="tk-ch" style="width:100%">
+            <span class="r">Nên đăng cho thuê</span>
+            <span class="tk-sample">Số liệu mẫu</span>
+          </div>
+          <b class="v" id="rt-hero">12,5 tr/tháng</b>
+          <span class="r" id="rt-sub">Khoảng hợp lý <b>11,5–13 tr</b>. Giá chốt dự kiến khoảng 12 tr.</span>
+          <div class="tk-rbar"><i style="left:0;right:0"></i><b id="rt-pin" style="left:50%"></b></div>
+          <div class="tk-meter-l"><span id="rt-l0">11 tr</span><span id="rt-l1">12,5 tr</span><span id="rt-l2">14 tr</span></div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Giá đăng và thời gian cho thuê</h3>
+              <p>Giá càng cao, càng lâu có khách. Mỗi tháng trống mất khoảng 8% tiền thuê cả năm.</p>
+            </div>
+          </div>
+          <div class="prog tk-progw" id="rt-bars"></div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Căn tương tự gần đây</h3>
+              <p id="rt-comp-sub">Cùng dự án Vinhomes Ocean Park 1.</p>
+            </div>
+            <span class="tk-sample">Số liệu mẫu</span>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl tk-tbl">
+              <thead><tr><th>Căn</th><th>Giá thuê</th><th>Thời gian</th></tr></thead>
+              <tbody id="rt-comps"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="sparkle" /></span>
+          <div>
+            <b class="h">Em gợi ý</b>
+            <p id="rt-tip">Căn đủ nội thất tầng trung, em khuyên đăng 12,5 tr và chấp nhận chốt 12 tr để có khách trong 3 tuần. Đăng 13,5 tr thì thường mất thêm 3 tuần trống, coi như mất hết phần chênh của cả năm.</p>
+          </div>
+        </div>
+
+        <div class="out-acts tk-out-acts">
+          <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+            Nhờ em đăng cho thuê
+          </a>
+          <a class="btn btn-line" id="rt-to-hd" href="/kho-cong-cu/mau-hop-dong-thue-nha/?gia=12.5">
+            Tạo mẫu hợp đồng với giá này <Icon name="arrow" />
+          </a>
+        </div>
+
+        <p class="disclaim">Gợi ý theo giá chào và giao dịch gần đây trên các trang cho thuê. Giá tham khảo từ file dữ liệu mẫu, anh chị nên kiểm tra thêm giao dịch thực tế cùng tòa.</p>
+      </div>
+    </div>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Môi giới và chủ nhà</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" href={routes.tinhDongTien()}>
+          <span class="ico"><Icon name="chart" /></span>
+          <span><b>Lợi suất cho thuê</b><small>Tính dòng tiền và tỷ suất cho thuê gộp, ròng khi vay mua nhà.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" id="rt-sib-hd" href="/kho-cong-cu/mau-hop-dong-thue-nha/">
+          <span class="ico"><Icon name="doc" /></span>
+          <span><b>Mẫu hợp đồng thuê nhà</b><small>Điền thông tin, xem trước và tải hợp đồng thuê nhà.</small></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="rt-data" set:html={JSON.stringify(clientPayload)} />
+</BaseLayout>
+
+<script>
+  type UnitType = { code: string; label: string; areaHint: string; defaultArea: number; rentRatio: number; daysBase: number };
+  type Comp = { can: string; dt: number; tang: number; noiThat: string; gia: number; trangThai: string };
+  type ProjectItem = { slug: string; name: string; displayName: string; base2PN: number; comps: Comp[] };
+  type Payload = { unitTypes: UnitType[]; projects: ProjectItem[] };
+
+  const DATA: Payload = JSON.parse(document.getElementById('rt-data')!.textContent || '{}');
+  const fmtTr = (n: number) => `${(Math.round(n * 2) / 2).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr`;
+  const roundHalf = (n: number) => Math.max(3, Math.round(n * 2) / 2);
+  const parseNum = (s: string, fb: number) => {
+    const n = Number(String(s).replace(/[^\d.,]/g, '').replace(',', '.'));
+    return Number.isFinite(n) && n > 0 ? n : fb;
+  };
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  const selDa = document.getElementById('rt-da') as HTMLSelectElement;
+  const inpDt = document.getElementById('rt-dt') as HTMLInputElement;
+  const inpTang = document.getElementById('rt-tang') as HTMLInputElement;
+  const heroEl = document.getElementById('rt-hero')!;
+  const subEl = document.getElementById('rt-sub')!;
+  const pinEl = document.getElementById('rt-pin') as HTMLElement;
+  const l0El = document.getElementById('rt-l0')!;
+  const l1El = document.getElementById('rt-l1')!;
+  const l2El = document.getElementById('rt-l2')!;
+  const barsEl = document.getElementById('rt-bars')!;
+  const compSubEl = document.getElementById('rt-comp-sub')!;
+  const compsEl = document.getElementById('rt-comps')!;
+  const tipEl = document.getElementById('rt-tip')!;
+  const toHdBtn = document.getElementById('rt-to-hd') as HTMLAnchorElement;
+  const sibHdLink = document.getElementById('rt-sib-hd') as HTMLAnchorElement;
+
+  let curType = DATA.unitTypes.find((t) => t.code === '2PN') || DATA.unitTypes[0];
+  let furnish: 'co-ban' | 'du' | 'cao-cap' = 'du';
+  const bonuses = new Set<string>(['nam']);
+
+  const FURNISH_ADJ: Record<string, { label: string; factor: number }> = {
+    'co-ban': { label: 'cơ bản', factor: 0.82 },
+    du: { label: 'đủ nội thất', factor: 1.0 },
+    'cao-cap': { label: 'cao cấp', factor: 1.15 },
+  };
+  const BONUS_ADJ: Record<string, number> = { nam: 0.02, ho: 0.06, oto: 0.04, pet: 0.02 };
+
+  // Read URL params
+  const params = new URLSearchParams(location.search);
+  const qDa = params.get('du-an');
+  if (qDa && DATA.projects.some((p) => p.slug === qDa)) selDa.value = qDa;
+  const qCan = params.get('can');
+  if (qCan) {
+    const found = DATA.unitTypes.find((t) => t.code.toLowerCase() === qCan.toLowerCase());
+    if (found) {
+      curType = found;
+      inpDt.value = String(found.defaultArea);
+    }
+  }
+
+  const syncTypeBtns = () => {
+    document.querySelectorAll<HTMLButtonElement>('#rt-types button').forEach((b) => {
+      b.setAttribute('aria-checked', String(b.dataset.code === curType.code));
+    });
+  };
+
+  const render = (syncUrl = false) => {
+    syncTypeBtns();
+    const proj = DATA.projects.find((p) => p.slug === selDa.value) || DATA.projects[0];
+    const dt = parseNum(inpDt.value, curType.defaultArea);
+    const tang = Math.max(1, Math.min(55, Math.round(parseNum(inpTang.value, 12))));
+
+    // Floor adjustment
+    const floorAdj = tang <= 5 ? -0.04 : tang >= 25 ? 0.03 : 0;
+    const floorLabel = tang <= 5 ? 'tầng thấp' : tang >= 25 ? 'tầng cao' : 'tầng trung';
+
+    // Area adjustment relative to unit default area (damping 0.55 so larger units don't scale linearly)
+    const areaRatio = Math.pow(Math.max(0.65, Math.min(1.6, dt / curType.defaultArea)), 0.55);
+    let bonusSum = 0;
+    bonuses.forEach((k) => { bonusSum += BONUS_ADJ[k] || 0; });
+
+    // Calibrate so base2PN matches Vinhomes 2PN 65m2 tầng 12 đủ nội thất + hướng Nam = 12,5 tr exact
+    const baseRef = proj.base2PN / 1.02;
+    const suggested = roundHalf(baseRef * curType.rentRatio * areaRatio * FURNISH_ADJ[furnish].factor * (1 + floorAdj + bonusSum));
+    const low = roundHalf(suggested - Math.max(1, suggested * 0.08));
+    const high = roundHalf(suggested + Math.max(0.5, suggested * 0.05));
+    const closePrice = roundHalf(suggested - 0.5);
+
+    const meterMin = roundHalf(suggested - Math.max(1.5, suggested * 0.12));
+    const meterMax = roundHalf(suggested + Math.max(1.5, suggested * 0.12));
+    const pinPct = Math.max(8, Math.min(92, ((suggested - meterMin) / (meterMax - meterMin)) * 100));
+
+    heroEl.textContent = `${fmtTr(suggested)}/tháng`;
+    subEl.innerHTML = `Khoảng hợp lý <b>${fmtTr(low)}–${fmtTr(high)}</b>. Giá chốt dự kiến khoảng <b>${fmtTr(closePrice)}</b>.`;
+    pinEl.style.left = `${pinPct.toFixed(1)}%`;
+    l0El.textContent = fmtTr(meterMin);
+    l1El.textContent = fmtTr(suggested);
+    l2El.textContent = fmtTr(meterMax);
+
+    // Bars: price vs time to rent
+    const step = suggested >= 20 ? 2 : 1;
+    const rows = [
+      { label: fmtTr(low), w: 25, time: 'khoảng 1–2 tuần' },
+      { label: fmtTr(suggested), w: 45, time: 'khoảng 2–3 tuần' },
+      { label: fmtTr(suggested + step), w: 80, time: 'khoảng 5–6 tuần' },
+      { label: `${fmtTr(suggested + step * 1.5)} trở lên`, w: 100, time: 'trên 6 tuần' },
+    ];
+    barsEl.innerHTML = rows.map((r) => `<div><span>${r.label}</span><i style="--w:${r.w}%"></i><b>${r.time}</b></div>`).join('');
+
+    // Comps table
+    compSubEl.textContent = `Cùng dự án ${proj.displayName}.`;
+    compsEl.innerHTML = proj.comps.map((c) => `<tr><td>${esc(c.can)} ${c.dt} m², tầng ${c.tang}, ${esc(c.noiThat)}</td><td class="num">${fmtTr(c.gia)}</td><td>${esc(c.trangThai)}</td></tr>`).join('');
+
+    tipEl.textContent = `Căn ${curType.label} ${FURNISH_ADJ[furnish].label} ${floorLabel} tại ${proj.displayName}, em khuyên đăng ${fmtTr(suggested)} và chấp nhận chốt ${fmtTr(closePrice)} để có khách trong khoảng 3 tuần. Đăng ${fmtTr(suggested + step)} thường mất thêm 3 tuần trống, coi như mất gần hết phần chênh của cả năm.`;
+
+    const hdHref = `/kho-cong-cu/mau-hop-dong-thue-nha/?gia=${suggested}`;
+    toHdBtn.href = hdHref;
+    sibHdLink.href = hdHref;
+
+    if (syncUrl) {
+      const u = new URL(location.href);
+      u.searchParams.set('du-an', proj.slug);
+      u.searchParams.set('can', curType.code);
+      history.replaceState(null, '', u.toString());
+    }
+  };
+
+  selDa.addEventListener('change', () => render(true));
+  inpDt.addEventListener('input', () => render(false));
+  inpTang.addEventListener('input', () => render(false));
+
+  document.querySelectorAll<HTMLButtonElement>('#rt-types button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const found = DATA.unitTypes.find((t) => t.code === b.dataset.code);
+      if (!found) return;
+      curType = found;
+      inpDt.value = String(found.defaultArea);
+      render(true);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('#rt-nt button').forEach((b) => {
+    b.addEventListener('click', () => {
+      furnish = b.dataset.val as 'co-ban' | 'du' | 'cao-cap';
+      document.querySelectorAll<HTMLButtonElement>('#rt-nt button').forEach((x) => {
+        x.setAttribute('aria-pressed', String(x.dataset.val === furnish));
+      });
+      render(false);
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('#rt-bonus button').forEach((b) => {
+    b.addEventListener('click', () => {
+      const key = b.dataset.bonus!;
+      if (bonuses.has(key)) bonuses.delete(key);
+      else bonuses.add(key);
+      b.setAttribute('aria-pressed', String(bonuses.has(key)));
+      render(false);
+    });
+  });
+
+  document.getElementById('rt-btn')?.addEventListener('click', () => {
+    render(true);
+    heroEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      render(true);
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', location.href); }
+    })
+  );
+
+  render(false);
+</script>

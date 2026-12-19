@@ -1,0 +1,193 @@
+{
+  "_ghiChu": "Dữ liệu bổ sung cho 3 công cụ: Gợi ý giá cho thuê, Định giá căn hộ theo khu, Lịch sử giá theo quý. Các trường đã có trong src/content/ (tên dự án, giá TB/m², loại căn, quarterlyPrices khu vực) được ưu tiên đọc trực tiếp từ src/content/; file này chỉ bổ sung phần còn thiếu (dữ liệu mẫu) để anh dễ cập nhật sau này mà không cần sửa .pages.yml.",
+  "isSample": true,
+  "updatedLabel": "Quý 4/2026",
+  "unitTypes": [
+    { "code": "Studio", "label": "Studio", "areaHint": "khoảng 30 m²", "defaultArea": 30, "rentRatio": 0.60, "daysBase": 11 },
+    { "code": "1PN", "label": "1PN", "areaHint": "khoảng 45 m²", "defaultArea": 45, "rentRatio": 0.76, "daysBase": 12 },
+    { "code": "1PN+1", "label": "1PN+1", "areaHint": "khoảng 55 m²", "defaultArea": 55, "rentRatio": 0.86, "daysBase": 13 },
+    { "code": "2PN", "label": "2PN", "areaHint": "khoảng 65 m²", "defaultArea": 65, "rentRatio": 1.00, "daysBase": 12 },
+    { "code": "2PN+1", "label": "2PN+1", "areaHint": "khoảng 75 m²", "defaultArea": 75, "rentRatio": 1.12, "daysBase": 14 },
+    { "code": "3PN", "label": "3PN", "areaHint": "khoảng 90 m²", "defaultArea": 90, "rentRatio": 1.32, "daysBase": 17 },
+    { "code": "4PN", "label": "4PN", "areaHint": "khoảng 120 m²", "defaultArea": 120, "rentRatio": 1.65, "daysBase": 24 },
+    { "code": "Duplex", "label": "Duplex", "areaHint": "khoảng 140 m²", "defaultArea": 140, "rentRatio": 1.95, "daysBase": 30 },
+    { "code": "Penthouse", "label": "Penthouse", "areaHint": "từ 180 m²", "defaultArea": 180, "rentRatio": 2.45, "daysBase": 38 }
+  ],
+  "rentByProject": {
+    "vinhomes-ocean-park": {
+      "base2PN": 12.5,
+      "comps": [
+        { "can": "2PN", "dt": 65, "tang": 12, "noiThat": "đủ nội thất", "gia": 12.5, "trangThai": "Cho thuê sau 12 ngày" },
+        { "can": "2PN", "dt": 63, "tang": 8, "noiThat": "đủ nội thất", "gia": 11.5, "trangThai": "Cho thuê sau 9 ngày" },
+        { "can": "2PN", "dt": 70, "tang": 20, "noiThat": "cao cấp", "gia": 14.0, "trangThai": "Đang chào 35 ngày" },
+        { "can": "2PN", "dt": 65, "tang": 5, "noiThat": "cơ bản", "gia": 10.0, "trangThai": "Cho thuê sau 15 ngày" }
+      ]
+    },
+    "ecopark": {
+      "base2PN": 11.5,
+      "comps": [
+        { "can": "2PN", "dt": 71, "tang": 11, "noiThat": "đủ nội thất", "gia": 11.5, "trangThai": "Cho thuê sau 14 ngày" },
+        { "can": "2PN", "dt": 69, "tang": 7, "noiThat": "đủ nội thất", "gia": 10.5, "trangThai": "Cho thuê sau 10 ngày" },
+        { "can": "2PN", "dt": 75, "tang": 18, "noiThat": "cao cấp", "gia": 13.5, "trangThai": "Đang chào 29 ngày" },
+        { "can": "1PN", "dt": 48, "tang": 9, "noiThat": "đủ nội thất", "gia": 8.5, "trangThai": "Cho thuê sau 11 ngày" }
+      ]
+    },
+    "alumi-alluvia-city": {
+      "base2PN": 13.0,
+      "comps": [
+        { "can": "2PN", "dt": 75, "tang": 14, "noiThat": "đủ nội thất", "gia": 13.0, "trangThai": "Dự kiến theo giá khu" },
+        { "can": "2PN", "dt": 72, "tang": 9, "noiThat": "cơ bản", "gia": 11.0, "trangThai": "Dự kiến theo giá khu" },
+        { "can": "1PN+1", "dt": 52, "tang": 16, "noiThat": "đủ nội thất", "gia": 9.8, "trangThai": "Dự kiến theo giá khu" },
+        { "can": "3PN", "dt": 98, "tang": 18, "noiThat": "cao cấp", "gia": 18.0, "trangThai": "Dự kiến theo giá khu" }
+      ]
+    },
+    "sola-park-smart-city": {
+      "base2PN": 14.5,
+      "comps": [
+        { "can": "2PN", "dt": 70, "tang": 15, "noiThat": "đủ nội thất", "gia": 14.5, "trangThai": "Cho thuê sau 10 ngày" },
+        { "can": "1PN", "dt": 50, "tang": 12, "noiThat": "đủ nội thất", "gia": 10.5, "trangThai": "Cho thuê sau 8 ngày" },
+        { "can": "2PN", "dt": 70, "tang": 22, "noiThat": "cao cấp", "gia": 16.5, "trangThai": "Đang chào 28 ngày" },
+        { "can": "2PN", "dt": 68, "tang": 6, "noiThat": "cơ bản", "gia": 12.0, "trangThai": "Cho thuê sau 13 ngày" }
+      ]
+    },
+    "the-manor-central-park": {
+      "base2PN": 15.0,
+      "comps": [
+        { "can": "2PN", "dt": 72, "tang": 10, "noiThat": "đủ nội thất", "gia": 15.0, "trangThai": "Cho thuê sau 11 ngày" },
+        { "can": "3PN", "dt": 95, "tang": 14, "noiThat": "cao cấp", "gia": 22.0, "trangThai": "Cho thuê sau 18 ngày" },
+        { "can": "2PN", "dt": 72, "tang": 6, "noiThat": "cơ bản", "gia": 13.0, "trangThai": "Cho thuê sau 9 ngày" },
+        { "can": "2PN", "dt": 75, "tang": 19, "noiThat": "đủ nội thất", "gia": 16.0, "trangThai": "Đang chào 26 ngày" }
+      ]
+    },
+    "du-an-mau-dong-anh": {
+      "base2PN": 9.5,
+      "comps": [
+        { "can": "2PN", "dt": 68, "tang": 10, "noiThat": "đủ nội thất", "gia": 9.5, "trangThai": "Dự kiến theo giá khu" },
+        { "can": "2PN", "dt": 65, "tang": 6, "noiThat": "cơ bản", "gia": 8.0, "trangThai": "Dự kiến theo giá khu" },
+        { "can": "1PN", "dt": 46, "tang": 12, "noiThat": "đủ nội thất", "gia": 7.0, "trangThai": "Dự kiến theo giá khu" },
+        { "can": "3PN", "dt": 90, "tang": 15, "noiThat": "cao cấp", "gia": 13.5, "trangThai": "Dự kiến theo giá khu" }
+      ]
+    },
+    "du-an-mau-tu-son": {
+      "base2PN": 8.8,
+      "comps": [
+        { "can": "2PN", "dt": 65, "tang": 9, "noiThat": "đủ nội thất", "gia": 8.8, "trangThai": "Dự kiến theo giá khu" },
+        { "can": "1PN", "dt": 45, "tang": 11, "noiThat": "đủ nội thất", "gia": 6.5, "trangThai": "Dự kiến theo giá khu" },
+        { "can": "2PN", "dt": 65, "tang": 5, "noiThat": "cơ bản", "gia": 7.5, "trangThai": "Dự kiến theo giá khu" },
+        { "can": "2PN", "dt": 68, "tang": 15, "noiThat": "cao cấp", "gia": 10.5, "trangThai": "Dự kiến theo giá khu" }
+      ]
+    }
+  },
+  "valuationMeta": {
+    "ecopark": {
+      "handoverYearLabel": "Tòa bàn giao 2021",
+      "ageAdjPct": -2,
+      "comps": [
+        { "desc": "Tòa A, tầng 9, 74 m²", "price": 4.05, "time": "Quý 4/2026" },
+        { "desc": "Tòa B, tầng 15, 76 m²", "price": 4.28, "time": "Quý 4/2026" },
+        { "desc": "Tòa A, tầng 21, 75 m²", "price": 4.22, "time": "Quý 3/2026" },
+        { "desc": "Tòa C, tầng 6, 73 m²", "price": 3.92, "time": "Quý 3/2026" }
+      ]
+    },
+    "vinhomes-ocean-park": {
+      "handoverYearLabel": "Tòa bàn giao 2021",
+      "ageAdjPct": -2,
+      "comps": [
+        { "desc": "Tòa S2, tầng 10, 70 m²", "price": 3.85, "time": "Quý 4/2026" },
+        { "desc": "Tòa R1, tầng 16, 72 m²", "price": 4.10, "time": "Quý 4/2026" },
+        { "desc": "Tòa S1, tầng 22, 68 m²", "price": 3.78, "time": "Quý 3/2026" },
+        { "desc": "Tòa S2, tầng 5, 70 m²", "price": 3.68, "time": "Quý 3/2026" }
+      ]
+    },
+    "alumi-alluvia-city": {
+      "handoverYearLabel": "Dự án mở bán, giao 2028",
+      "ageAdjPct": 2,
+      "comps": [
+        { "desc": "Tòa A1, tầng 12, 75 m²", "price": 4.68, "time": "Quý 4/2026" },
+        { "desc": "Tòa A1, tầng 18, 75 m²", "price": 4.82, "time": "Quý 4/2026" },
+        { "desc": "Tòa A2, tầng 8, 74 m²", "price": 4.55, "time": "Quý 3/2026" },
+        { "desc": "Tòa A1, tầng 6, 75 m²", "price": 4.48, "time": "Quý 3/2026" }
+      ]
+    },
+    "sola-park-smart-city": {
+      "handoverYearLabel": "Dự kiến giao Q2/2027",
+      "ageAdjPct": 1,
+      "comps": [
+        { "desc": "Tòa G1, tầng 14, 70 m²", "price": 4.92, "time": "Quý 4/2026" },
+        { "desc": "Tòa G2, tầng 19, 71 m²", "price": 5.08, "time": "Quý 4/2026" },
+        { "desc": "Tòa G1, tầng 7, 70 m²", "price": 4.78, "time": "Quý 3/2026" },
+        { "desc": "Tòa G3, tầng 11, 69 m²", "price": 4.84, "time": "Quý 3/2026" }
+      ]
+    },
+    "the-manor-central-park": {
+      "handoverYearLabel": "Đã bàn giao",
+      "ageAdjPct": 0,
+      "comps": [
+        { "desc": "Tòa B1, tầng 11, 72 m²", "price": 5.18, "time": "Quý 4/2026" },
+        { "desc": "Tòa B2, tầng 17, 74 m²", "price": 5.42, "time": "Quý 4/2026" },
+        { "desc": "Tòa B1, tầng 6, 72 m²", "price": 5.02, "time": "Quý 3/2026" },
+        { "desc": "Tòa B2, tầng 14, 72 m²", "price": 5.26, "time": "Quý 3/2026" }
+      ]
+    },
+    "du-an-mau-dong-anh": {
+      "handoverYearLabel": "Dự kiến giao 2029",
+      "ageAdjPct": 0,
+      "comps": [
+        { "desc": "Tòa M1, tầng 10, 68 m²", "price": 3.25, "time": "Quý 4/2026" },
+        { "desc": "Tòa M1, tầng 16, 68 m²", "price": 3.38, "time": "Quý 4/2026" },
+        { "desc": "Tòa M2, tầng 7, 66 m²", "price": 3.12, "time": "Quý 3/2026" },
+        { "desc": "Tòa M1, tầng 5, 68 m²", "price": 3.08, "time": "Quý 3/2026" }
+      ]
+    },
+    "du-an-mau-tu-son": {
+      "handoverYearLabel": "Dự kiến giao 2029",
+      "ageAdjPct": 0,
+      "comps": [
+        { "desc": "Tòa T1, tầng 9, 65 m²", "price": 2.72, "time": "Quý 4/2026" },
+        { "desc": "Tòa T1, tầng 15, 66 m²", "price": 2.86, "time": "Quý 4/2026" },
+        { "desc": "Tòa T2, tầng 6, 64 m²", "price": 2.61, "time": "Quý 3/2026" },
+        { "desc": "Tòa T1, tầng 4, 65 m²", "price": 2.58, "time": "Quý 3/2026" }
+      ]
+    }
+  },
+  "quarterlyHistory": {
+    "quarters": [
+      "Q1/2022", "Q2/2022", "Q3/2022", "Q4/2022",
+      "Q1/2023", "Q2/2023", "Q3/2023", "Q4/2023",
+      "Q1/2024", "Q2/2024", "Q3/2024", "Q4/2024",
+      "Q1/2025", "Q2/2025", "Q3/2025", "Q4/2025",
+      "Q1/2026", "Q2/2026", "Q3/2026", "Q4/2026"
+    ],
+    "hanoi": {
+      "can-ho": [39.5, 40.2, 40.8, 41.0, 41.8, 43.0, 44.6, 46.2, 48.0, 48.6, 49.5, 50.2, 51.4, 52.3, 53.5, 54.2, 55.4, 56.1, 57.3, 58.2],
+      "lien-ke": [98, 100, 102, 100, 99, 101, 104, 107, 110, 113, 116, 119, 122, 126, 129, 132, 136, 139, 142, 145],
+      "biet-thu": [128, 131, 133, 130, 129, 131, 134, 138, 142, 146, 150, 154, 159, 163, 168, 172, 176, 180, 185, 190]
+    },
+    "areas": {
+      "khu-dong": {
+        "can-ho": [34.5, 35.1, 35.8, 36.2, 36.9, 38.0, 39.2, 40.5, 42.0, 43.1, 44.0, 45.6, 47.0, 48.2, 50.1, 51.5, 53.0, 54.8, 56.6, 58.0],
+        "lien-ke": [88, 90, 91, 89, 88, 90, 93, 96, 99, 102, 105, 108, 112, 116, 120, 123, 127, 131, 135, 139],
+        "biet-thu": [112, 115, 116, 113, 112, 115, 119, 122, 126, 130, 134, 138, 143, 148, 153, 158, 162, 167, 172, 177],
+        "insight": "Khu Đông tăng nhanh hơn mặt bằng Hà Nội từ quý 3/2025, khi cầu Trần Hưng Đạo khởi công. Khoảng cách giá với nội thành gần như đã hết, nên từ đây giá sẽ đi theo tiến độ hạ tầng thật hơn là theo tin."
+      },
+      "khu-tay": {
+        "can-ho": [43.0, 44.2, 45.0, 45.8, 46.8, 48.2, 50.0, 52.0, 54.0, 55.2, 56.5, 58.0, 59.8, 61.5, 63.0, 64.5, 66.0, 67.5, 68.8, 70.0],
+        "lien-ke": [115, 118, 120, 118, 117, 120, 124, 128, 133, 137, 141, 145, 149, 154, 158, 162, 166, 170, 175, 179],
+        "biet-thu": [148, 152, 155, 152, 151, 154, 159, 164, 170, 175, 180, 185, 190, 196, 201, 206, 212, 217, 223, 228],
+        "insight": "Khu Tây vẫn neo mặt bằng giá cao nhờ hai tuyến metro đã vận hành và nguồn cầu ở thực mạnh. Biên độ tăng đã chậm lại so với giai đoạn 2024–2025, hợp người mua ở và ưu tiên chọn căn dễ cho thuê."
+      },
+      "khu-nam": {
+        "can-ho": [35.0, 35.8, 36.2, 36.8, 37.5, 38.6, 39.8, 41.2, 43.0, 44.0, 45.2, 46.5, 48.0, 49.4, 50.8, 52.0, 53.6, 55.0, 56.5, 58.0],
+        "lien-ke": [96, 98, 99, 97, 96, 98, 101, 104, 108, 111, 114, 117, 120, 124, 127, 130, 134, 138, 141, 144],
+        "biet-thu": [125, 127, 129, 126, 125, 127, 130, 134, 138, 142, 145, 149, 153, 157, 161, 165, 169, 173, 177, 182],
+        "insight": "Khu Nam giữ nhịp tăng đều đặn, ít sóng nóng nhất trong 4 khu. Giá còn mềm hơn Khu Tây khoảng 12 tr/m² trong khi khu dân cư hiện hữu đông, giúp tỷ suất cho thuê căn hộ 2PN dẫn đầu Hà Nội."
+      },
+      "khu-bac": {
+        "can-ho": [27.0, 27.6, 28.0, 28.2, 28.8, 29.8, 31.0, 32.5, 34.0, 35.0, 36.2, 37.5, 38.8, 40.0, 41.5, 42.8, 44.0, 45.4, 46.8, 48.0],
+        "lien-ke": [74, 76, 78, 76, 75, 77, 80, 84, 88, 92, 95, 99, 103, 107, 111, 115, 120, 124, 129, 134],
+        "biet-thu": [95, 98, 100, 98, 97, 100, 104, 108, 113, 117, 121, 126, 131, 136, 141, 146, 151, 156, 162, 168],
+        "insight": "Khu Bắc có tốc độ tăng phần trăm cao nhờ nền giá thấp và kỳ vọng cầu Tứ Liên. Tuy nhiên thanh khoản cho thuê còn mỏng, nên kiểm tra kỹ tiến độ pháp lý và chỉ dùng đòn bẩy vừa phải."
+      }
+    }
+  }
+}
