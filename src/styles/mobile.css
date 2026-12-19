@@ -3,7 +3,6 @@
   .hdr .in{height:var(--hdr);gap:10px}
   .brand img{height:32px;width:auto}
   .tabs{display:none}
-  .hdr .acts .btn{height:36px;padding:0 14px;font-size:13px}
   .hdr .acts .hide-m{display:none}
   .wrap{padding:0 16px}
   h1{font-size:28px}
@@ -172,5 +171,4 @@
   .spot-panel{max-width:none;border-radius:0;display:flex;flex-direction:column;height:100%}
   .spot-res{max-height:none;flex:1}
   .spot-foot{display:none}
-  .hdr .acts .btn{height:36px;padding:0 14px;font-size:13px}
 }

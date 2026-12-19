@@ -1,7 +1,6 @@
 ---
 import Icon from '@/components/chung/Icon.astro';
 import { routes } from '@/lib/routes';
-import { links } from '@/lib/site';
 import { getNav } from '@/lib/nav';
 
 const nav = await getNav(Astro.url.pathname);
@@ -62,8 +61,6 @@ const nav = await getNav(Astro.url.pathname);
 
     <div class="acts">
       <button class="ibtn" type="button" data-spot-open aria-label="Tìm nhanh (Ctrl K)"><Icon name="search" /></button>
-      <a class="btn btn-gold" href={links.zalo} data-zalo {...(links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {})}><span>{nav.headerCta}</span></a>
-      <button class="ibtn burger" type="button" data-drawer-open aria-label="Mở menu" aria-controls="drawer" aria-expanded="false"><Icon name="menu" /></button>
     </div>
   </div>
 </header>

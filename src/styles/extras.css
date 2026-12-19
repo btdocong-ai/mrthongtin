@@ -4,36 +4,13 @@
 html.no-scroll{overflow:hidden}
 .skip{position:absolute;left:12px;top:-60px;z-index:200;padding:10px 14px;border-radius:10px;background:var(--navy);color:#fff;font:600 14px/1 var(--f-head)}
 .skip:focus{top:12px}
-.burger,.spot-x{display:none}
+.spot-x{display:none}
 .hide-m{}
 .sample{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:var(--r-pill);background:var(--gold-tint);border:1px solid rgba(200,155,43,.30);color:var(--gold-ink);font:700 11.5px/1 var(--f-head);letter-spacing:.03em}
 .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%;display:block}
 .crumb{flex-wrap:wrap;line-height:1.5}
 
-/* ===== Menu 3 gạch (drawer) ===== */
-.drawer{position:fixed;inset:0;z-index:90}
-.drawer[hidden]{display:none}
-.drawer-scrim{position:absolute;inset:0;background:rgba(15,23,42,.32);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:min(88vw,380px);background:var(--bg);box-shadow:var(--shadow-pop);display:flex;flex-direction:column;gap:14px;padding:12px 16px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;animation:drawer-in .2s ease-out}
-@keyframes drawer-in{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
-.drawer-hd{display:flex;justify-content:space-between;align-items:center;height:48px}
-.drawer-hd img{height:30px;width:auto}
-.drawer .spotbar{width:100%}
-.drawer-nav{display:flex;flex-direction:column;gap:2px}
-.drawer-nav>a{display:flex;align-items:center;gap:12px;min-height:48px;padding:0 12px;border-radius:12px;font:600 16px/1.2 var(--f-head);color:var(--ink)}
-.drawer-nav>a svg{width:20px;height:20px;color:var(--muted);flex:none}
-.drawer-nav>a[aria-current]{background:var(--white);box-shadow:0 1px 3px rgba(15,23,42,.08)}
-.drawer-nav>a[aria-current] svg{color:var(--gold)}
-.drawer-h{margin:10px 12px 4px;font:700 12px/1 var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.drawer-hubs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-.drawer-hubs a{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--white);border:1px solid var(--line)}
-.drawer-hubs a[aria-current]{border-color:var(--gold)}
-.drawer-sub-all,.tb-sheet-all{grid-column:1/-1;background:#F8FAFC!important}
-.drawer-hubs .ico{flex:none;width:34px;height:34px;border-radius:10px;background:#FBF5E6;color:var(--gold)}
-.drawer-hubs .ico svg{width:18px;height:18px}
-.drawer-hubs b{display:block;font:700 14px/1.2 var(--f-head)}
-.drawer-hubs small{display:block;font-size:11.5px;line-height:1.3;color:var(--muted);margin-top:2px}
-.drawer-ct{display:flex;flex-direction:column;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line)}
+.tb-sheet-all{grid-column:1/-1;background:#F8FAFC!important}
 
 /* ===== Biểu mẫu ===== */
 .lead-acts{display:flex;flex-direction:column;gap:10px}
@@ -80,7 +57,6 @@ a.pa-row:hover{border-color:rgba(224,180,66,.6)}
 .mode-editorial .card,.mode-editorial .bento,.mode-editorial .tldr{background:#FFFEFB}
 
 @media (max-width:760px){
-  .burger{display:grid}
   .hdr .acts .ibtn{width:36px;height:36px}
   .hide-m{display:none}
   .spot-x{display:grid;flex:none}
@@ -101,7 +77,6 @@ a.pa-row:hover{border-color:rgba(224,180,66,.6)}
   .hdr .in{gap:12px}
   .brand img{height:34px;width:auto}
   .tabs a,.tab-dd-btn{font-size:13px;padding:7px 10px}
-  .hdr .acts .btn{padding:0 14px}
   .xs-hide{display:none}
 }
 @media (min-width:761px) and (max-width:1024px){
@@ -109,16 +84,14 @@ a.pa-row:hover{border-color:rgba(224,180,66,.6)}
   .pa-hero .in>*,.pa-two>*{min-width:0}
 }
 @media (min-width:761px) and (max-width:960px){
-  .tabs{display:none}
-  .burger{display:grid}
-  .hdr .acts{margin-left:auto}
+  .brand img{height:30px}
+  .tabs a,.tab-dd-btn{font-size:12.5px;padding:7px 8px}
 }
 
-/* Màn rất hẹp (dưới 380px): logo gọn nhỏ lại, nút "Liên hệ" rút gọn để đủ chỗ cho kính lúp và menu 3 gạch */
+/* Màn rất hẹp (dưới 380px): thu gọn logo để đủ chỗ cho kính lúp */
 @media (max-width:379px){
   .brand img{height:29px}
   .xs-hide{display:none}
-  .hdr .acts .btn{padding:0 12px}
 }
 
 /* Dự án hồ sơ cơ bản (chưa thẩm định) và trạng thái "Đã bán hết" */
