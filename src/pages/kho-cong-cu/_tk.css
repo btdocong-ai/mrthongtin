@@ -1,0 +1,148 @@
+@layer components {
+  /* ===== Công cụ trong Kho công cụ (dùng chung cho /kho-cong-cu/<slug>) ===== */
+  .tk-sel{appearance:none;-webkit-appearance:none;height:48px;width:100%;padding:0 40px 0 14px;border-radius:var(--r-ctl);border:1px solid var(--line-2);background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px;font:600 15px/1 var(--f-head);color:var(--ink)}
+  .tk-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .tk-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--white);font:600 13.5px/1.2 var(--f-head);color:var(--ink-2);cursor:pointer}
+  .tk-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .tk-calc{margin-top:4px}
+  .tk-duo2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
+  .tk-duo2 .seg{height:48px;align-items:stretch}
+  .tk-duo2 .seg button{display:flex;align-items:center;justify-content:center}
+  .tk-tight .hint{margin-top:-6px}
+  .tk-sample{display:inline-block;padding:5px 9px;border-radius:7px;background:var(--gold-tint);color:var(--gold-ink);font:700 11px/1 var(--f-head);white-space:nowrap}
+  .tk-card{padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
+  .tk-card h3{font-size:18px}
+  .tk-ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .tk-ch p{font-size:14px;color:var(--ink-2);margin-top:4px}
+  .tk-big{padding:26px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .tk-big .v{font:800 40px/1.1 var(--f-head);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .tk-big .r{font:600 15px/1.45 var(--f-head);color:var(--ink-2)}
+  .tk-big .r b{color:var(--ink)}
+  .tk-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+  .tk-col{display:flex;flex-direction:column;gap:14px}
+  .tk-pbar{width:100%;height:10px;border-radius:5px;background:var(--track);overflow:hidden;margin:6px 0}
+  .tk-pbar i{display:block;height:100%;background:var(--pos);border-radius:5px;transition:width .2s ease}
+  .tk-st{display:inline-flex;align-items:center;padding:6px 10px;border-radius:var(--r-pill);font:700 12px/1 var(--f-head);white-space:nowrap}
+  .tk-st.ok{background:var(--pos-bg);color:var(--pos)}
+  .tk-st.warn{background:#FFF4DB;color:#7A5200}
+  .tk-st.bad{background:var(--neg-bg);color:var(--neg)}
+  .tk-st.todo{background:var(--track);color:var(--ink-2)}
+  .tk-ckgrid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+  .tk-cklist{display:flex;flex-direction:column;gap:20px}
+  .tk-side{position:sticky;top:calc(var(--hdr) + 16px);display:flex;flex-direction:column;gap:14px}
+  .tk-ck{list-style:none;margin:0;padding:0}
+  .tk-ck li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}
+  .tk-ck li:first-child{border-top:0}
+  .tk-ck b{display:block;font:600 15px/1.4 var(--f-head)}
+  .tk-ck small{display:block;font-size:13px;color:var(--muted);margin-top:0}
+  .tk-ckr{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;flex-wrap:wrap}
+  .tk-ckr .tk-st{flex:none;margin-left:auto;border:0;cursor:pointer;transition:filter .15s}
+  .tk-ckr .tk-st:hover{filter:brightness(.95)}
+  .tk-box{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--line-2);display:grid;place-items:center;background:#fff;padding:0;cursor:pointer;transition:background .15s,border-color .15s}
+  .tk-box:hover{border-color:var(--navy)}
+  .tk-box.on{background:var(--pos);border-color:var(--pos);color:#fff}
+  .tk-box svg{width:16px;height:16px}
+  .tk-ck-title{background:none;border:0;padding:0;text-align:left;cursor:pointer;width:100%}
+  .tk-proj-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:var(--r-card);background:var(--gold-tint);border:1px solid var(--gold-ring);margin-bottom:20px;flex-wrap:wrap}
+  .tk-proj-bar b{font:700 14px/1.4 var(--f-head);color:var(--ink)}
+  .tk-proj-bar span{font-size:13px;color:var(--ink-2)}
+  .tk-comp{width:100%;max-width:340px;height:auto;margin:0 auto;display:block}
+  .tk-comp .cl{font:700 12px/1 var(--f-head)}
+  .tk-comp .cc{font:800 15px/1 var(--f-head);fill:#fff}
+  .tk-comp .cs{font:600 11px/1 var(--f-head);fill:#E0B442}
+  .tk-compcard{align-items:center}
+  .tk-compcard .lg{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font:600 13px/1 var(--f-head);color:var(--ink-2)}
+  .tk-compcard .lg span{display:inline-flex;align-items:center;gap:6px}
+  .tk-compcard .lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .tk-dirs{list-style:none;margin:0;padding:0}
+  .tk-dirs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+  .tk-dirs li:first-child{border-top:0}
+  .tk-dirs b{font:700 16px/1.2 var(--f-head)}
+  .tk-dirs small{grid-column:1/-1;font-size:13px;color:var(--muted)}
+  .tk-years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .tk-year{padding:18px;border-radius:18px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+  .tk-year>b{font:800 26px/1 var(--f-head);font-variant-numeric:tabular-nums}
+  .tk-year>small{font:600 13px/1.3 var(--f-head);color:var(--ink-2)}
+  .tk-year ul{list-style:none;margin:4px 0;padding:0;font-size:13.5px;line-height:1.7}
+  .tk-year li.x{color:var(--neg)}
+  .tk-year li.v{color:var(--ink-2)}
+  .tk-year.good{border-color:rgba(21,128,61,.35);background:var(--pos-bg)}
+  .tk-year.best{box-shadow:0 0 0 2px rgba(21,128,61,.4)}
+  .tk-nam-desktop .tk-sl-ticks{display:flex;flex-direction:row;justify-content:space-between;font:500 12px/1 var(--f-head);color:var(--muted)}
+  .tk-who{display:none}
+  .tk-yr-wrap{display:none}
+  .tk-yr{display:flex;align-items:center;gap:8px;padding:4px;border-radius:var(--r-ctl);background:var(--track)}
+  .tk-yr button{flex:none;width:48px;height:44px;padding:0;border:0;border-radius:9px;background:var(--white);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(15,23,42,.10);cursor:pointer}
+  .tk-yr button:disabled{opacity:.4;cursor:not-allowed}
+  .tk-yr button svg{width:18px;height:18px}
+  .tk-yr span{flex:1;min-width:0;text-align:center;line-height:1.2}
+  .tk-yr b{display:block;font:700 20px/1.2 var(--f-head);color:var(--ink);font-variant-numeric:tabular-nums}
+  .tk-yr small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+  .tk-step{font:800 12px/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink);margin:6px 0 -8px}
+  .tk-doc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:36px 44px;font:15px/1.75 var(--f-body);color:var(--ink)}
+  .tk-doc .c{text-align:center;font:700 13px/1.6 var(--f-head)}
+  .tk-doc h4{text-align:center;font:800 17px/1.3 var(--f-head);text-transform:uppercase;margin:18px 0 20px}
+  .tk-doc p{margin:0 0 12px}
+  .tk-doc mark{background:var(--gold-tint);color:var(--ink);padding:1px 4px;border-radius:4px}
+  .tk-doc .more{color:var(--muted);font-style:italic}
+  .tk-doc-extra{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line-2)}
+  .tk-doc-toggle{align-self:flex-start}
+  .tk-doc-sig{display:none;grid-template-columns:1fr 1fr;gap:24px;text-align:center;margin-top:32px;font-size:14px}
+  .tk-more{padding-top:56px}
+  .tk-sibs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .tk-sib{padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+  .tk-sib b{display:block;font:700 15px/1.3 var(--f-head)}
+  .tk-sib small{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
+  .tk-sib>svg{width:18px;height:18px;color:var(--gold-ink)}
+  a.tk-sib:hover{border-color:var(--gold-ring)}
+  .tk-sib-soon{opacity:.82}
+  .tk-reset{align-self:flex-start}
+  .tk-err{font-size:12.5px;color:var(--neg);margin-top:-6px}
+  .tk-head-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .tk-out-acts{display:flex;gap:10px;flex-wrap:wrap}
+
+  @media (max-width:760px){
+    .tk-tight{padding:18px;gap:14px}
+    .tk-tight h3{font-size:16px}
+    .tk-tight .ig{gap:8px}
+    .tool{display:flex;flex-direction:column;gap:20px}
+    .tool>*,.out,.out>*{min-width:0;max-width:100%}
+    .inputs{position:static;width:100%}
+    .seg button{white-space:normal;line-height:1.25}
+    .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .inp{min-width:0}
+    .tool-head .out-acts{display:none}
+    .tk-big{padding:20px}
+    .tk-big .v{font-size:30px}
+    .tk-card{padding:18px;gap:14px}
+    .tk-ch{flex-direction:column;gap:8px}
+    .tk-two,.tk-ckgrid{grid-template-columns:minmax(0,1fr)}
+    .tk-side{position:static}
+    .tk-years{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+    .tk-year{padding:14px}
+    .tk-year>b{font-size:22px}
+    .tk-year ul{font-size:12.5px}
+    .tk-doc{padding:20px 16px;font-size:14px;line-height:1.7}
+    .tk-sibs{grid-template-columns:minmax(0,1fr);gap:10px}
+    .tk-sib{padding:14px}
+    .tk-more{padding-top:40px}
+    .tk-more .sec-hl{flex-direction:column;align-items:flex-start}
+    /* Năm đẹp làm nhà: giao diện điện thoại riêng theo bản vẽ đã duyệt */
+    .tk-nam-desktop{display:none}
+    .tk-who{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:var(--r-ctl);background:var(--gold-tint);border:1px solid var(--gold-ring)}
+    .tk-who b{font:700 15px/1.3 var(--f-head);color:var(--gold-ink)}
+    .tk-who span{font-size:13px;color:var(--ink-2);text-align:right}
+    .tk-yr-wrap{display:flex}
+    .tk-out-acts .btn{flex:1 1 auto}
+  }
+
+  @media print{
+    .tk-print-only .hdr,.tk-print-only .ftr,.tk-print-only .fab,.tk-print-only .tabbar,.tk-print-only .crumb,.tk-print-only .tool-head,.tk-print-only .inputs,.tk-print-only .tk-more,.tk-print-only .tk-out-acts,.tk-print-only .tk-ch,.tk-print-only .tk-doc-toggle,.tk-print-only .disclaim,.tk-print-only .tk-side .btn{display:none!important}
+    .tk-print-only .tool{display:block!important}
+    .tk-print-only .tk-card{border:0!important;box-shadow:none!important;padding:0!important}
+    .tk-print-only .tk-doc{border:0!important;padding:0!important;font:13pt/1.65 "Times New Roman",serif!important;color:#000!important}
+    .tk-print-only .tk-doc mark{background:transparent!important;padding:0!important;font-weight:700}
+    .tk-print-only .tk-doc-extra{display:block!important;border-top:0!important;margin-top:0!important;padding-top:0!important}
+    .tk-print-only .tk-doc-sig{display:grid!important}
+  }
+}

@@ -1,0 +1,271 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import './_tk.css';
+---
+<BaseLayout title="Năm đẹp làm nhà" description="Xem năm nào hợp tuổi gia chủ để xây nhà, sửa nhà trong 6 năm tới theo Kim lâu, Hoang ốc và Tam tai.">
+  <div class="wrap">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Năm đẹp làm nhà' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Phong thủy và xây dựng</span>
+        <h1 style="margin-top:12px">Năm đẹp làm nhà</h1>
+        <p>Xem năm nào hợp tuổi gia chủ để làm nhà, sửa nhà, theo Kim lâu, Hoang ốc và Tam tai.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tool">
+      <form class="bento inputs tk-tight" id="nd-form" onsubmit="return false">
+        <h3>Thông tin gia chủ</h3>
+
+        <!-- Năm sinh & Giới tính chung 1 hàng (đẹp cả desktop & mobile) -->
+        <div class="tk-duo2">
+          <div class="ig">
+            <div class="lab"><label for="nd-nam">Năm sinh</label></div>
+            <div class="u"><input class="inp" id="nd-nam" type="number" inputmode="numeric" min="1920" max="2020" value="1985" /></div>
+          </div>
+          <div class="ig">
+            <span class="lab">Giới tính</span>
+            <div class="seg" role="group" aria-label="Giới tính" style="width:100%" id="nd-gioi">
+              <button type="button" data-val="nam" aria-pressed="true" style="flex:1">Nam</button>
+              <button type="button" data-val="nu" aria-pressed="false" style="flex:1">Nữ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ô vàng báo Can Chi & tuổi mụ (chỉ hiện trên mobile <=760px theo bản vẽ) -->
+        <div class="tk-who" id="nd-who">
+          <b id="nd-canchi">Ất Sửu</b>
+          <span id="nd-tuoimu">Năm 2026 gia chủ 42 tuổi mụ</span>
+        </div>
+
+        <!-- Desktop: thanh trượt chọn năm bắt đầu -->
+        <div class="ig sl tk-nam-desktop">
+          <div class="lab"><label for="nd-tu">Xem từ năm</label><b class="num" id="nd-tu-val">2026</b></div>
+          <input id="nd-tu" type="range" min="2026" max="2035" value="2026" style="--p:0%" />
+          <div class="tk-sl-ticks"><span>2026</span><span>2030</span><span>2035</span></div>
+        </div>
+
+        <!-- Mobile: chọn năm bằng nút lùi / tới theo bản vẽ -->
+        <div class="ig tk-yr-wrap">
+          <span class="lab">Xem 6 năm, bắt đầu từ</span>
+          <div class="tk-yr">
+            <button type="button" id="nd-prev" aria-label="Lùi một năm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+            </button>
+            <span><b class="num" id="nd-yr-b">2026</b><small id="nd-yr-s">đến 2031</small></span>
+            <button type="button" id="nd-next" aria-label="Thêm một năm">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <small class="hint">Sinh trước Tết âm lịch thì nhập năm trước đó.</small>
+        <small class="tk-err" id="nd-err" hidden>Vui lòng nhập năm sinh từ 1920 đến 2020.</small>
+        <button class="btn btn-gold btn-lg btn-block tk-calc" type="button" id="nd-btn">Xem năm đẹp</button>
+      </form>
+
+      <div class="out">
+        <div class="bento tk-big">
+          <span class="r" id="nd-head-r">Gia chủ sinh năm 1985 (Ất Sửu)</span>
+          <b class="v" id="nd-hero">Năm 2027 đẹp nhất</b>
+          <span class="r" id="nd-sub">Không phạm Kim lâu, Hoang ốc, Tam tai trong 6 năm tới.</span>
+        </div>
+
+        <div class="tk-years" id="nd-years"></div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="sparkle" /></span>
+          <div>
+            <b class="h">Em gợi ý</b>
+            <p id="nd-tip">Nếu cần làm nhà năm 2026, nhiều gia đình mượn tuổi một người thân hợp năm để đứng lễ động thổ. Việc này anh chị hỏi thêm thầy phong thủy quen của gia đình.</p>
+          </div>
+        </div>
+
+        <p class="disclaim">Cách tính theo tuổi mụ và quan niệm dân gian, chỉ để tham khảo.</p>
+      </div>
+    </div>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Phong thủy và xây dựng</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" href="/kho-cong-cu/huong-nha-theo-tuoi/">
+          <span class="ico"><Icon name="compass" /></span>
+          <span><b>Hướng nhà theo tuổi</b><small>Bốn hướng hợp, bốn hướng nên tránh theo năm sinh.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <div class="bento tk-sib tk-sib-soon">
+          <span class="ico"><Icon name="home" /></span>
+          <span><b>Dự toán sửa nhà</b><small>Chọn hạng mục và mức hoàn thiện, ra tổng chi phí và thời gian thi công.</small></span>
+          <span class="soon">Sắp có</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
+  const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
+  const HOANG_OC = [
+    { name: 'Nhất cát', bad: false },
+    { name: 'Nhì nghi', bad: false },
+    { name: 'Tam địa sát', bad: true },
+    { name: 'Tứ tấn tài', bad: false },
+    { name: 'Ngũ thọ tử', bad: true },
+    { name: 'Lục hoang ốc', bad: true },
+  ];
+  const KIM_LAU_MAP: Record<number, string> = { 1: 'Kim lâu Thân', 3: 'Kim lâu Thê', 6: 'Kim lâu Tử', 8: 'Kim lâu Súc' };
+  const TAM_TAI: Record<number, number[]> = {
+    8: [2, 3, 4], 0: [2, 3, 4], 4: [2, 3, 4],     // Thân-Tý-Thìn → Dần-Mão-Thìn
+    2: [8, 9, 10], 6: [8, 9, 10], 10: [8, 9, 10], // Dần-Ngọ-Tuất → Thân-Dậu-Tuất
+    5: [11, 0, 1], 9: [11, 0, 1], 1: [11, 0, 1],  // Tỵ-Dậu-Sửu → Hợi-Tý-Sửu
+    11: [5, 6, 7], 3: [5, 6, 7], 7: [5, 6, 7],    // Hợi-Mão-Mùi → Tỵ-Ngọ-Mùi
+  };
+
+  const canChi = (y: number) => `${CAN[(y + 6) % 10]} ${CHI[(y + 8) % 12]}`;
+  const chiIdx = (y: number) => (y + 8) % 12;
+
+  const evalYear = (birthYear: number, targetYear: number) => {
+    const tuoiMu = targetYear - birthYear + 1;
+    const klMod = tuoiMu % 9;
+    const kimLau = Boolean(KIM_LAU_MAP[klMod]);
+    const hoIdx = ((Math.floor(tuoiMu / 10) - 1) + (tuoiMu % 10)) % 6;
+    const ho = HOANG_OC[(hoIdx + 6) % 6];
+    const tamTai = (TAM_TAI[chiIdx(birthYear)] ?? []).includes(chiIdx(targetYear));
+    const issues = Number(kimLau) + Number(ho.bad) + Number(tamTai);
+    return { year: targetYear, cc: canChi(targetYear), tuoiMu, kimLau, ho, tamTai, issues };
+  };
+
+  const inpNam = document.getElementById('nd-nam') as HTMLInputElement;
+  const rngTu = document.getElementById('nd-tu') as HTMLInputElement;
+  const tuVal = document.getElementById('nd-tu-val')!;
+  const prevBtn = document.getElementById('nd-prev') as HTMLButtonElement;
+  const nextBtn = document.getElementById('nd-next') as HTMLButtonElement;
+  const yrB = document.getElementById('nd-yr-b')!;
+  const yrS = document.getElementById('nd-yr-s')!;
+  const canChiEl = document.getElementById('nd-canchi')!;
+  const tuoiMuEl = document.getElementById('nd-tuoimu')!;
+  const errEl = document.getElementById('nd-err')!;
+  const headR = document.getElementById('nd-head-r')!;
+  const heroEl = document.getElementById('nd-hero')!;
+  const subEl = document.getElementById('nd-sub')!;
+  const yearsEl = document.getElementById('nd-years')!;
+  const tipEl = document.getElementById('nd-tip')!;
+
+  const MIN_START = 2026, MAX_START = 2035;
+  let startYear = 2026;
+  let gioi: 'nam' | 'nu' = 'nam';
+
+  const params = new URLSearchParams(location.search);
+  const qNam = Number(params.get('nam'));
+  if (qNam >= 1920 && qNam <= 2020) inpNam.value = String(qNam);
+
+  const syncStartControls = () => {
+    rngTu.value = String(startYear);
+    const pct = ((startYear - MIN_START) / (MAX_START - MIN_START)) * 100;
+    rngTu.style.setProperty('--p', `${pct}%`);
+    tuVal.textContent = String(startYear);
+    yrB.textContent = String(startYear);
+    yrS.textContent = `đến ${startYear + 5}`;
+    prevBtn.disabled = startYear <= MIN_START;
+    nextBtn.disabled = startYear >= MAX_START;
+  };
+
+  const update = (syncUrl = false) => {
+    syncStartControls();
+    const birth = Math.round(Number(inpNam.value));
+    if (!Number.isFinite(birth) || birth < 1920 || birth > 2020) {
+      errEl.hidden = false;
+      inpNam.classList.add('is-error');
+      return;
+    }
+    errEl.hidden = true;
+    inpNam.classList.remove('is-error');
+
+    const cc = canChi(birth);
+    const list = Array.from({ length: 6 }, (_, i) => evalYear(birth, startYear + i));
+    const goodYears = list.filter((item) => item.issues === 0);
+
+    canChiEl.textContent = cc;
+    tuoiMuEl.textContent = `Năm ${startYear} gia chủ ${list[0].tuoiMu} tuổi mụ`;
+    headR.textContent = `Gia chủ sinh năm ${birth} (${cc})`;
+
+    if (goodYears.length > 0) {
+      heroEl.textContent = `Năm ${goodYears[0].year} đẹp nhất`;
+      subEl.textContent = goodYears.length === 1
+        ? `Không phạm Kim lâu, Hoang ốc, Tam tai trong 6 năm từ ${startYear} đến ${startYear + 5}.`
+        : `Có ${goodYears.length} năm đẹp (${goodYears.map((g) => g.year).join(', ')}) trong giai đoạn ${startYear}–${startYear + 5}.`;
+    } else {
+      heroEl.textContent = `Chưa có năm trọn vẹn`;
+      subEl.textContent = `Từ ${startYear} đến ${startYear + 5} đều phạm ít nhất 1 hạn. Anh chị cân nhắc mượn tuổi hoặc lùi năm xem.`;
+    }
+
+    const firstBestYear = goodYears[0]?.year;
+    yearsEl.innerHTML = list.map((item) => {
+      const ok = item.issues === 0;
+      const cls = ok ? (item.year === firstBestYear ? 'tk-year good best' : 'tk-year good') : 'tk-year bad';
+      const st = ok ? '<span class="tk-st ok">Năm đẹp</span>' : '<span class="tk-st bad">Nên tránh</span>';
+      return `<div class="${cls}"><b>${item.year}</b><small>${item.cc} · ${item.tuoiMu} tuổi</small><ul><li class="${item.kimLau ? 'x' : 'v'}">Kim lâu: ${item.kimLau ? 'phạm' : 'không'}</li><li class="${item.ho.bad ? 'x' : 'v'}">Hoang ốc: ${item.ho.name}</li><li class="${item.tamTai ? 'x' : 'v'}">Tam tai: ${item.tamTai ? 'phạm' : 'không'}</li></ul>${st}</div>`;
+    }).join('');
+
+    if (list[0].issues > 0) {
+      tipEl.textContent = `Nếu cần làm nhà năm ${startYear}, nhiều gia đình mượn tuổi một người thân hợp năm để đứng lễ động thổ. Việc này anh chị hỏi thêm thầy phong thủy quen của gia đình.`;
+    } else {
+      tipEl.textContent = `Năm ${startYear} gia chủ ${list[0].tuoiMu} tuổi mụ không phạm cả 3 hạn lớn, có thể chủ động chuẩn bị hồ sơ thiết kế và dự toán thi công sớm.`;
+    }
+
+    if (syncUrl) {
+      const u = new URL(location.href);
+      u.searchParams.set('nam', String(birth));
+      history.replaceState(null, '', u.toString());
+    }
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('#nd-gioi button').forEach((b) => {
+    b.addEventListener('click', () => {
+      gioi = b.dataset.val as 'nam' | 'nu';
+      document.querySelectorAll<HTMLButtonElement>('#nd-gioi button').forEach((x) => {
+        x.setAttribute('aria-pressed', String(x.dataset.val === gioi));
+      });
+      update(false);
+    });
+  });
+
+  rngTu.addEventListener('input', () => {
+    startYear = Number(rngTu.value);
+    update(false);
+  });
+  prevBtn.addEventListener('click', () => {
+    if (startYear > MIN_START) { startYear--; update(false); }
+  });
+  nextBtn.addEventListener('click', () => {
+    if (startYear < MAX_START) { startYear++; update(false); }
+  });
+  inpNam.addEventListener('input', () => update(true));
+  document.getElementById('nd-btn')?.addEventListener('click', () => update(true));
+
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      update(true);
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', location.href); }
+    })
+  );
+
+  update(false);
+</script>

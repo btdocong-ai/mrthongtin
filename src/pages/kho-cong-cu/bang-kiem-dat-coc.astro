@@ -1,0 +1,311 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import { getCollection } from 'astro:content';
+import './_tk.css';
+
+const projects = (await getCollection('du-an')).map((p) => ({
+  slug: p.data.slug,
+  name: p.data.name,
+  legal: p.data.legal,
+  handover: p.data.handover,
+}));
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+
+type Status = 'ok' | 'warn' | 'todo';
+interface CheckItem {
+  id: string;
+  title: string;
+  note: string;
+  defaultStatus: Status;
+}
+const groups: { title: string; items: CheckItem[] }[] = [
+  {
+    title: 'Giấy tờ của căn',
+    items: [
+      { id: 'gt-1', title: 'Xem bản gốc sổ hồng hoặc hợp đồng mua bán với chủ đầu tư', note: 'Đã xem', defaultStatus: 'ok' },
+      { id: 'gt-2', title: 'Tên trên giấy tờ khớp với người bán', note: 'Đã xem', defaultStatus: 'ok' },
+      { id: 'gt-3', title: 'Căn không bị thế chấp, hoặc có xác nhận giải chấp', note: 'Đang thế chấp ngân hàng', defaultStatus: 'warn' },
+      { id: 'gt-4', title: 'Hỏi văn phòng công chứng căn có bị chặn giao dịch không', note: 'Chưa làm', defaultStatus: 'todo' },
+    ],
+  },
+  {
+    title: 'Người bán',
+    items: [
+      { id: 'nb-1', title: 'Căn cước của người bán và vợ hoặc chồng', note: 'Đã xem', defaultStatus: 'ok' },
+      { id: 'nb-2', title: 'Cả hai vợ chồng cùng ký nếu là tài sản chung', note: 'Chưa làm', defaultStatus: 'todo' },
+      { id: 'nb-3', title: 'Giấy ủy quyền có công chứng nếu người khác ký thay', note: 'Không cần', defaultStatus: 'ok' },
+    ],
+  },
+  {
+    title: 'Hợp đồng đặt cọc',
+    items: [
+      { id: 'hd-1', title: 'Ghi rõ giá bán, số tiền cọc, hạn công chứng', note: 'Đã có', defaultStatus: 'ok' },
+      { id: 'hd-2', title: 'Ghi rõ ai chịu thuế, phí nào', note: 'Chưa ghi phí công chứng', defaultStatus: 'warn' },
+      { id: 'hd-3', title: 'Phạt cọc khi một bên không làm tiếp', note: 'Đã có', defaultStatus: 'ok' },
+      { id: 'hd-4', title: 'Ghi số căn, diện tích, tình trạng nội thất bàn giao', note: 'Chưa làm', defaultStatus: 'todo' },
+    ],
+  },
+  {
+    title: 'Chuyển tiền',
+    items: [
+      { id: 'ct-1', title: 'Chuyển khoản vào tài khoản đúng tên người bán', note: 'Đã thống nhất', defaultStatus: 'ok' },
+      { id: 'ct-2', title: 'Ghi nội dung chuyển khoản theo hợp đồng cọc', note: 'Chưa làm', defaultStatus: 'todo' },
+      { id: 'ct-3', title: 'Giữ lại biên nhận ký tay', note: 'Chưa làm', defaultStatus: 'todo' },
+      { id: 'ct-4', title: 'Không đưa tiền mặt cho người môi giới', note: 'Đã thống nhất', defaultStatus: 'ok' },
+      { id: 'ct-5', title: 'Hẹn ngày công chứng trong hợp đồng', note: 'Đã có', defaultStatus: 'ok' },
+    ],
+  },
+];
+const initialState = Object.fromEntries(groups.flatMap((g) => g.items.map((it) => [it.id, it.defaultStatus])));
+---
+<BaseLayout title="Bảng kiểm trước khi đặt cọc" description="16 việc cần kiểm tra trước khi chuyển tiền cọc mua nhà: giấy tờ, người bán, hợp đồng cọc và chuyển tiền. Tự lưu trên trình duyệt.">
+  <div class="wrap">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Bảng kiểm trước khi đặt cọc' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Pháp lý và hồ sơ</span>
+        <h1 style="margin-top:12px">Bảng kiểm trước khi đặt cọc</h1>
+        <p>16 việc cần xem trước khi chuyển tiền cọc. Bấm ô vuông để đánh dấu, bấm nhãn trạng thái để đổi mức độ.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tk-proj-bar" id="bk-proj" hidden>
+      <div>
+        <b id="bk-proj-name"></b>
+        <div style="font-size:13px;color:var(--ink-2)" id="bk-proj-meta"></div>
+      </div>
+      <a class="btn btn-line btn-sm" id="bk-proj-link" href={routes.traCuu()}>Xem hồ sơ dự án <Icon name="arrow" /></a>
+    </div>
+
+    <div class="tk-ckgrid">
+      <div class="tk-cklist" id="bk-list">
+        {groups.map((group) => (
+          <div class="bento tk-card">
+            <h3>{group.title}</h3>
+            <ul class="tk-ck">
+              {group.items.map((item) => (
+                <li data-item={item.id} data-default-note={item.note}>
+                  <button
+                    type="button"
+                    class:list={['tk-box', { on: item.defaultStatus === 'ok' }]}
+                    data-toggle={item.id}
+                    aria-label={`Đánh dấu: ${item.title}`}
+                    aria-pressed={item.defaultStatus === 'ok' ? 'true' : 'false'}
+                  >
+                    {item.defaultStatus === 'ok' && <Icon name="check" />}
+                  </button>
+                  <div>
+                    <button type="button" class="tk-ck-title" data-toggle={item.id}>
+                      <b>{item.title}</b>
+                    </button>
+                    <div class="tk-ckr">
+                      <small data-note>{item.note}</small>
+                      <button
+                        type="button"
+                        class:list={['tk-st', item.defaultStatus]}
+                        data-cycle={item.id}
+                        title="Bấm để đổi trạng thái"
+                      >
+                        {item.defaultStatus === 'ok' ? 'Tốt' : item.defaultStatus === 'warn' ? 'Cần hỏi lại' : 'Chưa làm'}
+                      </button>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <aside class="tk-side">
+        <div class="bento tk-big">
+          <span class="r">Đã xong</span>
+          <b class="v" id="bk-score">9/16</b>
+          <div class="tk-pbar"><i id="bk-bar" style="width:56%"></i></div>
+          <span class="r" id="bk-summary">2 việc cần hỏi lại, 5 việc chưa làm</span>
+          <button type="button" class="btn btn-text tk-reset" id="bk-reset">Đặt lại về trống để tự rà</button>
+        </div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="sparkle" /></span>
+          <div>
+            <b class="h">Em lưu ý</b>
+            <p id="bk-tip">Căn đang thế chấp ngân hàng thì chưa nên chuyển cọc lớn. Anh chị đề nghị ghi vào hợp đồng cọc: tiền cọc dùng để giải chấp và chuyển thẳng cho ngân hàng.</p>
+          </div>
+        </div>
+
+        <button class="btn btn-gold btn-lg btn-block" type="button" data-print>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>
+          Tải bảng kiểm PDF
+        </button>
+        <a class="btn btn-navy btn-lg btn-block" href={links.zalo} data-zalo {...ext}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+          Gửi em xem hợp đồng cọc
+        </a>
+      </aside>
+    </div>
+
+    <p class="disclaim">Bảng kiểm để anh chị tự rà, không thay cho tư vấn của luật sư hay công chứng viên. Đánh dấu tự lưu trên trình duyệt của anh chị.</p>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Pháp lý và hồ sơ</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <div class="bento tk-sib tk-sib-soon">
+          <span class="ico"><Icon name="doc" /></span>
+          <span><b>Đọc nhanh hợp đồng mua bán</b><small>Tải hợp đồng lên, xem ngay các điều khoản cần hỏi lại.</small></span>
+          <span class="soon">Sắp có</span>
+        </div>
+        <div class="bento tk-sib tk-sib-soon">
+          <span class="ico"><Icon name="scale" /></span>
+          <span><b>Thuế và phí khi mua bán</b><small>Thuế thu nhập, lệ phí trước bạ, công chứng: ai trả, trả bao nhiêu.</small></span>
+          <span class="soon">Sắp có</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="bk-data" set:html={JSON.stringify({ projects, initialState })}></script>
+</BaseLayout>
+
+<script>
+  type Status = 'ok' | 'warn' | 'todo';
+  interface ProjectInfo { slug: string; name: string; legal: string; handover: string; }
+
+  const raw = document.getElementById('bk-data')?.textContent;
+  const parsed = raw ? JSON.parse(raw) as { projects: ProjectInfo[]; initialState: Record<string, Status> } : { projects: [], initialState: {} };
+
+  const params = new URLSearchParams(location.search);
+  const duAnSlug = params.get('du-an') ?? '';
+  const matched = duAnSlug ? parsed.projects.find((p) => p.slug === duAnSlug) : undefined;
+
+  if (matched) {
+    const bar = document.getElementById('bk-proj')!;
+    const nameEl = document.getElementById('bk-proj-name')!;
+    const metaEl = document.getElementById('bk-proj-meta')!;
+    const linkEl = document.getElementById('bk-proj-link') as HTMLAnchorElement;
+    nameEl.textContent = `Đang rà cọc cho dự án: ${matched.name}`;
+    metaEl.textContent = [matched.legal && `Pháp lý: ${matched.legal}`, matched.handover && `Bàn giao: ${matched.handover}`].filter(Boolean).join(' · ');
+    linkEl.href = `/tra-cuu-du-an/${matched.slug}/`;
+    bar.hidden = false;
+  }
+
+  const STORAGE_KEY = `mrt_bangkiem_${matched ? matched.slug : 'chung'}`;
+  const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
+  const LABEL: Record<Status, string> = { ok: 'Tốt', warn: 'Cần hỏi lại', todo: 'Chưa làm' };
+  const CYCLE: Record<Status, Status> = { todo: 'ok', ok: 'warn', warn: 'todo' };
+
+  let state: Record<string, Status> = { ...parsed.initialState };
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const obj = JSON.parse(saved) as Record<string, Status>;
+      Object.keys(state).forEach((k) => {
+        if (obj[k] === 'ok' || obj[k] === 'warn' || obj[k] === 'todo') state[k] = obj[k];
+      });
+    }
+  } catch { /* ignore storage errors */ }
+
+  const save = () => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { /* ignore */ }
+  };
+
+  const scoreEl = document.getElementById('bk-score')!;
+  const barEl = document.getElementById('bk-bar') as HTMLElement;
+  const sumEl = document.getElementById('bk-summary')!;
+  const tipEl = document.getElementById('bk-tip')!;
+
+  const render = () => {
+    let ok = 0, warn = 0, todo = 0;
+    const ids = Object.keys(state);
+
+    ids.forEach((id) => {
+      const st = state[id];
+      if (st === 'ok') ok++;
+      else if (st === 'warn') warn++;
+      else todo++;
+
+      const li = document.querySelector<HTMLElement>(`[data-item="${id}"]`);
+      if (!li) return;
+      const box = li.querySelector<HTMLButtonElement>(`[data-toggle="${id}"]`)!;
+      const pill = li.querySelector<HTMLButtonElement>(`[data-cycle="${id}"]`)!;
+      const note = li.querySelector<HTMLElement>('[data-note]')!;
+
+      box.classList.toggle('on', st === 'ok');
+      box.setAttribute('aria-pressed', String(st === 'ok'));
+      box.innerHTML = st === 'ok' ? CHECK_SVG : '';
+
+      pill.className = `tk-st ${st}`;
+      pill.textContent = LABEL[st];
+
+      const defNote = li.dataset.defaultNote ?? '';
+      if (st === 'ok') note.textContent = defNote === 'Chưa làm' ? 'Đã xong' : defNote;
+      else if (st === 'warn') note.textContent = parsed.initialState[id] === 'warn' ? defNote : 'Cần xác minh thêm';
+      else note.textContent = 'Chưa làm';
+    });
+
+    const total = ids.length;
+    const pct = total ? Math.round((ok / total) * 100) : 0;
+    scoreEl.textContent = `${ok}/${total}`;
+    barEl.style.width = `${pct}%`;
+    sumEl.textContent = `${warn} việc cần hỏi lại, ${todo} việc chưa làm`;
+
+    if (ok === total) {
+      tipEl.textContent = 'Anh chị đã rà đủ 16 việc. Trước khi ký vẫn nên chụp lại căn cước, sổ/HĐMB và đọc kỹ điều khoản phạt cọc.';
+    } else if (state['gt-3'] === 'warn') {
+      tipEl.textContent = 'Căn đang thế chấp ngân hàng thì chưa nên chuyển cọc lớn. Anh chị đề nghị ghi vào hợp đồng cọc: tiền cọc dùng để giải chấp và chuyển thẳng cho ngân hàng.';
+    } else if (warn > 0) {
+      tipEl.textContent = `Còn ${warn} việc anh chị đánh dấu "Cần hỏi lại". Nên làm rõ bằng văn bản trước khi chuyển tiền cọc.`;
+    } else {
+      tipEl.textContent = `Còn ${todo} việc chưa làm. Ưu tiên kiểm tra giấy tờ gốc, tình trạng ngăn chặn tại văn phòng công chứng và không chuyển tiền mặt cho môi giới.`;
+    }
+  };
+
+  document.querySelectorAll<HTMLButtonElement>('[data-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.toggle!;
+      state[id] = state[id] === 'ok' ? 'todo' : 'ok';
+      save();
+      render();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-cycle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.cycle!;
+      state[id] = CYCLE[state[id]];
+      save();
+      render();
+    });
+  });
+
+  document.getElementById('bk-reset')?.addEventListener('click', () => {
+    Object.keys(state).forEach((k) => { state[k] = 'todo'; });
+    save();
+    render();
+  });
+
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', location.href); }
+    })
+  );
+
+  render();
+</script>

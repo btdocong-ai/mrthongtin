@@ -1,0 +1,285 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import './_tk.css';
+
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+---
+<BaseLayout title="Mẫu hợp đồng thuê nhà" description="Điền nhanh thông tin hai bên, giá thuê, tiền cọc và điều khoản thêm. Xem trước hợp đồng thuê căn hộ 9 điều, tải bản Word hoặc PDF miễn phí.">
+  <div class="wrap tk-print-only">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Mẫu hợp đồng thuê nhà' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Môi giới và chủ nhà</span>
+        <h1 style="margin-top:12px">Mẫu hợp đồng thuê nhà</h1>
+        <p>Điền vài thông tin, xem trước hợp đồng thuê căn hộ đủ điều khoản, rồi tải về để ký.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tool">
+      <form class="bento inputs" id="hd-form" onsubmit="return false">
+        <h3>Thông tin hợp đồng</h3>
+
+        <p class="tk-step">1. Hai bên</p>
+        <div class="ig">
+          <div class="lab"><label for="hd-a">Bên cho thuê</label></div>
+          <input class="inp" id="hd-a" type="text" placeholder="Họ tên chủ nhà" />
+        </div>
+        <div class="ig">
+          <div class="lab"><label for="hd-b">Bên thuê</label></div>
+          <input class="inp" id="hd-b" type="text" placeholder="Họ tên người thuê" />
+        </div>
+
+        <p class="tk-step">2. Căn cho thuê</p>
+        <div class="ig">
+          <div class="lab"><label for="hd-can">Căn hộ</label></div>
+          <input class="inp" id="hd-can" type="text" placeholder="Số căn, tòa, dự án" />
+        </div>
+
+        <p class="tk-step">3. Tiền và thời hạn</p>
+        <div class="duo">
+          <div class="ig">
+            <div class="lab"><label for="hd-gia">Giá thuê</label></div>
+            <div class="u"><input class="inp" id="hd-gia" type="text" inputmode="decimal" value="12" /><em>tr/tháng</em></div>
+          </div>
+          <div class="ig">
+            <div class="lab"><label for="hd-coc">Tiền cọc</label></div>
+            <div class="u"><input class="inp" id="hd-coc" type="text" inputmode="decimal" value="2" /><em>tháng</em></div>
+          </div>
+        </div>
+        <div class="duo">
+          <div class="ig">
+            <div class="lab"><label for="hd-ky">Trả mỗi</label></div>
+            <div class="u"><input class="inp" id="hd-ky" type="text" inputmode="decimal" value="3" /><em>tháng</em></div>
+          </div>
+          <div class="ig">
+            <div class="lab"><label for="hd-han">Thời hạn</label></div>
+            <div class="u"><input class="inp" id="hd-han" type="text" inputmode="decimal" value="12" /><em>tháng</em></div>
+          </div>
+        </div>
+        <div class="ig">
+          <div class="lab"><label for="hd-ngay">Ngày bàn giao</label></div>
+          <input class="inp" id="hd-ngay" type="text" value="01/01/2027" placeholder="dd/mm/yyyy" />
+        </div>
+
+        <p class="tk-step">4. Điều khoản thêm</p>
+        <label class="sw">
+          <span>Cho nuôi thú cưng<small>Người thuê chịu vệ sinh, sửa chữa do thú cưng</small></span>
+          <span class="tg"><input id="hd-pet" type="checkbox" aria-label="Cho nuôi thú cưng" /><i></i></span>
+        </label>
+        <label class="sw">
+          <span>Tăng giá khi gia hạn<small>Không quá 5% mỗi năm</small></span>
+          <span class="tg"><input id="hd-inc" type="checkbox" checked aria-label="Tăng giá khi gia hạn" /><i></i></span>
+        </label>
+        <label class="sw">
+          <span>Người thuê đăng ký tạm trú<small>Chủ nhà hỗ trợ giấy tờ</small></span>
+          <span class="tg"><input id="hd-res" type="checkbox" checked aria-label="Người thuê đăng ký tạm trú" /><i></i></span>
+        </label>
+
+        <button class="btn btn-gold btn-lg btn-block tk-calc" type="button" id="hd-btn">Cập nhật bản xem trước</button>
+      </form>
+
+      <div class="out">
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Bản xem trước</h3>
+              <p>Chỗ tô vàng là thông tin anh chị đã điền hoặc cần điền.</p>
+            </div>
+            <span class="tk-st ok">9 điều</span>
+          </div>
+          <div class="tk-doc" id="hd-preview"></div>
+          <button type="button" class="btn btn-text tk-doc-toggle" id="hd-toggle" aria-expanded="false">Xem đầy đủ cả 9 điều</button>
+        </div>
+
+        <div class="out-acts tk-out-acts">
+          <button class="btn btn-line" type="button" id="hd-word">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>
+            Tải bản Word
+          </button>
+          <button class="btn btn-gold" type="button" data-print>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" /></svg>
+            Tải bản PDF
+          </button>
+          <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+            <span>Nhờ em soạn bản đầy đủ</span>
+          </a>
+        </div>
+
+        <p class="disclaim">Mẫu tham khảo cho căn hộ cho thuê để ở. Hai bên đọc kỹ và sửa theo thỏa thuận thật trước khi ký.</p>
+      </div>
+    </div>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Môi giới và chủ nhà</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <div class="bento tk-sib tk-sib-soon">
+          <span class="ico"><Icon name="chart" /></span>
+          <span><b>Lợi suất cho thuê</b><small>Tỷ suất cho thuê gộp và ròng, so với gửi tiết kiệm.</small></span>
+          <span class="soon">Sắp có</span>
+        </div>
+        <div class="bento tk-sib tk-sib-soon">
+          <span class="ico"><Icon name="key" /></span>
+          <span><b>Gợi ý giá cho thuê</b><small>Nên đăng cho thuê bao nhiêu để cho thuê nhanh mà không hụt tiền.</small></span>
+          <span class="soon">Sắp có</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const parseNum = (s: string, fallback: number) => {
+    const n = Number(String(s).replace(/[^\d.,]/g, '').replace(',', '.'));
+    return Number.isFinite(n) && n > 0 ? n : fallback;
+  };
+  const fmtVnd = (tr: number) => `${Math.round(tr * 1_000_000).toLocaleString('vi-VN')} đồng`;
+
+  const elA = document.getElementById('hd-a') as HTMLInputElement;
+  const elB = document.getElementById('hd-b') as HTMLInputElement;
+  const elCan = document.getElementById('hd-can') as HTMLInputElement;
+  const elGia = document.getElementById('hd-gia') as HTMLInputElement;
+  const elCoc = document.getElementById('hd-coc') as HTMLInputElement;
+  const elKy = document.getElementById('hd-ky') as HTMLInputElement;
+  const elHan = document.getElementById('hd-han') as HTMLInputElement;
+  const elNgay = document.getElementById('hd-ngay') as HTMLInputElement;
+  const elPet = document.getElementById('hd-pet') as HTMLInputElement;
+  const elInc = document.getElementById('hd-inc') as HTMLInputElement;
+  const elRes = document.getElementById('hd-res') as HTMLInputElement;
+  const previewEl = document.getElementById('hd-preview')!;
+  const toggleBtn = document.getElementById('hd-toggle') as HTMLButtonElement;
+
+  let expanded = false;
+
+  const params = new URLSearchParams(location.search);
+  const qGia = params.get('gia');
+  if (qGia) {
+    const num = parseNum(qGia, 0);
+    if (num > 0) elGia.value = String(num >= 1000 ? +(num / 1_000_000).toFixed(1) : num);
+  }
+
+  const getValues = () => ({
+    a: elA.value.trim(),
+    b: elB.value.trim(),
+    can: elCan.value.trim(),
+    gia: parseNum(elGia.value, 12),
+    coc: parseNum(elCoc.value, 2),
+    ky: parseNum(elKy.value, 3),
+    han: parseNum(elHan.value, 12),
+    ngay: elNgay.value.trim() || '01/01/2027',
+    pet: elPet.checked,
+    inc: elInc.checked,
+    res: elRes.checked,
+  });
+
+  const buildContractHtml = (forWord = false) => {
+    const v = getValues();
+    const m = (txt: string) => (forWord ? `<b>${esc(txt)}</b>` : `<mark>${esc(txt)}</mark>`);
+    const benA = m(v.a || '[Họ tên chủ nhà]');
+    const benB = m(v.b || '[Họ tên người thuê]');
+    const can = m(v.can || '[số căn, tòa, dự án]');
+    const incText = v.inc
+      ? `Khi gia hạn, giá thuê tăng không quá ${m('5%')} mỗi năm.`
+      : 'Khi gia hạn, hai bên thỏa thuận lại giá thuê bằng văn bản.';
+    const petText = v.pet
+      ? 'Bên B được nuôi thú cưng nhỏ nhưng phải giữ vệ sinh, không gây ồn và chịu toàn bộ chi phí sửa chữa nếu có hư hỏng do thú cưng gây ra.'
+      : 'Bên B không nuôi thú cưng trong căn hộ trừ khi có sự đồng ý bằng văn bản của Bên A.';
+    const resText = v.res
+      ? 'Bên A có trách nhiệm cung cấp bản sao giấy tờ cần thiết để Bên B thực hiện đăng ký tạm trú theo quy định.'
+      : 'Bên B tự chịu trách nhiệm về việc đăng ký lưu trú, tạm trú nếu có phát sinh.';
+
+    const head = `<p class="c" style="text-align:center;font-weight:bold">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>Độc lập – Tự do – Hạnh phúc</p>
+<h4 style="text-align:center;text-transform:uppercase">Hợp đồng thuê căn hộ</h4>
+<p><i>Hôm nay, ngày … tháng … năm …, chúng tôi gồm có:</i></p>
+<p><b>Bên cho thuê (Bên A):</b> ${benA}, căn cước số ${m('[số căn cước]')}, điện thoại ${m('[số điện thoại]')}.</p>
+<p><b>Bên thuê (Bên B):</b> ${benB}, căn cước số ${m('[số căn cước]')}, điện thoại ${m('[số điện thoại]')}.</p>
+<p>Hai bên thống nhất ký kết hợp đồng thuê căn hộ với các điều khoản sau:</p>
+<p><b>Điều 1. Căn hộ cho thuê.</b> Căn ${can}, sử dụng để ở, kèm nội thất theo biên bản bàn giao có chữ ký hai bên.</p>
+<p><b>Điều 2. Giá thuê và thanh toán.</b> Giá thuê ${m(`${fmtVnd(v.gia)}/tháng`)}, trả mỗi ${m(`${v.ky} tháng`)} một lần, trong 5 ngày đầu kỳ, chuyển khoản vào tài khoản đứng tên Bên A.</p>
+<p><b>Điều 3. Tiền cọc.</b> Bên B đặt cọc ${m(`${v.coc} tháng tiền thuê`)} (${m(fmtVnd(v.gia * v.coc))}). Bên A hoàn trả trong 7 ngày sau khi Bên B bàn giao lại căn hộ và thanh toán hết các hóa đơn dịch vụ, trừ chi phí hư hỏng nếu có.</p>
+<p><b>Điều 4. Thời hạn thuê.</b> ${m(`${v.han} tháng`)} kể từ ngày ${m(v.ngay)}. ${incText}</p>
+<p><b>Điều 5. Phí dịch vụ.</b> Bên B trả tiền điện, nước, internet, gửi xe theo thực tế sử dụng; Bên A trả phí quản lý tòa nhà (hoặc theo thỏa thuận riêng bằng văn bản).</p>`;
+
+    const extra = `<div class="tk-doc-extra" ${forWord || expanded ? '' : 'hidden'}>
+<p><b>Điều 6. Quyền và nghĩa vụ hai bên.</b> Bên A bảo đảm căn hộ thuộc quyền sử dụng hợp pháp, không tranh chấp và sửa chữa các hư hỏng kết cấu. Bên B giữ gìn căn hộ, nội thất, không tự ý sửa đổi kết cấu hoặc cho thuê lại khi chưa có sự đồng ý của Bên A. ${petText}</p>
+<p><b>Điều 7. Chấm dứt hợp đồng trước hạn.</b> Bên muốn chấm dứt trước hạn phải báo trước ít nhất 30 ngày bằng văn bản. Nếu Bên B tự ý chấm dứt không đúng hạn sẽ mất tiền cọc; nếu Bên A lấy lại nhà trước hạn phải hoàn trả tiền cọc và bồi thường 01 tháng tiền cọc (trừ trường hợp bất khả kháng).</p>
+<p><b>Điều 8. Đăng ký tạm trú.</b> ${resText}</p>
+<p><b>Điều 9. Giải quyết tranh chấp và hiệu lực.</b> Hai bên ưu tiên thương lượng nếu phát sinh tranh chấp; trường hợp không thống nhất được sẽ đưa ra Tòa án có thẩm quyền giải quyết. Hợp đồng lập thành 02 bản có giá trị pháp lý như nhau, mỗi bên giữ 01 bản.</p>
+${forWord
+  ? `<table style="width:100%;margin-top:36px;text-align:center;border-collapse:collapse"><tr><td style="width:50%;vertical-align:top"><b>BÊN CHO THUÊ (BÊN A)</b><br><i>(Ký và ghi rõ họ tên)</i><br><br><br><br>${esc(v.a || '…………………………')}</td><td style="width:50%;vertical-align:top"><b>BÊN THUÊ (BÊN B)</b><br><i>(Ký và ghi rõ họ tên)</i><br><br><br><br>${esc(v.b || '…………………………')}</td></tr></table>`
+  : `<div class="tk-doc-sig"><div><b>BÊN CHO THUÊ (BÊN A)</b><br><i>(Ký và ghi rõ họ tên)</i><br><br><br><br>${esc(v.a || '…………………………')}</div><div><b>BÊN THUÊ (BÊN B)</b><br><i>(Ký và ghi rõ họ tên)</i><br><br><br><br>${esc(v.b || '…………………………')}</div></div>`}
+</div>`;
+
+    const moreHint = forWord || expanded
+      ? ''
+      : '<p class="more">Còn 4 điều: quyền và nghĩa vụ hai bên, chấm dứt trước hạn, tạm trú, giải quyết tranh chấp. Bấm "Xem đầy đủ cả 9 điều" hoặc tải Word/PDF để xem trọn bộ.</p>';
+
+    return head + moreHint + extra;
+  };
+
+  const update = () => {
+    previewEl.innerHTML = buildContractHtml(false);
+    toggleBtn.textContent = expanded ? 'Thu gọn bản xem trước' : 'Xem đầy đủ cả 9 điều';
+    toggleBtn.setAttribute('aria-expanded', String(expanded));
+  };
+
+  [elA, elB, elCan, elGia, elCoc, elKy, elHan, elNgay].forEach((el) => el.addEventListener('input', update));
+  [elPet, elInc, elRes].forEach((el) => el.addEventListener('change', update));
+  document.getElementById('hd-btn')?.addEventListener('click', () => {
+    update();
+    previewEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  toggleBtn.addEventListener('click', () => {
+    expanded = !expanded;
+    update();
+  });
+
+  document.getElementById('hd-word')?.addEventListener('click', () => {
+    const body = buildContractHtml(true);
+
+    const docHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>Hợp đồng thuê căn hộ</title><style>body{font-family:"Times New Roman",serif;font-size:13pt;line-height:1.6;color:#000;margin:20mm 18mm}p{margin:0 0 10px}h4{font-size:15pt;margin:14px 0 16px}</style></head><body>${body}</body></html>`;
+    const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'hop-dong-thue-can-ho.doc';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => {
+    const wasExpanded = expanded;
+    expanded = true;
+    update();
+    print();
+    expanded = wasExpanded;
+    update();
+  }));
+
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', location.href); }
+    })
+  );
+
+  update();
+</script>
