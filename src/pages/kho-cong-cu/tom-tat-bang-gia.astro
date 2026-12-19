@@ -563,7 +563,7 @@ const askItems = [
 
     let aiFailNote = '';
     if (parsed.aiWorkerUrl) {
-      fileMetaEl.textContent = `${fmtBytes(file.size)} · AI đang đọc bảng giá, thường mất 30–60 giây...`;
+      fileMetaEl.textContent = `${fmtBytes(file.size)} · AI đang đọc bảng giá, thường dưới 1 phút...`;
       try {
         const fd = new FormData();
         fd.append('file', file);

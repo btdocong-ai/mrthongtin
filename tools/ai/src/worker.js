@@ -64,11 +64,21 @@ class HttpError extends Error {
 
 /* ---------------- Gemini ---------------- */
 
-async function gemini(env, { system, parts, json, schema, temperature = 0.2 }) {
-  const model = env.GEMINI_MODEL || 'gemini-flash-latest';
+async function gemini(env, { model, system, parts, json, schema, temperature = 0.2 }) {
+  model = model || env.GEMINI_MODEL || 'gemini-flash-latest';
   // Suy nghĩ ít để trả lời nhanh (tránh quá 100 giây bị cắt). Model đời mới dùng thinkingLevel,
   // đời 2.5 dùng thinkingBudget; model nào không nhận kiểu này thì thử kiểu kế tiếp.
   const thinkingOpts = [{ thinkingLevel: 'low' }, { thinkingBudget: 0 }, null];
+  // Google quá tải (503/500/429) thì chuyển sang model dự phòng (Flash-Lite)
+  const backup = env.GEMINI_MODEL_CHAT || 'gemini-flash-lite-latest';
+  let res = await callModel(model);
+  if ([500, 503, 429].includes(res.status) && backup !== model) {
+    console.log('gemini_fallback', model, res.status);
+    res = await callModel(backup);
+  }
+  return readResult(res);
+
+  async function callModel(m) {
   let res;
   for (const thinking of thinkingOpts) {
     const body = {
@@ -81,7 +91,7 @@ async function gemini(env, { system, parts, json, schema, temperature = 0.2 }) {
         ...(json ? { responseMimeType: 'application/json', responseSchema: schema } : {}),
       },
     };
-    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
       body: JSON.stringify(body),
@@ -89,6 +99,11 @@ async function gemini(env, { system, parts, json, schema, temperature = 0.2 }) {
     if (res.status !== 400 || !thinking) break;
     console.log('gemini_400_thinking', JSON.stringify(thinking), (await res.text()).slice(0, 200));
   }
+  return res;
+  }
+}
+
+async function readResult(res) {
   if (!res.ok) {
     const detail = (await res.text()).slice(0, 300);
     console.log('gemini_error', res.status, detail);
@@ -149,7 +164,7 @@ async function askProject(request, env) {
     .join('\n');
 
   const prompt = `HỒ SƠ DỰ ÁN (JSON):\n${JSON.stringify(profile)}\n\n${histTxt ? `ĐOẠN HỘI THOẠI TRƯỚC:\n${histTxt}\n\n` : ''}CÂU HỎI MỚI CỦA KHÁCH:\n${question}`;
-  const answer = (await gemini(env, { system: ASK_SYSTEM, parts: [{ text: prompt }], temperature: 0.3 }))
+  const answer = (await gemini(env, { model: env.GEMINI_MODEL_CHAT, system: ASK_SYSTEM, parts: [{ text: prompt }], temperature: 0.3 }))
     .replace(/\*\*/g, '')
     .slice(0, 2000);
 

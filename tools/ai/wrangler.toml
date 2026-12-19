@@ -17,6 +17,8 @@ simple = { limit = 12, period = 60 }
 
 [vars]
 SITE = "https://mrthongtin.com"
-# Bí danh luôn trỏ bản Flash mới nhất của Google
+# Bí danh luôn trỏ bản mới nhất của Google (bản 2.5 đã bị Google ngừng)
+# Đọc bảng giá: Flash (chính xác hơn, ~45 giây). Hỏi đáp: Flash-Lite (~3 giây).
 GEMINI_MODEL = "gemini-flash-latest"
+GEMINI_MODEL_CHAT = "gemini-flash-lite-latest"
 ALLOWED_ORIGINS = "https://mrthongtin.com,https://www.mrthongtin.com,http://localhost:4321"
