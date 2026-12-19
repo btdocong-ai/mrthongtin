@@ -1,0 +1,216 @@
+{
+  "region": "khu-bac",
+  "regionName": "Khu Bắc",
+  "subtitle": "Đông Anh – Mê Linh – Sóc Sơn",
+  "updatedAt": "19/12/2026",
+  "sampleNote": "Số liệu tham chiếu",
+  "center": [105.825, 21.116],
+  "zoom": 11.2,
+  "minZoom": 9.5,
+  "maxZoom": 18,
+  "projects": [
+    {
+      "id": "vinhomes-global-gate",
+      "name": "Vinhomes Global Gate (Cổ Loa)",
+      "shortName": "Global Gate Cổ Loa",
+      "type": "hon-hop",
+      "typeLabel": "Chung cư & Thấp tầng",
+      "featured": true,
+      "coords": [105.8625, 21.0775],
+      "priceTag": "95–135 tr/m²",
+      "priceRange": "Cao tầng tham chiếu 95–135 tr/m² · Thấp tầng theo đợt",
+      "segment": "Đại đô thị thương mại – triển lãm quốc tế",
+      "status": "Đang triển khai mạnh hạ tầng & các phân khu mở bán",
+      "highlights": [
+        "Gắn với Trung tâm Hội chợ Triển lãm Quốc gia mới và định hướng Cầu Tứ Liên.",
+        "Rất gần lõi Tây Hồ – Hoàn Kiếm qua sông Hồng sau khi cầu Tứ Liên hình thành.",
+        "Giá neo kỳ vọng hạ tầng tương lai cao, cần kiểm tra kỹ dòng tiền nắm giữ."
+      ],
+      "sample": true,
+      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi bảng giá và phân tích rủi ro – kỳ vọng Vinhomes Global Gate Cổ Loa.",
+      "polygon": [
+        [105.847, 21.090],
+        [105.878, 21.088],
+        [105.879, 21.067],
+        [105.848, 21.067],
+        [105.847, 21.090]
+      ]
+    },
+    {
+      "id": "thanh-pho-thong-minh-bac-hn",
+      "name": "Khu đô thị Thành phố Thông minh Bắc Hà Nội",
+      "shortName": "TP Thông minh",
+      "type": "hon-hop",
+      "typeLabel": "Chung cư & Hỗn hợp",
+      "featured": true,
+      "coords": [105.8145, 21.1165],
+      "priceTag": "Đang cập nhật",
+      "priceRange": "Đang chờ mở bán chính thức (số liệu tham chiếu)",
+      "segment": "Siêu dự án trục Nhật Tân – Nội Bài",
+      "status": "Quy hoạch & hoàn thiện thủ tục triển khai",
+      "highlights": [
+        "Quy mô ~272 ha dọc đại lộ Võ Nguyên Giáp – chân cầu Nhật Tân phía Đông Anh.",
+        "Điểm nhấn tháp tài chính quy hoạch cao tầng cửa ngõ sân bay Nội Bài.",
+        "Phù hợp theo dõi tiến độ thực địa thay vì mua lướt sóng theo tin đồn."
+      ],
+      "sample": true,
+      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi cập nhật tiến độ thực tế Thành phố Thông minh Bắc Hà Nội.",
+      "polygon": [
+        [105.802, 21.126],
+        [105.826, 21.125],
+        [105.827, 21.106],
+        [105.803, 21.107],
+        [105.802, 21.126]
+      ]
+    },
+    {
+      "id": "khu-vuc-me-linh",
+      "name": "Khu vực Mê Linh",
+      "shortName": "Khu vực Mê Linh",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng & Đất nền dự án",
+      "featured": false,
+      "coords": [105.7385, 21.1685],
+      "priceTag": "Tham chiếu 35–60 tr/m²",
+      "priceRange": "Đất nền/Liền kề dự án tham chiếu 35–60 tr/m²",
+      "segment": "Vùng đô thị giãn dân & công nghiệp phía Bắc",
+      "status": "Nhiều dự án cũ đang tái khởi động / rà soát pháp lý",
+      "highlights": [
+        "Hưởng lợi dài hạn từ trục Vành đai 4 và quỹ đất rộng gần sân bay Nội Bài.",
+        "Mức giá còn thấp hơn Đông Anh nhưng độ phân hóa pháp lý giữa các dự án rất lớn.",
+        "Bắt buộc kiểm tra sổ đỏ từng lô, hạ tầng đấu nối và nhu cầu ở thực."
+      ],
+      "sample": true,
+      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi kinh nghiệm rà soát pháp lý dự án khu vực Mê Linh.",
+      "polygon": [
+        [105.720, 21.182],
+        [105.758, 21.181],
+        [105.759, 21.155],
+        [105.722, 21.156],
+        [105.720, 21.182]
+      ]
+    }
+  ],
+  "infrastructure": [
+    {
+      "id": "cau-tu-lien",
+      "name": "Cầu Tứ Liên",
+      "category": "cau",
+      "categoryLabel": "Cầu",
+      "status": "quy-hoach",
+      "statusLabel": "Quy hoạch",
+      "timeline": "Chuẩn bị đầu tư, mục tiêu khởi công giai đoạn 2025–2027 (tham chiếu)",
+      "impact": "Biến Cổ Loa – Đông Anh thành vùng nối thẳng Tây Hồ trong vài phút, là đòn bẩy lớn nhất của Khu Bắc.",
+      "sample": true,
+      "focusCoords": [105.844, 21.063],
+      "focusZoom": 13.0,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.834, 21.055],
+        [105.844, 21.063],
+        [105.856, 21.072]
+      ]
+    },
+    {
+      "id": "cau-nhat-tan",
+      "name": "Cầu Nhật Tân",
+      "category": "cau",
+      "categoryLabel": "Cầu",
+      "status": "da-van-hanh",
+      "statusLabel": "Đã vận hành",
+      "timeline": "Đã thông xe đồng bộ từ 01/2015",
+      "impact": "Biểu tượng kết nối Tây Hồ – Đông Anh, đưa lưu lượng ổn định sang trục đại lộ Võ Nguyên Giáp.",
+      "sample": true,
+      "focusCoords": [105.8195, 21.0895],
+      "focusZoom": 13.2,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.818, 21.073],
+        [105.8195, 21.0895],
+        [105.822, 21.105]
+      ]
+    },
+    {
+      "id": "truc-nhat-tan-noi-bai",
+      "name": "Trục Nhật Tân – Nội Bài (Đường Võ Nguyên Giáp)",
+      "category": "truc-lon",
+      "categoryLabel": "Đường trục / Tiện ích lớn",
+      "status": "da-van-hanh",
+      "statusLabel": "Đã vận hành",
+      "timeline": "Đã khai thác đồng bộ 6–8 làn xe",
+      "impact": "Xương sống đối ngoại kết nối sân bay quốc tế Nội Bài với trung tâm Hà Nội, quy tụ loạt siêu dự án Khu Bắc.",
+      "sample": true,
+      "focusCoords": [105.812, 21.148],
+      "focusZoom": 11.8,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.822, 21.105],
+        [105.816, 21.132],
+        [105.811, 21.168],
+        [105.805, 21.213]
+      ]
+    },
+    {
+      "id": "vanh-dai-3-dong-anh",
+      "name": "Vành đai 3 (đoạn Đông Anh – Quốc lộ 5 kéo dài)",
+      "category": "vanh-dai",
+      "categoryLabel": "Vành đai",
+      "status": "dang-thi-cong",
+      "statusLabel": "Đang thi công",
+      "timeline": "Đang hoàn thiện các đoạn quy hoạch nối QL3 – Bắc Thăng Long",
+      "impact": "Tạo vòng liên thông nội vùng Đông Anh – Gia Lâm – Bắc Từ Liêm, phục vụ vận hành khu triển lãm và đô thị mới.",
+      "sample": true,
+      "focusCoords": [105.845, 21.112],
+      "focusZoom": 11.8,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.788, 21.104],
+        [105.819, 21.111],
+        [105.854, 21.115],
+        [105.892, 21.096]
+      ]
+    },
+    {
+      "id": "vanh-dai-4-bac",
+      "name": "Vành đai 4 – Vùng Thủ đô (đoạn Mê Linh – Sóc Sơn)",
+      "category": "vanh-dai",
+      "categoryLabel": "Vành đai",
+      "status": "dang-thi-cong",
+      "statusLabel": "Đang thi công",
+      "timeline": "Mục tiêu hoàn thành đường song hành 2025–2027 (tham chiếu)",
+      "impact": "Kết nối Đan Phượng qua cầu Hồng Hà sang Mê Linh – Sóc Sơn, mở chu kỳ hạ tầng mới cho đất dự án Khu Bắc.",
+      "sample": true,
+      "focusCoords": [105.748, 21.168],
+      "focusZoom": 11.3,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.702, 21.124],
+        [105.728, 21.158],
+        [105.764, 21.186],
+        [105.805, 21.202],
+        [105.855, 21.196]
+      ]
+    },
+    {
+      "id": "metro-so-4-bac",
+      "name": "Tuyến Metro số 4 (Mê Linh – Đông Anh – Sài Đồng)",
+      "category": "metro",
+      "categoryLabel": "Metro",
+      "status": "quy-hoach",
+      "statusLabel": "Quy hoạch",
+      "timeline": "Quy hoạch dài hạn mạng lưới đường sắt đô thị Hà Nội",
+      "impact": "Liên kết chuỗi đô thị Mê Linh – Đông Anh sang Long Biên và Hoàng Mai, mang tính kỳ vọng dài hạn.",
+      "sample": true,
+      "focusCoords": [105.838, 21.132],
+      "focusZoom": 11.5,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.758, 21.166],
+        [105.808, 21.142],
+        [105.845, 21.116],
+        [105.876, 21.084],
+        [105.898, 21.045]
+      ]
+    }
+  ]
+}

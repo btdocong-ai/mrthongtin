@@ -1,0 +1,227 @@
+{
+  "region": "khu-tay",
+  "regionName": "Khu Tây",
+  "subtitle": "Nam Từ Liêm – Hà Đông – Hoài Đức",
+  "updatedAt": "19/12/2026",
+  "sampleNote": "Số liệu tham chiếu",
+  "center": [105.744, 21.001],
+  "zoom": 11.7,
+  "minZoom": 9.5,
+  "maxZoom": 18,
+  "projects": [
+    {
+      "id": "vinhomes-smart-city",
+      "name": "Vinhomes Smart City",
+      "shortName": "Smart City",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": true,
+      "coords": [105.7435, 21.0035],
+      "priceTag": "65–88 tr/m²",
+      "priceRange": "Chung cư tham chiếu 65–88 tr/m²",
+      "segment": "Đại đô thị thông minh phía Tây",
+      "status": "Nhiều phân khu đã vận hành & có sổ; các cụm mới đang bàn giao",
+      "highlights": [
+        "Quy mô ~280 ha bám Đại lộ Thăng Long, liền kề trục Vành đai 3.5.",
+        "Hưởng lợi dài hạn từ quy hoạch tuyến Metro số 5 (Văn Cao – Hòa Lạc).",
+        "Nguồn cung căn hộ lớn, phù hợp so sánh kỹ giữa mua ở thực và cho thuê."
+      ],
+      "sample": true,
+      "detailUrl": "/tra-cuu-du-an/sola-park-smart-city/",
+      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi bảng giá và dòng tiền Vinhomes Smart City.",
+      "polygon": [
+        [105.734, 21.012],
+        [105.754, 21.011],
+        [105.755, 20.994],
+        [105.733, 20.995],
+        [105.734, 21.012]
+      ]
+    },
+    {
+      "id": "an-lac-green-symphony",
+      "name": "An Lạc Green Symphony",
+      "shortName": "An Lạc Symphony",
+      "type": "hon-hop",
+      "typeLabel": "Chung cư & Thấp tầng",
+      "featured": true,
+      "coords": [105.7165, 21.0285],
+      "priceTag": "52–70 tr/m²",
+      "priceRange": "Chung cư 52–70 tr/m² · Thấp tầng 18–40 tỷ",
+      "segment": "Khu đô thị sinh thái Hoài Đức",
+      "status": "Đang bàn giao song song thấp tầng & cao tầng",
+      "highlights": [
+        "Nằm trên trục Vành đai 3.5 (đoạn Hoài Đức – Vân Canh), kết nối nhanh Mỹ Đình.",
+        "Quy hoạch đồng bộ cảnh quan, mật độ xây dựng vừa phải.",
+        "Đón sóng hạ tầng Vành đai 3.5 và lộ trình nâng cấp hành chính khu vực."
+      ],
+      "sample": true,
+      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi pháp lý và giá hiện tại của An Lạc Green Symphony.",
+      "polygon": [
+        [105.709, 21.035],
+        [105.724, 21.035],
+        [105.724, 21.022],
+        [105.710, 21.022],
+        [105.709, 21.035]
+      ]
+    },
+    {
+      "id": "geleximco-le-trong-tan",
+      "name": "Geleximco Lê Trọng Tấn",
+      "shortName": "Geleximco LTT",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "coords": [105.7365, 20.9885],
+      "priceTag": "13–36 tỷ",
+      "priceRange": "Liền kề/Biệt thự tham chiếu 13–36 tỷ/căn",
+      "segment": "Khu đô thị dọc trục Lê Trọng Tấn (Khu A–B–C–D)",
+      "status": "Đã bàn giao lâu năm, phần lớn đã có sổ đỏ",
+      "highlights": [
+        "Bám dọc trục Vành đai 3.5 / Lê Trọng Tấn, sát AEON Mall Hà Đông.",
+        "Phân khu A–B–C–D có độ chênh giá rõ rệt theo cốt nền và mật độ cư dân.",
+        "Cần kiểm tra thực địa tình trạng thoát nước và tiện ích từng phân khu."
+      ],
+      "sample": true,
+      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi so sánh các phân khu A–B–C–D tại Geleximco Lê Trọng Tấn.",
+      "polygon": [
+        [105.729, 20.996],
+        [105.745, 20.996],
+        [105.746, 20.981],
+        [105.728, 20.981],
+        [105.729, 20.996]
+      ]
+    },
+    {
+      "id": "kdt-duong-noi",
+      "name": "Khu đô thị Dương Nội",
+      "shortName": "KĐT Dương Nội",
+      "type": "hon-hop",
+      "typeLabel": "Chung cư & Thấp tầng",
+      "featured": false,
+      "coords": [105.7525, 20.9785],
+      "priceTag": "52–75 tr/m²",
+      "priceRange": "Chung cư 52–75 tr/m² · Biệt thự/Liền kề 18–50 tỷ",
+      "segment": "Khu đô thị Nam Cường – Hà Đông",
+      "status": "Đã hình thành cộng đồng cư dân & tiện ích lớn",
+      "highlights": [
+        "Sở hữu Công viên Thiên văn học, sát AEON Mall Hà Đông và trục Tố Hữu.",
+        "Tỷ lệ cư dân ở thực cao, dễ cho thuê và thanh khoản ổn định.",
+        "Cân nhắc áp lực giao thông trục Tố Hữu – Lê Văn Lương vào giờ cao điểm."
+      ],
+      "sample": true,
+      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi giá căn hộ và thấp tầng Khu đô thị Dương Nội.",
+      "polygon": [
+        [105.744, 20.986],
+        [105.762, 20.986],
+        [105.763, 20.971],
+        [105.745, 20.971],
+        [105.744, 20.986]
+      ]
+    }
+  ],
+  "infrastructure": [
+    {
+      "id": "dai-lo-thang-long",
+      "name": "Đại lộ Thăng Long",
+      "category": "truc-lon",
+      "categoryLabel": "Đường trục / Tiện ích lớn",
+      "status": "da-van-hanh",
+      "statusLabel": "Đã vận hành",
+      "timeline": "Đã khai thác đồng bộ trục cao tốc & đường gom",
+      "impact": "Xương sống kết nối trung tâm Hội nghị Quốc gia – Nam Từ Liêm – Hoài Đức – Hòa Lạc.",
+      "sample": true,
+      "focusCoords": [105.736, 21.006],
+      "focusZoom": 12.2,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.792, 21.006],
+        [105.758, 21.006],
+        [105.724, 21.006],
+        [105.688, 21.004]
+      ]
+    },
+    {
+      "id": "vanh-dai-3-5-tay",
+      "name": "Vành đai 3.5 (trục Lê Trọng Tấn – Hoài Đức)",
+      "category": "vanh-dai",
+      "categoryLabel": "Vành đai",
+      "status": "dang-thi-cong",
+      "statusLabel": "Đang thi công",
+      "timeline": "Nút giao khác mức Đại lộ Thăng Long đang triển khai (tham chiếu)",
+      "impact": "Liên kết chuỗi đô thị Dương Nội – Geleximco – Smart City – An Lạc – Bắc Từ Liêm, giảm tải mạnh cho Vành đai 3.",
+      "sample": true,
+      "focusCoords": [105.727, 21.009],
+      "focusZoom": 12.1,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.753, 20.954],
+        [105.741, 20.980],
+        [105.729, 21.005],
+        [105.722, 21.028],
+        [105.725, 21.064]
+      ]
+    },
+    {
+      "id": "vanh-dai-4-tay",
+      "name": "Vành đai 4 – Vùng Thủ đô (đoạn Hoài Đức – Hà Đông)",
+      "category": "vanh-dai",
+      "categoryLabel": "Vành đai",
+      "status": "dang-thi-cong",
+      "statusLabel": "Đang thi công",
+      "timeline": "Đường song hành mục tiêu hoàn thiện 2025–2027 (tham chiếu)",
+      "impact": "Mở rộng dư địa đô thị về phía Tây Hoài Đức – Đan Phượng và kết nối liên tỉnh sang Hưng Yên, Bắc Ninh.",
+      "sample": true,
+      "focusCoords": [105.688, 21.008],
+      "focusZoom": 11.4,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.712, 20.930],
+        [105.696, 20.972],
+        [105.686, 21.012],
+        [105.698, 21.064]
+      ]
+    },
+    {
+      "id": "metro-so-5-tay",
+      "name": "Tuyến Metro số 5 (Văn Cao – Hòa Lạc)",
+      "category": "metro",
+      "categoryLabel": "Metro",
+      "status": "quy-hoach",
+      "statusLabel": "Quy hoạch",
+      "timeline": "Chuẩn bị đầu tư theo quy hoạch đường sắt đô thị Hà Nội",
+      "impact": "Chạy dọc Đại lộ Thăng Long qua khu vực Vinhomes Smart City, là cú hích dài hạn cho giá trị căn hộ dọc tuyến.",
+      "sample": true,
+      "focusCoords": [105.752, 21.010],
+      "focusZoom": 12.1,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.816, 21.041],
+        [105.792, 21.011],
+        [105.754, 21.008],
+        [105.720, 21.008],
+        [105.682, 21.005]
+      ]
+    },
+    {
+      "id": "metro-so-2a-tay",
+      "name": "Tuyến Metro số 2A (Cát Linh – Hà Đông)",
+      "category": "metro",
+      "categoryLabel": "Metro",
+      "status": "da-van-hanh",
+      "statusLabel": "Đã vận hành",
+      "timeline": "Đã vận hành thương mại từ 11/2021",
+      "impact": "Tuyến metro đầu tiên vận hành ổn định, nâng cao rõ rệt tỷ lệ lấp đầy cho thuê quanh ga Yên Nghĩa – Hà Đông.",
+      "sample": true,
+      "focusCoords": [105.775, 20.972],
+      "focusZoom": 12.6,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.826, 21.028],
+        [105.805, 21.002],
+        [105.783, 20.976],
+        [105.764, 20.961],
+        [105.747, 20.953]
+      ]
+    }
+  ]
+}

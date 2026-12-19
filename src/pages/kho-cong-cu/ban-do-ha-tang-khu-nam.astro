@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import RegionalInfraMap, { type RegionalMapData } from '@/components/map/RegionalInfraMap.astro';
+import rawData from '@/data/maps/khu-nam.json';
+import { routes } from '@/lib/routes';
+
+const mapData = rawData as RegionalMapData;
+---
+
+<BaseLayout
+  title="Bản đồ Vệ tinh & Hạ tầng Khu Nam Hà Nội"
+  description="Bản đồ vệ tinh tương tác Khu Nam Hà Nội (Hoàng Mai – Yên Sở – Thanh Trì – Thường Tín): Gamuda, KĐT Yên Sở, Pháp Vân – Tứ Hiệp và Metro 3, Metro 4, Tam Trinh, Giải Phóng – Ngọc Hồi."
+>
+  <div class="wrap">
+    <Breadcrumb items={[
+      { label: 'Trang chủ', href: routes.home() },
+      { label: 'Kho công cụ', href: routes.khoCongCu() },
+      { label: `Bản đồ hạ tầng ${mapData.regionName}` },
+    ]} />
+
+    <section class="rmap-page-head">
+      <div>
+        <span class="kicker"><i></i>Bản đồ vệ tinh · {mapData.subtitle}</span>
+        <h1>Bản đồ hạ tầng <em>{mapData.regionName}</em></h1>
+        <p class="lede">Theo dõi trực quan khu vực Gamuda Central Park, Yên Sở, Pháp Vân – Tứ Hiệp cùng các trục Tam Trinh, Giải Phóng – Ngọc Hồi, Vành đai 3 và tuyến Metro số 3, số 4.</p>
+      </div>
+      <div class="rmap-page-acts">
+        <a class="btn btn-line" href={routes.hub('khu-nam')}>Xem Hub Khu Nam <Icon name="arrow" size={16} /></a>
+      </div>
+    </section>
+
+    <section class="rmap-page-body">
+      <RegionalInfraMap data={mapData} mode="standalone" showCtaBand={true} />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .rmap-page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:12px 0 22px}
+  .rmap-page-head h1{margin:10px 0 8px}
+  .rmap-page-head .lede{max-width:720px;margin:0}
+  .rmap-page-acts{flex:none}
+  .rmap-page-body{padding-bottom:56px}
+  @media (max-width:760px){
+    .rmap-page-head{padding:8px 0 16px;gap:12px}
+    .rmap-page-body{padding-bottom:36px}
+  }
+</style>

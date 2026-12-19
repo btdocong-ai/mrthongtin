@@ -1,0 +1,1404 @@
+---
+import 'maplibre-gl/dist/maplibre-gl.css';
+import Icon from '@/components/chung/Icon.astro';
+import { links } from '@/lib/site';
+import { routes, type KhuSlug } from '@/lib/routes';
+
+export interface MapProject {
+  id: string;
+  name: string;
+  shortName: string;
+  type: 'chung-cu' | 'thap-tang' | 'hon-hop';
+  typeLabel: string;
+  featured?: boolean;
+  coords: [number, number];
+  priceTag: string;
+  priceRange: string;
+  segment: string;
+  status: string;
+  highlights: string[];
+  sample?: boolean;
+  detailUrl?: string;
+  zaloPrompt?: string;
+  masterplan?: {
+    imageUrl: string;
+    coordinates: [[number, number], [number, number], [number, number], [number, number]];
+  };
+  polygon?: Array<[number, number]>;
+}
+
+export interface MapInfra {
+  id: string;
+  name: string;
+  category: 'cau' | 'vanh-dai' | 'metro' | 'truc-lon';
+  categoryLabel: string;
+  status: 'da-van-hanh' | 'dang-thi-cong' | 'quy-hoach';
+  statusLabel: 'Đã vận hành' | 'Đang thi công' | 'Quy hoạch';
+  timeline: string;
+  impact: string;
+  sample?: boolean;
+  focusCoords: [number, number];
+  focusZoom?: number;
+  geometryType: 'LineString' | 'Point' | 'Polygon';
+  coordinates: unknown;
+}
+
+export interface RegionalMapData {
+  region: KhuSlug;
+  regionName: string;
+  subtitle: string;
+  updatedAt: string;
+  sampleNote?: string;
+  center: [number, number];
+  zoom: number;
+  minZoom?: number;
+  maxZoom?: number;
+  projects: MapProject[];
+  infrastructure: MapInfra[];
+}
+
+interface Props {
+  data: RegionalMapData;
+  mode?: 'standalone' | 'hub';
+  showCtaBand?: boolean;
+}
+
+const { data, mode = 'standalone', showCtaBand = true } = Astro.props;
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+const mapId = `rmap-${data.region}`;
+
+const regionTabs: Array<{ slug: KhuSlug; name: string; href: string }> = [
+  { slug: 'khu-dong', name: 'Khu Đông', href: mode === 'hub' ? routes.hub('khu-dong') : '/kho-cong-cu/ban-do-ha-tang-khu-dong/' },
+  { slug: 'khu-nam', name: 'Khu Nam', href: mode === 'hub' ? routes.hub('khu-nam') : '/kho-cong-cu/ban-do-ha-tang-khu-nam/' },
+  { slug: 'khu-tay', name: 'Khu Tây', href: mode === 'hub' ? routes.hub('khu-tay') : '/kho-cong-cu/ban-do-ha-tang-khu-tay/' },
+  { slug: 'khu-bac', name: 'Khu Bắc', href: mode === 'hub' ? routes.hub('khu-bac') : '/kho-cong-cu/ban-do-ha-tang-khu-bac/' },
+];
+
+const infraGroups: Array<{ key: MapInfra['category']; label: string; badgeCls: string }> = [
+  { key: 'cau', label: 'Cầu', badgeCls: 'cat-cau' },
+  { key: 'vanh-dai', label: 'Vành đai', badgeCls: 'cat-vanh-dai' },
+  { key: 'metro', label: 'Metro', badgeCls: 'cat-metro' },
+  { key: 'truc-lon', label: 'Đường trục / Tiện ích lớn', badgeCls: 'cat-truc-lon' },
+];
+
+const payload = JSON.stringify({
+  ...data,
+  zaloUrl: links.zalo,
+  isZaloExternal: links.isZaloExternal,
+});
+---
+
+<div class="rmap-root" data-rmap-root={mapId}>
+  {/* Thanh lọc nhanh phía trên khung bản đồ */}
+  <div class="rmap-topbar bento">
+    <div class="rmap-regions" role="navigation" aria-label="Chuyển nhanh 4 khu vực Hà Nội">
+      {regionTabs.map((tab) => (
+        <a
+          href={tab.href}
+          class:list={['rmap-tab', { active: tab.slug === data.region }]}
+          aria-current={tab.slug === data.region ? 'page' : undefined}
+        >
+          {tab.name}
+        </a>
+      ))}
+    </div>
+    <div class="rmap-filters" role="group" aria-label="Lọc loại hình dự án" data-rmap-typefilter>
+      <button type="button" class="rmap-fpill" data-type="all" aria-pressed="true">Tất cả</button>
+      <button type="button" class="rmap-fpill" data-type="chung-cu" aria-pressed="false">Chung cư</button>
+      <button type="button" class="rmap-fpill" data-type="thap-tang" aria-pressed="false">Thấp tầng</button>
+    </div>
+  </div>
+
+  {/* Khung bản đồ vệ tinh MapLibre */}
+  <div class="rmap-shell" data-rmap-shell>
+    <div class="rmap-canvas" id={mapId} data-rmap-canvas aria-label={`Bản đồ vệ tinh và hạ tầng ${data.regionName}`}></div>
+
+    {/* Dòng trạng thái & nút tiện ích góc trên phải */}
+    <div class="rmap-tr">
+      <div class="rmap-status" data-rmap-status>
+        <span class="rmap-dot" aria-hidden="true"></span>
+        <span><b data-rmap-count>{data.projects.length}</b> dự án · Cập nhật {data.updatedAt}</span>
+      </div>
+      <div class="rmap-tools" role="group" aria-label="Điều khiển bản đồ">
+        <button type="button" class="rmap-tool-btn" data-act="fullscreen" title="Toàn màn hình" aria-label="Toàn màn hình">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+        </button>
+        <button type="button" class="rmap-tool-btn" data-act="zoom-in" title="Phóng to" aria-label="Phóng to">+</button>
+        <button type="button" class="rmap-tool-btn" data-act="zoom-out" title="Thu nhỏ" aria-label="Thu nhỏ">−</button>
+        <button type="button" class="rmap-tool-btn" data-act="reset" title="Về tâm khu vực" aria-label="Về tâm khu vực">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        </button>
+      </div>
+    </div>
+
+    {/* Thanh trượt độ đậm mặt bằng góc trên trái */}
+    <div class="rmap-opacity-card">
+      <div class="rmap-opacity-head">
+        <label for={`${mapId}-op`}>Độ đậm mặt bằng</label>
+        <span data-rmap-op-val>75%</span>
+      </div>
+      <input
+        id={`${mapId}-op`}
+        type="range"
+        min="0"
+        max="100"
+        value="75"
+        step="5"
+        class="rmap-slider"
+        data-rmap-opacity
+      />
+    </div>
+
+    {/* Hộp bật/tắt Lớp Hạ tầng góc dưới trái */}
+    <div class="rmap-layers" role="group" aria-label="Bật tắt lớp hạ tầng">
+      <div class="rmap-layers-title">Lớp hạ tầng</div>
+      <label class="rmap-chk">
+        <input type="checkbox" checked data-layer-toggle="bridges" />
+        <i class="sw sw-bridge" aria-hidden="true"></i>
+        <span>Cầu &amp; Nút giao</span>
+      </label>
+      <label class="rmap-chk">
+        <input type="checkbox" checked data-layer-toggle="rings" />
+        <i class="sw sw-ring" aria-hidden="true"></i>
+        <span>Đường Vành đai</span>
+      </label>
+      <label class="rmap-chk">
+        <input type="checkbox" checked data-layer-toggle="metro" />
+        <i class="sw sw-metro" aria-hidden="true"></i>
+        <span>Tuyến Metro</span>
+      </label>
+    </div>
+
+    {/* Ghi nguồn bắt buộc góc dưới phải */}
+    <div class="rmap-attr">
+      Bản đồ vệ tinh: ảnh © Esri, Maxar, Earthstar Geographics · dữ liệu © OpenStreetMap, OpenFreeMap
+    </div>
+  </div>
+
+  {/* Ghi chú dữ liệu tham chiếu */}
+  <div class="rmap-meta-note">
+    <span class="rmap-sample-pill">{data.sampleNote ?? 'Số liệu tham chiếu'}</span>
+    <span>Kéo thanh trượt để điều chỉnh độ mờ ranh giới / ảnh mặt bằng dự án. Bấm ghim để xem nhanh hoặc chọn mục bên dưới để phóng tới vị trí.</span>
+  </div>
+
+  {/* Chuyển tab gọn trên Mobile (390px) */}
+  <div class="rmap-mob-tabs" role="tablist" aria-label="Chuyển danh sách dự án và hạ tầng">
+    <button type="button" role="tab" aria-selected="true" class="rmap-mtab active" data-mob-tab="projects">
+      Dự án nổi bật (<span data-mob-pcount>{data.projects.length}</span>)
+    </button>
+    <button type="button" role="tab" aria-selected="false" class="rmap-mtab" data-mob-tab="infra">
+      Hạ tầng ({data.infrastructure.length})
+    </button>
+  </div>
+
+  {/* Khối 1: Dự án nổi bật trong khu vực */}
+  <section class="rmap-section" data-mob-panel="projects" aria-labelledby={`${mapId}-proj-h`}>
+    <div class="rmap-sec-head">
+      <div>
+        <span class="eyebrow">Khối 1 · Dự án theo dõi</span>
+        <h3 id={`${mapId}-proj-h`}>Dự án nổi bật tại {data.regionName}</h3>
+      </div>
+      <span class="rmap-sec-sub" data-proj-subtitle>{data.projects.length} dự án khớp bộ lọc</span>
+    </div>
+
+    <div class="rmap-proj-grid" data-rmap-proj-grid>
+      {data.projects.map((p) => (
+        <article
+          class:list={['bento rmap-pcard', { 'is-feat': p.featured }]}
+          data-proj-card={p.id}
+          data-proj-type={p.type}
+        >
+          <div class="rmap-pcard-top">
+            <div class="rmap-badges">
+              <span class:list={['rmap-badge', p.featured ? 'badge-gold' : 'badge-navy']}>
+                {p.typeLabel}
+              </span>
+              {p.sample && <span class="rmap-badge badge-ref">Số liệu tham chiếu</span>}
+            </div>
+            <h4>{p.name}</h4>
+            <p class="rmap-pseg">{p.segment}</p>
+          </div>
+
+          <div class="rmap-kpi-box">
+            <span>Khoảng giá tham chiếu</span>
+            <b>{p.priceRange}</b>
+          </div>
+
+          <ul class="rmap-plist">
+            {p.highlights.slice(0, 3).map((item) => (
+              <li><Icon name="check" size={16} /><span>{item}</span></li>
+            ))}
+          </ul>
+
+          <div class="rmap-pcard-foot">
+            <button
+              type="button"
+              class="btn btn-line rmap-fly-btn"
+              data-fly-project={p.id}
+            >
+              <Icon name="pin" size={16} />
+              <span>Xem trên bản đồ</span>
+            </button>
+            {p.detailUrl && (
+              <a class="rmap-detail-link" href={p.detailUrl}>
+                Hồ sơ <Icon name="arrow" size={15} />
+              </a>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  {/* Khối 2: Hạ tầng nổi bật */}
+  <section class="rmap-section" data-mob-panel="infra" aria-labelledby={`${mapId}-infra-h`}>
+    <div class="rmap-sec-head">
+      <div>
+        <span class="eyebrow">Khối 2 · Động lực kết nối</span>
+        <h3 id={`${mapId}-infra-h`}>Hạ tầng nổi bật (Cầu · Vành đai · Metro · Trục lớn)</h3>
+      </div>
+      <span class="rmap-sec-sub">Bấm vào từng công trình để phóng tới &amp; làm nổi bật trên bản đồ</span>
+    </div>
+
+    <div class="rmap-infra-groups">
+      {infraGroups.map((grp) => {
+        const items = data.infrastructure.filter((x) => x.category === grp.key);
+        if (!items.length) return null;
+        return (
+          <div class="rmap-infra-group">
+            <div class="rmap-grp-head">
+              <span class:list={['rmap-cat-tag', grp.badgeCls]}>{grp.label}</span>
+              <span class="rmap-grp-count">{items.length} công trình</span>
+            </div>
+            <div class="rmap-infra-grid">
+              {items.map((h) => (
+                <button
+                  type="button"
+                  class="bento rmap-icard"
+                  data-fly-infra={h.id}
+                >
+                  <div class="rmap-icard-top">
+                    <span class:list={['rmap-st', `st-${h.status}`]}>{h.statusLabel}</span>
+                    {h.sample && <span class="rmap-iref">Số liệu tham chiếu</span>}
+                  </div>
+                  <h4>{h.name}</h4>
+                  <p class="rmap-itime">
+                    <Icon name="clock" size={14} />
+                    <span>{h.timeline}</span>
+                  </p>
+                  <p class="rmap-iimpact">{h.impact}</p>
+                  <span class="rmap-igo">
+                    Xem trên bản đồ <Icon name="arrow" size={14} />
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+
+  {showCtaBand && (
+    <div class="band rmap-cta">
+      <div>
+        <h2>Cần đối chiếu quy hoạch hoặc giá thực tế từng phân khu?</h2>
+        <p>Nhắn em gửi bảng so sánh.</p>
+      </div>
+      <div class="acts">
+        <a class="btn btn-gold btn-lg" href={links.zalo} data-zalo {...ext}>Nhắn Zalo</a>
+        <a class="btn btn-line btn-lg" href={links.tel}><Icon name="phone" />Gọi em</a>
+      </div>
+    </div>
+  )}
+
+  <script type="application/json" data-rmap-json set:html={payload}></script>
+</div>
+
+<style is:global>
+  .rmap-root{display:flex;flex-direction:column;gap:20px;min-width:0}
+
+  /* Topbar: Region switch + Property type filter */
+  .rmap-topbar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    padding:10px 14px;border-radius:var(--r-card);background:#fff;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .rmap-regions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .rmap-tab{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-height:40px;padding:0 15px;border-radius:999px;
+    font:600 14px/1 var(--f-head);color:var(--ink-2);
+    background:var(--bg);border:1px solid var(--line);text-decoration:none;
+    transition:all .16s ease;white-space:nowrap;
+  }
+  .rmap-tab:hover{color:var(--navy);border-color:var(--line-2);background:#fff}
+  .rmap-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+  .rmap-filters{display:flex;align-items:center;gap:6px;background:var(--bg);padding:4px;border-radius:999px;border:1px solid var(--line)}
+  .rmap-fpill{
+    min-height:36px;padding:0 14px;border-radius:999px;border:0;background:transparent;
+    font:600 13.5px/1 var(--f-head);color:var(--ink-2);cursor:pointer;transition:all .15s ease;white-space:nowrap;
+  }
+  .rmap-fpill[aria-pressed="true"]{background:var(--gold);color:#0F172A;box-shadow:0 2px 8px rgba(200,155,43,.28)}
+
+  /* Map container */
+  .rmap-shell{
+    position:relative;width:100%;height:580px;border-radius:var(--r-bento);
+    overflow:hidden;border:1px solid var(--line-2);box-shadow:var(--shadow-pop);
+    background:#0F172A;
+  }
+  .rmap-shell.is-fullscreen{
+    position:fixed;inset:0;z-index:9999;height:100dvh;width:100vw;border-radius:0;border:0;
+  }
+  .rmap-shell:fullscreen{height:100dvh;width:100vw;border-radius:0;border:0}
+  .rmap-canvas{position:absolute;inset:0;width:100%;height:100%}
+
+  /* Top-right status + buttons */
+  .rmap-tr{
+    position:absolute;top:14px;right:14px;z-index:10;
+    display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;
+  }
+  .rmap-status{
+    pointer-events:auto;display:inline-flex;align-items:center;gap:8px;
+    padding:7px 12px;border-radius:999px;
+    background:rgba(15,23,42,.88);backdrop-filter:blur(10px);
+    color:#fff;font:500 12.5px/1.2 var(--f-head);border:1px solid rgba(255,255,255,.14);
+    font-variant-numeric:tabular-nums;
+  }
+  .rmap-status b{color:var(--champagne);font-weight:700}
+  .rmap-dot{width:7px;height:7px;border-radius:999px;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+
+  .rmap-tools{
+    pointer-events:auto;display:flex;flex-direction:column;gap:4px;
+    padding:4px;border-radius:14px;background:rgba(255,255,255,.94);
+    backdrop-filter:blur(10px);border:1px solid rgba(15,23,42,.12);
+    box-shadow:0 6px 20px rgba(15,23,42,.14);
+  }
+  .rmap-tool-btn{
+    width:38px;height:38px;border:0;border-radius:10px;background:transparent;
+    color:var(--navy);font:700 20px/1 var(--f-head);cursor:pointer;
+    display:grid;place-items:center;transition:background .15s ease;
+  }
+  .rmap-tool-btn:hover{background:var(--gold-tint);color:var(--navy)}
+
+  /* Top-left opacity slider */
+  .rmap-opacity-card{
+    position:absolute;top:14px;left:14px;z-index:10;
+    width:224px;padding:11px 14px;border-radius:16px;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border:1px solid rgba(15,23,42,.12);box-shadow:0 6px 20px rgba(15,23,42,.14);
+  }
+  .rmap-opacity-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-bottom:8px;font:600 12.5px/1.2 var(--f-head);color:var(--navy);
+  }
+  .rmap-opacity-head span{
+    color:var(--gold-ink);font-variant-numeric:tabular-nums;font-weight:700;
+    background:var(--gold-tint);padding:2px 7px;border-radius:6px;
+  }
+  .rmap-slider{
+    width:100%;height:6px;appearance:none;-webkit-appearance:none;
+    border-radius:999px;background:#E2E8F0;outline:none;cursor:pointer;
+  }
+  .rmap-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+    background:var(--gold);border:2.5px solid #0F172A;cursor:pointer;
+    box-shadow:0 2px 6px rgba(15,23,42,.25);
+  }
+  .rmap-slider::-moz-range-thumb{
+    width:18px;height:18px;border-radius:50%;background:var(--gold);
+    border:2.5px solid #0F172A;cursor:pointer;
+  }
+
+  /* Bottom-left layer toggles */
+  .rmap-layers{
+    position:absolute;left:14px;bottom:34px;z-index:10;
+    display:flex;flex-direction:column;gap:6px;padding:10px 13px;border-radius:16px;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border:1px solid rgba(15,23,42,.12);box-shadow:0 6px 20px rgba(15,23,42,.14);
+  }
+  .rmap-layers-title{
+    font:700 11px/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:2px;
+  }
+  .rmap-chk{
+    display:flex;align-items:center;gap:8px;cursor:pointer;
+    font:600 13px/1.2 var(--f-head);color:var(--navy);user-select:none;
+  }
+  .rmap-chk input{accent-color:#0F172A;width:15px;height:15px;margin:0;cursor:pointer}
+  .sw{display:inline-block;width:16px;height:4px;border-radius:999px;flex:none}
+  .sw-bridge{background:#F59E0B}
+  .sw-ring{background:#38BDF8}
+  .sw-metro{background:#A855F7;height:0;border-top:3px dashed #A855F7;border-radius:0}
+
+  /* Attribution */
+  .rmap-attr{
+    position:absolute;right:10px;bottom:8px;z-index:10;
+    max-width:calc(100% - 20px);padding:3px 9px;border-radius:999px;
+    background:rgba(15,23,42,.74);color:#E2E8F0;
+    font:500 10.5px/1.3 var(--f-body);backdrop-filter:blur(6px);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  /* Custom Project Pill Marker */
+  .rmap-pin{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 10px 5px 8px;border-radius:999px;border:1.5px solid rgba(255,255,255,.9);
+    background:#0F172A;color:#fff;font:600 12px/1.15 var(--f-head);
+    box-shadow:0 6px 18px rgba(15,23,42,.38);cursor:pointer;
+    white-space:nowrap;transition:transform .16s ease,box-shadow .16s ease;
+    font-variant-numeric:tabular-nums;
+  }
+  .rmap-pin::before{
+    content:"";width:7px;height:7px;border-radius:999px;background:var(--champagne);flex:none;
+  }
+  .rmap-pin.is-featured{
+    background:var(--gold);color:#0F172A;border-color:#0F172A;
+  }
+  .rmap-pin.is-featured::before{background:#0F172A}
+  .rmap-pin:hover,.rmap-pin.is-active{transform:translateY(-2px) scale(1.06);z-index:20!important}
+  .rmap-pin-price{
+    padding-left:6px;border-left:1px solid rgba(255,255,255,.28);font-weight:700;color:var(--champagne);
+  }
+  .rmap-pin.is-featured .rmap-pin-price{border-left-color:rgba(15,23,42,.25);color:#0F172A}
+
+  /* MapLibre Popup Override */
+  .maplibregl-popup-content{
+    padding:0!important;border-radius:18px!important;overflow:hidden;
+    border:1px solid rgba(15,23,42,.12);box-shadow:0 18px 40px rgba(15,23,42,.26)!important;
+    min-width:260px;max-width:300px;font-family:var(--f-body);
+  }
+  .maplibregl-popup-close-button{
+    right:8px!important;top:6px!important;width:28px;height:28px;border-radius:999px;
+    font-size:18px;color:#fff!important;background:rgba(255,255,255,.12)!important;
+    display:grid;place-items:center;padding:0!important;
+  }
+  .maplibregl-popup-close-button:hover{background:rgba(255,255,255,.24)!important}
+  .rmap-pop-hd{background:#0F172A;color:#fff;padding:13px 38px 12px 14px}
+  .rmap-pop-hd h4{margin:0;font:700 15px/1.3 var(--f-head);color:#fff}
+  .rmap-pop-hd p{margin:4px 0 0;font:500 12px/1.3 var(--f-body);color:#CBD5E1}
+  .rmap-pop-bd{padding:12px 14px 14px;background:#fff;display:flex;flex-direction:column;gap:8px}
+  .rmap-pop-kpi{background:var(--gold-tint);border:1px solid var(--gold-ring);border-radius:10px;padding:8px 10px}
+  .rmap-pop-kpi span{display:block;font:600 10.5px/1.2 var(--f-head);color:var(--gold-ink);text-transform:uppercase;letter-spacing:.04em}
+  .rmap-pop-kpi b{display:block;margin-top:3px;font:700 13.5px/1.3 var(--f-head);color:#0F172A;font-variant-numeric:tabular-nums}
+  .rmap-pop-st{font:500 12.5px/1.45 var(--f-body);color:var(--ink-2);margin:0}
+  .rmap-pop-ref{display:inline-block;align-self:flex-start;font:600 10.5px/1 var(--f-head);color:var(--gold-ink);background:var(--gold-tint);padding:4px 7px;border-radius:6px}
+  .rmap-pop-acts{display:flex;flex-direction:column;gap:7px;margin-top:2px}
+  .rmap-pop-zalo{
+    display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:0 12px;
+    border-radius:10px;background:var(--gold);color:#0F172A!important;text-decoration:none;
+    font:700 13px/1 var(--f-head);transition:background .15s ease;
+  }
+  .rmap-pop-zalo:hover{background:var(--champagne)}
+  .rmap-pop-link{
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;
+    border-radius:10px;border:1px solid var(--line-2);color:var(--navy)!important;text-decoration:none;
+    font:600 12.5px/1 var(--f-head);
+  }
+  .rmap-pop-link:hover{background:var(--bg)}
+
+  /* Meta note below map */
+  .rmap-meta-note{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font:500 13px/1.45 var(--f-body);color:var(--muted);
+  }
+  .rmap-sample-pill{
+    display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;
+    background:var(--gold-tint);border:1px solid var(--gold-ring);
+    color:var(--gold-ink);font:700 11.5px/1 var(--f-head);flex:none;
+  }
+
+  /* Mobile section switcher (hidden desktop) */
+  .rmap-mob-tabs{display:none}
+
+  /* Below-map Bento sections */
+  .rmap-section{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+  .rmap-sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .rmap-sec-head h3{margin:6px 0 0;font:700 24px/1.25 var(--f-head);color:var(--navy)}
+  .rmap-sec-sub{font:500 13.5px/1.4 var(--f-body);color:var(--muted)}
+
+  .rmap-proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .rmap-pcard{
+    display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:var(--r-bento);
+    background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
+    transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  }
+  .rmap-pcard.is-feat{border-color:var(--gold-ring)}
+  .rmap-pcard.is-selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,155,43,.2),var(--shadow-pop)}
+  .rmap-pcard.hide{display:none}
+  .rmap-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .rmap-badge{
+    display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;
+    font:700 11px/1 var(--f-head);
+  }
+  .badge-gold{background:var(--gold);color:#0F172A}
+  .badge-navy{background:var(--navy-tint);color:var(--navy)}
+  .badge-ref{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+  .rmap-pcard h4{margin:0;font:700 18px/1.3 var(--f-head);color:var(--navy)}
+  .rmap-pseg{margin:4px 0 0;font:500 13.5px/1.4 var(--f-body);color:var(--muted)}
+
+  .rmap-kpi-box{
+    background:var(--gold-tint);border:1px solid var(--gold-ring);
+    border-radius:14px;padding:11px 13px;
+  }
+  .rmap-kpi-box span{display:block;font:600 11px/1.2 var(--f-head);letter-spacing:.04em;text-transform:uppercase;color:var(--gold-ink)}
+  .rmap-kpi-box b{display:block;margin-top:4px;font:700 15px/1.35 var(--f-head);color:#0F172A;font-variant-numeric:tabular-nums}
+
+  .rmap-plist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;flex:1}
+  .rmap-plist li{display:flex;align-items:flex-start;gap:8px;font:400 14px/1.5 var(--f-body);color:var(--ink-2)}
+  .rmap-plist li svg{flex:none;margin-top:3px;color:var(--gold-ink)}
+
+  .rmap-pcard-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px;border-top:1px solid var(--line)}
+  .rmap-fly-btn{min-height:42px;padding:0 14px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .rmap-detail-link{display:inline-flex;align-items:center;gap:4px;font:600 13.5px/1 var(--f-head);color:var(--navy);text-decoration:none;white-space:nowrap}
+  .rmap-detail-link:hover{color:var(--gold-ink)}
+
+  /* Infrastructure cards */
+  .rmap-infra-groups{display:flex;flex-direction:column;gap:18px}
+  .rmap-grp-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .rmap-cat-tag{
+    display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;
+    font:700 12px/1 var(--f-head);
+  }
+  .cat-cau{background:#FEF3C7;color:#92400E;border:1px solid rgba(217,119,6,.25)}
+  .cat-vanh-dai{background:#E0F2FE;color:#075985;border:1px solid rgba(2,132,199,.25)}
+  .cat-metro{background:#F3E8FF;color:#6B21A8;border:1px solid rgba(147,51,234,.25)}
+  .cat-truc-lon{background:#EEF2F7;color:#0F172A;border:1px solid rgba(15,23,42,.15)}
+  .rmap-grp-count{font:500 13px/1 var(--f-body);color:var(--muted)}
+
+  .rmap-infra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .rmap-icard{
+    text-align:left;width:100%;cursor:pointer;display:flex;flex-direction:column;gap:8px;
+    padding:16px 18px;border-radius:var(--r-card);background:#fff;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+  }
+  .rmap-icard:hover{transform:translateY(-2px);border-color:var(--gold-ring);box-shadow:var(--shadow-pop)}
+  .rmap-icard.is-selected{border-color:var(--gold);background:var(--gold-tint);box-shadow:0 0 0 3px rgba(200,155,43,.22)}
+  .rmap-icard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .rmap-st{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font:700 11px/1 var(--f-head)}
+  .st-da-van-hanh{background:var(--pos-bg);color:var(--pos)}
+  .st-dang-thi-cong{background:var(--gold-tint);color:var(--gold-ink);border:1px solid var(--gold-ring)}
+  .st-quy-hoach{background:var(--navy-tint);color:var(--slate)}
+  .rmap-iref{font:600 10.5px/1 var(--f-head);color:var(--muted)}
+  .rmap-icard h4{margin:0;font:700 15.5px/1.35 var(--f-head);color:var(--navy)}
+  .rmap-itime{display:flex;align-items:flex-start;gap:5px;margin:0;font:600 12.5px/1.4 var(--f-head);color:var(--gold-ink)}
+  .rmap-itime svg{flex:none;margin-top:2px}
+  .rmap-iimpact{margin:0;font:400 13.5px/1.5 var(--f-body);color:var(--ink-2);flex:1}
+  .rmap-igo{display:inline-flex;align-items:center;gap:4px;font:700 12.5px/1 var(--f-head);color:var(--navy);margin-top:4px}
+
+  .rmap-cta{margin-top:10px}
+
+  /* Responsive: Tablet & Mobile */
+  @media (max-width:1024px){
+    .rmap-proj-grid,.rmap-infra-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .rmap-topbar{padding:10px;gap:10px}
+    .rmap-regions{width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+    .rmap-regions::-webkit-scrollbar{display:none}
+    .rmap-tab{min-height:38px;padding:0 13px;font-size:13.5px}
+    .rmap-filters{width:100%;justify-content:space-between}
+    .rmap-fpill{flex:1;padding:0 8px;font-size:13px}
+
+    .rmap-shell{height:470px;border-radius:18px}
+    .rmap-opacity-card{width:172px;padding:8px 10px;top:10px;left:10px;border-radius:13px}
+    .rmap-opacity-head{font-size:11.5px;margin-bottom:6px}
+    .rmap-tr{top:10px;right:10px;gap:6px}
+    .rmap-status{font-size:11px;padding:5px 9px}
+    .rmap-tool-btn{width:34px;height:34px;font-size:18px}
+    .rmap-layers{left:10px;bottom:30px;padding:7px 10px;gap:5px;border-radius:13px}
+    .rmap-chk{font-size:11.5px}
+    .rmap-attr{font-size:9.5px;left:10px;right:10px;bottom:6px;text-align:center}
+
+    .rmap-pin{padding:4px 8px 4px 6px;font-size:11px;gap:4px}
+    .rmap-pin-price{padding-left:5px}
+
+    /* Compact Mobile Tabs */
+    .rmap-mob-tabs{
+      display:grid;grid-template-columns:1fr 1fr;gap:6px;
+      background:#fff;padding:5px;border-radius:14px;border:1px solid var(--line);
+      box-shadow:var(--shadow);
+    }
+    .rmap-mtab{
+      min-height:42px;border:0;border-radius:10px;background:transparent;
+      font:700 13.5px/1 var(--f-head);color:var(--ink-2);cursor:pointer;
+    }
+    .rmap-mtab.active{background:var(--navy);color:#fff}
+    .rmap-section[data-mob-hidden="true"]{display:none}
+
+    .rmap-sec-head h3{font-size:20px}
+    .rmap-proj-grid,.rmap-infra-grid{grid-template-columns:minmax(0,1fr)}
+    .rmap-pcard{padding:16px}
+  }
+</style>
+
+<script>
+  import * as maplibregl from 'maplibre-gl';
+
+  interface MapProject {
+    id: string;
+    name: string;
+    shortName: string;
+    type: 'chung-cu' | 'thap-tang' | 'hon-hop';
+    typeLabel: string;
+    featured?: boolean;
+    coords: [number, number];
+    priceTag: string;
+    priceRange: string;
+    segment: string;
+    status: string;
+    highlights: string[];
+    sample?: boolean;
+    detailUrl?: string;
+    zaloPrompt?: string;
+    masterplan?: {
+      imageUrl: string;
+      coordinates: [[number, number], [number, number], [number, number], [number, number]];
+    };
+    polygon?: Array<[number, number]>;
+  }
+
+  interface MapInfra {
+    id: string;
+    name: string;
+    category: 'cau' | 'vanh-dai' | 'metro' | 'truc-lon';
+    categoryLabel: string;
+    status: 'da-van-hanh' | 'dang-thi-cong' | 'quy-hoach';
+    statusLabel: string;
+    timeline: string;
+    impact: string;
+    sample?: boolean;
+    focusCoords: [number, number];
+    focusZoom?: number;
+    geometryType: 'LineString' | 'Point' | 'Polygon';
+    coordinates: unknown;
+  }
+
+  interface Payload {
+    region: string;
+    regionName: string;
+    updatedAt: string;
+    center: [number, number];
+    zoom: number;
+    minZoom?: number;
+    maxZoom?: number;
+    zaloUrl: string;
+    isZaloExternal: boolean;
+    projects: MapProject[];
+    infrastructure: MapInfra[];
+  }
+
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
+
+  function matchesType(p: MapProject, f: string): boolean {
+    if (f === 'all') return true;
+    if (p.type === 'hon-hop') return true;
+    return p.type === f;
+  }
+
+  function infraGroupKey(cat: MapInfra['category']): 'bridges' | 'rings' | 'metro' {
+    if (cat === 'vanh-dai') return 'rings';
+    if (cat === 'metro') return 'metro';
+    return 'bridges';
+  }
+
+  function initRegionalMap(root: HTMLElement) {
+    if (root.dataset.rmapInit === '1') return;
+    root.dataset.rmapInit = '1';
+
+    const jsonEl = root.querySelector<HTMLScriptElement>('[data-rmap-json]');
+    const canvas = root.querySelector<HTMLElement>('[data-rmap-canvas]');
+    const shell = root.querySelector<HTMLElement>('[data-rmap-shell]');
+    if (!jsonEl || !canvas || !shell) return;
+
+    const cfg: Payload = JSON.parse(jsonEl.textContent || '{}');
+    const opacityInput = root.querySelector<HTMLInputElement>('[data-rmap-opacity]');
+    const opacityVal = root.querySelector<HTMLElement>('[data-rmap-op-val]');
+    const countEl = root.querySelector<HTMLElement>('[data-rmap-count]');
+    const mobCountEl = root.querySelector<HTMLElement>('[data-mob-pcount]');
+    const projSubEl = root.querySelector<HTMLElement>('[data-proj-subtitle]');
+
+    const viName: maplibregl.ExpressionSpecification = [
+      'coalesce',
+      ['get', 'name:vi'],
+      ['get', 'name:latin'],
+      ['get', 'name'],
+    ];
+
+    const map = new maplibregl.Map({
+      container: canvas,
+      center: cfg.center,
+      zoom: cfg.zoom,
+      minZoom: cfg.minZoom ?? 9.5,
+      maxZoom: cfg.maxZoom ?? 18,
+      attributionControl: false,
+      style: {
+        version: 8,
+        glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
+        sources: {
+          esriSatellite: {
+            type: 'raster',
+            tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
+            tileSize: 256,
+            maxzoom: 19,
+          },
+          openfreemap: {
+            type: 'vector',
+            url: 'https://tiles.openfreemap.org/planet',
+          },
+        },
+        layers: [
+          {
+            id: 'esri-world-imagery',
+            type: 'raster',
+            source: 'esriSatellite',
+            paint: { 'raster-fade-duration': 180 },
+          },
+          // Translucent road network overlay from OpenFreeMap / OSM
+          {
+            id: 'ofm-roads-minor',
+            type: 'line',
+            source: 'openfreemap',
+            'source-layer': 'transportation',
+            minzoom: 12,
+            filter: ['in', 'class', 'secondary', 'tertiary'],
+            paint: {
+              'line-color': 'rgba(255,255,255,0.28)',
+              'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.8, 16, 2.2],
+            },
+          },
+          {
+            id: 'ofm-roads-major',
+            type: 'line',
+            source: 'openfreemap',
+            'source-layer': 'transportation',
+            filter: ['in', 'class', 'motorway', 'trunk', 'primary'],
+            paint: {
+              'line-color': 'rgba(255,255,255,0.48)',
+              'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0.8, 15, 2.8],
+            },
+          },
+          // Vietnamese road names
+          {
+            id: 'ofm-road-labels',
+            type: 'symbol',
+            source: 'openfreemap',
+            'source-layer': 'transportation_name',
+            minzoom: 12.2,
+            layout: {
+              'symbol-placement': 'line',
+              'text-field': viName,
+              'text-font': ['Noto Sans Regular'],
+              'text-size': ['interpolate', ['linear'], ['zoom'], 12, 10, 16, 12.5],
+              'text-max-angle': 30,
+            },
+            paint: {
+              'text-color': '#F8FAFC',
+              'text-halo-color': 'rgba(15,23,42,0.88)',
+              'text-halo-width': 1.4,
+            },
+          },
+          // Vietnamese place labels (district, ward, neighborhood)
+          {
+            id: 'ofm-place-labels',
+            type: 'symbol',
+            source: 'openfreemap',
+            'source-layer': 'place',
+            filter: ['in', 'class', 'city', 'town', 'suburb', 'quarter', 'neighbourhood', 'village'],
+            layout: {
+              'text-field': viName,
+              'text-font': ['Noto Sans Bold'],
+              'text-size': [
+                'match', ['get', 'class'],
+                'city', 15,
+                'town', 13,
+                'suburb', 12,
+                10.5,
+              ],
+              'text-max-width': 8,
+            },
+            paint: {
+              'text-color': '#FFFFFF',
+              'text-halo-color': 'rgba(15,23,42,0.92)',
+              'text-halo-width': 1.8,
+            },
+          },
+          // Water labels (Sông Hồng, etc.)
+          {
+            id: 'ofm-water-labels',
+            type: 'symbol',
+            source: 'openfreemap',
+            'source-layer': 'water_name',
+            layout: {
+              'text-field': viName,
+              'text-font': ['Noto Sans Regular'],
+              'text-size': 11,
+            },
+            paint: {
+              'text-color': '#BAE6FD',
+              'text-halo-color': 'rgba(15,23,42,0.8)',
+              'text-halo-width': 1.3,
+            },
+          },
+        ],
+      },
+    });
+
+    const markers = new Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement; project: MapProject }>();
+    const masterplanLayerIds: string[] = [];
+    let currentPopup: maplibregl.Popup | null = null;
+    let activeTypeFilter = 'all';
+    let highlightedInfraId: string | null = null;
+    const layerState = { bridges: true, rings: true, metro: true };
+
+    function buildPopupHtml(p: MapProject) {
+      const extAttrs = cfg.isZaloExternal ? ' target="_blank" rel="noopener"' : '';
+      const zaloMsg = p.zaloPrompt ? ` data-zalo-msg="${esc(p.zaloPrompt)}"` : '';
+      return `
+        <div class="rmap-pop">
+          <div class="rmap-pop-hd">
+            <h4>${esc(p.name)}</h4>
+            <p>${esc(p.typeLabel)} · ${esc(p.segment)}</p>
+          </div>
+          <div class="rmap-pop-bd">
+            <div class="rmap-pop-kpi">
+              <span>Khoảng giá tham chiếu</span>
+              <b>${esc(p.priceRange)}</b>
+            </div>
+            <p class="rmap-pop-st"><strong>Pháp lý / tiến độ:</strong> ${esc(p.status)}</p>
+            ${p.sample ? '<span class="rmap-pop-ref">Số liệu tham chiếu</span>' : ''}
+            <div class="rmap-pop-acts">
+              <a class="rmap-pop-zalo" href="${esc(cfg.zaloUrl)}" data-zalo${zaloMsg}${extAttrs}>Hỏi dự án này qua Zalo</a>
+              ${p.detailUrl ? `<a class="rmap-pop-link" href="${esc(p.detailUrl)}">Xem chi tiết hồ sơ →</a>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openProjectPopup(p: MapProject, fly = false) {
+      root.querySelectorAll('.rmap-pin.is-active').forEach((n) => n.classList.remove('is-active'));
+      root.querySelectorAll('.rmap-pcard.is-selected').forEach((n) => n.classList.remove('is-selected'));
+      markers.get(p.id)?.el.classList.add('is-active');
+      root.querySelector(`[data-proj-card="${p.id}"]`)?.classList.add('is-selected');
+
+      if (fly) {
+        map.flyTo({ center: p.coords, zoom: Math.max(map.getZoom(), 13.4), speed: 1.15, essential: true });
+      }
+
+      currentPopup?.remove();
+      currentPopup = new maplibregl.Popup({ offset: 22, closeButton: true, closeOnClick: false, maxWidth: '300px' })
+        .setLngLat(p.coords)
+        .setHTML(buildPopupHtml(p))
+        .addTo(map);
+    }
+
+    function applyOpacity(valPct: number) {
+      const ratio = Math.max(0, Math.min(1, valPct / 100));
+      if (opacityVal) opacityVal.textContent = `${valPct}%`;
+
+      if (map.getLayer('proj-poly-fill')) {
+        map.setPaintProperty('proj-poly-fill', 'fill-opacity', 0.24 * ratio);
+      }
+      if (map.getLayer('proj-poly-line')) {
+        map.setPaintProperty('proj-poly-line', 'line-opacity', 0.85 * Math.max(0.15, ratio));
+      }
+      masterplanLayerIds.forEach((id) => {
+        if (map.getLayer(id)) {
+          map.setPaintProperty(id, 'raster-opacity', ratio);
+        }
+      });
+    }
+
+    function syncInfraVisibility() {
+      const vis = (ok: boolean) => (ok ? 'visible' : 'none');
+      ['infra-bridges-casing', 'infra-bridges-line', 'infra-bridges-pt', 'infra-bridges-label'].forEach((id) => {
+        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis(layerState.bridges));
+      });
+      ['infra-rings-casing', 'infra-rings-line', 'infra-rings-label'].forEach((id) => {
+        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis(layerState.rings));
+      });
+      ['infra-metro-casing', 'infra-metro-line', 'infra-metro-label'].forEach((id) => {
+        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis(layerState.metro));
+      });
+    }
+
+    function highlightInfra(id: string | null) {
+      highlightedInfraId = id;
+      const filterExpr: maplibregl.FilterSpecification = id
+        ? ['==', ['get', 'id'], id]
+        : ['==', ['get', 'id'], '__none__'];
+      if (map.getLayer('infra-highlight-line')) {
+        map.setFilter('infra-highlight-line', filterExpr);
+      }
+      if (map.getLayer('infra-highlight-pt')) {
+        map.setFilter('infra-highlight-pt', filterExpr);
+      }
+    }
+
+    function applyTypeFilter(typeVal: string) {
+      activeTypeFilter = typeVal;
+      let count = 0;
+
+      cfg.projects.forEach((p) => {
+        const show = matchesType(p, typeVal);
+        if (show) count++;
+        const m = markers.get(p.id);
+        if (m) m.el.style.display = show ? 'inline-flex' : 'none';
+        const card = root.querySelector<HTMLElement>(`[data-proj-card="${p.id}"]`);
+        if (card) card.classList.toggle('hide', !show);
+      });
+
+      if (countEl) countEl.textContent = String(count);
+      if (mobCountEl) mobCountEl.textContent = String(count);
+      if (projSubEl) projSubEl.textContent = `${count} dự án khớp bộ lọc`;
+
+      // Filter polygons too
+      if (map.getLayer('proj-poly-fill')) {
+        const allowedIds = cfg.projects.filter((p) => matchesType(p, typeVal)).map((p) => p.id);
+        const f: maplibregl.FilterSpecification = ['in', ['get', 'id'], ['literal', allowedIds]];
+        map.setFilter('proj-poly-fill', f);
+        map.setFilter('proj-poly-line', f);
+      }
+      if (currentPopup && !cfg.projects.some((p) => matchesType(p, typeVal))) {
+        currentPopup.remove();
+      }
+    }
+
+    map.on('load', () => {
+      // 1) Project polygon boundaries (fallback & base layer)
+      const polyFeatures = cfg.projects
+        .filter((p) => p.polygon && p.polygon.length >= 4)
+        .map((p) => ({
+          type: 'Feature' as const,
+          properties: { id: p.id, name: p.shortName, featured: Boolean(p.featured) },
+          geometry: { type: 'Polygon' as const, coordinates: [p.polygon!] },
+        }));
+
+      map.addSource('proj-polys', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: polyFeatures },
+      });
+
+      map.addLayer({
+        id: 'proj-poly-fill',
+        type: 'fill',
+        source: 'proj-polys',
+        paint: {
+          'fill-color': ['case', ['get', 'featured'], '#C89B2B', '#0F172A'],
+          'fill-opacity': 0.18,
+        },
+      });
+      map.addLayer({
+        id: 'proj-poly-line',
+        type: 'line',
+        source: 'proj-polys',
+        paint: {
+          'line-color': ['case', ['get', 'featured'], '#E0B442', '#F8FAFC'],
+          'line-width': 2.2,
+          'line-dasharray': [2, 1.5],
+          'line-opacity': 0.85,
+        },
+      });
+
+      // 2) Optional masterplan raster overlays (from img.mrthongtin.com)
+      cfg.projects.forEach((p) => {
+        if (!p.masterplan?.imageUrl || !p.masterplan?.coordinates) return;
+        const srcId = `mp-src-${p.id}`;
+        const lyrId = `mp-lyr-${p.id}`;
+        map.addSource(srcId, {
+          type: 'image',
+          url: p.masterplan.imageUrl,
+          coordinates: p.masterplan.coordinates,
+        });
+        map.addLayer({
+          id: lyrId,
+          type: 'raster',
+          source: srcId,
+          paint: { 'raster-opacity': 0.75, 'raster-fade-duration': 0 },
+        });
+        masterplanLayerIds.push(lyrId);
+      });
+
+      // 3) Infrastructure GeoJSON source
+      const infraFeatures = cfg.infrastructure.map((h) => ({
+        type: 'Feature' as const,
+        properties: {
+          id: h.id,
+          name: h.name,
+          category: h.category,
+          group: infraGroupKey(h.category),
+          status: h.status,
+          statusLabel: h.statusLabel,
+        },
+        geometry: {
+          type: h.geometryType,
+          coordinates: h.coordinates,
+        } as GeoJSON.Geometry,
+      }));
+
+      map.addSource('infra-data', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: infraFeatures },
+      });
+
+      // Highlight glow layer underneath/over active infra
+      map.addLayer({
+        id: 'infra-highlight-line',
+        type: 'line',
+        source: 'infra-data',
+        filter: ['==', ['get', 'id'], '__none__'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': '#FDE047',
+          'line-width': 13,
+          'line-opacity': 0.65,
+          'line-blur': 3,
+        },
+      });
+      map.addLayer({
+        id: 'infra-highlight-pt',
+        type: 'circle',
+        source: 'infra-data',
+        filter: ['==', ['get', 'id'], '__none__'],
+        paint: {
+          'circle-radius': 20,
+          'circle-color': '#FDE047',
+          'circle-opacity': 0.35,
+          'circle-stroke-width': 3,
+          'circle-stroke-color': '#FDE047',
+        },
+      });
+
+      // Ring roads (Vành đai)
+      map.addLayer({
+        id: 'infra-rings-casing',
+        type: 'line',
+        source: 'infra-data',
+        filter: ['all', ['==', ['get', 'group'], 'rings'], ['==', ['geometry-type'], 'LineString']],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': 'rgba(15,23,42,0.75)', 'line-width': 7 },
+      });
+      map.addLayer({
+        id: 'infra-rings-line',
+        type: 'line',
+        source: 'infra-data',
+        filter: ['all', ['==', ['get', 'group'], 'rings'], ['==', ['geometry-type'], 'LineString']],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': '#38BDF8',
+          'line-width': 4,
+          'line-dasharray': ['case', ['==', ['get', 'status'], 'da-van-hanh'], ['literal', [1]], ['literal', [2.4, 1.6]]],
+        },
+      });
+      map.addLayer({
+        id: 'infra-rings-label',
+        type: 'symbol',
+        source: 'infra-data',
+        filter: ['all', ['==', ['get', 'group'], 'rings'], ['==', ['geometry-type'], 'LineString']],
+        layout: {
+          'symbol-placement': 'line-center',
+          'text-field': ['get', 'name'],
+          'text-font': ['Noto Sans Bold'],
+          'text-size': 11,
+          'text-max-angle': 45,
+        },
+        paint: {
+          'text-color': '#E0F2FE',
+          'text-halo-color': 'rgba(15,23,42,0.92)',
+          'text-halo-width': 1.8,
+        },
+      });
+
+      // Bridges & Major corridors (Cầu & Nút giao / Trục lớn)
+      map.addLayer({
+        id: 'infra-bridges-casing',
+        type: 'line',
+        source: 'infra-data',
+        filter: ['all', ['==', ['get', 'group'], 'bridges'], ['==', ['geometry-type'], 'LineString']],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': 'rgba(15,23,42,0.8)', 'line-width': 7.5 },
+      });
+      map.addLayer({
+        id: 'infra-bridges-line',
+        type: 'line',
+        source: 'infra-data',
+        filter: ['all', ['==', ['get', 'group'], 'bridges'], ['==', ['geometry-type'], 'LineString']],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': ['case', ['==', ['get', 'status'], 'da-van-hanh'], '#FBBF24', '#F59E0B'],
+          'line-width': 4.5,
+          'line-dasharray': ['case', ['==', ['get', 'status'], 'da-van-hanh'], ['literal', [1]], ['literal', [2.2, 1.4]]],
+        },
+      });
+      map.addLayer({
+        id: 'infra-bridges-pt',
+        type: 'circle',
+        source: 'infra-data',
+        filter: ['all', ['==', ['get', 'group'], 'bridges'], ['==', ['geometry-type'], 'Point']],
+        paint: {
+          'circle-radius': 8,
+          'circle-color': '#F59E0B',
+          'circle-stroke-width': 2.5,
+          'circle-stroke-color': '#FFFFFF',
+        },
+      });
+      map.addLayer({
+        id: 'infra-bridges-label',
+        type: 'symbol',
+        source: 'infra-data',
+        filter: ['==', ['get', 'group'], 'bridges'],
+        layout: {
+          'symbol-placement': ['case', ['==', ['geometry-type'], 'Point'], 'point', 'line-center'],
+          'text-field': ['get', 'name'],
+          'text-font': ['Noto Sans Bold'],
+          'text-size': 11,
+          'text-offset': [0, -1.2],
+          'text-max-width': 12,
+        },
+        paint: {
+          'text-color': '#FEF3C7',
+          'text-halo-color': 'rgba(15,23,42,0.92)',
+          'text-halo-width': 1.8,
+        },
+      });
+
+      // Metro lines
+      map.addLayer({
+        id: 'infra-metro-casing',
+        type: 'line',
+        source: 'infra-data',
+        filter: ['all', ['==', ['get', 'group'], 'metro'], ['==', ['geometry-type'], 'LineString']],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': 'rgba(15,23,42,0.75)', 'line-width': 6.5 },
+      });
+      map.addLayer({
+        id: 'infra-metro-line',
+        type: 'line',
+        source: 'infra-data',
+        filter: ['all', ['==', ['get', 'group'], 'metro'], ['==', ['geometry-type'], 'LineString']],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': '#C084FC',
+          'line-width': 3.8,
+          'line-dasharray': ['case', ['==', ['get', 'status'], 'da-van-hanh'], ['literal', [1]], ['literal', [1.8, 1.5]]],
+        },
+      });
+      map.addLayer({
+        id: 'infra-metro-label',
+        type: 'symbol',
+        source: 'infra-data',
+        filter: ['all', ['==', ['get', 'group'], 'metro'], ['==', ['geometry-type'], 'LineString']],
+        layout: {
+          'symbol-placement': 'line-center',
+          'text-field': ['get', 'name'],
+          'text-font': ['Noto Sans Bold'],
+          'text-size': 11,
+        },
+        paint: {
+          'text-color': '#F3E8FF',
+          'text-halo-color': 'rgba(15,23,42,0.92)',
+          'text-halo-width': 1.8,
+        },
+      });
+
+      // Click infra directly on map -> highlight & popup
+      ['infra-bridges-line', 'infra-bridges-pt', 'infra-rings-line', 'infra-metro-line'].forEach((lyr) => {
+        map.on('click', lyr, (e) => {
+          const fid = e.features?.[0]?.properties?.id as string | undefined;
+          const h = cfg.infrastructure.find((x) => x.id === fid);
+          if (!h) return;
+          highlightInfra(h.id);
+          currentPopup?.remove();
+          currentPopup = new maplibregl.Popup({ offset: 12, maxWidth: '280px' })
+            .setLngLat(e.lngLat)
+            .setHTML(`
+              <div class="rmap-pop">
+                <div class="rmap-pop-hd">
+                  <h4>${esc(h.name)}</h4>
+                  <p>${esc(h.categoryLabel)} · ${esc(h.statusLabel)}</p>
+                </div>
+                <div class="rmap-pop-bd">
+                  <p class="rmap-pop-st"><strong>Tiến độ:</strong> ${esc(h.timeline)}</p>
+                  <p class="rmap-pop-st">${esc(h.impact)}</p>
+                  ${h.sample ? '<span class="rmap-pop-ref">Số liệu tham chiếu</span>' : ''}
+                </div>
+              </div>
+            `)
+            .addTo(map);
+        });
+        map.on('mouseenter', lyr, () => { map.getCanvas().style.cursor = 'pointer'; });
+        map.on('mouseleave', lyr, () => { map.getCanvas().style.cursor = ''; });
+      });
+
+      // Apply initial opacity (75%)
+      applyOpacity(Number(opacityInput?.value ?? 75));
+      syncInfraVisibility();
+    });
+
+    // Add Pill Markers for all projects
+    cfg.projects.forEach((p) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `rmap-pin${p.featured ? ' is-featured' : ''}`;
+      btn.setAttribute('aria-label', `${p.name} - ${p.priceTag}`);
+      btn.innerHTML = `<span>${esc(p.shortName)}</span><span class="rmap-pin-price">${esc(p.priceTag)}</span>`;
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        highlightInfra(null);
+        openProjectPopup(p, true);
+      });
+      const marker = new maplibregl.Marker({ element: btn, anchor: 'center' })
+        .setLngLat(p.coords)
+        .addTo(map);
+      markers.set(p.id, { marker, el: btn, project: p });
+    });
+
+    // Opacity slider
+    opacityInput?.addEventListener('input', () => {
+      applyOpacity(Number(opacityInput.value));
+    });
+
+    // Property type filter buttons
+    root.querySelectorAll<HTMLButtonElement>('[data-rmap-typefilter] [data-type]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = btn.dataset.type || 'all';
+        root.querySelectorAll('[data-rmap-typefilter] [data-type]').forEach((b) =>
+          b.setAttribute('aria-pressed', String(b === btn))
+        );
+        applyTypeFilter(t);
+      });
+    });
+
+    // Infrastructure layer checkboxes
+    root.querySelectorAll<HTMLInputElement>('[data-layer-toggle]').forEach((chk) => {
+      chk.addEventListener('change', () => {
+        const key = chk.dataset.layerToggle as 'bridges' | 'rings' | 'metro';
+        layerState[key] = chk.checked;
+        syncInfraVisibility();
+      });
+    });
+
+    // Utility controls: Fullscreen / Zoom In / Zoom Out / Reset
+    root.querySelector<HTMLButtonElement>('[data-act="zoom-in"]')?.addEventListener('click', () => map.zoomIn());
+    root.querySelector<HTMLButtonElement>('[data-act="zoom-out"]')?.addEventListener('click', () => map.zoomOut());
+    root.querySelector<HTMLButtonElement>('[data-act="reset"]')?.addEventListener('click', () => {
+      currentPopup?.remove();
+      highlightInfra(null);
+      root.querySelectorAll('.is-active,.is-selected').forEach((n) => n.classList.remove('is-active', 'is-selected'));
+      map.flyTo({ center: cfg.center, zoom: cfg.zoom, speed: 1.1 });
+    });
+    root.querySelector<HTMLButtonElement>('[data-act="fullscreen"]')?.addEventListener('click', async () => {
+      const isNativeFs = document.fullscreenElement === shell;
+      const isCssFs = shell.classList.contains('is-fullscreen');
+      try {
+        if (isNativeFs) {
+          await document.exitFullscreen();
+        } else if (isCssFs) {
+          shell.classList.remove('is-fullscreen');
+          document.body.style.overflow = '';
+        } else if (shell.requestFullscreen) {
+          await shell.requestFullscreen();
+        } else {
+          shell.classList.add('is-fullscreen');
+          document.body.style.overflow = 'hidden';
+        }
+      } catch {
+        shell.classList.toggle('is-fullscreen');
+        document.body.style.overflow = shell.classList.contains('is-fullscreen') ? 'hidden' : '';
+      }
+      setTimeout(() => map.resize(), 180);
+    });
+    document.addEventListener('fullscreenchange', () => setTimeout(() => map.resize(), 120));
+
+    // Two-way interaction: Project cards -> scroll up + flyTo + open popup
+    root.querySelectorAll<HTMLButtonElement>('[data-fly-project]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.flyProject;
+        const p = cfg.projects.find((x) => x.id === pid);
+        if (!p) return;
+        highlightInfra(null);
+        shell.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => openProjectPopup(p, true), 260);
+      });
+    });
+
+    // Two-way interaction: Infra cards -> enable layer + scroll up + flyTo + highlight
+    root.querySelectorAll<HTMLButtonElement>('[data-fly-infra]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const hid = btn.dataset.flyInfra;
+        const h = cfg.infrastructure.find((x) => x.id === hid);
+        if (!h) return;
+
+        root.querySelectorAll('.rmap-icard.is-selected').forEach((n) => n.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+
+        const grp = infraGroupKey(h.category);
+        if (!layerState[grp]) {
+          layerState[grp] = true;
+          const chk = root.querySelector<HTMLInputElement>(`[data-layer-toggle="${grp}"]`);
+          if (chk) chk.checked = true;
+          syncInfraVisibility();
+        }
+
+        highlightInfra(h.id);
+        shell.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => {
+          map.flyTo({ center: h.focusCoords, zoom: h.focusZoom ?? 12.4, speed: 1.15, essential: true });
+          currentPopup?.remove();
+          currentPopup = new maplibregl.Popup({ offset: 12, maxWidth: '280px' })
+            .setLngLat(h.focusCoords)
+            .setHTML(`
+              <div class="rmap-pop">
+                <div class="rmap-pop-hd">
+                  <h4>${esc(h.name)}</h4>
+                  <p>${esc(h.categoryLabel)} · ${esc(h.statusLabel)}</p>
+                </div>
+                <div class="rmap-pop-bd">
+                  <p class="rmap-pop-st"><strong>Tiến độ:</strong> ${esc(h.timeline)}</p>
+                  <p class="rmap-pop-st">${esc(h.impact)}</p>
+                  ${h.sample ? '<span class="rmap-pop-ref">Số liệu tham chiếu</span>' : ''}
+                </div>
+              </div>
+            `)
+            .addTo(map);
+        }, 260);
+      });
+    });
+
+    // Mobile tab switcher (projects / infra)
+    const mobTabs = root.querySelectorAll<HTMLButtonElement>('[data-mob-tab]');
+    const mobPanels = root.querySelectorAll<HTMLElement>('[data-mob-panel]');
+    function setMobTab(key: string) {
+      mobTabs.forEach((t) => {
+        const active = t.dataset.mobTab === key;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      if (window.matchMedia('(max-width:760px)').matches) {
+        mobPanels.forEach((p) => {
+          p.dataset.mobHidden = p.dataset.mobPanel === key ? 'false' : 'true';
+        });
+      } else {
+        mobPanels.forEach((p) => { p.dataset.mobHidden = 'false'; });
+      }
+    }
+    mobTabs.forEach((t) => t.addEventListener('click', () => setMobTab(t.dataset.mobTab || 'projects')));
+    setMobTab('projects');
+    window.addEventListener('resize', () => {
+      if (!window.matchMedia('(max-width:760px)').matches) {
+        mobPanels.forEach((p) => { p.dataset.mobHidden = 'false'; });
+      }
+      map.resize();
+    });
+
+    // Keep track of unused activeTypeFilter warning suppression
+    void activeTypeFilter;
+    void highlightedInfraId;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-rmap-root]').forEach(initRegionalMap);
+</script>

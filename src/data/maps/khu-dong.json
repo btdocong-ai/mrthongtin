@@ -1,0 +1,273 @@
+{
+  "region": "khu-dong",
+  "regionName": "Khu Đông",
+  "subtitle": "Gia Lâm – Long Biên – Văn Giang",
+  "updatedAt": "19/12/2026",
+  "sampleNote": "Số liệu tham chiếu",
+  "center": [105.932, 20.982],
+  "zoom": 11.4,
+  "minZoom": 9.5,
+  "maxZoom": 18,
+  "projects": [
+    {
+      "id": "ecopark",
+      "name": "Khu đô thị Ecopark",
+      "shortName": "Ecopark",
+      "type": "hon-hop",
+      "typeLabel": "Chung cư & Thấp tầng",
+      "featured": true,
+      "coords": [105.9345, 20.9575],
+      "priceTag": "55–85 tr/m²",
+      "priceRange": "Chung cư 55–85 tr/m² · Thấp tầng 14–45 tỷ",
+      "segment": "Đại đô thị sinh thái phía Đông",
+      "status": "Đã bàn giao nhiều phân khu, sổ hồng ổn định",
+      "highlights": [
+        "Quy mô ~500 ha, mật độ cây xanh và mặt nước cao nhất vùng ven Hà Nội.",
+        "Hưởng lợi trực tiếp từ Cầu Vĩnh Tuy 2 và trục đường liên tỉnh Hà Nội – Hưng Yên.",
+        "Nhu cầu ở thực cao, tỷ lệ lấp đầy phân khu cũ tốt."
+      ],
+      "sample": true,
+      "detailUrl": "/tra-cuu-du-an/ecopark/",
+      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi bảng giá và pháp lý hiện tại của Ecopark.",
+      "polygon": [
+        [105.918, 20.968],
+        [105.948, 20.970],
+        [105.951, 20.946],
+        [105.925, 20.943],
+        [105.918, 20.968]
+      ]
+    },
+    {
+      "id": "vinhomes-ocean-park-1",
+      "name": "Vinhomes Ocean Park 1",
+      "shortName": "Ocean Park 1",
+      "type": "hon-hop",
+      "typeLabel": "Chung cư & Thấp tầng",
+      "featured": true,
+      "coords": [105.9465, 20.9935],
+      "priceTag": "58–83 tr/m²",
+      "priceRange": "Chung cư 58–83 tr/m² · Thấp tầng 18–55 tỷ",
+      "segment": "Đại đô thị biển hồ Gia Lâm",
+      "status": "Nhiều tòa đã vận hành & cấp sổ; phân khu mới đang bàn giao",
+      "highlights": [
+        "Quy mô ~420 ha tại Gia Lâm, hệ sinh thái trường học, bệnh viện, TTTM đã hoạt động.",
+        "Thanh khoản thứ cấp mạnh, nguồn cung căn hộ lớn dễ đối chiếu giá thuê thực.",
+        "Cần kiểm tra kỹ phí dịch vụ và dòng tiền vay theo từng phân khu."
+      ],
+      "sample": true,
+      "detailUrl": "/tra-cuu-du-an/vinhomes-ocean-park/",
+      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi so sánh các phân khu tại Vinhomes Ocean Park 1.",
+      "polygon": [
+        [105.932, 21.005],
+        [105.961, 21.004],
+        [105.962, 20.981],
+        [105.933, 20.981],
+        [105.932, 21.005]
+      ]
+    },
+    {
+      "id": "vinhomes-ocean-park-2-3",
+      "name": "Vinhomes Ocean Park 2 & 3",
+      "shortName": "Ocean Park 2–3",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng (chủ đạo)",
+      "featured": false,
+      "coords": [105.9735, 20.9465],
+      "priceTag": "11,5–35 tỷ",
+      "priceRange": "Liền kề/Shophouse 11,5–35 tỷ/căn",
+      "segment": "Quần thể đô thị Văn Giang – Hưng Yên",
+      "status": "Đã bàn giao phần lớn phân khu thấp tầng, nhiều dãy có sổ",
+      "highlights": [
+        "Nằm sát trục Vành đai 3.5 và cao tốc Hà Nội – Hải Phòng.",
+        "Quỹ căn thấp tầng đa dạng nhưng tốc độ lấp đầy kinh doanh cần thời gian.",
+        "Phù hợp tầm nhìn trung – dài hạn, ưu tiên vị trí gần tiện ích lõi."
+      ],
+      "sample": true,
+      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi giá thực tế thấp tầng Ocean Park 2–3.",
+      "polygon": [
+        [105.956, 20.963],
+        [105.993, 20.963],
+        [105.995, 20.931],
+        [105.958, 20.931],
+        [105.956, 20.963]
+      ]
+    },
+    {
+      "id": "masteri-dong",
+      "name": "Masteri (Trinity Square / Grand Coast / Era Landmark)",
+      "shortName": "Masteri OCP2–3",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": true,
+      "coords": [105.9685, 20.9555],
+      "priceTag": "62–82 tr/m²",
+      "priceRange": "Chung cư cao cấp 62–82 tr/m² (tham chiếu)",
+      "segment": "Căn hộ cao cấp cụm Ocean Park 2–3",
+      "status": "Đang triển khai / mở bán theo phân kỳ",
+      "highlights": [
+        "Gồm các cụm cao tầng Trinity Square, Grand Coast và Era Landmark hướng vào nhóm mua ở nâng cấp.",
+        "Thiết kế tiêu chuẩn bàn giao cao hơn phân khúc phổ thông quanh khu vực.",
+        "Cần tính kỹ điểm hòa vốn dòng tiền thuê do nguồn cung căn hộ khu Đông dồi dào."
+      ],
+      "sample": true,
+      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi tiến độ và bảng giá Masteri Trinity Square / Grand Coast / Era Landmark.",
+      "polygon": [
+        [105.963, 20.960],
+        [105.975, 20.960],
+        [105.975, 20.951],
+        [105.963, 20.951],
+        [105.963, 20.960]
+      ]
+    },
+    {
+      "id": "alluvia-city",
+      "name": "Alluvia City (Văn Giang)",
+      "shortName": "Alluvia City",
+      "type": "hon-hop",
+      "typeLabel": "Chung cư & Thấp tầng",
+      "featured": true,
+      "coords": [105.9155, 20.9335],
+      "priceTag": "Đang cập nhật",
+      "priceRange": "Tham chiếu 60–90 tr/m² cao tầng · thấp tầng theo đợt",
+      "segment": "Đô thị ven sông Hồng tại Văn Giang",
+      "status": "Pháp lý & triển khai theo từng giai đoạn",
+      "highlights": [
+        "Vị trí ven sông Hồng, hưởng lợi trực tiếp từ quy hoạch Cầu Ngọc Hồi và Vành đai 3.5.",
+        "Định hướng đô thị sinh thái khoáng nóng kết hợp không gian mặt nước.",
+        "Nên đối chiếu kỹ mốc tiến độ hạ tầng cầu vượt sông trước khi chốt vốn dài hạn."
+      ],
+      "sample": true,
+      "detailUrl": "/tra-cuu-du-an/alumi-alluvia-city/",
+      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi thông tin quy hoạch và pháp lý Alluvia City Văn Giang.",
+      "polygon": [
+        [105.904, 20.943],
+        [105.927, 20.943],
+        [105.928, 20.923],
+        [105.906, 20.924],
+        [105.904, 20.943]
+      ]
+    }
+  ],
+  "infrastructure": [
+    {
+      "id": "cau-vinh-tuy-2",
+      "name": "Cầu Vĩnh Tuy 2",
+      "category": "cau",
+      "categoryLabel": "Cầu",
+      "status": "da-van-hanh",
+      "statusLabel": "Đã vận hành",
+      "timeline": "Đã thông xe 08/2023",
+      "impact": "Nhân đôi năng lực vượt sông Hồng nối Hai Bà Trưng – Long Biên – Gia Lâm, giảm ùn tắc giờ cao điểm cho cư dân phía Đông.",
+      "sample": true,
+      "focusCoords": [105.8755, 21.0055],
+      "focusZoom": 13.5,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.8685, 21.0005],
+        [105.8755, 21.0055],
+        [105.8855, 21.0125]
+      ]
+    },
+    {
+      "id": "cau-tran-hung-dao",
+      "name": "Cầu Trần Hưng Đạo",
+      "category": "cau",
+      "categoryLabel": "Cầu",
+      "status": "quy-hoach",
+      "statusLabel": "Quy hoạch",
+      "timeline": "Dự kiến khởi công giai đoạn 2025–2027 (tham chiếu)",
+      "impact": "Kết nối thẳng trung tâm Hoàn Kiếm – Hai Bà Trưng sang Cổ Linh / Long Biên, rút ngắn thời gian di chuyển vào lõi phố.",
+      "sample": true,
+      "focusCoords": [105.8685, 21.0225],
+      "focusZoom": 13.2,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.8595, 21.0185],
+        [105.8685, 21.0225],
+        [105.8835, 21.0295]
+      ]
+    },
+    {
+      "id": "cau-ngoc-hoi",
+      "name": "Cầu Ngọc Hồi",
+      "category": "cau",
+      "categoryLabel": "Cầu",
+      "status": "quy-hoach",
+      "statusLabel": "Quy hoạch",
+      "timeline": "Chuẩn bị đầu tư theo trục Vành đai 3.5 (tham chiếu)",
+      "impact": "Tạo trục vượt sông mới nối thẳng Thanh Trì (Khu Nam) sang Văn Giang (Khu Đông), tác động mạnh tới Ecopark và Alluvia City.",
+      "sample": true,
+      "focusCoords": [105.8835, 20.9275],
+      "focusZoom": 12.8,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.8675, 20.9255],
+        [105.8835, 20.9275],
+        [105.9045, 20.9285]
+      ]
+    },
+    {
+      "id": "vanh-dai-3-5-dong",
+      "name": "Vành đai 3.5 (đoạn Gia Lâm – Văn Giang)",
+      "category": "vanh-dai",
+      "categoryLabel": "Vành đai",
+      "status": "dang-thi-cong",
+      "statusLabel": "Đang thi công",
+      "timeline": "Hoàn thiện dần các đoạn nối cao tốc HN–HP (tham chiếu)",
+      "impact": "Trục xương sống gom dòng giao thông giữa Ocean Park 1, Ocean Park 2–3, Ecopark và sang cầu Ngọc Hồi.",
+      "sample": true,
+      "focusCoords": [105.953, 20.955],
+      "focusZoom": 11.8,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.9045, 20.9285],
+        [105.9320, 20.9410],
+        [105.9580, 20.9580],
+        [105.9740, 20.9850],
+        [105.9690, 21.0150]
+      ]
+    },
+    {
+      "id": "vanh-dai-4-dong",
+      "name": "Vành đai 4 – Vùng Thủ đô (đoạn Văn Giang)",
+      "category": "vanh-dai",
+      "categoryLabel": "Vành đai",
+      "status": "dang-thi-cong",
+      "statusLabel": "Đang thi công",
+      "timeline": "Mục tiêu hoàn thành đường song hành 2025–2027 (tham chiếu)",
+      "impact": "Mở biên liên kết vùng Hà Nội – Hưng Yên – Bắc Ninh, hỗ trợ thanh khoản dài hạn cho bất động sản Văn Giang.",
+      "sample": true,
+      "focusCoords": [105.955, 20.916],
+      "focusZoom": 11.2,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.895, 20.892],
+        [105.935, 20.905],
+        [105.978, 20.922],
+        [106.012, 20.948],
+        [106.025, 20.992]
+      ]
+    },
+    {
+      "id": "metro-so-8-dong",
+      "name": "Tuyến kết nối Metro số 8",
+      "category": "metro",
+      "categoryLabel": "Metro",
+      "status": "quy-hoach",
+      "statusLabel": "Quy hoạch",
+      "timeline": "Quy hoạch dài hạn mạng lưới đường sắt đô thị Hà Nội",
+      "impact": "Định hướng kết nối vành đai phía Đông – Dương Xá – Gia Lâm, là yếu tố kỳ vọng dài hạn (chưa nên tính giá sớm).",
+      "sample": true,
+      "focusCoords": [105.932, 21.011],
+      "focusZoom": 12.0,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.882, 20.985],
+        [105.908, 20.998],
+        [105.934, 21.011],
+        [105.962, 21.018],
+        [105.984, 21.022]
+      ]
+    }
+  ]
+}

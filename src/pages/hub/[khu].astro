@@ -11,8 +11,11 @@ import { routes, type KhuSlug } from '@/lib/routes';
 import { getKhuList, getDuAnList, getHaTangList, getGocNhinList, getChuyenDeList, resolveMany } from '@/lib/data';
 import { HA_TANG_STATUS, TAM_TIEN_LABEL } from '@/lib/labels';
 import { seoProps } from '@/lib/seo';
-import mapDong from '@/assets/maps/khu-dong.svg?raw';
-import mapNam from '@/assets/maps/khu-nam.svg?raw';
+import RegionalInfraMap, { type RegionalMapData } from '@/components/map/RegionalInfraMap.astro';
+import mapDongData from '@/data/maps/khu-dong.json';
+import mapNamData from '@/data/maps/khu-nam.json';
+import mapTayData from '@/data/maps/khu-tay.json';
+import mapBacData from '@/data/maps/khu-bac.json';
 
 export async function getStaticPaths() {
   const khu = await getKhuList();
@@ -32,7 +35,13 @@ const posts = await getGocNhinList();
 const local = posts.filter((p) => p.data.khu.some((x) => x.id === slug));
 const spokes = cds.map((c) => ({ c, list: (local.filter((p) => p.data.chuyenDe.id === c.id).length ? local : posts).filter((p) => p.data.chuyenDe.id === c.id).slice(0, 3) }));
 const other = allKhu.find((x) => x.data.slug !== slug && x.data.order === (d.order % allKhu.length) + 1) ?? allKhu.find((x) => x.data.slug !== slug)!;
-const map = d.mapStyle === 'khu-nam' ? mapNam : mapDong;
+const MAP_BY_KHU: Record<KhuSlug, RegionalMapData> = {
+  'khu-dong': mapDongData as RegionalMapData,
+  'khu-nam': mapNamData as RegionalMapData,
+  'khu-tay': mapTayData as RegionalMapData,
+  'khu-bac': mapBacData as RegionalMapData,
+};
+const mapData = MAP_BY_KHU[slug] ?? (mapDongData as RegionalMapData);
 const prices = d.quarterlyPrices;
 const pMax = Math.max(...prices.map((p) => p.price), 1), pMin = Math.min(...prices.map((p) => p.price), 0);
 const seo = seoProps({ title: `Hub ${d.name}: hạ tầng, giá theo quý và dự án đáng chú ý`, description: d.lede, seo: d.seo });
@@ -49,29 +58,38 @@ const seo = seoProps({ title: `Hub ${d.name}: hạ tầng, giá theo quý và d�
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="sec-hl"><div><span class="eyebrow">Bản đồ và hạ tầng</span><h2 style="margin-top:10px">Đường đi trước, giá đi sau</h2><p>Sơ đồ minh hoạ. Nét vàng đứt là công trình đang làm, số là dự án em đang theo dõi.</p></div><a class="btn btn-line" href="#du-an">Xem dự án <Icon name="arrow" /></a></div>
-    <div class="mapgrid">
-      <div class="bento map">
-        <Fragment set:html={map} />
-        <div class="legend"><span><i style="background:#0F172A"></i>Đã khai thác</span><span><i style="background:#C89B2B"></i>Đang làm hoặc trên giấy</span><span><i style="background:#D3E0EE;height:8px"></i>Sông</span></div>
-        <ol class="pinlist">{projects.map((p, i) => <li><a href={routes.duAn(p.data.slug)}><b class="n">{i + 1}</b>{p.data.name}</a></li>)}</ol>
+    <div class="sec-hl">
+      <div>
+        <span class="eyebrow">Bản đồ vệ tinh và hạ tầng</span>
+        <h2 style="margin-top:10px">Đường đi trước, giá đi sau</h2>
+        <p>Ảnh vệ tinh miễn phí Esri + nhãn địa danh tiếng Việt OpenFreeMap. Bật/tắt lớp hạ tầng và bấm ghim dự án để xem nhanh.</p>
       </div>
-      <div class="bento clock">
-        <h3>Đồng hồ hạ tầng</h3>
-        <p class="ink2" style="font-size:14px">Em chỉ tính một công trình là xong khi xe đã chạy được.</p>
-        {infra.map((h) => {
-          const st = HA_TANG_STATUS[h.data.status];
-          return (
-            <div class="ms" id={h.data.slug}>
-              <span class:list={['dot', st.cls]}>{st.dot}</span>
-              <div><b>{h.data.name}</b><small>{h.data.desc}{h.data.year && ` Dự kiến ${h.data.year}.`}</small><br /><span class:list={['st', st.cls]}>{st.label}</span>
-                {h.data.projects.length > 0 && <small style="display:block;margin-top:4px">{h.data.projects.length} dự án hưởng lợi</small>}</div>
-            </div>
-          );
-        })}
-        {infra.length === 0 && <p class="muted">Chưa có mốc hạ tầng. Thêm trong mục Hạ tầng của trang quản trị.</p>}
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a class="btn btn-line" href={`/kho-cong-cu/ban-do-ha-tang-${slug}/`}>Mở trang bản đồ riêng <Icon name="arrow" /></a>
+        <a class="btn btn-line" href="#du-an">Xem dự án <Icon name="arrow" /></a>
       </div>
     </div>
+
+    <RegionalInfraMap data={mapData} mode="hub" showCtaBand={false} />
+
+    {infra.length > 0 && (
+      <div class="bento clock" style="margin-top:20px">
+        <h3>Đồng hồ hạ tầng (dữ liệu quản trị)</h3>
+        <p class="ink2" style="font-size:14px">Em chỉ tính một công trình là xong khi xe đã chạy được.</p>
+        <div class="hub-clock-grid">
+          {infra.map((h) => {
+            const st = HA_TANG_STATUS[h.data.status];
+            return (
+              <div class="ms" id={h.data.slug}>
+                <span class:list={['dot', st.cls]}>{st.dot}</span>
+                <div><b>{h.data.name}</b><small>{h.data.desc}{h.data.year && ` Dự kiến ${h.data.year}.`}</small><br /><span class:list={['st', st.cls]}>{st.label}</span>
+                  {h.data.projects.length > 0 && <small style="display:block;margin-top:4px">{h.data.projects.length} dự án hưởng lợi</small>}</div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    )}
   </div></section>
 
   {prices.length > 1 && (
@@ -146,6 +164,11 @@ const seo = seoProps({ title: `Hub ${d.name}: hạ tầng, giá theo quý và d�
     </div>
   </div></section>
 </BaseLayout>
+
+<style>
+  .hub-clock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:12px}
+  @media (max-width:760px){.hub-clock-grid{grid-template-columns:minmax(0,1fr)}}
+</style>
 
 <script>
   document.querySelectorAll<HTMLElement>('[data-hub-filter]').forEach((bar) => {
