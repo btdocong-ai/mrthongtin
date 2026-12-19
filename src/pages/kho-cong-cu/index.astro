@@ -15,11 +15,14 @@ const C = 2 * Math.PI * 70;
 const khu = await getKhuList();
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 
-type Tool = { label: string; href?: string; hot?: boolean };
+type Tool = { label: string; href?: string; hot?: boolean; isNew?: boolean };
 const cats: { icon: 'coins' | 'pin' | 'shield' | 'compass' | 'sparkle' | 'key'; gold?: boolean; title: string; d: string; tools: Tool[] }[] = [
   { icon: 'coins', gold: true, title: 'Tài chính và dòng tiền', d: 'Vay, trả, cho thuê, tiền mặt cần có.', tools: [
     { label: 'Tính dòng tiền khi vay mua nhà', href: routes.tinhDongTien(), hot: true },
     { label: 'So sánh trả gốc đều và trả đều', href: routes.tinhDongTien({ cachTra: 'nien-kim' }) },
+    { label: 'So sánh thanh toán sớm vs Vay 0%', href: '/kho-cong-cu/so-sanh-thanh-toan-som-va-vay-0-phan-tram/', isNew: true },
+    { label: 'Nên thuê nhà hay vay mua nhà?', href: '/kho-cong-cu/thue-hay-mua-nha/', isNew: true },
+    { label: 'Đảo nợ & trả nợ trước hạn', href: '/kho-cong-cu/dao-no-tra-truoc-han/', isNew: true },
     { label: 'Khả năng vay theo thu nhập' }, { label: 'Chi phí mua nhà ngoài giá bán' }] },
   { icon: 'pin', title: 'Bản đồ và định giá', d: 'Hạ tầng, giá theo khu, lịch sử giá.', tools: [
     ...khu.slice(0, 2).map((k) => ({ label: `Bản đồ hạ tầng ${k.data.name}`, href: routes.hub(k.data.slug as KhuSlug) })),
@@ -76,7 +79,7 @@ const cats: { icon: 'coins' | 'pin' | 'shield' | 'compass' | 'sparkle' | 'key'; 
             <ul class="tlist">
               {cat.tools.map((t) => (
                 <li>{t.href
-                  ? <a href={t.href}><span>{t.label}</span>{t.hot ? <span class="hot">Dùng nhiều</span> : <Icon name="arrow" />}</a>
+                  ? <a href={t.href}><span>{t.label}</span>{t.hot ? <span class="hot">Dùng nhiều</span> : t.isNew ? <span class="tl-new">Mới</span> : <Icon name="arrow" />}</a>
                   : <span class="dis tl-dis"><span>{t.label}</span><span class="soon">Sắp có</span></span>}</li>
               ))}
             </ul>
@@ -100,6 +103,7 @@ const cats: { icon: 'coins' | 'pin' | 'shield' | 'compass' | 'sparkle' | 'key'; 
 
 <style>
   .tl-dis{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+  .tl-new{font:700 10.5px/1 var(--f-head);letter-spacing:.05em;text-transform:uppercase;color:var(--gold-ink);background:var(--gold-tint);border:1px solid var(--gold-ring);padding:4px 7px;border-radius:6px;flex:none}
 </style>
 
 <script>

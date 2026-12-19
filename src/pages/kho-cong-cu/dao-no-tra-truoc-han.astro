@@ -1,0 +1,529 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import './_tk.css';
+
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+---
+<BaseLayout
+  title="Tính bài toán Đảo nợ & Trả nợ trước hạn"
+  description="Tính phí phạt trả nợ trước hạn, tổng chi phí chuyển ngân hàng, thời gian hòa vốn và số tiền tiết kiệm ròng trong kỳ ưu đãi."
+>
+  <div class="wrap dn-page">
+    <Breadcrumb
+      items={[
+        { label: 'Trang chủ', href: routes.home() },
+        { label: 'Kho công cụ', href: routes.khoCongCu() },
+        { label: 'Đảo nợ & trả nợ trước hạn' },
+      ]}
+    />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Tài chính và dòng tiền</span>
+        <h1 style="margin-top:12px">Tính bài toán Đảo nợ &amp; Trả nợ trước hạn</h1>
+        <p>Nhập lãi suất ngân hàng cũ, phí phạt và gói ưu đãi ngân hàng mới. Xem sau bao nhiêu tháng thì hòa vốn và có nên chuyển hay không.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tool" data-dn>
+      <form class="bento inputs" id="dn-form" onsubmit="return false" aria-label="Thông số khoản vay cũ và mới">
+        <h3>Khoản vay hiện tại (ngân hàng cũ)</h3>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="dn-duno-num">Dư nợ gốc còn lại</label>
+            <b class="num" id="dn-duno-txt">2,5 tỷ</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="dn-duno-num" type="number" inputmode="decimal" min="0.1" max="50" step="0.1" value="2.5" />
+            <em>tỷ</em>
+          </div>
+          <input id="dn-duno-sl" type="range" min="0.3" max="15" step="0.1" value="2.5" aria-label="Thanh trượt dư nợ gốc còn lại" />
+          <div class="ticks"><span>0,3 tỷ</span><span>7,5 tỷ</span><span>15 tỷ</span></div>
+        </div>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="dn-nam-num">Thời hạn vay còn lại</label>
+            <b class="num" id="dn-nam-txt">15 năm</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="dn-nam-num" type="number" inputmode="numeric" min="1" max="35" step="1" value="15" />
+            <em>năm</em>
+          </div>
+          <input id="dn-nam-sl" type="range" min="1" max="30" step="1" value="15" aria-label="Thanh trượt thời hạn vay còn lại" />
+          <div class="ticks"><span>1 năm</span><span>15 năm</span><span>30 năm</span></div>
+        </div>
+
+        <div class="duo">
+          <div class="ig">
+            <div class="lab"><label for="dn-lai-cu">Lãi thả nổi cũ</label></div>
+            <div class="u">
+              <input class="inp" id="dn-lai-cu" type="number" inputmode="decimal" min="0" max="25" step="0.1" value="10.5" />
+              <em>%/năm</em>
+            </div>
+          </div>
+          <div class="ig">
+            <div class="lab"><label for="dn-phat">Phí phạt trả sớm</label></div>
+            <div class="u">
+              <input class="inp" id="dn-phat" type="number" inputmode="decimal" min="0" max="10" step="0.1" value="2" />
+              <em>%</em>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin-top:8px">Gói vay mới (ngân hàng nhận đảo nợ)</h3>
+
+        <div class="duo">
+          <div class="ig">
+            <div class="lab"><label for="dn-lai-moi">Lãi ưu đãi mới</label></div>
+            <div class="u">
+              <input class="inp" id="dn-lai-moi" type="number" inputmode="decimal" min="0" max="25" step="0.1" value="6.8" />
+              <em>%/năm</em>
+            </div>
+          </div>
+          <div class="ig">
+            <div class="lab"><label for="dn-thang-ud">Thời gian ưu đãi</label></div>
+            <div class="u">
+              <input class="inp" id="dn-thang-ud" type="number" inputmode="numeric" min="1" max="60" step="1" value="24" />
+              <em>tháng</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="duo">
+          <div class="ig">
+            <div class="lab"><label for="dn-lai-sau">Lãi sau ưu đãi</label></div>
+            <div class="u">
+              <input class="inp" id="dn-lai-sau" type="number" inputmode="decimal" min="0" max="25" step="0.1" value="9.5" />
+              <em>%/năm</em>
+            </div>
+          </div>
+          <div class="ig">
+            <div class="lab"><label for="dn-phi-hs">Phí hồ sơ &amp; công chứng</label></div>
+            <div class="u">
+              <input class="inp" id="dn-phi-hs" type="number" inputmode="decimal" min="0" max="200" step="1" value="15" />
+              <em>tr</em>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <div class="out" aria-live="polite">
+        <div class="bento tk-big" id="dn-verdict-card">
+          <span class="tk-st ok" id="dn-badge">Nên đảo nợ</span>
+          <span class="r" id="dn-big-l">Tiết kiệm ròng trong 24 tháng ưu đãi</span>
+          <b class="v" id="dn-big-v">+115,4 tr</b>
+          <span class="r" id="dn-big-sub">Hòa vốn sau <b>9 tháng</b> · sau đó mỗi tháng tiếp tục tiết kiệm lãi</span>
+
+          <div class="tk-meter" id="dn-meter" aria-label="Vị trí tháng hòa vốn so với thời gian ưu đãi">
+            <i style="left:0;width:55%" class="g"></i>
+            <i style="left:55%;width:25%" class="y"></i>
+            <i style="left:80%;width:20%" class="r"></i>
+            <b id="dn-meter-pin" style="left:37%"></b>
+          </div>
+          <div class="tk-meter-l">
+            <span>0 tháng</span>
+            <span id="dn-meter-mid">12 tháng</span>
+            <span id="dn-meter-end">24 tháng (hết ưu đãi)</span>
+          </div>
+        </div>
+
+        <div class="kpis dn-kpis">
+          <div class="bento kpi">
+            <span>Tổng chi phí chuyển đổi</span>
+            <b id="dn-k1">65 tr</b>
+            <small id="dn-k1-s">Phí phạt 50 tr + hồ sơ 15 tr</small>
+          </div>
+          <div class="bento kpi">
+            <span>Thời gian hòa vốn</span>
+            <b id="dn-k2">9 tháng</b>
+            <small id="dn-k2-s">Lãi tiết kiệm bù hết phí chuyển</small>
+          </div>
+          <div class="bento kpi dn-kpi-gold" id="dn-k3-box">
+            <span>Tiết kiệm ròng kỳ ưu đãi</span>
+            <b id="dn-k3" class="pos">+115,4 tr</b>
+            <small id="dn-k3-s">Lãi tiết kiệm − phí chuyển đổi</small>
+          </div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Đối chiếu ngân hàng cũ và ngân hàng mới</h3>
+              <p>Mô phỏng theo phương thức trả đều hàng tháng (PMT) trên đúng dư nợ và thời hạn còn lại.</p>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl tk-tbl tk-cmp dn-tbl">
+              <thead>
+                <tr>
+                  <th>Chỉ tiêu</th>
+                  <th>Ngân hàng cũ</th>
+                  <th>Ngân hàng mới</th>
+                </tr>
+              </thead>
+              <tbody id="dn-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="sparkle" /></span>
+          <div>
+            <b class="h">Em đọc kết quả</b>
+            <p id="dn-read"></p>
+          </div>
+        </div>
+
+        <div class="out-acts dn-acts">
+          <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+            Gửi kết quả cho em qua Zalo
+          </a>
+          <a class="btn btn-line" href={routes.tinhDongTien()}>Tính lại dòng tiền cho thuê</a>
+        </div>
+
+        <p class="disclaim">Kết quả chỉ để tham khảo. Thực tế cần kiểm tra thêm điều khoản phạt trả nợ trước hạn ở ngân hàng mới (nếu lại tất toán sớm), chi phí bảo hiểm khoản vay bắt buộc và khả năng thẩm định lại giá tài sản đảm bảo.</p>
+      </div>
+    </div>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Tài chính và dòng tiền</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" href={routes.tinhDongTien()}>
+          <span class="ico"><Icon name="calc" /></span>
+          <span><b>Tính dòng tiền khi vay mua nhà</b><small>Dòng tiền 25 năm, sốc lãi suất và lịch trả nợ chi tiết.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/so-sanh-thanh-toan-som-va-vay-0-phan-tram/">
+          <span class="ico"><Icon name="coins" /></span>
+          <span><b>Thanh toán sớm vs Vay 0%</b><small>So sánh chiết khấu ngay và ưu đãi ân hạn 0% theo NPV.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/thue-hay-mua-nha/">
+          <span class="ico"><Icon name="scale" /></span>
+          <span><b>Nên thuê nhà hay vay mua nhà?</b><small>So sánh tài sản ròng hai kịch bản qua 5–15 năm.</small></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .dn-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .dn-kpi-gold{background:var(--gold-tint);border-color:var(--gold-ring)}
+  .tk-meter i.g{background:#86C89B;border-radius:6px 0 0 6px}
+  .tk-meter i.y{background:#E9C46A}
+  .tk-meter i.r{background:#E79B91;border-radius:0 6px 6px 0}
+  :global(.dn-tbl td.win){background:var(--pos-bg);color:var(--pos);font-weight:700}
+  :global(.dn-tbl tr.hl td){background:var(--gold-tint);font-weight:700}
+  :global(.dn-tbl .tk-sm){display:block;font:500 12px/1.35 var(--f-body);color:var(--muted);margin-top:2px}
+  .dn-acts{display:flex;gap:10px;flex-wrap:wrap}
+  @media (max-width:760px){
+    .dn-kpis{grid-template-columns:minmax(0,1fr)}
+    .dn-acts .btn{flex:1 1 auto}
+    .dn-tbl{min-width:0;font-size:13.5px}
+    :global(.dn-tbl th),:global(.dn-tbl td){padding:10px 10px;white-space:normal}
+    :global(.dn-tbl th:first-child),:global(.dn-tbl td:first-child){position:static}
+  }
+</style>
+
+<script>
+  const fmtNum = (n: number, d = 1) => n.toLocaleString('vi-VN', { maximumFractionDigits: d });
+  const fmtTr = (tr: number, signed = false) => {
+    const abs = Math.abs(tr);
+    const s = Math.abs(abs - Math.round(abs)) < 0.05 ? `${Math.round(abs).toLocaleString('vi-VN')} tr` : `${fmtNum(abs, 1)} tr`;
+    if (signed && Math.abs(tr) >= 0.05) return `${tr > 0 ? '+' : '−'}${s}`;
+    return tr < -0.05 ? `−${s}` : s;
+  };
+  const fmtTyFromTr = (tr: number, signed = false) => {
+    const abs = Math.abs(tr);
+    const txt = abs >= 1000 ? `${fmtNum(abs / 1000, 2)} tỷ` : fmtTr(abs);
+    if (signed && Math.abs(tr) >= 0.05) return `${tr > 0 ? '+' : '−'}${txt}`;
+    return tr < -0.05 ? `−${txt}` : txt;
+  };
+  const setRangeFill = (el: HTMLInputElement) => {
+    const min = Number(el.min) || 0;
+    const max = Number(el.max) || 100;
+    const v = Math.max(min, Math.min(max, Number(el.value) || 0));
+    el.style.setProperty('--p', `${((v - min) / (max - min)) * 100}%`);
+  };
+  const calcPmt = (principal: number, monthlyRate: number, months: number) => {
+    if (principal <= 0 || months <= 0) return 0;
+    if (monthlyRate <= 0) return principal / months;
+    return (principal * (monthlyRate * Math.pow(1 + monthlyRate, months))) / (Math.pow(1 + monthlyRate, months) - 1);
+  };
+
+  const defaults = { duNo: 2.5, nam: 15, laiCu: 10.5, phat: 2, laiMoi: 6.8, thangUd: 24, laiSau: 9.5, phiHs: 15 };
+  const state = { ...defaults };
+
+  const q = new URLSearchParams(location.search);
+  (Object.keys(defaults) as (keyof typeof defaults)[]).forEach((k) => {
+    const v = q.get(k);
+    if (v !== null && !Number.isNaN(Number(v))) state[k] = Number(v);
+  });
+
+  const duNoNum = document.getElementById('dn-duno-num') as HTMLInputElement;
+  const duNoSl = document.getElementById('dn-duno-sl') as HTMLInputElement;
+  const namNum = document.getElementById('dn-nam-num') as HTMLInputElement;
+  const namSl = document.getElementById('dn-nam-sl') as HTMLInputElement;
+  const laiCuIn = document.getElementById('dn-lai-cu') as HTMLInputElement;
+  const phatIn = document.getElementById('dn-phat') as HTMLInputElement;
+  const laiMoiIn = document.getElementById('dn-lai-moi') as HTMLInputElement;
+  const thangUdIn = document.getElementById('dn-thang-ud') as HTMLInputElement;
+  const laiSauIn = document.getElementById('dn-lai-sau') as HTMLInputElement;
+  const phiHsIn = document.getElementById('dn-phi-hs') as HTMLInputElement;
+
+  const syncControls = () => {
+    duNoNum.value = String(state.duNo);
+    duNoSl.value = String(Math.max(0.3, Math.min(15, state.duNo)));
+    namNum.value = String(state.nam);
+    namSl.value = String(Math.max(1, Math.min(30, state.nam)));
+    laiCuIn.value = String(state.laiCu);
+    phatIn.value = String(state.phat);
+    laiMoiIn.value = String(state.laiMoi);
+    thangUdIn.value = String(state.thangUd);
+    laiSauIn.value = String(state.laiSau);
+    phiHsIn.value = String(state.phiHs);
+    [duNoSl, namSl].forEach(setRangeFill);
+  };
+
+  let tracked = false;
+  const track = () => {
+    if (tracked) return;
+    tracked = true;
+    (window as any).mrtTrack?.('cashflow_interact', { tool: 'dao_no', page_path: location.pathname });
+  };
+
+  const render = (syncUrl = true) => {
+    syncControls();
+    const D = Math.max(50, state.duNo * 1000); // triệu VNĐ
+    const nMonths = Math.max(1, Math.round(Math.max(1, state.nam) * 12));
+    const promoMonths = Math.min(nMonths, Math.max(1, Math.round(state.thangUd)));
+    const rOldM = Math.max(0, state.laiCu) / 100 / 12;
+    const rNewPromoM = Math.max(0, state.laiMoi) / 100 / 12;
+    const rNewAfterM = Math.max(0, state.laiSau) / 100 / 12;
+
+    const phiPhat = D * (Math.max(0, state.phat) / 100);
+    const phiHoSo = Math.max(0, state.phiHs);
+    const tongChiPhiChuyen = phiPhat + phiHoSo;
+
+    let balOld = D;
+    let balNew = D;
+    let pmtOld = calcPmt(D, rOldM, nMonths);
+    let pmtNewPromo = calcPmt(D, rNewPromoM, nMonths);
+    let pmtNewAfter = pmtNewPromo;
+
+    let sumIntOldPromo = 0;
+    let sumIntNewPromo = 0;
+    let sumIntOldAll = 0;
+    let sumIntNewAll = 0;
+
+    let cumSaved = 0;
+    let breakEven: number | null = tongChiPhiChuyen === 0 ? 0 : null;
+    let switchedAfter = false;
+    let pmtNewCurrent = pmtNewPromo;
+
+    for (let m = 1; m <= nMonths; m++) {
+      // Old bank
+      const intOld = balOld * rOldM;
+      const prinOld = Math.min(balOld, pmtOld - intOld);
+      balOld = Math.max(0, balOld - prinOld);
+      sumIntOldAll += intOld;
+
+      // New bank
+      if (m > promoMonths && !switchedAfter) {
+        switchedAfter = true;
+        pmtNewAfter = calcPmt(balNew, rNewAfterM, nMonths - promoMonths);
+        pmtNewCurrent = pmtNewAfter;
+      }
+      const rNew = m <= promoMonths ? rNewPromoM : rNewAfterM;
+      const intNew = balNew * rNew;
+      const prinNew = Math.min(balNew, pmtNewCurrent - intNew);
+      balNew = Math.max(0, balNew - prinNew);
+      sumIntNewAll += intNew;
+
+      if (m <= promoMonths) {
+        sumIntOldPromo += intOld;
+        sumIntNewPromo += intNew;
+      }
+
+      cumSaved += intOld - intNew;
+      if (breakEven === null && cumSaved >= tongChiPhiChuyen) {
+        breakEven = m;
+      }
+    }
+
+    const tietKiemLaiUd = sumIntOldPromo - sumIntNewPromo;
+    const tietKiemRongUd = tietKiemLaiUd - tongChiPhiChuyen;
+    const tietKiemRongToanKy = sumIntOldAll - sumIntNewAll - tongChiPhiChuyen;
+
+    document.getElementById('dn-duno-txt')!.textContent = `${fmtNum(state.duNo, 1)} tỷ`;
+    document.getElementById('dn-nam-txt')!.textContent = `${Math.round(state.nam)} năm`;
+
+    // Verdict label
+    let verdict: 'ok' | 'warn' | 'bad' = 'bad';
+    let verdictText = 'Chưa nên đảo nợ';
+    if (tongChiPhiChuyen === 0 && tietKiemLaiUd > 0) {
+      verdict = 'ok';
+      verdictText = 'Nên đảo nợ';
+    } else if (breakEven !== null && breakEven <= promoMonths * 0.7 && tietKiemRongUd > 0) {
+      verdict = 'ok';
+      verdictText = 'Nên đảo nợ';
+    } else if (tietKiemRongUd > 0 || (breakEven !== null && breakEven <= promoMonths + 6)) {
+      verdict = 'warn';
+      verdictText = 'Cân nhắc';
+    } else {
+      verdict = 'bad';
+      verdictText = 'Chưa nên đảo nợ';
+    }
+
+    const badge = document.getElementById('dn-badge')!;
+    badge.textContent = verdictText;
+    badge.className = `tk-st ${verdict}`;
+
+    document.getElementById('dn-big-l')!.textContent = `Tiết kiệm ròng trong ${promoMonths} tháng ưu đãi`;
+    const bigV = document.getElementById('dn-big-v')!;
+    bigV.textContent = fmtTr(tietKiemRongUd, true);
+    bigV.className = `v ${tietKiemRongUd >= 0 ? 'pos' : 'neg'}`;
+
+    const bigSub = document.getElementById('dn-big-sub')!;
+    bigSub.innerHTML =
+      breakEven === 0
+        ? 'Không mất chi phí chuyển đổi · <b>tiết kiệm ngay từ tháng 1</b>'
+        : breakEven !== null
+          ? `Hòa vốn sau <b>${breakEven} tháng</b> · lãi tiết kiệm trong kỳ ưu đãi: <b>${fmtTr(tietKiemLaiUd)}</b>`
+          : `<b>Chưa thể hòa vốn</b> với mức chênh lệch lãi suất hiện tại`;
+
+    // Meter position (0 -> promoMonths)
+    const pinPct = breakEven === null ? 98 : breakEven === 0 ? 2 : Math.max(2, Math.min(98, (breakEven / promoMonths) * 100));
+    (document.getElementById('dn-meter-pin') as HTMLElement).style.left = `${pinPct.toFixed(1)}%`;
+    document.getElementById('dn-meter-mid')!.textContent = `${Math.round(promoMonths / 2)} tháng`;
+    document.getElementById('dn-meter-end')!.textContent = `${promoMonths} tháng (hết ưu đãi)`;
+
+    // 3 KPIs
+    document.getElementById('dn-k1')!.textContent = fmtTr(tongChiPhiChuyen);
+    document.getElementById('dn-k1-s')!.textContent = `Phí phạt ${fmtTr(phiPhat)} + hồ sơ ${fmtTr(phiHoSo)}`;
+
+    const k2 = document.getElementById('dn-k2')!;
+    k2.textContent = breakEven === null ? 'Không hòa vốn' : breakEven === 0 ? 'Tháng 1' : `${breakEven} tháng`;
+    k2.className = breakEven !== null && breakEven <= promoMonths ? 'pos' : breakEven === null ? 'neg' : '';
+    document.getElementById('dn-k2-s')!.textContent =
+      breakEven === null
+        ? 'Tiền lãi tiết kiệm không bù kịp phí'
+        : breakEven <= promoMonths
+          ? `Trong kỳ ưu đãi ${promoMonths} tháng`
+          : `Vượt khỏi kỳ ưu đãi ${promoMonths} tháng`;
+
+    const k3 = document.getElementById('dn-k3')!;
+    k3.textContent = fmtTr(tietKiemRongUd, true);
+    k3.className = tietKiemRongUd >= 0 ? 'pos' : 'neg';
+    document.getElementById('dn-k3-s')!.textContent = `Tiết kiệm lãi ${fmtTr(tietKiemLaiUd)} − chi phí ${fmtTr(tongChiPhiChuyen)}`;
+
+    // Comparison table
+    const pmtDiff = pmtOld - pmtNewPromo;
+    const rows = [
+      ['Lãi suất giai đoạn đầu', `${fmtNum(state.laiCu, 2)}%/năm`, `${fmtNum(state.laiMoi, 2)}%/năm<small class="tk-sm">Cố định ${promoMonths} tháng</small>`, '', state.laiMoi < state.laiCu ? 'win' : ''],
+      ['Tiền trả hàng tháng (kỳ đầu)', `${fmtTr(pmtOld)}`, `${fmtTr(pmtNewPromo)}<small class="tk-sm">${pmtDiff >= 0 ? `Giảm ${fmtTr(pmtDiff)}/tháng` : `Tăng ${fmtTr(-pmtDiff)}/tháng`}</small>`, '', pmtNewPromo < pmtOld ? 'win' : ''],
+      ['Lãi suất sau ưu đãi (dự kiến)', `${fmtNum(state.laiCu, 2)}%/năm`, `${fmtNum(state.laiSau, 2)}%/năm`, '', state.laiSau < state.laiCu ? 'win' : ''],
+      ['Tiền trả sau ưu đãi', `${fmtTr(pmtOld)}`, `${promoMonths < nMonths ? fmtTr(pmtNewAfter) : '—'}`, '', promoMonths < nMonths && pmtNewAfter < pmtOld ? 'win' : ''],
+      [`Tổng tiền lãi (${promoMonths} tháng đầu)`, fmtTr(sumIntOldPromo), fmtTr(sumIntNewPromo), '', sumIntNewPromo < sumIntOldPromo ? 'win' : ''],
+      ['Chi phí chuyển đổi một lần', '0 đ', `${fmtTr(tongChiPhiChuyen)}<small class="tk-sm">Phạt + hồ sơ, công chứng</small>`, 'win', ''],
+      [`Tổng chi phí lãi + phí (${promoMonths}T)`, fmtTr(sumIntOldPromo), fmtTr(sumIntNewPromo + tongChiPhiChuyen), tietKiemRongUd < 0 ? 'win' : '', tietKiemRongUd > 0 ? 'win' : ''],
+      ['Chênh lệch ròng cả kỳ vay', 'Mốc so sánh', `${fmtTyFromTr(tietKiemRongToanKy, true)}<small class="tk-sm">Ước tính đến hết ${Math.round(state.nam)} năm</small>`, '', tietKiemRongToanKy > 0 ? 'win' : ''],
+    ];
+
+    document.getElementById('dn-tbody')!.innerHTML = rows
+      .map(
+        ([k, v1, v2, c1, c2], idx) =>
+          `<tr${idx === 6 ? ' class="hl"' : ''}><td>${k}</td><td class="${c1}">${v1}</td><td class="${c2}">${v2}</td></tr>`
+      )
+      .join('');
+
+    // Expert read
+    let read = '';
+    if (verdict === 'ok') {
+      read = `Bài toán đảo nợ khá rõ ràng: anh chị tốn ${fmtTr(tongChiPhiChuyen)} chi phí chuyển đổi nhưng tiết kiệm được ${fmtTr(tietKiemLaiUd)} tiền lãi trong ${promoMonths} tháng ưu đãi. `;
+      read += `Điểm hòa vốn rơi vào tháng thứ ${breakEven === 0 ? 1 : breakEven}, tức là còn ${Math.max(0, promoMonths - (breakEven ?? 0))} tháng hưởng lãi thấp ròng. `;
+      if (state.laiSau >= state.laiCu) {
+        read += `Tuy nhiên lưu ý lãi thả nổi dự kiến (${fmtNum(state.laiSau, 1)}%) đang bằng hoặc cao hơn ngân hàng cũ, nên kiểm tra biên độ sau ưu đãi trước khi ký.`;
+      } else {
+        read += `Kể cả sau ưu đãi, lãi suất dự kiến (${fmtNum(state.laiSau, 1)}%) vẫn thấp hơn mức cũ, giúp giảm áp lực dài hạn.`;
+      }
+    } else if (verdict === 'warn') {
+      read = `Phương án này ở mức lấp lửng: chi phí chuyển đổi ${fmtTr(tongChiPhiChuyen)} khá sát với tiền lãi tiết kiệm được (${fmtTr(tietKiemLaiUd)} trong ${promoMonths} tháng). `;
+      read += `Chỉ nên làm nếu anh chị đàm phán giảm được phí phạt trả sớm ở ngân hàng cũ, hoặc gói vay mới có biên độ thả nổi sau ưu đãi thực sự thấp hơn hẳn (${fmtNum(state.laiSau, 1)}% vs ${fmtNum(state.laiCu, 1)}%).`;
+    } else {
+      read = `Với lãi suất và mức phí hiện tại, chưa nên đảo nợ vì tổng chi phí chuyển đổi (${fmtTr(tongChiPhiChuyen)}) vượt quá tiền lãi tiết kiệm được trong kỳ ưu đãi (${fmtTr(tietKiemLaiUd)}). `;
+      read += `Anh chị nên ưu tiên làm việc lại với ngân hàng cũ để xin hạ biên độ lãi suất, hoặc chờ khi phí phạt trả nợ trước hạn giảm xuống thấp hơn.`;
+    }
+    document.getElementById('dn-read')!.textContent = read;
+
+    if (syncUrl) {
+      const p = new URLSearchParams();
+      (Object.keys(defaults) as (keyof typeof defaults)[]).forEach((k) => {
+        if (state[k] !== defaults[k]) p.set(k, String(state[k]));
+      });
+      history.replaceState(null, '', location.pathname + (p.toString() ? `?${p}` : '') + location.hash);
+    }
+  };
+
+  const bindPair = (numEl: HTMLInputElement, slEl: HTMLInputElement, key: keyof typeof defaults) => {
+    numEl.addEventListener('input', () => {
+      state[key] = Number(numEl.value) || 0;
+      render();
+      track();
+    });
+    slEl.addEventListener('input', () => {
+      state[key] = Number(slEl.value) || 0;
+      render();
+      track();
+    });
+  };
+  bindPair(duNoNum, duNoSl, 'duNo');
+  bindPair(namNum, namSl, 'nam');
+
+  const bindNum = (el: HTMLInputElement, key: keyof typeof defaults) => {
+    el.addEventListener('input', () => {
+      state[key] = Number(el.value) || 0;
+      render();
+      track();
+    });
+  };
+  bindNum(laiCuIn, 'laiCu');
+  bindNum(phatIn, 'phat');
+  bindNum(laiMoiIn, 'laiMoi');
+  bindNum(thangUdIn, 'thangUd');
+  bindNum(laiSauIn, 'laiSau');
+  bindNum(phiHsIn, 'phiHs');
+
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        b.lastChild!.textContent = 'Đã chép đường dẫn';
+      } catch {
+        prompt('Chép đường dẫn này:', location.href);
+      }
+    })
+  );
+
+  render(false);
+</script>

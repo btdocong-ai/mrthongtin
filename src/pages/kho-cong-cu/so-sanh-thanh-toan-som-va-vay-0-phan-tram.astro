@@ -1,0 +1,518 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import './_tk.css';
+
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+---
+<BaseLayout
+  title="So sánh Chiết khấu Thanh toán sớm vs Vay hỗ trợ lãi suất 0%"
+  description="So sánh phương án thanh toán sớm nhận chiết khấu và vay hỗ trợ lãi suất 0% theo giá trị hiện tại (NPV), tính lãi tiết kiệm và điểm hòa vốn lãi suất."
+>
+  <div class="wrap tts-page">
+    <Breadcrumb
+      items={[
+        { label: 'Trang chủ', href: routes.home() },
+        { label: 'Kho công cụ', href: routes.khoCongCu() },
+        { label: 'Thanh toán sớm vs Vay 0%' },
+      ]}
+    />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Tài chính và dòng tiền</span>
+        <h1 style="margin-top:12px">So sánh Thanh toán sớm vs Vay hỗ trợ lãi suất 0%</h1>
+        <p>Quy đổi cả hai phương án về đúng giá trị tiền hôm nay (NPV) để biết nên nhận chiết khấu ngay hay giữ tiền mặt hưởng ân hạn 0%.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tool" data-tts data-zalo={links.zalo}>
+      <form class="bento inputs" id="tts-form" onsubmit="return false" aria-label="Thông số so sánh chính sách bán hàng">
+        <h3>Thông số chính sách bán hàng</h3>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="tts-gia-num">Giá niêm yết BĐS</label>
+            <b class="num" id="tts-gia-txt">5 tỷ</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="tts-gia-num" type="number" inputmode="decimal" min="0.5" max="100" step="0.1" value="5" />
+            <em>tỷ</em>
+          </div>
+          <input id="tts-gia-sl" type="range" min="1" max="30" step="0.1" value="5" aria-label="Thanh trượt giá niêm yết BĐS" />
+          <div class="ticks"><span>1 tỷ</span><span>15 tỷ</span><span>30 tỷ</span></div>
+        </div>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="tts-ck-num">Chiết khấu thanh toán sớm</label>
+            <b class="num" id="tts-ck-txt">12%</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="tts-ck-num" type="number" inputmode="decimal" min="0" max="40" step="0.5" value="12" />
+            <em>%</em>
+          </div>
+          <input id="tts-ck-sl" type="range" min="0" max="25" step="0.5" value="12" aria-label="Thanh trượt chiết khấu thanh toán sớm" />
+          <div class="ticks"><span>0%</span><span>12%</span><span>25%</span></div>
+        </div>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="tts-vay-num">Tỷ lệ vay hỗ trợ lãi suất 0%</label>
+            <b class="num" id="tts-vay-txt">70%</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="tts-vay-num" type="number" inputmode="decimal" min="0" max="85" step="5" value="70" />
+            <em>%</em>
+          </div>
+          <input id="tts-vay-sl" type="range" min="0" max="80" step="5" value="70" aria-label="Thanh trượt tỷ lệ vay 0%" />
+          <div class="ticks"><span>0%</span><span>40%</span><span>80%</span></div>
+        </div>
+
+        <div class="duo">
+          <div class="ig">
+            <div class="lab"><label for="tts-thang">Thời gian hỗ trợ 0%</label></div>
+            <div class="u">
+              <input class="inp" id="tts-thang" type="number" inputmode="numeric" min="1" max="60" step="1" value="24" />
+              <em>tháng</em>
+            </div>
+            <small class="hint">Ân hạn gốc & lãi 0%</small>
+          </div>
+          <div class="ig">
+            <div class="lab"><label for="tts-r">Lãi suất tiền nhàn rỗi</label></div>
+            <div class="u">
+              <input class="inp" id="tts-r" type="number" inputmode="decimal" min="0" max="30" step="0.1" value="6.5" />
+              <em>%/năm</em>
+            </div>
+            <small class="hint">Gửi tiết kiệm / đầu tư</small>
+          </div>
+        </div>
+
+        <div class="ig sl" style="margin-top:-2px">
+          <input id="tts-r-sl" type="range" min="0" max="18" step="0.1" value="6.5" aria-label="Thanh trượt tỷ suất sinh lời tiền nhàn rỗi" />
+          <div class="ticks"><span>0%</span><span>9%</span><span>18%</span></div>
+        </div>
+
+        <div class="ig">
+          <span class="lab">Chọn nhanh kỳ hỗ trợ 0%</span>
+          <div class="seg" role="group" aria-label="Chọn nhanh thời gian hỗ trợ lãi suất 0%" style="width:100%" id="tts-thang-seg">
+            <button type="button" data-thang="12" aria-pressed="false" style="flex:1">12T</button>
+            <button type="button" data-thang="18" aria-pressed="false" style="flex:1">18T</button>
+            <button type="button" data-thang="24" aria-pressed="true" style="flex:1">24T</button>
+            <button type="button" data-thang="36" aria-pressed="false" style="flex:1">36T</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="out" aria-live="polite">
+        <div class="kpis tts-kpis">
+          <div class="bento kpi" id="tts-k1-box">
+            <span>Giá thực thanh toán sớm</span>
+            <b id="tts-k1">4,4 tỷ</b>
+            <small id="tts-k1-s">Giảm 600 tr so với giá niêm yết</small>
+          </div>
+          <div class="bento kpi" id="tts-k2-box">
+            <span>Giá trị quy đổi vay 0% (NPV)</span>
+            <b id="tts-k2">4,59 tỷ</b>
+            <small id="tts-k2-s">Vốn tự có 1,5 tỷ + hiện giá vay 3,09 tỷ</small>
+          </div>
+          <div class="bento kpi tts-kpi-gold" id="tts-k3-box">
+            <span id="tts-k3-l">Chênh lệch lợi ích ròng</span>
+            <b id="tts-k3">TTS lợi hơn 185,9 tr</b>
+            <small id="tts-k3-s">Điểm hòa vốn lãi suất: 9,86%/năm</small>
+          </div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>So sánh trực quan chi phí thực (NPV)</h3>
+              <p>Phương án có thanh ngắn hơn là phương án rẻ hơn khi quy đổi về tiền hôm nay.</p>
+            </div>
+            <span class="tk-st ok" id="tts-badge">Nên chọn Thanh toán sớm</span>
+          </div>
+
+          <div class="tts-bars">
+            <div class="tts-bar-row">
+              <div class="tts-bar-top">
+                <span>Thanh toán sớm (TTS)</span>
+                <b class="num" id="tts-bar1-val">4,4 tỷ</b>
+              </div>
+              <div class="tts-bar-track"><i id="tts-bar1-fill" class="navy" style="width:88%"></i></div>
+            </div>
+            <div class="tts-bar-row">
+              <div class="tts-bar-top">
+                <span>Vay hỗ trợ 0% (NPV)</span>
+                <b class="num" id="tts-bar2-val">4,59 tỷ</b>
+              </div>
+              <div class="tts-bar-track"><i id="tts-bar2-fill" class="gold" style="width:92%"></i></div>
+            </div>
+            <div class="tts-bar-row">
+              <div class="tts-bar-top">
+                <span>Giá niêm yết gốc</span>
+                <b class="num" id="tts-bar3-val">5 tỷ</b>
+              </div>
+              <div class="tts-bar-track"><i id="tts-bar3-fill" class="muted" style="width:100%"></i></div>
+            </div>
+          </div>
+
+          <div class="tts-be-box">
+            <div>
+              <span>Lãi tiết kiệm sinh ra trong kỳ 0%</span>
+              <b class="num" id="tts-lai-tk">469,8 tr</b>
+            </div>
+            <div>
+              <span>Điểm hòa vốn lãi suất tối thiểu</span>
+              <b class="num" id="tts-be-rate">9,86%/năm</b>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Bảng đối chiếu 2 phương án</h3>
+              <p>Giả định anh chị có sẵn đủ tiền mặt hoặc so sánh đúng chi phí cơ hội của dòng tiền.</p>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl tk-tbl tk-cmp tts-tbl">
+              <thead>
+                <tr>
+                  <th>Chỉ tiêu</th>
+                  <th>Thanh toán sớm</th>
+                  <th>Vay hỗ trợ 0%</th>
+                </tr>
+              </thead>
+              <tbody id="tts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="bulb" /></span>
+          <div>
+            <b class="h">Em đọc kết quả</b>
+            <p id="tts-read"></p>
+          </div>
+        </div>
+
+        <div class="bento tts-cta">
+          <div>
+            <b>Gửi bảng giá dự án anh/chị định mua để em chạy kịch bản tối ưu dòng tiền</b>
+            <small>Em tính kèm tiến độ đóng tiền thực tế, phí trả nợ trước hạn và lãi suất thả nổi sau kỳ 0%.</small>
+          </div>
+          <a class="btn btn-gold btn-lg" href={links.zalo} data-zalo {...ext}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+            Nhắn Zalo
+          </a>
+        </div>
+
+        <p class="disclaim">Kết quả chỉ mang tính tham khảo theo công thức quy đổi hiện giá (NPV): <code>NPV_Vay0 = Vốn tự có + Khoản vay / (1 + r)^(Tháng/12)</code>. Thực tế còn phụ thuộc thuế thu nhập từ đầu tư, phí bảo hiểm khoản vay, phí trả nợ trước hạn và biên độ lãi thả nổi sau kỳ ưu đãi.</p>
+      </div>
+    </div>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Tài chính và dòng tiền</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" href={routes.tinhDongTien()}>
+          <span class="ico"><Icon name="calc" /></span>
+          <span><b>Tính dòng tiền khi vay mua nhà</b><small>Mô phỏng chi tiết dòng tiền 25 năm, sốc lãi suất và lịch trả nợ.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/thue-hay-mua-nha/">
+          <span class="ico"><Icon name="scale" /></span>
+          <span><b>Nên thuê nhà hay vay mua nhà?</b><small>So sánh tài sản ròng hai kịch bản qua 5, 7, 10 hoặc 15 năm.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/dao-no-tra-truoc-han/">
+          <span class="ico"><Icon name="trend" /></span>
+          <span><b>Đảo nợ &amp; trả nợ trước hạn</b><small>Tính phí phạt, tháng hòa vốn và số tiền tiết kiệm khi chuyển ngân hàng.</small></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .tts-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .tts-kpi-gold{background:var(--gold-tint);border-color:var(--gold-ring)}
+  .tts-kpi-gold>b{font-size:22px;line-height:1.2}
+  .tts-bars{display:flex;flex-direction:column;gap:14px}
+  .tts-bar-row{display:flex;flex-direction:column;gap:6px}
+  .tts-bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font:600 14px/1.3 var(--f-head);color:var(--ink-2)}
+  .tts-bar-top b{color:var(--ink);font-size:15px}
+  .tts-bar-track{width:100%;height:14px;border-radius:7px;background:var(--track);overflow:hidden}
+  .tts-bar-track i{display:block;height:100%;border-radius:7px;transition:width .25s ease}
+  .tts-bar-track i.navy{background:var(--navy)}
+  .tts-bar-track i.gold{background:var(--gold)}
+  .tts-bar-track i.muted{background:#CBD5E1}
+  .tts-be-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding-top:6px;border-top:1px solid var(--line)}
+  .tts-be-box>div{padding:14px 16px;border-radius:var(--r-card);background:var(--gold-tint);border:1px solid var(--gold-ring)}
+  .tts-be-box span{display:block;font:600 12.5px/1.3 var(--f-head);color:var(--ink-2)}
+  .tts-be-box b{display:block;margin-top:4px;font:800 20px/1.2 var(--f-head);color:var(--ink);font-variant-numeric:tabular-nums}
+  :global(.tts-tbl td.win){background:var(--pos-bg);color:var(--pos);font-weight:700}
+  :global(.tts-tbl tr.hl td){background:var(--gold-tint);font-weight:700}
+  :global(.tts-tbl .tk-sm){display:block;font:500 12px/1.35 var(--f-body);color:var(--muted);margin-top:2px}
+  .tts-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;background:var(--navy);border-color:var(--navy);color:#fff}
+  .tts-cta b{display:block;font:700 17px/1.4 var(--f-head);color:#fff}
+  .tts-cta small{display:block;margin-top:4px;font-size:13.5px;line-height:1.5;color:#CBD5E1}
+  .tts-cta .btn{flex:none}
+  @media (max-width:760px){
+    .tts-kpis{grid-template-columns:minmax(0,1fr)}
+    .tts-be-box{grid-template-columns:minmax(0,1fr)}
+    .tts-cta{flex-direction:column;align-items:stretch;padding:20px}
+    .tts-cta .btn{width:100%}
+    .tts-tbl{min-width:0;font-size:13.5px}
+    :global(.tts-tbl th),:global(.tts-tbl td){padding:10px 10px;white-space:normal}
+    :global(.tts-tbl th:first-child),:global(.tts-tbl td:first-child){position:static}
+  }
+</style>
+
+<script>
+  const fmtNum = (n: number, d = 1) => n.toLocaleString('vi-VN', { maximumFractionDigits: d });
+  const fmtTr = (tr: number, signed = false) => {
+    const abs = Math.abs(tr);
+    const s = Math.abs(abs - Math.round(abs)) < 0.05 ? `${Math.round(abs).toLocaleString('vi-VN')} tr` : `${fmtNum(abs, 1)} tr`;
+    if (signed && Math.abs(tr) >= 0.05) return `${tr > 0 ? '+' : '−'}${s}`;
+    return tr < -0.05 ? `−${s}` : s;
+  };
+  const fmtTyFromTr = (tr: number) => {
+    const ty = tr / 1000;
+    return Math.abs(ty) >= 1 ? `${fmtNum(ty, 2)} tỷ` : fmtTr(tr);
+  };
+  const setRangeFill = (el: HTMLInputElement) => {
+    const min = Number(el.min) || 0;
+    const max = Number(el.max) || 100;
+    const v = Math.max(min, Math.min(max, Number(el.value) || 0));
+    el.style.setProperty('--p', `${((v - min) / (max - min)) * 100}%`);
+  };
+
+  const defaults = { gia: 5, ck: 12, vay: 70, thang: 24, r: 6.5 };
+  const state = { ...defaults };
+
+  const q = new URLSearchParams(location.search);
+  (Object.keys(defaults) as (keyof typeof defaults)[]).forEach((k) => {
+    const v = q.get(k);
+    if (v !== null && !Number.isNaN(Number(v))) state[k] = Number(v);
+  });
+
+  const giaNum = document.getElementById('tts-gia-num') as HTMLInputElement;
+  const giaSl = document.getElementById('tts-gia-sl') as HTMLInputElement;
+  const ckNum = document.getElementById('tts-ck-num') as HTMLInputElement;
+  const ckSl = document.getElementById('tts-ck-sl') as HTMLInputElement;
+  const vayNum = document.getElementById('tts-vay-num') as HTMLInputElement;
+  const vaySl = document.getElementById('tts-vay-sl') as HTMLInputElement;
+  const thangIn = document.getElementById('tts-thang') as HTMLInputElement;
+  const rIn = document.getElementById('tts-r') as HTMLInputElement;
+  const rSl = document.getElementById('tts-r-sl') as HTMLInputElement;
+  const thangBtns = document.querySelectorAll<HTMLButtonElement>('#tts-thang-seg button');
+
+  const syncControls = () => {
+    giaNum.value = String(state.gia);
+    giaSl.value = String(Math.max(1, Math.min(30, state.gia)));
+    ckNum.value = String(state.ck);
+    ckSl.value = String(Math.max(0, Math.min(25, state.ck)));
+    vayNum.value = String(state.vay);
+    vaySl.value = String(Math.max(0, Math.min(80, state.vay)));
+    thangIn.value = String(state.thang);
+    rIn.value = String(state.r);
+    rSl.value = String(Math.max(0, Math.min(18, state.r)));
+    [giaSl, ckSl, vaySl, rSl].forEach(setRangeFill);
+    thangBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.thang) === state.thang)));
+  };
+
+  let tracked = false;
+  const track = () => {
+    if (tracked) return;
+    tracked = true;
+    (window as any).mrtTrack?.('cashflow_interact', { tool: 'tts_vs_vay0', page_path: location.pathname });
+  };
+
+  const render = (syncUrl = true) => {
+    syncControls();
+    const gia = Math.max(0.1, state.gia);
+    const ckPct = Math.max(0, Math.min(90, state.ck)) / 100;
+    const vayPct = Math.max(0, Math.min(100, state.vay)) / 100;
+    const thang = Math.max(1, Math.min(120, Math.round(state.thang)));
+    const r = Math.max(0, state.r) / 100;
+    const tYears = thang / 12;
+
+    const P = gia * 1000; // triệu VNĐ
+    const giamTTS = P * ckPct;
+    const giaTTS = P - giamTTS;
+
+    const vonTuCo = P * (1 - vayPct);
+    const khoanVay = P * vayPct;
+    const npvKhoanVay = khoanVay / Math.pow(1 + r, tYears);
+    const npvVay0 = vonTuCo + npvKhoanVay;
+    const laiTietKiem = khoanVay * (Math.pow(1 + r, tYears) - 1);
+
+    const diff = npvVay0 - giaTTS; // > 0 => TTS lợi hơn; < 0 => Vay 0% lợi hơn
+
+    // Break-even rate
+    let beRate: number | null = null;
+    let beLabel = '';
+    if (ckPct <= 0) {
+      beRate = 0;
+      beLabel = '0%/năm (Vay 0% luôn lợi)';
+    } else if (vayPct <= ckPct) {
+      beRate = null;
+      beLabel = 'Không có (TTS luôn lợi)';
+    } else {
+      beRate = (Math.pow(vayPct / (vayPct - ckPct), 1 / tYears) - 1) * 100;
+      beLabel = `${fmtNum(beRate, 2)}%/năm`;
+    }
+
+    document.getElementById('tts-gia-txt')!.textContent = `${fmtNum(gia, 1)} tỷ`;
+    document.getElementById('tts-ck-txt')!.textContent = `${fmtNum(state.ck, 1)}%`;
+    document.getElementById('tts-vay-txt')!.textContent = `${fmtNum(state.vay, 0)}%`;
+
+    document.getElementById('tts-k1')!.textContent = fmtTyFromTr(giaTTS);
+    document.getElementById('tts-k1-s')!.textContent = `Giảm ${fmtTr(giamTTS)} so với giá niêm yết`;
+    document.getElementById('tts-k2')!.textContent = fmtTyFromTr(npvVay0);
+    document.getElementById('tts-k2-s')!.textContent = `Vốn tự có ${fmtTyFromTr(vonTuCo)} + hiện giá vay ${fmtTyFromTr(npvKhoanVay)}`;
+
+    const k1Box = document.getElementById('tts-k1-box')!;
+    const k2Box = document.getElementById('tts-k2-box')!;
+    const k3El = document.getElementById('tts-k3')!;
+    const k3Sub = document.getElementById('tts-k3-s')!;
+    const badge = document.getElementById('tts-badge')!;
+
+    k1Box.classList.remove('hero-k', 'ok');
+    k2Box.classList.remove('hero-k', 'ok');
+
+    const ttsWin = diff > 0.05;
+    const vayWin = diff < -0.05;
+    if (ttsWin) {
+      k1Box.classList.add('hero-k', 'ok');
+      k3El.textContent = `TTS lợi hơn ${fmtTr(diff)}`;
+      k3El.className = 'pos';
+      badge.textContent = 'Nên chọn Thanh toán sớm';
+      badge.className = 'tk-st ok';
+    } else if (vayWin) {
+      k2Box.classList.add('hero-k', 'ok');
+      k3El.textContent = `Vay 0% lợi hơn ${fmtTr(-diff)}`;
+      k3El.className = 'pos';
+      badge.textContent = 'Nên chọn Vay 0%';
+      badge.className = 'tk-st warn';
+    } else {
+      k3El.textContent = 'Hai phương án ngang nhau';
+      k3El.className = '';
+      badge.textContent = 'Gần như hòa vốn';
+      badge.className = 'tk-st todo';
+    }
+    k3Sub.textContent = `Điểm hòa vốn lãi suất: ${beLabel}`;
+
+    // Visual bars
+    const maxBar = Math.max(P, giaTTS, npvVay0, 1);
+    document.getElementById('tts-bar1-val')!.textContent = fmtTyFromTr(giaTTS);
+    document.getElementById('tts-bar2-val')!.textContent = fmtTyFromTr(npvVay0);
+    document.getElementById('tts-bar3-val')!.textContent = fmtTyFromTr(P);
+    (document.getElementById('tts-bar1-fill') as HTMLElement).style.width = `${Math.max(4, (giaTTS / maxBar) * 100).toFixed(1)}%`;
+    (document.getElementById('tts-bar2-fill') as HTMLElement).style.width = `${Math.max(4, (npvVay0 / maxBar) * 100).toFixed(1)}%`;
+    (document.getElementById('tts-bar3-fill') as HTMLElement).style.width = `${Math.max(4, (P / maxBar) * 100).toFixed(1)}%`;
+
+    document.getElementById('tts-lai-tk')!.textContent = fmtTr(laiTietKiem);
+    document.getElementById('tts-be-rate')!.textContent = beLabel;
+
+    // Table
+    const rows = [
+      ['Giá niêm yết', fmtTyFromTr(P), fmtTyFromTr(P), '', ''],
+      ['Ưu đãi chính sách', `Chiết khấu ${fmtNum(state.ck, 1)}% (−${fmtTr(giamTTS)})`, `Lãi 0% & ân hạn gốc ${thang} tháng`, '', ''],
+      ['Tiền mặt phải chi ngay', `${fmtTyFromTr(giaTTS)}<small class="tk-sm">Đóng sớm một lần</small>`, `${fmtTyFromTr(vonTuCo)}<small class="tk-sm">Vốn tự có (${fmtNum(100 - state.vay, 0)}%)</small>`, '', 'win'],
+      ['Khoản vay được hoãn trả', '0 đ', `${fmtTyFromTr(khoanVay)}<small class="tk-sm">Đến hết tháng thứ ${thang}</small>`, '', ''],
+      ['Lãi tiết kiệm từ tiền nhàn rỗi', '0 đ', `${fmtTr(laiTietKiem)}<small class="tk-sm">Lãi suất ${fmtNum(state.r, 1)}%/năm trong ${thang} tháng</small>`, '', laiTietKiem > 0 ? 'win' : ''],
+      ['Giá trị quy đổi hiện tại (NPV)', `${fmtTyFromTr(giaTTS)}`, `${fmtTyFromTr(npvVay0)}`, ttsWin ? 'win' : '', vayWin ? 'win' : ''],
+      ['Chênh lệch lợi ích ròng', ttsWin ? `Rẻ hơn ${fmtTr(diff)}` : '—', vayWin ? `Rẻ hơn ${fmtTr(-diff)}` : '—', ttsWin ? 'win' : '', vayWin ? 'win' : ''],
+    ];
+
+    document.getElementById('tts-tbody')!.innerHTML = rows
+      .map(
+        ([k, v1, v2, c1, c2], idx) =>
+          `<tr${idx === 5 ? ' class="hl"' : ''}><td>${k}</td><td class="${c1}">${v1}</td><td class="${c2}">${v2}</td></tr>`
+      )
+      .join('');
+
+    // Expert read
+    let readText = '';
+    if (ttsWin) {
+      readText = `Với mức chiết khấu ${fmtNum(state.ck, 1)}% và lãi suất cơ hội ${fmtNum(state.r, 1)}%/năm, Thanh toán sớm đang lợi hơn khoảng ${fmtTr(diff)} theo giá trị hiện tại. `;
+      readText += beRate !== null
+        ? `Anh chị chỉ nên chọn Vay 0% nếu tự tin dùng ${fmtTyFromTr(khoanVay)} tiền nhàn rỗi sinh lời trên ${fmtNum(beRate, 2)}%/năm (sau thuế) trong ${thang} tháng. `
+        : `Do tỷ lệ chiết khấu lớn hơn hoặc bằng tỷ lệ vay, không có mức lãi suất nào giúp Vay 0% vượt qua Thanh toán sớm. `;
+    } else if (vayWin) {
+      readText = `Khi tiền nhàn rỗi sinh lời ${fmtNum(state.r, 1)}%/năm trong ${thang} tháng, phương án Vay hỗ trợ 0% đang lợi hơn khoảng ${fmtTr(-diff)} theo NPV. Tiền lãi gửi tiết kiệm ước đạt ${fmtTr(laiTietKiem)}. `;
+      readText += `Lưu ý: chỉ giữ phương án này nếu anh chị thực sự để khoản tiền đó sinh lời (không tiêu mất) và có kế hoạch tất toán trước khi hết ân hạn để tránh lãi thả nổi cao.`;
+    } else {
+      readText = `Hai phương án đang gần như ngang nhau ở mức lãi suất ${fmtNum(state.r, 1)}%/năm. Trong trường hợp hòa vốn, anh chị nên ưu tiên giữ tiền mặt linh hoạt nếu còn kế hoạch đầu tư khác, hoặc chọn TTS nếu muốn an tâm không nợ ngân hàng.`;
+    }
+    document.getElementById('tts-read')!.textContent = readText;
+
+    if (syncUrl) {
+      const p = new URLSearchParams();
+      (Object.keys(defaults) as (keyof typeof defaults)[]).forEach((k) => {
+        if (state[k] !== defaults[k]) p.set(k, String(state[k]));
+      });
+      history.replaceState(null, '', location.pathname + (p.toString() ? `?${p}` : '') + location.hash);
+    }
+  };
+
+  const bindPair = (numEl: HTMLInputElement, slEl: HTMLInputElement, key: keyof typeof defaults) => {
+    numEl.addEventListener('input', () => {
+      state[key] = Number(numEl.value) || 0;
+      render();
+      track();
+    });
+    slEl.addEventListener('input', () => {
+      state[key] = Number(slEl.value) || 0;
+      render();
+      track();
+    });
+  };
+  bindPair(giaNum, giaSl, 'gia');
+  bindPair(ckNum, ckSl, 'ck');
+  bindPair(vayNum, vaySl, 'vay');
+  bindPair(rIn, rSl, 'r');
+
+  thangIn.addEventListener('input', () => {
+    state.thang = Number(thangIn.value) || 1;
+    render();
+    track();
+  });
+  thangBtns.forEach((b) =>
+    b.addEventListener('click', () => {
+      state.thang = Number(b.dataset.thang);
+      render();
+      track();
+    })
+  );
+
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        b.lastChild!.textContent = 'Đã chép đường dẫn';
+      } catch {
+        prompt('Chép đường dẫn này:', location.href);
+      }
+    })
+  );
+
+  render(false);
+</script>

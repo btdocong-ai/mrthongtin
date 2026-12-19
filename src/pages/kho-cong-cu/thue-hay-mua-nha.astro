@@ -1,0 +1,595 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import './_tk.css';
+
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+---
+<BaseLayout
+  title="Nên thuê nhà hay vay mua nhà lúc này?"
+  description="Mô phỏng tài sản ròng qua 5, 7, 10 hoặc 15 năm giữa kịch bản vay mua nhà và thuê nhà kết hợp đầu tư tiền nhàn rỗi, chỉ rõ điểm hòa vốn."
+>
+  <div class="wrap thm-page">
+    <Breadcrumb
+      items={[
+        { label: 'Trang chủ', href: routes.home() },
+        { label: 'Kho công cụ', href: routes.khoCongCu() },
+        { label: 'Thuê hay mua nhà' },
+      ]}
+    />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Tài chính và dòng tiền</span>
+        <h1 style="margin-top:12px">Nên thuê nhà hay vay mua nhà lúc này?</h1>
+        <p>Đặt hai kịch bản cạnh nhau trên cùng một số vốn ban đầu để xem sau 5–15 năm cách nào tạo tài sản ròng lớn hơn.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tool" data-thm>
+      <form class="bento inputs" id="thm-form" onsubmit="return false" aria-label="Thông số thuê và mua nhà">
+        <h3>Thông số so sánh</h3>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="thm-gia-num">Giá căn hộ / nhà định mua</label>
+            <b class="num" id="thm-gia-txt">4,5 tỷ</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="thm-gia-num" type="number" inputmode="decimal" min="0.5" max="100" step="0.1" value="4.5" />
+            <em>tỷ</em>
+          </div>
+          <input id="thm-gia-sl" type="range" min="1" max="25" step="0.1" value="4.5" aria-label="Thanh trượt giá nhà định mua" />
+          <div class="ticks"><span>1 tỷ</span><span>12 tỷ</span><span>25 tỷ</span></div>
+        </div>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="thm-von-num">Vốn tự có ban đầu</label>
+            <b class="num" id="thm-von-txt">1,5 tỷ</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="thm-von-num" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="1.5" />
+            <em>tỷ</em>
+          </div>
+          <input id="thm-von-sl" type="range" min="0" max="20" step="0.1" value="1.5" aria-label="Thanh trượt vốn tự có" />
+          <div class="ticks"><span>0 tỷ</span><span>10 tỷ</span><span>20 tỷ</span></div>
+        </div>
+
+        <div class="duo">
+          <div class="ig">
+            <div class="lab"><label for="thm-lai">Lãi suất vay TB</label></div>
+            <div class="u">
+              <input class="inp" id="thm-lai" type="number" inputmode="decimal" min="0" max="25" step="0.1" value="8.5" />
+              <em>%/năm</em>
+            </div>
+          </div>
+          <div class="ig">
+            <div class="lab"><label for="thm-nam-vay">Thời hạn vay</label></div>
+            <div class="u">
+              <input class="inp" id="thm-nam-vay" type="number" inputmode="numeric" min="1" max="35" step="1" value="20" />
+              <em>năm</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="thm-thue-num">Tiền thuê căn tương đương</label>
+            <b class="num" id="thm-thue-txt">14 tr/tháng</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="thm-thue-num" type="number" inputmode="decimal" min="1" max="200" step="0.5" value="14" />
+            <em>tr/tháng</em>
+          </div>
+          <input id="thm-thue-sl" type="range" min="3" max="60" step="0.5" value="14" aria-label="Thanh trượt tiền thuê hàng tháng" />
+          <div class="ticks"><span>3 tr</span><span>30 tr</span><span>60 tr</span></div>
+        </div>
+
+        <div class="duo">
+          <div class="ig">
+            <div class="lab"><label for="thm-g-thue">Tăng giá thuê</label></div>
+            <div class="u">
+              <input class="inp" id="thm-g-thue" type="number" inputmode="decimal" min="0" max="20" step="0.5" value="4" />
+              <em>%/năm</em>
+            </div>
+          </div>
+          <div class="ig">
+            <div class="lab"><label for="thm-g-bds">Tăng giá BĐS</label></div>
+            <div class="u">
+              <input class="inp" id="thm-g-bds" type="number" inputmode="decimal" min="-5" max="25" step="0.5" value="6" />
+              <em>%/năm</em>
+            </div>
+          </div>
+        </div>
+
+        <div class="ig">
+          <div class="lab"><label for="thm-r-dt">Tỷ suất đầu tư tiền nhàn rỗi (nếu thuê)</label></div>
+          <div class="u">
+            <input class="inp" id="thm-r-dt" type="number" inputmode="decimal" min="0" max="25" step="0.5" value="7" />
+            <em>%/năm</em>
+          </div>
+          <small class="hint">Tiền vốn ban đầu + phần chênh lệch hàng tháng được đầu tư kép theo mức này.</small>
+        </div>
+
+        <div class="ig">
+          <span class="lab">Khung thời gian so sánh</span>
+          <div class="seg" role="group" aria-label="Khung thời gian so sánh" style="width:100%" id="thm-horizon">
+            <button type="button" data-n="5" aria-pressed="false" style="flex:1">5 năm</button>
+            <button type="button" data-n="7" aria-pressed="false" style="flex:1">7 năm</button>
+            <button type="button" data-n="10" aria-pressed="true" style="flex:1">10 năm</button>
+            <button type="button" data-n="15" aria-pressed="false" style="flex:1">15 năm</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="out" aria-live="polite">
+        <div class="kpis thm-kpis">
+          <div class="bento kpi" id="thm-k1-box">
+            <span id="thm-k1-l">Tài sản ròng Mua (năm 10)</span>
+            <b id="thm-k1">5,88 tỷ</b>
+            <small id="thm-k1-s">Giá trị nhà − dư nợ − 2% phí bán</small>
+          </div>
+          <div class="bento kpi" id="thm-k2-box">
+            <span id="thm-k2-l">Tài sản ròng Thuê (năm 10)</span>
+            <b id="thm-k2">4,85 tỷ</b>
+            <small id="thm-k2-s">Quỹ đầu tư từ vốn + chênh lệch thuê</small>
+          </div>
+          <div class="bento kpi thm-kpi-gold">
+            <span>Chênh lệch &amp; Khuyến nghị</span>
+            <b id="thm-k3">Mua lợi hơn 1,03 tỷ</b>
+            <small id="thm-k3-s">Hòa vốn từ năm thứ 7</small>
+          </div>
+        </div>
+
+        <div class="bento chart-card">
+          <div class="hd">
+            <div>
+              <h3>So sánh tài sản ròng qua từng năm</h3>
+              <p id="thm-chart-sub">Đường xanh than là kịch bản Vay mua, đường vàng là kịch bản Thuê &amp; đầu tư.</p>
+            </div>
+            <div class="lg">
+              <span><i class="ln" style="background:#0F172A"></i>Mua nhà</span>
+              <span><i class="ln" style="background:#C89B2B"></i>Thuê &amp; đầu tư</span>
+            </div>
+          </div>
+          <div class="thm-be-banner" id="thm-be-banner"></div>
+          <div class="tk-chart-wrap" id="thm-chart"></div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Mô phỏng chi tiết theo từng năm</h3>
+              <p>Đã tính phí bảo trì 0,5%/năm giá nhà, 2% chi phí mua tiết kiệm khi thuê và 2% phí bán khi chốt lời.</p>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl tk-tbl">
+              <thead>
+                <tr>
+                  <th>Năm</th>
+                  <th>Giá trị nhà</th>
+                  <th>Dư nợ gốc</th>
+                  <th>TS ròng Mua</th>
+                  <th>Thuê/tháng</th>
+                  <th>TS ròng Thuê</th>
+                  <th>Chênh lệch (Mua−Thuê)</th>
+                </tr>
+              </thead>
+              <tbody id="thm-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="bulb" /></span>
+          <div>
+            <b class="h">Em đọc kết quả</b>
+            <p id="thm-read"></p>
+          </div>
+        </div>
+
+        <div class="out-acts thm-acts">
+          <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+            Gửi bài toán thuê/mua qua Zalo
+          </a>
+          <a class="btn btn-gold" href={routes.tinhDongTien()}>Xem chi tiết dòng tiền vay</a>
+        </div>
+
+        <p class="disclaim">Kết quả chỉ để tham khảo, chưa tính biến động lãi suất theo chu kỳ, rủi ro mất giá BĐS, thuế thu nhập cá nhân khi bán hoặc thuế từ kênh đầu tư thay thế. Giả định kỷ luật: người thuê phải thực sự đầu tư toàn bộ phần chênh lệch hàng tháng.</p>
+      </div>
+    </div>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Tài chính và dòng tiền</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" href={routes.tinhDongTien()}>
+          <span class="ico"><Icon name="calc" /></span>
+          <span><b>Tính dòng tiền khi vay mua nhà</b><small>Dòng tiền 25 năm, sốc lãi suất và lịch trả nợ chi tiết từng năm.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/so-sanh-thanh-toan-som-va-vay-0-phan-tram/">
+          <span class="ico"><Icon name="coins" /></span>
+          <span><b>Thanh toán sớm vs Vay 0%</b><small>Quy đổi chiết khấu và ân hạn lãi suất 0% về cùng giá trị hiện tại.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/dao-no-tra-truoc-han/">
+          <span class="ico"><Icon name="trend" /></span>
+          <span><b>Đảo nợ &amp; trả nợ trước hạn</b><small>Tính phí phạt, tháng hòa vốn và số tiền tiết kiệm khi chuyển ngân hàng.</small></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .thm-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .thm-kpi-gold{background:var(--gold-tint);border-color:var(--gold-ring)}
+  .thm-kpi-gold>b{font-size:22px;line-height:1.2}
+  .thm-be-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-radius:var(--r-ctl);background:var(--gold-tint);border:1px solid var(--gold-ring);font:600 14px/1.4 var(--f-head);color:var(--ink);flex-wrap:wrap}
+  .thm-be-banner b{color:var(--gold-ink)}
+  .thm-acts{display:flex;gap:10px;flex-wrap:wrap}
+  @media (max-width:760px){
+    .thm-kpis{grid-template-columns:minmax(0,1fr)}
+    .thm-acts .btn{flex:1 1 auto}
+  }
+</style>
+
+<script>
+  const fmtNum = (n: number, d = 1) => n.toLocaleString('vi-VN', { maximumFractionDigits: d });
+  const fmtTr = (tr: number, signed = false) => {
+    const abs = Math.abs(tr);
+    const s = `${fmtNum(abs, 1)} tr`;
+    if (signed && Math.abs(tr) >= 0.05) return `${tr > 0 ? '+' : '−'}${s}`;
+    return tr < -0.05 ? `−${s}` : s;
+  };
+  const fmtTy = (tr: number, signed = false) => {
+    const abs = Math.abs(tr);
+    const txt = abs >= 1000 ? `${fmtNum(abs / 1000, 2)} tỷ` : `${fmtNum(abs, 1)} tr`;
+    if (signed && Math.abs(tr) >= 0.05) return `${tr > 0 ? '+' : '−'}${txt}`;
+    return tr < -0.05 ? `−${txt}` : txt;
+  };
+  const setRangeFill = (el: HTMLInputElement) => {
+    const min = Number(el.min) || 0;
+    const max = Number(el.max) || 100;
+    const v = Math.max(min, Math.min(max, Number(el.value) || 0));
+    el.style.setProperty('--p', `${((v - min) / (max - min)) * 100}%`);
+  };
+
+  const defaults = { gia: 4.5, von: 1.5, lai: 8.5, namVay: 20, thue: 14, gThue: 4, gBds: 6, rDt: 7, horizon: 10 };
+  const state = { ...defaults };
+
+  const q = new URLSearchParams(location.search);
+  (Object.keys(defaults) as (keyof typeof defaults)[]).forEach((k) => {
+    const v = q.get(k);
+    if (v !== null && !Number.isNaN(Number(v))) state[k] = Number(v);
+  });
+  if (![5, 7, 10, 15].includes(state.horizon)) state.horizon = 10;
+
+  const giaNum = document.getElementById('thm-gia-num') as HTMLInputElement;
+  const giaSl = document.getElementById('thm-gia-sl') as HTMLInputElement;
+  const vonNum = document.getElementById('thm-von-num') as HTMLInputElement;
+  const vonSl = document.getElementById('thm-von-sl') as HTMLInputElement;
+  const laiIn = document.getElementById('thm-lai') as HTMLInputElement;
+  const namVayIn = document.getElementById('thm-nam-vay') as HTMLInputElement;
+  const thueNum = document.getElementById('thm-thue-num') as HTMLInputElement;
+  const thueSl = document.getElementById('thm-thue-sl') as HTMLInputElement;
+  const gThueIn = document.getElementById('thm-g-thue') as HTMLInputElement;
+  const gBdsIn = document.getElementById('thm-g-bds') as HTMLInputElement;
+  const rDtIn = document.getElementById('thm-r-dt') as HTMLInputElement;
+  const hBtns = document.querySelectorAll<HTMLButtonElement>('#thm-horizon button');
+
+  const syncControls = () => {
+    giaNum.value = String(state.gia);
+    giaSl.value = String(Math.max(1, Math.min(25, state.gia)));
+    vonNum.value = String(state.von);
+    vonSl.value = String(Math.max(0, Math.min(20, state.von)));
+    laiIn.value = String(state.lai);
+    namVayIn.value = String(state.namVay);
+    thueNum.value = String(state.thue);
+    thueSl.value = String(Math.max(3, Math.min(60, state.thue)));
+    gThueIn.value = String(state.gThue);
+    gBdsIn.value = String(state.gBds);
+    rDtIn.value = String(state.rDt);
+    [giaSl, vonSl, thueSl].forEach(setRangeFill);
+    hBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.n) === state.horizon)));
+  };
+
+  type YearRow = {
+    year: number;
+    homeVal: number;
+    duNo: number;
+    buyNet: number;
+    rentMonth: number;
+    rentNet: number;
+    diff: number;
+    buyMonthly1: number;
+  };
+
+  const simulate = (maxYears: number) => {
+    const P = Math.max(100, state.gia * 1000); // triệu VNĐ
+    const von = Math.max(0, state.von * 1000);
+    const excessCash = Math.max(0, von - P);
+    const loan = Math.max(0, P - von);
+    const nLoanMonths = Math.max(1, Math.round(Math.max(1, state.namVay) * 12));
+    const rLoanM = Math.max(0, state.lai) / 100 / 12;
+    const gBds = state.gBds / 100;
+    const gThue = state.gThue / 100;
+    const rInvM = Math.pow(1 + Math.max(0, state.rDt) / 100, 1 / 12) - 1;
+
+    const pmt =
+      loan === 0
+        ? 0
+        : rLoanM === 0
+          ? loan / nLoanMonths
+          : (loan * (rLoanM * Math.pow(1 + rLoanM, nLoanMonths))) / (Math.pow(1 + rLoanM, nLoanMonths) - 1);
+
+    let duNo = loan;
+    let rentFund = von + P * 0.02; // vốn tự có + 2% chi phí mua tiết kiệm được
+    let buyExtraCash = excessCash; // nếu vốn > giá nhà, phần dư đầu tư tương đương
+    const rows: YearRow[] = [];
+
+    for (let y = 1; y <= maxYears; y++) {
+      const homeValStart = P * Math.pow(1 + gBds, y - 1);
+      const maintMonth = (homeValStart * 0.005) / 12;
+      const rentMonth = Math.max(0, state.thue) * Math.pow(1 + gThue, y - 1);
+      let firstBuyMonthCost = 0;
+
+      for (let m = 1; m <= 12; m++) {
+        const gm = (y - 1) * 12 + m;
+        let payLoan = 0;
+        if (gm <= nLoanMonths && duNo > 0) {
+          const interest = duNo * rLoanM;
+          const principal = Math.min(duNo, pmt - interest);
+          duNo = Math.max(0, duNo - principal);
+          payLoan = interest + principal;
+        }
+        const buyCost = payLoan + maintMonth;
+        if (m === 1) firstBuyMonthCost = buyCost;
+
+        const diffCash = buyCost - rentMonth;
+        rentFund = rentFund * (1 + rInvM) + diffCash;
+        if (buyExtraCash > 0) buyExtraCash *= 1 + rInvM;
+      }
+
+      const homeValEnd = P * Math.pow(1 + gBds, y);
+      const buyNet = homeValEnd - duNo - homeValEnd * 0.02 + buyExtraCash;
+      const rentNet = rentFund;
+      rows.push({
+        year: y,
+        homeVal: homeValEnd,
+        duNo,
+        buyNet,
+        rentMonth,
+        rentNet,
+        diff: buyNet - rentNet,
+        buyMonthly1: firstBuyMonthCost,
+      });
+    }
+
+    const breakEvenRow = rows.find((r) => r.buyNet >= r.rentNet) ?? null;
+    return { pmt, rows, breakEvenYear: breakEvenRow ? breakEvenRow.year : null, startBuyCost: rows[0]?.buyMonthly1 ?? 0 };
+  };
+
+  const buildChart = (rows: YearRow[], beYear: number | null) => {
+    const W = 760, H = 290, pl = 60, pr = 18, pt = 20, pb = 34;
+    const all = rows.flatMap((r) => [r.buyNet, r.rentNet]);
+    const minRaw = Math.min(0, ...all);
+    const maxRaw = Math.max(100, ...all);
+    const pad = (maxRaw - minRaw) * 0.1;
+    const yMin = minRaw < 0 ? minRaw - pad : 0;
+    const yMax = maxRaw + pad;
+
+    const xAt = (i: number) => (rows.length <= 1 ? pl : pl + ((W - pl - pr) * i) / (rows.length - 1));
+    const yAt = (v: number) => pt + ((yMax - v) / (yMax - yMin || 1)) * (H - pt - pb);
+
+    const grid: string[] = [];
+    for (let g = 0; g <= 4; g++) {
+      const val = yMin + ((yMax - yMin) * g) / 4;
+      const y = yAt(val);
+      grid.push(`<line x1="${pl}" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(15,23,42,.08)"/>`);
+      grid.push(`<text x="${pl - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${fmtTy(val)}</text>`);
+    }
+
+    const step = rows.length <= 7 ? 1 : rows.length <= 12 ? 1 : 2;
+    const xTicks = rows
+      .map((r, i) =>
+        i % step === 0 || i === rows.length - 1
+          ? `<text x="${xAt(i).toFixed(1)}" y="${H - 10}" text-anchor="middle">N${r.year}</text>`
+          : ''
+      )
+      .join('');
+
+    const buyPts = rows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(r.buyNet).toFixed(1)}`).join(' ');
+    const rentPts = rows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(r.rentNet).toFixed(1)}`).join(' ');
+
+    const lastI = rows.length - 1;
+    let beMarker = '';
+    if (beYear !== null && beYear <= rows.length) {
+      const idx = beYear - 1;
+      const bx = xAt(idx);
+      const by = yAt(rows[idx].buyNet);
+      beMarker = `<line x1="${bx.toFixed(1)}" x2="${bx.toFixed(1)}" y1="${pt}" y2="${H - pb}" stroke="#15803D" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="5.5" fill="#15803D" stroke="#fff" stroke-width="2"/>
+        <text x="${Math.min(W - pr - 4, Math.max(pl + 4, bx)).toFixed(1)}" y="${pt - 6}" text-anchor="${idx > rows.length * 0.7 ? 'end' : 'middle'}" style="fill:#15803D;font-weight:700">Hòa vốn N${beYear}</text>`;
+    }
+
+    return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ so sánh tài sản ròng kịch bản Mua và Thuê">
+      ${grid.join('')}
+      ${xTicks}
+      ${beMarker}
+      <polyline points="${rentPts}" fill="none" stroke="#C89B2B" stroke-width="2.8" stroke-linejoin="round" stroke-dasharray="6 5"/>
+      <polyline points="${buyPts}" fill="none" stroke="#0F172A" stroke-width="2.8" stroke-linejoin="round"/>
+      <circle cx="${xAt(lastI).toFixed(1)}" cy="${yAt(rows[lastI].buyNet).toFixed(1)}" r="4.5" fill="#fff" stroke="#0F172A" stroke-width="2.5"/>
+      <circle cx="${xAt(lastI).toFixed(1)}" cy="${yAt(rows[lastI].rentNet).toFixed(1)}" r="4.5" fill="#fff" stroke="#C89B2B" stroke-width="2.5"/>
+    </svg>`;
+  };
+
+  let tracked = false;
+  const track = () => {
+    if (tracked) return;
+    tracked = true;
+    (window as any).mrtTrack?.('cashflow_interact', { tool: 'thue_hay_mua', page_path: location.pathname });
+  };
+
+  const render = (syncUrl = true) => {
+    syncControls();
+    const N = state.horizon;
+    const sim = simulate(Math.max(N, 30));
+    const viewRows = sim.rows.slice(0, N);
+    const last = viewRows[viewRows.length - 1];
+
+    document.getElementById('thm-gia-txt')!.textContent = `${fmtNum(state.gia, 1)} tỷ`;
+    document.getElementById('thm-von-txt')!.textContent = `${fmtNum(state.von, 1)} tỷ`;
+    document.getElementById('thm-thue-txt')!.textContent = `${fmtNum(state.thue, 1)} tr/tháng`;
+
+    document.getElementById('thm-k1-l')!.textContent = `Tài sản ròng Mua (năm ${N})`;
+    document.getElementById('thm-k1')!.textContent = fmtTy(last.buyNet);
+    document.getElementById('thm-k1-s')!.textContent = `Giá trị nhà ${fmtTy(last.homeVal)} − dư nợ ${fmtTy(last.duNo)} − 2% bán`;
+
+    document.getElementById('thm-k2-l')!.textContent = `Tài sản ròng Thuê (năm ${N})`;
+    document.getElementById('thm-k2')!.textContent = fmtTy(last.rentNet);
+    document.getElementById('thm-k2-s')!.textContent = `Đầu tư kép ${fmtNum(state.rDt, 1)}%/năm`;
+
+    const k1Box = document.getElementById('thm-k1-box')!;
+    const k2Box = document.getElementById('thm-k2-box')!;
+    k1Box.classList.remove('hero-k', 'ok');
+    k2Box.classList.remove('hero-k', 'ok');
+
+    const k3 = document.getElementById('thm-k3')!;
+    const k3s = document.getElementById('thm-k3-s')!;
+    if (last.diff > 1) {
+      k1Box.classList.add('hero-k', 'ok');
+      k3.textContent = `Mua lợi hơn ${fmtTy(last.diff)}`;
+      k3.className = 'pos';
+    } else if (last.diff < -1) {
+      k2Box.classList.add('hero-k', 'ok');
+      k3.textContent = `Thuê lợi hơn ${fmtTy(-last.diff)}`;
+      k3.className = 'pos';
+    } else {
+      k3.textContent = 'Hai kịch bản ngang nhau';
+      k3.className = '';
+    }
+
+    const be = sim.breakEvenYear;
+    const beText =
+      be === null
+        ? 'Chưa đạt điểm hòa vốn trong 30 năm'
+        : be === 1
+          ? 'Mua vượt Thuê ngay từ năm thứ 1'
+          : `Hòa vốn từ năm thứ ${be}`;
+    k3s.textContent = beText;
+
+    document.getElementById('thm-be-banner')!.innerHTML =
+      be !== null && be <= N
+        ? `<span>Điểm hòa vốn: <b>Năm thứ ${be}</b> (tài sản ròng Mua bắt đầu vượt Thuê).</span><span class="tk-st ok">Vượt trong khung ${N} năm</span>`
+        : be !== null
+          ? `<span>Trong khung ${N} năm, Thuê vẫn cao hơn. Điểm hòa vốn dự kiến ở <b>năm thứ ${be}</b>.</span><span class="tk-st warn">Chưa hòa vốn ở N${N}</span>`
+          : `<span>Với giả định hiện tại, kịch bản Thuê &amp; đầu tư giữ lợi thế vượt trội trong cả <b>30 năm</b>.</span><span class="tk-st todo">Ưu tiên Thuê</span>`;
+
+    document.getElementById('thm-chart')!.innerHTML = buildChart(viewRows, be);
+
+    document.getElementById('thm-tbody')!.innerHTML = viewRows
+      .map(
+        (r) =>
+          `<tr${r.year === be ? ' class="hl"' : ''}>
+            <td>Năm ${r.year}${r.year === be ? ' · Hòa vốn' : ''}</td>
+            <td>${fmtTy(r.homeVal)}</td>
+            <td>${fmtTy(r.duNo)}</td>
+            <td><b>${fmtTy(r.buyNet)}</b></td>
+            <td>${fmtTr(r.rentMonth)}</td>
+            <td><b>${fmtTy(r.rentNet)}</b></td>
+            <td class="${r.diff >= 0 ? 'pos' : 'neg'}">${fmtTy(r.diff, true)}</td>
+          </tr>`
+      )
+      .join('');
+
+    const gapMonthly = Math.max(0, sim.startBuyCost - state.thue);
+    document.getElementById('thm-read')!.textContent =
+      `Ở năm đầu, tổng chi mua (trả góp PMT ${fmtTr(sim.pmt)} + phí bảo trì) khoảng ${fmtTr(sim.startBuyCost)}/tháng, so với tiền thuê ${fmtTr(state.thue)}/tháng` +
+      (gapMonthly > 0.1 ? ` (chênh lệch ${fmtTr(gapMonthly)}/tháng). ` : '. ') +
+      (last.diff >= 0
+        ? `Sau ${N} năm, với tốc độ tăng giá BĐS ${fmtNum(state.gBds, 1)}%/năm, kịch bản Mua giúp tài sản ròng cao hơn ${fmtTy(last.diff)}. `
+        : `Sau ${N} năm, nhờ tỷ suất đầu tư ${fmtNum(state.rDt, 1)}%/năm, kịch bản Thuê đang lợi hơn ${fmtTy(-last.diff)}. `) +
+      (be === null
+        ? 'Hãy thử tăng nhẹ kỳ vọng tăng giá BĐS hoặc xem khung 15 năm để kiểm tra độ nhạy.'
+        : be <= N
+          ? `Nếu anh chị xác định ở ổn định trên ${be} năm, vay mua nhà sớm sẽ tối ưu hơn.`
+          : `Nếu chỉ dự định ở dưới ${be} năm, thuê nhà và giữ dòng tiền đầu tư kỷ luật sẽ linh hoạt hơn.`);
+
+    if (syncUrl) {
+      const p = new URLSearchParams();
+      (Object.keys(defaults) as (keyof typeof defaults)[]).forEach((k) => {
+        if (state[k] !== defaults[k]) p.set(k, String(state[k]));
+      });
+      history.replaceState(null, '', location.pathname + (p.toString() ? `?${p}` : '') + location.hash);
+    }
+  };
+
+  const bindPair = (numEl: HTMLInputElement, slEl: HTMLInputElement, key: keyof typeof defaults) => {
+    numEl.addEventListener('input', () => {
+      state[key] = Number(numEl.value) || 0;
+      render();
+      track();
+    });
+    slEl.addEventListener('input', () => {
+      state[key] = Number(slEl.value) || 0;
+      render();
+      track();
+    });
+  };
+  bindPair(giaNum, giaSl, 'gia');
+  bindPair(vonNum, vonSl, 'von');
+  bindPair(thueNum, thueSl, 'thue');
+
+  const bindNum = (el: HTMLInputElement, key: keyof typeof defaults) => {
+    el.addEventListener('input', () => {
+      state[key] = Number(el.value) || 0;
+      render();
+      track();
+    });
+  };
+  bindNum(laiIn, 'lai');
+  bindNum(namVayIn, 'namVay');
+  bindNum(gThueIn, 'gThue');
+  bindNum(gBdsIn, 'gBds');
+  bindNum(rDtIn, 'rDt');
+
+  hBtns.forEach((b) =>
+    b.addEventListener('click', () => {
+      state.horizon = Number(b.dataset.n);
+      render();
+      track();
+    })
+  );
+
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        b.lastChild!.textContent = 'Đã chép đường dẫn';
+      } catch {
+        prompt('Chép đường dẫn này:', location.href);
+      }
+    })
+  );
+
+  render(false);
+</script>
