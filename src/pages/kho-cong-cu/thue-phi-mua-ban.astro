@@ -1,0 +1,469 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import './_tk.css';
+
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+---
+<BaseLayout title="Thuế và phí khi mua bán" description="Tính nhanh thuế thu nhập cá nhân 2%, lệ phí trước bạ 0,5%, phí công chứng và thẩm định cấp sổ khi mua bán căn hộ, nhà đất.">
+  <div class="wrap tp-page">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Thuế và phí khi mua bán' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Pháp lý và hồ sơ</span>
+        <h1 style="margin-top:12px">Thuế và phí khi mua bán</h1>
+        <p>Mua bán căn hộ đã có sổ, chuyển nhượng hợp đồng hay nhà đất phải nộp những khoản gì, bao nhiêu, ai trả.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tp-print-head" aria-hidden="true">
+      <b>BẢNG TÍNH THUẾ VÀ PHÍ KHI MUA BÁN · mrthongtin.com</b>
+      <div id="tp-print-meta"></div>
+    </div>
+
+    <div class="tool">
+      <form class="bento inputs" id="tp-form" onsubmit="return false">
+        <h3>Giao dịch</h3>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="tp-gia-num">Giá chuyển nhượng</label>
+            <b class="num" id="tp-gia-txt">3,8 tỷ</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="tp-gia-num" type="number" inputmode="decimal" min="0.1" max="200" step="0.1" value="3.8" />
+            <em>tỷ</em>
+          </div>
+          <input id="tp-gia-sl" type="range" min="0.5" max="20" step="0.1" value="3.8" style="--p:16.9%" aria-label="Thanh trượt giá chuyển nhượng" />
+          <div class="ticks"><span>0,5 tỷ</span><span>10 tỷ</span><span>20 tỷ</span></div>
+        </div>
+
+        <div class="ig">
+          <span class="lab">Anh chị là</span>
+          <div class="seg" role="group" aria-label="Anh chị là" style="width:100%" id="tp-role">
+            <button type="button" data-val="mua" aria-pressed="true" style="flex:1">Người mua</button>
+            <button type="button" data-val="ban" aria-pressed="false" style="flex:1">Người bán</button>
+          </div>
+        </div>
+
+        <div class="ig">
+          <div class="lab"><label for="tp-loai">Loại nhà</label></div>
+          <select class="tk-sel" id="tp-loai">
+            <option value="can-ho-so" selected>Căn hộ đã có sổ hồng</option>
+            <option value="can-ho-hdmb">Căn hộ chưa có sổ (mua lại hợp đồng)</option>
+            <option value="nha-dat">Nhà đất</option>
+          </select>
+        </div>
+
+        <div class="ig">
+          <div class="lab"><label for="tp-thoa-thuan">Thỏa thuận ai chịu thuế, phí</label></div>
+          <select class="tk-sel" id="tp-thoa-thuan">
+            <option value="thong-le" selected>Theo thông lệ (chia đôi công chứng)</option>
+            <option value="mua-bao">Người mua chịu toàn bộ (bao sang tên)</option>
+            <option value="ban-bao">Người bán chịu toàn bộ</option>
+          </select>
+        </div>
+
+        <label class="sw">
+          <span>Bên bán được miễn thuế<small>Nhà ở duy nhất, đứng tên từ 183 ngày trở lên</small></span>
+          <span class="tg"><input type="checkbox" id="tp-mien" aria-label="Bên bán được miễn thuế" /><i></i></span>
+        </label>
+
+        <button class="btn btn-gold btn-lg btn-block tk-calc" type="button" id="tp-btn">Xem kết quả</button>
+      </form>
+
+      <div class="out" id="tp-out">
+        <div class="kpis">
+          <div class="bento kpi">
+            <span>Tổng thuế và phí</span>
+            <b id="kpi-tong">98,6 tr</b>
+            <small id="kpi-tong-sub">Trên giá chuyển nhượng 3,8 tỷ</small>
+          </div>
+          <div class="bento kpi" id="kpi-ban-card">
+            <span>Người bán trả</span>
+            <b id="kpi-ban">77,3 tr</b>
+            <small id="kpi-ban-sub">Thuế thu nhập và nửa phí công chứng</small>
+          </div>
+          <div class="bento kpi" id="kpi-mua-card">
+            <span>Người mua trả</span>
+            <b id="kpi-mua">21,3 tr</b>
+            <small id="kpi-mua-sub">Trước bạ, nửa công chứng, cấp sổ</small>
+          </div>
+          <div class="bento kpi">
+            <span>Thời gian sang tên</span>
+            <b id="kpi-time">15–30 ngày</b>
+            <small id="kpi-time-sub">Từ khi nộp đủ hồ sơ</small>
+          </div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Từng khoản và ai trả</h3>
+              <p id="tp-tbl-sub">Căn hộ đã có sổ hồng, mua bán giữa hai cá nhân.</p>
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="tbl tk-tbl">
+              <thead>
+                <tr>
+                  <th>Khoản</th>
+                  <th>Số tiền</th>
+                  <th>Ai trả</th>
+                </tr>
+              </thead>
+              <tbody id="tp-tbody"></tbody>
+              <tfoot id="tp-tfoot"></tfoot>
+            </table>
+          </div>
+
+          <div class="tp-split">
+            <div class="tp-split-top">
+              <span id="tp-split-ban">Người bán: 78,4%</span>
+              <span id="tp-split-mua">Người mua: 21,6%</span>
+            </div>
+            <div class="tp-split-bar" aria-hidden="true">
+              <i class="b" id="tp-bar-ban" style="width:78.4%"></i>
+              <i class="m" id="tp-bar-mua" style="width:21.6%"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="sparkle" /></span>
+          <div>
+            <b class="h">Em đọc kết quả</b>
+            <p id="tp-read">Thuế thu nhập tính trên giá ghi trong hợp đồng, nhưng không thấp hơn bảng giá nhà nước. Ghi giá thấp hơn giá thật để giảm thuế là rủi ro cho cả hai bên khi có tranh chấp.</p>
+          </div>
+        </div>
+
+        <div class="out-acts tp-acts">
+          <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+            Gửi kết quả cho em qua Zalo
+          </a>
+          <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        </div>
+
+        <p class="disclaim">Mức thuế, phí tham khảo theo quy định hiện hành (Thông tư 257/2016/TT-BTC cho phí công chứng), có thể thay đổi theo địa phương. Hai bên có thể thỏa thuận người trả khác với bảng trên.</p>
+      </div>
+    </div>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Pháp lý và hồ sơ</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" href="/kho-cong-cu/bang-kiem-dat-coc/">
+          <span class="ico"><Icon name="shield" /></span>
+          <span><b>Bảng kiểm trước khi đặt cọc</b><small>16 việc cần xem trước khi chuyển tiền cọc, đánh dấu từng việc.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/doc-nhanh-hop-dong/">
+          <span class="ico"><Icon name="doc" /></span>
+          <span><b>Đọc nhanh hợp đồng mua bán</b><small>Tải hợp đồng lên, xem ngay các điều khoản cần hỏi lại.</small></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .tp-active{border-color:var(--gold-ring)!important;background:var(--gold-tint)!important}
+  .tp-split{display:flex;flex-direction:column;gap:6px;padding-top:4px}
+  .tp-split-top{display:flex;justify-content:space-between;gap:12px;font:700 12.5px/1.2 var(--f-head);color:var(--ink-2)}
+  .tp-split-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--track)}
+  .tp-split-bar .b{display:block;background:var(--navy);transition:width .2s ease}
+  .tp-split-bar .m{display:block;background:var(--gold);transition:width .2s ease}
+  .tp-acts{display:flex;gap:10px;flex-wrap:wrap}
+  :global(.tp-note){display:block;font:500 12px/1.35 var(--f-body);color:var(--muted);margin-top:3px}
+  :global(#tp-tfoot td){font-weight:800;background:var(--gold-tint);color:var(--ink);border-bottom:0;border-top:1.5px solid var(--gold-ring)}
+  .tp-print-head{display:none;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #0F172A}
+  .tp-print-head b{display:block;font:800 16px/1.3 var(--f-head);color:#0F172A}
+  .tp-print-head div{font-size:13px;color:#334155;margin-top:4px}
+
+  @media (max-width:760px){
+    .tk-tbl{font-size:13.5px;min-width:0}
+    :global(#tp-out .tk-tbl th),:global(#tp-tbody td),:global(#tp-tfoot td){padding:10px 8px;white-space:normal}
+    :global(#tp-out .tk-tbl th:first-child),:global(#tp-tbody td:first-child),:global(#tp-tfoot td:first-child){padding-left:10px;position:static}
+    .tp-acts .btn{flex:1 1 auto}
+  }
+
+  @media print{
+    :global(body:has(.tp-page) .hdr),:global(body:has(.tp-page) .ftr),:global(body:has(.tp-page) .fab),:global(body:has(.tp-page) .tabbar),:global(.tp-page .crumb),:global(.tp-page .tool-head),:global(.tp-page .inputs),:global(.tp-page .tk-more),:global(.tp-acts),:global(.tp-page .disclaim){display:none!important}
+    .tp-print-head{display:block!important}
+    :global(.tp-page .tool){display:block!important}
+    :global(.tp-page .kpis){grid-template-columns:repeat(4,1fr)!important;gap:8px!important;margin-bottom:14px!important}
+    :global(.tp-page .kpis .bento){padding:10px!important;box-shadow:none!important;border:1px solid #CBD5E1!important}
+    :global(.tp-page .tk-card),:global(.tp-page .expert-read){box-shadow:none!important;border:1px solid #CBD5E1!important}
+    .tp-split-bar .b,.tp-split-bar .m{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+
+<script>
+  type Role = 'mua' | 'ban';
+  type PropType = 'can-ho-so' | 'can-ho-hdmb' | 'nha-dat';
+  type Agreement = 'thong-le' | 'mua-bao' | 'ban-bao';
+
+  const giaNumEl = document.getElementById('tp-gia-num') as HTMLInputElement;
+  const giaSlEl = document.getElementById('tp-gia-sl') as HTMLInputElement;
+  const giaTxtEl = document.getElementById('tp-gia-txt')!;
+  const loaiEl = document.getElementById('tp-loai') as HTMLSelectElement;
+  const agreeEl = document.getElementById('tp-thoa-thuan') as HTMLSelectElement;
+  const mienEl = document.getElementById('tp-mien') as HTMLInputElement;
+  const roleBtns = document.querySelectorAll<HTMLButtonElement>('#tp-role button');
+
+  const kpiTong = document.getElementById('kpi-tong')!;
+  const kpiTongSub = document.getElementById('kpi-tong-sub')!;
+  const kpiBan = document.getElementById('kpi-ban')!;
+  const kpiBanSub = document.getElementById('kpi-ban-sub')!;
+  const kpiBanCard = document.getElementById('kpi-ban-card')!;
+  const kpiMua = document.getElementById('kpi-mua')!;
+  const kpiMuaSub = document.getElementById('kpi-mua-sub')!;
+  const kpiMuaCard = document.getElementById('kpi-mua-card')!;
+  const kpiTime = document.getElementById('kpi-time')!;
+  const kpiTimeSub = document.getElementById('kpi-time-sub')!;
+  const tblSub = document.getElementById('tp-tbl-sub')!;
+  const tbody = document.getElementById('tp-tbody')!;
+  const tfoot = document.getElementById('tp-tfoot')!;
+  const splitBan = document.getElementById('tp-split-ban')!;
+  const splitMua = document.getElementById('tp-split-mua')!;
+  const barBan = document.getElementById('tp-bar-ban') as HTMLElement;
+  const barMua = document.getElementById('tp-bar-mua') as HTMLElement;
+  const readEl = document.getElementById('tp-read')!;
+  const printMetaEl = document.getElementById('tp-print-meta')!;
+
+  let role: Role = 'mua';
+
+  // Read ?gia= query parameter cleanly
+  const params = new URLSearchParams(location.search);
+  const qGia = params.get('gia');
+  if (qGia) {
+    const n = Number(qGia.replace(',', '.'));
+    if (Number.isFinite(n) && n > 0) {
+      let ty = n;
+      if (n >= 100_000) ty = n / 1_000_000_000;
+      else if (n >= 100) ty = n / 1_000;
+      ty = Math.max(0.1, Math.min(200, Math.round(ty * 10) / 10));
+      giaNumEl.value = String(ty);
+      giaSlEl.value = String(Math.max(0.5, Math.min(20, ty)));
+    }
+  }
+
+  const fmtTy = (ty: number) => `${ty.toFixed(1).replace(/\.0$/, '').replace('.', ',')} tỷ`;
+  const fmtTr = (tr: number) => {
+    if (tr === 0) return '0 đ';
+    if (tr < 1) return `${Math.round(tr * 1000).toLocaleString('vi-VN')} đ`;
+    const r = Math.round(tr * 10) / 10;
+    return `${r.toFixed(1).replace(/\.0$/, '').replace('.', ',')} tr`;
+  };
+
+  /** Biểu phí công chứng hợp đồng mua bán BĐS (Thông tư 257/2016/TT-BTC), trả về triệu đồng. */
+  const notaryFeeTr = (ty: number): number => {
+    const tr = ty * 1000;
+    if (tr < 50) return 0.05;
+    if (tr < 100) return 0.1;
+    if (tr <= 1000) return tr * 0.001;
+    if (tr <= 3000) return 1 + (tr - 1000) * 0.0006;
+    if (tr <= 5000) return 2.2 + (tr - 3000) * 0.0005;
+    if (tr <= 10000) return 3.2 + (tr - 5000) * 0.0004;
+    if (tr <= 100000) return 5.2 + (tr - 10000) * 0.0003;
+    return Math.min(70, 32.2 + (tr - 100000) * 0.0002);
+  };
+
+  const render = () => {
+    const giaRaw = Number(giaNumEl.value);
+    const gia = Number.isFinite(giaRaw) && giaRaw > 0 ? Math.min(200, giaRaw) : 3.8;
+    const pctSl = Math.max(0, Math.min(100, ((gia - 0.5) / (20 - 0.5)) * 100));
+    giaSlEl.style.setProperty('--p', `${pctSl.toFixed(1)}%`);
+    giaTxtEl.textContent = fmtTy(gia);
+
+    const loai = loaiEl.value as PropType;
+    const agree = agreeEl.value as Agreement;
+    const mien = mienEl.checked;
+
+    const giaTr = gia * 1000;
+    const tncn = mien ? 0 : giaTr * 0.02;
+    const truocBa = loai === 'can-ho-hdmb' ? 0 : giaTr * 0.005;
+    const congChung = notaryFeeTr(gia);
+    const thamDinh = loai === 'can-ho-hdmb' ? 0 : loai === 'nha-dat' ? 1.5 : 1.0;
+
+    const tong = tncn + truocBa + congChung + thamDinh;
+    let sellerPay = 0;
+    let buyerPay = 0;
+
+    if (agree === 'mua-bao') {
+      sellerPay = 0;
+      buyerPay = tong;
+    } else if (agree === 'ban-bao') {
+      sellerPay = tong;
+      buyerPay = 0;
+    } else {
+      sellerPay = tncn + congChung / 2;
+      buyerPay = truocBa + congChung / 2 + thamDinh;
+    }
+
+    const totalPct = (tong / giaTr) * 100;
+    kpiTong.textContent = fmtTr(tong);
+    kpiTongSub.textContent = `Trên giá ${fmtTy(gia)} · ${totalPct.toFixed(2).replace('.', ',')}%`;
+    kpiBan.textContent = fmtTr(sellerPay);
+    kpiMua.textContent = fmtTr(buyerPay);
+
+    kpiBanCard.classList.toggle('tp-active', role === 'ban');
+    kpiMuaCard.classList.toggle('tp-active', role === 'mua');
+
+    if (agree === 'mua-bao') {
+      kpiBanSub.textContent = 'Theo thỏa thuận người mua bao';
+      kpiMuaSub.textContent = 'Trả toàn bộ thuế và phí';
+    } else if (agree === 'ban-bao') {
+      kpiBanSub.textContent = 'Trả toàn bộ thuế và phí';
+      kpiMuaSub.textContent = 'Theo thỏa thuận người bán bao';
+    } else {
+      kpiBanSub.textContent = mien ? 'Được miễn TNCN, chỉ nửa công chứng' : 'Thuế thu nhập và nửa phí công chứng';
+      kpiMuaSub.textContent = loai === 'can-ho-hdmb' ? 'Nửa phí công chứng (chưa trước bạ)' : 'Trước bạ, nửa công chứng, cấp sổ';
+    }
+
+    if (loai === 'can-ho-hdmb') {
+      kpiTime.textContent = '7–15 ngày';
+      kpiTimeSub.textContent = 'Công chứng và xác nhận chủ đầu tư';
+      tblSub.textContent = 'Căn hộ chưa có sổ hồng, chuyển nhượng hợp đồng mua bán giữa hai cá nhân.';
+    } else if (loai === 'nha-dat') {
+      kpiTime.textContent = '15–30 ngày';
+      kpiTimeSub.textContent = 'Từ khi nộp đủ hồ sơ sang tên';
+      tblSub.textContent = 'Nhà đất có sổ đỏ/sổ hồng, mua bán giữa hai cá nhân.';
+    } else {
+      kpiTime.textContent = '15–30 ngày';
+      kpiTimeSub.textContent = 'Từ khi nộp đủ hồ sơ';
+      tblSub.textContent = 'Căn hộ đã có sổ hồng, mua bán giữa hai cá nhân.';
+    }
+
+    const whoLabel = (def: string) => {
+      if (agree === 'mua-bao') return 'Người mua (thỏa thuận)';
+      if (agree === 'ban-bao') return 'Người bán (thỏa thuận)';
+      return def;
+    };
+
+    const rows = [
+      {
+        name: mien ? 'Thuế thu nhập cá nhân 2% (Miễn thuế)' : 'Thuế thu nhập cá nhân 2%',
+        note: mien ? 'Nhà ở duy nhất, đứng tên đủ 183 ngày trở lên' : loai === 'can-ho-hdmb' ? 'Tính trên giá trị chuyển nhượng HĐMB' : '',
+        amount: fmtTr(tncn),
+        who: mien ? 'Được miễn' : whoLabel('Người bán'),
+      },
+      {
+        name: 'Lệ phí trước bạ 0,5%',
+        note: loai === 'can-ho-hdmb' ? 'Chưa phát sinh ở bước này; sẽ đóng khi chủ đầu tư làm sổ hồng' : '',
+        amount: loai === 'can-ho-hdmb' ? 'Chưa nộp' : fmtTr(truocBa),
+        who: loai === 'can-ho-hdmb' ? 'Nộp khi làm sổ' : whoLabel('Người mua'),
+      },
+      {
+        name: 'Phí công chứng',
+        note: 'Tạm tính theo Thông tư 257/2016/TT-BTC',
+        amount: fmtTr(congChung),
+        who: whoLabel('Thường chia đôi'),
+      },
+      {
+        name: loai === 'can-ho-hdmb' ? 'Phí xác nhận chuyển nhượng CĐT' : 'Phí thẩm định hồ sơ, cấp sổ',
+        note: loai === 'can-ho-hdmb' ? 'Tùy chủ đầu tư, đa số hỗ trợ miễn phí xác nhận' : loai === 'nha-dat' ? 'Mức tham khảo tại Hà Nội (tùy diện tích)' : '',
+        amount: loai === 'can-ho-hdmb' ? '0 đ' : fmtTr(thamDinh),
+        who: loai === 'can-ho-hdmb' ? 'Kiểm tra với CĐT' : whoLabel('Người mua'),
+      },
+    ];
+
+    tbody.innerHTML = rows.map((r) => `
+      <tr>
+        <td>${r.name}${r.note ? `<small class="tp-note">${r.note}</small>` : ''}</td>
+        <td>${r.amount}</td>
+        <td>${r.who}</td>
+      </tr>
+    `).join('');
+
+    tfoot.innerHTML = `
+      <tr>
+        <td>Tổng cộng ước tính</td>
+        <td>${fmtTr(tong)}</td>
+        <td>Bán ${fmtTr(sellerPay)} · Mua ${fmtTr(buyerPay)}</td>
+      </tr>
+    `;
+
+    const pBan = tong > 0 ? (sellerPay / tong) * 100 : 0;
+    const pMua = tong > 0 ? 100 - pBan : 0;
+    splitBan.textContent = `Người bán: ${pBan.toFixed(1).replace('.', ',')}%`;
+    splitMua.textContent = `Người mua: ${pMua.toFixed(1).replace('.', ',')}%`;
+    barBan.style.width = `${pBan}%`;
+    barMua.style.width = `${pMua}%`;
+
+    const tips: string[] = [];
+    if (loai === 'can-ho-hdmb') {
+      tips.push('Với căn hộ chưa có sổ hồng, anh chị chưa phải nộp lệ phí trước bạ 0,5% lúc mua lại HĐMB — khoản này sẽ nộp khi chủ đầu tư ra thông báo làm sổ.');
+    } else {
+      tips.push('Thuế thu nhập tính trên giá ghi trong hợp đồng, nhưng không thấp hơn bảng giá nhà nước. Ghi giá thấp hơn giá thật để giảm thuế là rủi ro cho cả hai bên khi có tranh chấp.');
+    }
+    if (mien) {
+      tips.push('Để được miễn thuế TNCN, người bán phải chứng minh chỉ sở hữu duy nhất 1 bất động sản tại Việt Nam và đã đứng tên từ 183 ngày trở lên (không áp dụng nếu bán một phần hoặc đồng sở hữu nhà khác).');
+    }
+    if (role === 'mua' && agree === 'mua-bao') {
+      tips.push(`Anh chị chọn phương án bao sang tên: tổng tiền thuế, phí cần dự trù thêm ngoài giá nhà là ${fmtTr(buyerPay)}. Nhớ ghi rõ điều khoản này trong hợp đồng đặt cọc.`);
+    } else if (role === 'ban' && agree === 'ban-bao') {
+      tips.push(`Sau khi trừ tổng thuế, phí ${fmtTr(sellerPay)}, số tiền thực nhận ước tính của anh chị là ${fmtTy((giaTr - sellerPay) / 1000)}.`);
+    }
+    readEl.textContent = tips.join(' ');
+
+    const loaiLabel = loaiEl.options[loaiEl.selectedIndex]?.text ?? '';
+    printMetaEl.textContent = `Giá: ${fmtTy(gia)} · ${loaiLabel} · Tổng thuế phí: ${fmtTr(tong)} · Người bán: ${fmtTr(sellerPay)} · Người mua: ${fmtTr(buyerPay)} · Ngày in: ${new Date().toLocaleDateString('vi-VN')}`;
+  };
+
+  giaSlEl.addEventListener('input', () => {
+    giaNumEl.value = giaSlEl.value;
+    render();
+  });
+  giaNumEl.addEventListener('input', () => {
+    const v = Number(giaNumEl.value);
+    if (Number.isFinite(v) && v >= 0.5) giaSlEl.value = String(Math.min(20, v));
+    render();
+  });
+  loaiEl.addEventListener('change', render);
+  agreeEl.addEventListener('change', render);
+  mienEl.addEventListener('change', render);
+
+  roleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      role = btn.dataset.val === 'ban' ? 'ban' : 'mua';
+      roleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      render();
+    });
+  });
+
+  document.getElementById('tp-btn')?.addEventListener('click', () => {
+    render();
+    if (window.innerWidth <= 760) {
+      document.getElementById('tp-out')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const url = new URL(location.href);
+      url.searchParams.set('gia', giaNumEl.value);
+      try { await navigator.clipboard.writeText(url.toString()); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', url.toString()); }
+    })
+  );
+
+  render();
+</script>

@@ -63,7 +63,7 @@ const groups: { title: string; items: CheckItem[] }[] = [
 const initialState = Object.fromEntries(groups.flatMap((g) => g.items.map((it) => [it.id, it.defaultStatus])));
 ---
 <BaseLayout title="Bảng kiểm trước khi đặt cọc" description="16 việc cần kiểm tra trước khi chuyển tiền cọc mua nhà: giấy tờ, người bán, hợp đồng cọc và chuyển tiền. Tự lưu trên trình duyệt.">
-  <div class="wrap">
+  <div class="wrap bk-page">
     <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Bảng kiểm trước khi đặt cọc' }]} />
 
     <div class="tool-head">
@@ -84,6 +84,11 @@ const initialState = Object.fromEntries(groups.flatMap((g) => g.items.map((it) =
         <div style="font-size:13px;color:var(--ink-2)" id="bk-proj-meta"></div>
       </div>
       <a class="btn btn-line btn-sm" id="bk-proj-link" href={routes.traCuu()}>Xem hồ sơ dự án <Icon name="arrow" /></a>
+    </div>
+
+    <div class="bk-print-head" aria-hidden="true">
+      <b>BẢNG KIỂM TRƯỚC KHI ĐẶT CỌC · mrthongtin.com</b>
+      <div id="bk-print-meta">Hoàn thành: 9/16 (56%) · Rủi ro: Cao</div>
     </div>
 
     <div class="tk-ckgrid">
@@ -131,6 +136,10 @@ const initialState = Object.fromEntries(groups.flatMap((g) => g.items.map((it) =
           <span class="r">Đã xong</span>
           <b class="v" id="bk-score">9/16</b>
           <div class="tk-pbar"><i id="bk-bar" style="width:56%"></i></div>
+          <div class="bk-meta-row">
+            <span class="bk-pct" id="bk-pct">Hoàn thành 56%</span>
+            <span class="tk-st bad" id="bk-risk">Rủi ro: Cao</span>
+          </div>
           <span class="r" id="bk-summary">2 việc cần hỏi lại, 5 việc chưa làm</span>
           <button type="button" class="btn btn-text tk-reset" id="bk-reset">Đặt lại về trống để tự rà</button>
         </div>
@@ -165,22 +174,43 @@ const initialState = Object.fromEntries(groups.flatMap((g) => g.items.map((it) =
         <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
       </div>
       <div class="tk-sibs">
-        <div class="bento tk-sib tk-sib-soon">
+        <a class="bento tk-sib" id="sib-hd" href="/kho-cong-cu/doc-nhanh-hop-dong/">
           <span class="ico"><Icon name="doc" /></span>
           <span><b>Đọc nhanh hợp đồng mua bán</b><small>Tải hợp đồng lên, xem ngay các điều khoản cần hỏi lại.</small></span>
-          <span class="soon">Sắp có</span>
-        </div>
-        <div class="bento tk-sib tk-sib-soon">
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" id="sib-tp" href="/kho-cong-cu/thue-phi-mua-ban/">
           <span class="ico"><Icon name="scale" /></span>
           <span><b>Thuế và phí khi mua bán</b><small>Thuế thu nhập, lệ phí trước bạ, công chứng: ai trả, trả bao nhiêu.</small></span>
-          <span class="soon">Sắp có</span>
-        </div>
+          <Icon name="arrow" />
+        </a>
       </div>
     </section>
   </div>
 
   <script type="application/json" id="bk-data" set:html={JSON.stringify({ projects, initialState })}></script>
 </BaseLayout>
+
+<style>
+  .bk-meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;flex-wrap:wrap;margin:2px 0 4px}
+  .bk-pct{font:700 13px/1.2 var(--f-head);color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .bk-print-head{display:none;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #0F172A}
+  .bk-print-head b{display:block;font:800 16px/1.3 var(--f-head);color:#0F172A}
+  .bk-print-head div{font-size:13px;color:#334155;margin-top:4px}
+
+  @media print{
+    :global(body:has(.bk-page) .hdr),:global(body:has(.bk-page) .ftr),:global(body:has(.bk-page) .fab),:global(body:has(.bk-page) .tabbar),:global(.bk-page .crumb),:global(.bk-page .tool-head),:global(.bk-page .tk-more),:global(.bk-page .tk-side .btn),:global(.bk-page .tk-side .expert-read),:global(.bk-page .disclaim),:global(#bk-reset){display:none!important}
+    .bk-print-head{display:block!important}
+    :global(.bk-page .tk-ckgrid){display:block!important}
+    :global(.bk-page .tk-side){position:static!important;margin-top:16px!important}
+    :global(.bk-page .tk-card){box-shadow:none!important;border:1px solid #CBD5E1!important;break-inside:avoid;margin-bottom:12px!important;padding:14px 16px!important}
+    :global(.bk-page .tk-big){box-shadow:none!important;border:1px solid #CBD5E1!important;padding:14px 16px!important}
+    :global(.bk-page .tk-box){border-color:#0F172A!important}
+    :global(.bk-page .tk-box.on){background:#15803D!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    :global(.bk-page .tk-st){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    :global(.bk-page .tk-pbar i){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
 
 <script>
   type Status = 'ok' | 'warn' | 'todo';
@@ -202,12 +232,15 @@ const initialState = Object.fromEntries(groups.flatMap((g) => g.items.map((it) =
     metaEl.textContent = [matched.legal && `Pháp lý: ${matched.legal}`, matched.handover && `Bàn giao: ${matched.handover}`].filter(Boolean).join(' · ');
     linkEl.href = `/tra-cuu-du-an/${matched.slug}/`;
     bar.hidden = false;
+    const sibHd = document.getElementById('sib-hd') as HTMLAnchorElement | null;
+    if (sibHd) sibHd.href = `/kho-cong-cu/doc-nhanh-hop-dong/?du-an=${encodeURIComponent(matched.slug)}`;
   }
 
   const STORAGE_KEY = `mrt_bangkiem_${matched ? matched.slug : 'chung'}`;
   const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
   const LABEL: Record<Status, string> = { ok: 'Tốt', warn: 'Cần hỏi lại', todo: 'Chưa làm' };
   const CYCLE: Record<Status, Status> = { todo: 'ok', ok: 'warn', warn: 'todo' };
+  const CRITICAL_IDS = new Set(['gt-1', 'gt-2', 'gt-3', 'gt-4', 'nb-2', 'hd-1', 'ct-1', 'ct-4']);
 
   let state: Record<string, Status> = { ...parsed.initialState };
   try {
@@ -226,18 +259,29 @@ const initialState = Object.fromEntries(groups.flatMap((g) => g.items.map((it) =
 
   const scoreEl = document.getElementById('bk-score')!;
   const barEl = document.getElementById('bk-bar') as HTMLElement;
+  const pctEl = document.getElementById('bk-pct')!;
+  const riskEl = document.getElementById('bk-risk')!;
   const sumEl = document.getElementById('bk-summary')!;
   const tipEl = document.getElementById('bk-tip')!;
+  const printMetaEl = document.getElementById('bk-print-meta')!;
 
   const render = () => {
     let ok = 0, warn = 0, todo = 0;
+    let riskPts = 0, critWarn = 0;
     const ids = Object.keys(state);
 
     ids.forEach((id) => {
       const st = state[id];
+      const isCrit = CRITICAL_IDS.has(id);
       if (st === 'ok') ok++;
-      else if (st === 'warn') warn++;
-      else todo++;
+      else if (st === 'warn') {
+        warn++;
+        riskPts += isCrit ? 3 : 2;
+        if (isCrit) critWarn++;
+      } else {
+        todo++;
+        riskPts += isCrit ? 2 : 1;
+      }
 
       const li = document.querySelector<HTMLElement>(`[data-item="${id}"]`);
       if (!li) return;
@@ -260,9 +304,33 @@ const initialState = Object.fromEntries(groups.flatMap((g) => g.items.map((it) =
 
     const total = ids.length;
     const pct = total ? Math.round((ok / total) * 100) : 0;
+    let riskLabel = 'Thấp';
+    let riskCls = 'ok';
+    if (ok === total) {
+      riskLabel = 'Thấp';
+      riskCls = 'ok';
+    } else if (critWarn > 0 || riskPts >= 10 || warn >= 2) {
+      riskLabel = 'Cao';
+      riskCls = 'bad';
+    } else if (warn >= 1 || todo >= 4) {
+      riskLabel = 'Trung bình';
+      riskCls = 'warn';
+    }
+
     scoreEl.textContent = `${ok}/${total}`;
     barEl.style.width = `${pct}%`;
+    barEl.style.background = riskCls === 'bad' ? 'var(--neg)' : riskCls === 'warn' ? 'var(--gold)' : 'var(--pos)';
+    pctEl.textContent = `Hoàn thành ${pct}%`;
+    riskEl.className = `tk-st ${riskCls}`;
+    riskEl.textContent = `Rủi ro: ${riskLabel}`;
     sumEl.textContent = `${warn} việc cần hỏi lại, ${todo} việc chưa làm`;
+    const dateStr = new Date().toLocaleDateString('vi-VN');
+    printMetaEl.textContent = [
+      matched ? `Dự án: ${matched.name}` : '',
+      `Hoàn thành: ${ok}/${total} (${pct}%)`,
+      `Mức độ rủi ro: ${riskLabel}`,
+      `Ngày in: ${dateStr}`,
+    ].filter(Boolean).join(' · ');
 
     if (ok === total) {
       tipEl.textContent = 'Anh chị đã rà đủ 16 việc. Trước khi ký vẫn nên chụp lại căn cước, sổ/HĐMB và đọc kỹ điều khoản phạt cọc.';
