@@ -1,0 +1,688 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import './_tk.css';
+
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+const items = [
+  { id: 'son', chip: 'Sơn lại', on: true },
+  { id: 'san', chip: 'Sàn', on: true },
+  { id: 'tran', chip: 'Trần thạch cao', on: true },
+  { id: 'dien-nuoc', chip: 'Điện nước', on: true },
+  { id: 'bep', chip: 'Bếp', on: true },
+  { id: 'wc', chip: 'Phòng vệ sinh', on: true },
+  { id: 'cua', chip: 'Cửa', on: false },
+  { id: 'noi-that', chip: 'Nội thất rời', on: false },
+];
+---
+<BaseLayout title="Dự toán sửa nhà" description="Chọn diện tích, loại nhà, hạng mục và mức hoàn thiện để tính tổng chi phí dự toán sửa nhà và thời gian thi công tại Hà Nội.">
+  <div class="wrap">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Dự toán sửa nhà' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Phong thủy và xây dựng</span>
+        <h1 style="margin-top:12px">Dự toán sửa nhà</h1>
+        <p>Chọn hạng mục và mức hoàn thiện. Em ra tổng chi phí, từng khoản và thời gian thi công.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tool">
+      <form class="bento inputs" id="dt-form" onsubmit="return false">
+        <h3>Căn cần sửa</h3>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="dt-dt">Diện tích</label>
+            <b class="num" id="dt-dt-val">75 m²</b>
+          </div>
+          <input id="dt-dt" type="range" min="30" max="200" value="75" style="--p:26.5%" />
+        </div>
+
+        <div class="ig">
+          <span class="lab">Loại nhà</span>
+          <div class="seg" role="group" aria-label="Loại nhà" style="width:100%" id="dt-loai">
+            <button type="button" data-val="can-ho" aria-pressed="true" style="flex:1">Căn hộ</button>
+            <button type="button" data-val="nha-pho" aria-pressed="false" style="flex:1">Nhà phố</button>
+          </div>
+        </div>
+
+        <div class="ig">
+          <div class="lab">
+            <span>Hạng mục</span>
+            <b class="tk-cnt" id="dt-cnt">Đã chọn 6/8</b>
+          </div>
+          <!-- Desktop: chip pills -->
+          <div class="tk-chips tk-chips-desktop" role="group" aria-label="Hạng mục" id="dt-chips">
+            {items.map((it) => (
+              <button type="button" class="tk-chip" data-item={it.id} aria-pressed={String(it.on)}>{it.chip}</button>
+            ))}
+          </div>
+          <!-- Mobile: 2-column checkboxes matching approved mobile blueprint -->
+          <div class="tk-ticks" role="group" aria-label="Hạng mục" id="dt-ticks">
+            {items.map((it) => (
+              <button type="button" role="checkbox" data-item={it.id} aria-checked={String(it.on)}>
+                <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg></i>
+                <span>{it.chip}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="ig">
+          <span class="lab">Mức hoàn thiện</span>
+          <div class="seg" role="group" aria-label="Mức hoàn thiện" style="width:100%" id="dt-muc">
+            <button type="button" data-val="co-ban" aria-pressed="false" style="flex:1">Cơ bản</button>
+            <button type="button" data-val="kha" aria-pressed="true" style="flex:1">Khá</button>
+            <button type="button" data-val="cao-cap" aria-pressed="false" style="flex:1">Cao cấp</button>
+          </div>
+        </div>
+
+        <button class="btn btn-gold btn-lg btn-block tk-calc" type="button" id="dt-btn">Tính dự toán</button>
+      </form>
+
+      <div class="out" id="dt-out">
+        <div class="bento tk-big">
+          <span class="r" id="dt-head-r">Tổng dự toán, mức hoàn thiện Khá</span>
+          <b class="v" id="dt-range">179 tr – 219 tr</b>
+          <span class="r" id="dt-sub">Giữa khoảng <b>199 tr</b> · thi công khoảng <b>5 tuần</b></span>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Từng hạng mục</h3>
+              <p id="dt-desc">Căn hộ 75 m², 2 phòng ngủ. Số trong ô trắng anh chị sửa được theo mức hoàn thiện và báo giá của đội thi công.</p>
+            </div>
+            <span class="tk-sample">Số liệu mẫu</span>
+          </div>
+          <div class="tk-eds" id="dt-eds"></div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div><h3>Hạng mục tốn nhiều nhất</h3></div>
+          </div>
+          <div class="prog tk-prog-num" id="dt-top"></div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div><h3>Thời gian thi công</h3></div>
+          </div>
+          <div class="prog tk-prog-time" id="dt-time"></div>
+        </div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="sparkle" /></span>
+          <div>
+            <b class="h">Em lưu ý</b>
+            <p id="dt-tip">Với căn hộ chung cư, anh chị cần đăng ký thi công với ban quản lý và nộp tiền cọc thi công trước khi làm. Giờ thi công thường bị giới hạn trong giờ hành chính.</p>
+          </div>
+        </div>
+
+        <div class="out-acts">
+          <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+            Nhờ em giới thiệu đội thi công
+          </a>
+        </div>
+
+        <p class="disclaim" id="dt-disclaim">Đơn giá tham khảo tại Hà Nội, chưa gồm nội thất rời và thiết bị cao cấp.</p>
+      </div>
+    </div>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Phong thủy và xây dựng</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" href="/kho-cong-cu/huong-nha-theo-tuoi/">
+          <span class="ico"><Icon name="compass" /></span>
+          <span><b>Hướng nhà theo tuổi</b><small>Bốn hướng hợp, bốn hướng nên tránh theo năm sinh.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/nam-dep-lam-nha/">
+          <span class="ico"><Icon name="calendar" /></span>
+          <span><b>Năm đẹp làm nhà</b><small>Xem Kim lâu, Hoang ốc, Tam tai cho 6 năm tới.</small></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  type Tier = 'co-ban' | 'kha' | 'cao-cap';
+  type HouseType = 'can-ho' | 'nha-pho';
+  type ItemId = 'son' | 'san' | 'tran' | 'dien-nuoc' | 'bep' | 'wc' | 'cua' | 'noi-that';
+
+  interface ItemDef {
+    id: ItemId;
+    name: string;
+    qtyUnit: string;
+    priceUnit: string;
+    defaultOn: boolean;
+    prices: Record<Tier, number>;
+    qty: (dt: number, loai: HouseType) => number;
+    days: (dt: number, loai: HouseType) => number;
+  }
+
+  const TIER_LABELS: Record<Tier, string> = {
+    'co-ban': 'Cơ bản',
+    kha: 'Khá',
+    'cao-cap': 'Cao cấp',
+  };
+
+  const ITEMS: ItemDef[] = [
+    {
+      id: 'son',
+      name: 'Sơn lại toàn bộ',
+      qtyUnit: 'm² tường',
+      priceUnit: 'đ/m²',
+      defaultOn: true,
+      prices: { 'co-ban': 45_000, kha: 65_000, 'cao-cap': 95_000 },
+      qty: (dt, loai) => Math.round(dt * (loai === 'can-ho' ? 2.8 : 3.4)),
+      days: (dt) => Math.max(3, Math.round(dt / 18)),
+    },
+    {
+      id: 'san',
+      name: 'Sàn gỗ công nghiệp',
+      qtyUnit: 'm²',
+      priceUnit: 'đ/m²',
+      defaultOn: true,
+      prices: { 'co-ban': 300_000, kha: 450_000, 'cao-cap': 750_000 },
+      qty: (dt, loai) => Math.round(dt * (loai === 'can-ho' ? 0.8 : 0.75)),
+      days: (dt) => Math.max(2, Math.round(dt / 25)),
+    },
+    {
+      id: 'tran',
+      name: 'Trần thạch cao',
+      qtyUnit: 'm²',
+      priceUnit: 'đ/m²',
+      defaultOn: true,
+      prices: { 'co-ban': 180_000, kha: 230_000, 'cao-cap': 320_000 },
+      qty: (dt, loai) => Math.round(dt * (loai === 'can-ho' ? 1 : 0.95)),
+      days: (dt) => Math.max(3, Math.round(dt / 20)),
+    },
+    {
+      id: 'dien-nuoc',
+      name: 'Điện nước làm lại',
+      qtyUnit: 'm²',
+      priceUnit: 'đ/m²',
+      defaultOn: true,
+      prices: { 'co-ban': 250_000, kha: 350_000, 'cao-cap': 550_000 },
+      qty: (dt, loai) => Math.round(dt * (loai === 'can-ho' ? 1 : 1.15)),
+      days: (dt) => Math.max(4, Math.round(dt / 14)),
+    },
+    {
+      id: 'bep',
+      name: 'Tủ bếp trên dưới',
+      qtyUnit: 'm dài',
+      priceUnit: 'đ/m',
+      defaultOn: true,
+      prices: { 'co-ban': 9_000_000, kha: 14_000_000, 'cao-cap': 22_000_000 },
+      qty: (dt, loai) => {
+        const base = dt < 55 ? 2.6 : dt < 90 ? 3.2 : dt < 130 ? 4.0 : 4.8;
+        return Number((base + (loai === 'nha-pho' ? 0.6 : 0)).toFixed(1));
+      },
+      days: () => 5,
+    },
+    {
+      id: 'wc',
+      name: 'Phòng vệ sinh',
+      qtyUnit: 'phòng',
+      priceUnit: 'đ/phòng',
+      defaultOn: true,
+      prices: { 'co-ban': 22_000_000, kha: 35_000_000, 'cao-cap': 55_000_000 },
+      qty: (dt, loai) => {
+        if (loai === 'nha-pho') return dt < 60 ? 2 : dt < 110 ? 3 : 4;
+        return dt < 55 ? 1 : dt < 110 ? 2 : dt < 160 ? 3 : 4;
+      },
+      days: (dt, loai) => {
+        const n = loai === 'nha-pho' ? (dt < 60 ? 2 : dt < 110 ? 3 : 4) : (dt < 55 ? 1 : dt < 110 ? 2 : dt < 160 ? 3 : 4);
+        return Math.max(4, n * 4);
+      },
+    },
+    {
+      id: 'cua',
+      name: 'Cửa gỗ & cửa kính',
+      qtyUnit: 'bộ',
+      priceUnit: 'đ/bộ',
+      defaultOn: false,
+      prices: { 'co-ban': 3_500_000, kha: 5_500_000, 'cao-cap': 9_000_000 },
+      qty: (dt, loai) => {
+        const base = dt < 55 ? 3 : dt < 90 ? 4 : dt < 130 ? 5 : 6;
+        return base + (loai === 'nha-pho' ? 1 : 0);
+      },
+      days: () => 3,
+    },
+    {
+      id: 'noi-that',
+      name: 'Nội thất rời cơ bản',
+      qtyUnit: 'm²',
+      priceUnit: 'đ/m²',
+      defaultOn: false,
+      prices: { 'co-ban': 1_200_000, kha: 2_200_000, 'cao-cap': 3_800_000 },
+      qty: (dt) => dt,
+      days: () => 5,
+    },
+  ];
+
+  // Format helpers (Vietnamese style: dot thousands, comma decimal)
+  const fmtInt = (n: number) => Math.round(n).toLocaleString('vi-VN');
+  const fmtQty = (n: number) => {
+    const rounded = Math.round(n * 10) / 10;
+    return Number.isInteger(rounded)
+      ? String(rounded)
+      : rounded.toFixed(1).replace('.', ',');
+  };
+  const fmtTr = (vnd: number, roundWhole = false) => {
+    const tr = vnd / 1_000_000;
+    if (roundWhole) return `${Math.round(tr)} tr`;
+    const r = Math.round(tr * 10) / 10;
+    return `${Number.isInteger(r) ? r : r.toFixed(1).replace('.', ',')} tr`;
+  };
+  const parseViNumber = (raw: string, isPrice = false) => {
+    const cleaned = raw.trim().replace(/\s+/g, '');
+    if (!cleaned) return 0;
+    if (isPrice) {
+      const digits = cleaned.replace(/[.,]/g, '');
+      const v = Number(digits);
+      return Number.isFinite(v) && v >= 0 ? v : 0;
+    }
+    // Quantity: support comma or dot decimal
+    const norm = cleaned.replace(/,/g, '.');
+    const v = Number(norm);
+    return Number.isFinite(v) && v >= 0 ? v : 0;
+  };
+
+  interface RowState {
+    on: boolean;
+    tier: Tier;
+    qty: number;
+    price: number;
+  }
+
+  let dt = 75;
+  let loai: HouseType = 'can-ho';
+  let globalTier: Tier = 'kha';
+
+  const state: Record<ItemId, RowState> = {} as Record<ItemId, RowState>;
+  const resetRow = (def: ItemDef, tier: Tier) => {
+    state[def.id] = {
+      on: state[def.id]?.on ?? def.defaultOn,
+      tier,
+      qty: def.qty(dt, loai),
+      price: def.prices[tier],
+    };
+  };
+  ITEMS.forEach((def) => resetRow(def, globalTier));
+
+  // DOM refs
+  const rngDt = document.getElementById('dt-dt') as HTMLInputElement;
+  const dtValEl = document.getElementById('dt-dt-val')!;
+  const cntEl = document.getElementById('dt-cnt')!;
+  const headREl = document.getElementById('dt-head-r')!;
+  const rangeEl = document.getElementById('dt-range')!;
+  const subEl = document.getElementById('dt-sub')!;
+  const descEl = document.getElementById('dt-desc')!;
+  const edsEl = document.getElementById('dt-eds')!;
+  const topEl = document.getElementById('dt-top')!;
+  const timeEl = document.getElementById('dt-time')!;
+  const tipEl = document.getElementById('dt-tip')!;
+  const disclaimEl = document.getElementById('dt-disclaim')!;
+  const outEl = document.getElementById('dt-out')!;
+
+  const roomLabel = (area: number, house: HouseType) => {
+    if (house === 'nha-pho') {
+      if (area < 60) return '2–3 tầng nhỏ';
+      if (area < 120) return '3–4 tầng';
+      return 'diện tích lớn';
+    }
+    if (area < 50) return '1 phòng ngủ';
+    if (area < 90) return '2 phòng ngủ';
+    if (area < 135) return '3 phòng ngủ';
+    return '3–4 phòng ngủ';
+  };
+
+  const setSeg = (id: string, val: string) => {
+    document.querySelectorAll<HTMLButtonElement>(`#${id} button`).forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.val === val));
+    });
+  };
+
+  const syncItemToggles = () => {
+    let count = 0;
+    ITEMS.forEach((def) => {
+      const on = state[def.id].on;
+      if (on) count++;
+      document.querySelectorAll<HTMLButtonElement>(`#dt-chips [data-item="${def.id}"]`).forEach((b) => {
+        b.setAttribute('aria-pressed', String(on));
+      });
+      document.querySelectorAll<HTMLButtonElement>(`#dt-ticks [data-item="${def.id}"]`).forEach((b) => {
+        b.setAttribute('aria-checked', String(on));
+      });
+    });
+    cntEl.textContent = `Đã chọn ${count}/${ITEMS.length}`;
+  };
+
+  const syncUrl = () => {
+    const u = new URL(location.href);
+    u.searchParams.set('dt', String(dt));
+    u.searchParams.set('loai', loai);
+    history.replaceState(null, '', u.toString());
+  };
+
+  // Read initial query params: ?dt=<m2>&loai=can-ho|nha-pho
+  const params = new URLSearchParams(location.search);
+  const qDt = Math.round(Number(params.get('dt')));
+  if (Number.isFinite(qDt) && qDt >= 30 && qDt <= 200) dt = qDt;
+  const qLoai = params.get('loai');
+  if (qLoai === 'can-ho' || qLoai === 'nha-pho') loai = qLoai;
+  ITEMS.forEach((def) => {
+    state[def.id].qty = def.qty(dt, loai);
+  });
+
+  const calcWeeks = (active: ItemDef[]) => {
+    if (active.length === 0) return 0;
+    const rawDays = active.reduce((sum, def) => sum + def.days(dt, loai), 0);
+    // 6 working days/week + mobilization/handover buffer (matches 75 m² căn hộ 6 hạng mục = 5 tuần)
+    const totalDays = rawDays + (loai === 'nha-pho' ? 7 : 2);
+    const weeks = Math.ceil(totalDays / 7);
+    return Math.max(1, Math.min(12, weeks));
+  };
+
+  const buildSchedule = (active: ItemDef[], weeks: number) => {
+    if (weeks === 0) return [];
+    const has = (id: ItemId) => active.some((d) => d.id === id);
+    if (weeks === 5 && has('dien-nuoc') && has('tran') && has('san') && has('bep') && has('son') && !has('cua') && !has('noi-that')) {
+      return [
+        'Tuần 1 · Đục, điện nước',
+        'Tuần 2 · Trần, ốp lát',
+        'Tuần 3 · Sàn, bếp',
+        'Tuần 4 · Sơn, thiết bị',
+        'Tuần 5 · Vệ sinh, bàn giao',
+      ];
+    }
+    const phases: string[] = [];
+    const rough: string[] = [];
+    if (has('dien-nuoc')) rough.push('điện nước');
+    if (has('wc')) rough.push('phá dỡ, chống thấm WC');
+    phases.push(rough.length ? `Khảo sát, ${rough.join(', ')}` : 'Chuẩn bị mặt bằng, vật tư');
+
+    const mid: string[] = [];
+    if (has('tran')) mid.push('trần thạch cao');
+    if (has('wc')) mid.push('ốp lát WC');
+    if (has('cua')) mid.push('lắp khung cửa');
+    if (mid.length) phases.push(mid.map((s, i) => (i === 0 ? s[0].toUpperCase() + s.slice(1) : s)).join(', '));
+
+    const finish: string[] = [];
+    if (has('san')) finish.push('lát sàn');
+    if (has('bep')) finish.push('lắp tủ bếp');
+    if (has('son')) finish.push('bả sơn hoàn thiện');
+    if (finish.length) phases.push(finish.map((s, i) => (i === 0 ? s[0].toUpperCase() + s.slice(1) : s)).join(', '));
+
+    if (has('noi-that')) phases.push('Lắp đặt nội thất rời, phụ kiện');
+    phases.push('Vệ sinh công nghiệp, bàn giao');
+
+    // Map phases across `weeks` rows
+    const rows: string[] = [];
+    const n = Math.min(weeks, 6);
+    for (let i = 0; i < n; i++) {
+      const wStart = Math.floor((i * weeks) / n) + 1;
+      const wEnd = Math.floor(((i + 1) * weeks) / n);
+      const label = wStart === wEnd ? `Tuần ${wStart}` : `Tuần ${wStart}–${wEnd}`;
+      const pIdx = Math.min(phases.length - 1, Math.floor((i * phases.length) / n));
+      rows.push(`${label} · ${phases[pIdx]}`);
+    }
+    return rows;
+  };
+
+  const updateSummary = () => {
+    const active = ITEMS.filter((d) => state[d.id].on);
+    const rows = active.map((def) => {
+      const s = state[def.id];
+      const total = s.qty * s.price;
+      return { def, s, total };
+    });
+
+    const totalVnd = rows.reduce((acc, r) => acc + r.total, 0);
+    const lowVnd = totalVnd * 0.9;
+    const highVnd = totalVnd * 1.1;
+    const weeks = calcWeeks(active);
+
+    // Check if tiers are mixed
+    const tiers = new Set(rows.map((r) => r.s.tier));
+    const tierDesc = tiers.size === 1
+      ? `mức hoàn thiện ${TIER_LABELS[[...tiers][0]]}`
+      : `mức hoàn thiện tùy chỉnh`;
+
+    headREl.textContent = rows.length ? `Tổng dự toán, ${tierDesc}` : 'Chưa chọn hạng mục nào';
+    rangeEl.textContent = rows.length ? `${fmtTr(lowVnd, true)} – ${fmtTr(highVnd, true)}` : '0 tr';
+    subEl.innerHTML = rows.length
+      ? `Giữa khoảng <b>${fmtTr(totalVnd, true)}</b> · thi công khoảng <b>${weeks} tuần</b>`
+      : 'Anh chị tích chọn ít nhất 1 hạng mục ở cột bên trái để xem dự toán.';
+
+    descEl.textContent = `${loai === 'can-ho' ? 'Căn hộ' : 'Nhà phố'} ${dt} m², ${roomLabel(dt, loai)}. Số trong ô trắng anh chị sửa được theo mức hoàn thiện và báo giá của đội thi công.`;
+
+    // Update total row inside editor without re-rendering inputs
+    const totEl = document.getElementById('dt-etot-val');
+    if (totEl) totEl.textContent = fmtTr(totalVnd);
+
+    // Update ranking bars
+    if (rows.length === 0) {
+      topEl.innerHTML = '<div class="tk-empty-items">Chưa có hạng mục để xếp hạng.</div>';
+    } else {
+      const sorted = [...rows].sort((a, b) => b.total - a.total);
+      const maxVal = sorted[0].total || 1;
+      topEl.innerHTML = sorted.map((r) => {
+        const w = Math.max(2, Math.round((r.total / maxVal) * 100));
+        return `<div><span>${r.def.name}</span><i style="--w:${w}%"></i><b>${fmtTr(r.total, true)}</b></div>`;
+      }).join('');
+    }
+
+    // Update timeline bars
+    const schedule = buildSchedule(active, weeks);
+    if (schedule.length === 0) {
+      timeEl.innerHTML = '<div class="tk-empty-items">Chưa có lịch thi công.</div>';
+    } else {
+      timeEl.innerHTML = schedule.map((label, idx) => {
+        const w = Math.round(((idx + 1) / schedule.length) * 100);
+        return `<div><span>${label}</span><i style="--w:${w}%"></i><b></b></div>`;
+      }).join('');
+    }
+
+    tipEl.textContent = loai === 'can-ho'
+      ? 'Với căn hộ chung cư, anh chị cần đăng ký thi công với ban quản lý và nộp tiền cọc thi công trước khi làm. Giờ thi công thường bị giới hạn trong giờ hành chính.'
+      : 'Với nhà phố, nếu sửa phần kết cấu hoặc thay đổi mặt tiền thì anh chị cần xin phép sửa chữa tại UBND quận/huyện. Nên dự phòng thêm 10–15% cho phần phát sinh tường, chống thấm cũ.';
+
+    disclaimEl.textContent = state['noi-that'].on
+      ? 'Đơn giá tham khảo tại Hà Nội, chưa gồm thiết bị điện tử gia dụng và phát sinh hiện trạng.'
+      : 'Đơn giá tham khảo tại Hà Nội, chưa gồm nội thất rời và thiết bị cao cấp.';
+  };
+
+  const renderRows = () => {
+    const active = ITEMS.filter((d) => state[d.id].on);
+    if (active.length === 0) {
+      edsEl.innerHTML = '<div class="tk-empty-items">Anh chị chưa chọn hạng mục nào. Bấm chọn hạng mục ở trên để bắt đầu dự toán.</div>';
+      updateSummary();
+      return;
+    }
+
+    const tierButtons = (def: ItemDef, cur: Tier) =>
+      (['co-ban', 'kha', 'cao-cap'] as Tier[])
+        .map((t) => `<button type="button" data-tier="${t}" data-id="${def.id}" aria-pressed="${t === cur}">${TIER_LABELS[t]}</button>`)
+        .join('');
+
+    const html = active.map((def) => {
+      const s = state[def.id];
+      const lineTotal = s.qty * s.price;
+      return `<div class="tk-er" data-row="${def.id}">
+        <div class="tk-er1">
+          <b>${def.name}</b>
+          <div class="seg tk-mseg" role="group" aria-label="Mức hoàn thiện ${def.name}">${tierButtons(def, s.tier)}</div>
+        </div>
+        <div class="tk-er2">
+          <label class="tk-ein q">
+            <input type="text" size="5" inputmode="decimal" data-kind="qty" data-id="${def.id}" value="${fmtQty(s.qty)}" aria-label="Khối lượng ${def.name}" />
+            <em>${def.qtyUnit}</em>
+          </label>
+          <span class="x">×</span>
+          <label class="tk-ein p">
+            <input type="text" size="8" inputmode="numeric" data-kind="price" data-id="${def.id}" value="${fmtInt(s.price)}" aria-label="Đơn giá ${def.name}" />
+            <em>${def.priceUnit}</em>
+          </label>
+          <span class="x">=</span>
+          <b class="num" data-line-total="${def.id}">${fmtTr(lineTotal)}</b>
+        </div>
+      </div>`;
+    }).join('');
+
+    edsEl.innerHTML = `${html}
+      <div class="tk-etot"><span>Tổng</span><b class="num" id="dt-etot-val">0 tr</b></div>
+      <button type="button" class="btn btn-line btn-sm tk-reset" id="dt-reset">Đặt lại theo giá gợi ý</button>`;
+
+    // Bind row tier buttons
+    edsEl.querySelectorAll<HTMLButtonElement>('.tk-mseg button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id as ItemId;
+        const tier = btn.dataset.tier as Tier;
+        const def = ITEMS.find((d) => d.id === id)!;
+        state[id].tier = tier;
+        state[id].price = def.prices[tier];
+        const row = edsEl.querySelector(`[data-row="${id}"]`)!;
+        row.querySelectorAll<HTMLButtonElement>('.tk-mseg button').forEach((x) => {
+          x.setAttribute('aria-pressed', String(x.dataset.tier === tier));
+        });
+        const priceInp = row.querySelector<HTMLInputElement>('input[data-kind="price"]')!;
+        priceInp.value = fmtInt(state[id].price);
+        row.querySelector(`[data-line-total="${id}"]`)!.textContent = fmtTr(state[id].qty * state[id].price);
+        updateSummary();
+      });
+    });
+
+    // Bind qty & price inputs without re-rendering DOM (keeps focus/cursor!)
+    edsEl.querySelectorAll<HTMLInputElement>('input[data-kind]').forEach((inp) => {
+      const id = inp.dataset.id as ItemId;
+      const kind = inp.dataset.kind as 'qty' | 'price';
+      inp.addEventListener('input', () => {
+        const val = parseViNumber(inp.value, kind === 'price');
+        if (kind === 'qty') state[id].qty = val;
+        else state[id].price = val;
+        const lineEl = edsEl.querySelector(`[data-line-total="${id}"]`);
+        if (lineEl) lineEl.textContent = fmtTr(state[id].qty * state[id].price);
+        updateSummary();
+      });
+      inp.addEventListener('blur', () => {
+        inp.value = kind === 'qty' ? fmtQty(state[id].qty) : fmtInt(state[id].price);
+      });
+    });
+
+    document.getElementById('dt-reset')?.addEventListener('click', () => {
+      ITEMS.forEach((def) => {
+        state[def.id].tier = globalTier;
+        state[def.id].qty = def.qty(dt, loai);
+        state[def.id].price = def.prices[globalTier];
+      });
+      renderRows();
+    });
+
+    updateSummary();
+  };
+
+  const syncSlider = () => {
+    rngDt.value = String(dt);
+    const pct = ((dt - 30) / (200 - 30)) * 100;
+    rngDt.style.setProperty('--p', `${pct.toFixed(1)}%`);
+    dtValEl.textContent = `${dt} m²`;
+  };
+
+  // Init controls
+  syncSlider();
+  setSeg('dt-loai', loai);
+  setSeg('dt-muc', globalTier);
+  syncItemToggles();
+  renderRows();
+
+  // Area slider
+  rngDt.addEventListener('input', () => {
+    dt = Number(rngDt.value);
+    syncSlider();
+    ITEMS.forEach((def) => {
+      state[def.id].qty = def.qty(dt, loai);
+    });
+    renderRows();
+    syncUrl();
+  });
+
+  // House type toggle
+  document.querySelectorAll<HTMLButtonElement>('#dt-loai button').forEach((b) => {
+    b.addEventListener('click', () => {
+      loai = b.dataset.val as HouseType;
+      setSeg('dt-loai', loai);
+      ITEMS.forEach((def) => {
+        state[def.id].qty = def.qty(dt, loai);
+      });
+      renderRows();
+      syncUrl();
+    });
+  });
+
+  // Item chips (desktop) and checkboxes (mobile) stay synced
+  const toggleItem = (id: ItemId) => {
+    state[id].on = !state[id].on;
+    syncItemToggles();
+    renderRows();
+  };
+  document.querySelectorAll<HTMLButtonElement>('#dt-chips button, #dt-ticks button').forEach((b) => {
+    b.addEventListener('click', () => toggleItem(b.dataset.item as ItemId));
+  });
+
+  // Global finishing tier
+  document.querySelectorAll<HTMLButtonElement>('#dt-muc button').forEach((b) => {
+    b.addEventListener('click', () => {
+      globalTier = b.dataset.val as Tier;
+      setSeg('dt-muc', globalTier);
+      ITEMS.forEach((def) => {
+        state[def.id].tier = globalTier;
+        state[def.id].price = def.prices[globalTier];
+      });
+      renderRows();
+    });
+  });
+
+  // Calculate button scrolls smoothly to result on mobile
+  document.getElementById('dt-btn')?.addEventListener('click', () => {
+    syncUrl();
+    updateSummary();
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      outEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  // Print & share
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      syncUrl();
+      try {
+        await navigator.clipboard.writeText(location.href);
+        b.lastChild!.textContent = 'Đã chép đường dẫn';
+      } catch {
+        prompt('Chép đường dẫn này:', location.href);
+      }
+    })
+  );
+</script>

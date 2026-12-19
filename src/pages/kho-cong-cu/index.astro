@@ -25,7 +25,7 @@ const cats: { icon: 'coins' | 'pin' | 'shield' | 'compass' | 'sparkle' | 'key'; 
     ...khu.slice(0, 2).map((k) => ({ label: `Bản đồ hạ tầng ${k.data.name}`, href: routes.hub(k.data.slug as KhuSlug) })),
     { label: 'Định giá căn hộ theo khu' }, { label: 'Lịch sử giá theo quý' }] },
   { icon: 'shield', title: 'Pháp lý và hồ sơ', d: 'Đọc giấy tờ trước khi xuống tiền.', tools: [{ label: 'Bảng kiểm trước khi đặt cọc', href: '/kho-cong-cu/bang-kiem-dat-coc/' }, { label: 'Đọc nhanh hợp đồng mua bán', href: '/kho-cong-cu/doc-nhanh-hop-dong/' }, { label: 'Thuế và phí khi mua bán', href: '/kho-cong-cu/thue-phi-mua-ban/' }] },
-  { icon: 'compass', title: 'Phong thủy và xây dựng', d: 'Tham khảo, không thay thế chuyên gia.', tools: [{ label: 'Hướng nhà theo tuổi', href: '/kho-cong-cu/huong-nha-theo-tuoi/' }, { label: 'Năm đẹp làm nhà', href: '/kho-cong-cu/nam-dep-lam-nha/' }, { label: 'Dự toán sửa nhà' }] },
+  { icon: 'compass', title: 'Phong thủy và xây dựng', d: 'Tham khảo, không thay thế chuyên gia.', tools: [{ label: 'Hướng nhà theo tuổi', href: '/kho-cong-cu/huong-nha-theo-tuoi/' }, { label: 'Năm đẹp làm nhà', href: '/kho-cong-cu/nam-dep-lam-nha/' }, { label: 'Dự toán sửa nhà', href: '/kho-cong-cu/du-toan-sua-nha/' }] },
   { icon: 'sparkle', title: 'Trực quan và AI', d: 'Hỏi đáp, so sánh, tóm tắt.', tools: [{ label: 'Trợ lý hỏi đáp dự án' }, { label: 'So sánh hai dự án' }, { label: 'Tóm tắt bảng giá chủ đầu tư' }] },
   { icon: 'key', title: 'Môi giới và chủ nhà', d: 'Cho thuê, định giá thuê, mẫu giấy tờ.', tools: [{ label: 'Lợi suất cho thuê', href: routes.tinhDongTien() }, { label: 'Gợi ý giá cho thuê' }, { label: 'Mẫu hợp đồng thuê nhà', href: '/kho-cong-cu/mau-hop-dong-thue-nha/' }] },
 ];
