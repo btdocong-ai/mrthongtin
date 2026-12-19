@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 24,9 tỷ đến 40,8 tỷ một căn, tuỳ
 
 Chủ đầu tư giới thiệu dự án là “An Lạc Green Symphony - Giai điệu xanh, sống an lành”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

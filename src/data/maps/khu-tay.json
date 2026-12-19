@@ -4,7 +4,10 @@
   "subtitle": "Nam Từ Liêm – Hà Đông – Hoài Đức",
   "updatedAt": "19/12/2026",
   "sampleNote": "Số liệu tham chiếu",
-  "center": [105.745, 21.005],
+  "center": [
+    105.745,
+    21.005
+  ],
   "zoom": 12,
   "minZoom": 9.5,
   "maxZoom": 18,
@@ -16,7 +19,10 @@
       "type": "chung-cu",
       "typeLabel": "Chung cư",
       "featured": true,
-      "coords": [105.7435, 21.0035],
+      "coords": [
+        105.7435,
+        21.0035
+      ],
       "priceTag": "65–88 tr/m²",
       "priceRange": "Chung cư tham chiếu 65–88 tr/m²",
       "segment": "Đại đô thị thông minh phía Tây",
@@ -28,13 +34,28 @@
       ],
       "sample": true,
       "detailUrl": "/tra-cuu-du-an/sola-park-smart-city/",
-      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi bảng giá và dòng tiền Vinhomes Smart City.",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và dòng tiền Vinhomes Smart City.",
       "polygon": [
-        [105.734, 21.0065],
-        [105.754, 21.006],
-        [105.755, 20.994],
-        [105.733, 20.995],
-        [105.734, 21.0065]
+        [
+          105.734,
+          21.0065
+        ],
+        [
+          105.754,
+          21.006
+        ],
+        [
+          105.755,
+          20.994
+        ],
+        [
+          105.733,
+          20.995
+        ],
+        [
+          105.734,
+          21.0065
+        ]
       ]
     },
     {
@@ -44,7 +65,10 @@
       "type": "hon-hop",
       "typeLabel": "Chung cư & Thấp tầng",
       "featured": true,
-      "coords": [105.7165, 21.0285],
+      "coords": [
+        105.7165,
+        21.0285
+      ],
       "priceTag": "52–70 tr/m²",
       "priceRange": "Chung cư 52–70 tr/m² · Thấp tầng 18–40 tỷ",
       "segment": "Khu đô thị sinh thái Hoài Đức",
@@ -55,13 +79,28 @@
         "Đón sóng hạ tầng Vành đai 3.5 và lộ trình nâng cấp hành chính khu vực."
       ],
       "sample": true,
-      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi pháp lý và giá hiện tại của An Lạc Green Symphony.",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi pháp lý và giá hiện tại của An Lạc Green Symphony.",
       "polygon": [
-        [105.709, 21.035],
-        [105.724, 21.035],
-        [105.724, 21.022],
-        [105.710, 21.022],
-        [105.709, 21.035]
+        [
+          105.709,
+          21.035
+        ],
+        [
+          105.724,
+          21.035
+        ],
+        [
+          105.724,
+          21.022
+        ],
+        [
+          105.71,
+          21.022
+        ],
+        [
+          105.709,
+          21.035
+        ]
       ]
     },
     {
@@ -71,7 +110,10 @@
       "type": "thap-tang",
       "typeLabel": "Thấp tầng",
       "featured": false,
-      "coords": [105.7365, 20.9885],
+      "coords": [
+        105.7365,
+        20.9885
+      ],
       "priceTag": "13–36 tỷ",
       "priceRange": "Liền kề/Biệt thự tham chiếu 13–36 tỷ/căn",
       "segment": "Khu đô thị dọc trục Lê Trọng Tấn (Khu A–B–C–D)",
@@ -82,13 +124,28 @@
         "Cần kiểm tra thực địa tình trạng thoát nước và tiện ích từng phân khu."
       ],
       "sample": true,
-      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi so sánh các phân khu A–B–C–D tại Geleximco Lê Trọng Tấn.",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi so sánh các phân khu A–B–C–D tại Geleximco Lê Trọng Tấn.",
       "polygon": [
-        [105.729, 20.996],
-        [105.745, 20.996],
-        [105.746, 20.981],
-        [105.728, 20.981],
-        [105.729, 20.996]
+        [
+          105.729,
+          20.996
+        ],
+        [
+          105.745,
+          20.996
+        ],
+        [
+          105.746,
+          20.981
+        ],
+        [
+          105.728,
+          20.981
+        ],
+        [
+          105.729,
+          20.996
+        ]
       ]
     },
     {
@@ -98,7 +155,10 @@
       "type": "hon-hop",
       "typeLabel": "Chung cư & Thấp tầng",
       "featured": false,
-      "coords": [105.7525, 20.9785],
+      "coords": [
+        105.7525,
+        20.9785
+      ],
       "priceTag": "52–75 tr/m²",
       "priceRange": "Chung cư 52–75 tr/m² · Biệt thự/Liền kề 18–50 tỷ",
       "segment": "Khu đô thị Nam Cường – Hà Đông",
@@ -109,14 +169,879 @@
         "Cân nhắc áp lực giao thông trục Tố Hữu – Lê Văn Lương vào giờ cao điểm."
       ],
       "sample": true,
-      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi giá căn hộ và thấp tầng Khu đô thị Dương Nội.",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi giá căn hộ và thấp tầng Khu đô thị Dương Nội.",
       "polygon": [
-        [105.744, 20.986],
-        [105.762, 20.986],
-        [105.763, 20.971],
-        [105.745, 20.971],
-        [105.744, 20.986]
+        [
+          105.744,
+          20.986
+        ],
+        [
+          105.762,
+          20.986
+        ],
+        [
+          105.763,
+          20.971
+        ],
+        [
+          105.745,
+          20.971
+        ],
+        [
+          105.744,
+          20.986
+        ]
       ]
+    },
+    {
+      "id": "an-binh-homeland",
+      "name": "An Bình Homeland",
+      "shortName": "An Bình Homeland",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7626,
+        20.972
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Hà Đông, Hà Nội",
+      "status": "Đã bán hết",
+      "highlights": [
+        "Địa chỉ: KĐT Geleximco – Lê Trọng Tấn, P. Dương Nội, Hà Nội.",
+        "Quy mô: 𝟒 𝐭𝐨̀𝐚 𝐜𝐡𝐮𝐧𝐠 𝐜𝐮̛ 𝐜𝐚𝐨 𝐜𝐚̂́𝐩..",
+        "Pháp lý: Sở hữu lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/an-binh-homeland/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án An Bình Homeland."
+    },
+    {
+      "id": "anlac-green-symphony",
+      "name": "Anlac Green Symphony",
+      "shortName": "Anlac Green Symphony",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7166,
+        21.028
+      ],
+      "priceTag": "24,9–40,8 tỷ",
+      "priceRange": "24,9–40,8 tỷ (tham chiếu)",
+      "segment": "Hoài Đức, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Xuân Đồng, Khu đô thị Vân Canh, Sơn Đồng, Hà Nội.",
+        "Quy mô: 1.059 căn biệt thự, 21 tòa cao tầng.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/anlac-green-symphony/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Anlac Green Symphony."
+    },
+    {
+      "id": "central-lakeside",
+      "name": "Central Lakeside",
+      "shortName": "Central Lakeside",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7666,
+        21.007
+      ],
+      "priceTag": "28,8–122,7 tỷ",
+      "priceRange": "28,8–122,7 tỷ (tham chiếu)",
+      "segment": "Nam Từ Liêm, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Đường Tố Hữu, P. Đại Mỗ, Quận Nam Từ Liêm, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Sở hữu lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/central-lakeside/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Central Lakeside."
+    },
+    {
+      "id": "dong-luc-tower",
+      "name": "Động Lực Tower",
+      "shortName": "Động Lực Tower",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8096,
+        20.994
+      ],
+      "priceTag": "5,9–10,2 tỷ",
+      "priceRange": "5,9–10,2 tỷ (tham chiếu)",
+      "segment": "Thanh Xuân, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: 130 Hạ Đình, Thanh Xuân, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Sổ đỏ, sở hữu lâu dài.."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/dong-luc-tower/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Động Lực Tower."
+    },
+    {
+      "id": "hado-charm-villas",
+      "name": "Hado Charm Villas",
+      "shortName": "Hado Charm Villas",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7024,
+        21.0345
+      ],
+      "priceTag": "23–68 tỷ",
+      "priceRange": "23–68 tỷ (tham chiếu)",
+      "segment": "Hoài Đức, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Km 11 Đại Lộ Thăng Long, xã An Thượng và xã An Khánh, Huyện Hoài Đức, Hà Nội.",
+        "Chủ đầu tư: Hà Đô.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/hado-charm-villas/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Hado Charm Villas."
+    },
+    {
+      "id": "hanoi-signature-by-swiss-belhotel",
+      "name": "Hanoi Signature by Swiss-Belhotel",
+      "shortName": "Hanoi Signature by S…",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7986,
+        21.032
+      ],
+      "priceTag": "24,3–54,2 tỷ",
+      "priceRange": "24,3–54,2 tỷ (tham chiếu)",
+      "segment": "Cầu Giấy, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: 6 đường Nguyễn Văn Huyên, Nghĩa Đô, Hà Nội.",
+        "Chủ đầu tư: Tân Hoàng Minh.",
+        "Pháp lý: Sổ hồng vĩnh viễn."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/hanoi-signature-by-swiss-belhotel/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Hanoi Signature by Swiss-Belhotel."
+    },
+    {
+      "id": "iconia-lakeside-thap-tang",
+      "name": "Iconia Lakeside (thấp tầng)",
+      "shortName": "Iconia Lakeside (thấ…",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7954,
+        21.0005
+      ],
+      "priceTag": "31,9–53,3 tỷ",
+      "priceRange": "31,9–53,3 tỷ (tham chiếu)",
+      "segment": "Thanh Xuân, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: 54 Tố Hữu, Quận Thanh Xuân, TP Hà Nội.",
+        "Chủ đầu tư: MIPEC.",
+        "Pháp lý: Sổ hồng lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/iconia-lakeside-thap-tang/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Iconia Lakeside (thấp tầng)."
+    },
+    {
+      "id": "iconia-lakeside",
+      "name": "Iconia Lakeside",
+      "shortName": "Iconia Lakeside",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8064,
+        20.982
+      ],
+      "priceTag": "6,5–32,9 tỷ",
+      "priceRange": "6,5–32,9 tỷ (tham chiếu)",
+      "segment": "Thanh Xuân, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: 54 Tố Hữu, Quận Thanh Xuân, TP Hà Nội.",
+        "Chủ đầu tư: MIPEC.",
+        "Pháp lý: Sổ hồng lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/iconia-lakeside/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Iconia Lakeside."
+    },
+    {
+      "id": "imperia-sky-park",
+      "name": "Imperia Sky Park",
+      "shortName": "Imperia Sky Park",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7134,
+        21.016
+      ],
+      "priceTag": "3,7–15,8 tỷ",
+      "priceRange": "3,7–15,8 tỷ (tham chiếu)",
+      "segment": "Hoài Đức, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Mặt đường Đại lộ Thăng Long, An Khánh, TP.Hà Nội.",
+        "Quy mô: 4 ha.",
+        "Pháp lý: Sở hữu lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/imperia-sky-park/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Imperia Sky Park."
+    },
+    {
+      "id": "lalalay-residences",
+      "name": "Lalalay Residences",
+      "shortName": "Lalalay Residences",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7234,
+        21.039
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Hoài Đức, Hà Nội",
+      "status": "Sắp mở bán",
+      "highlights": [
+        "Địa chỉ: Bắc An Khánh, Hà Nội.",
+        "Chủ đầu tư: Ramond Holdings.",
+        "Tình trạng: Sắp mở bán."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/lalalay-residences/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Lalalay Residences."
+    },
+    {
+      "id": "le-parc-place-park-city",
+      "name": "Le Parc Place – Park City",
+      "shortName": "Le Parc Place – Park…",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7484,
+        20.9785
+      ],
+      "priceTag": "11,5–45,6 tỷ",
+      "priceRange": "11,5–45,6 tỷ (tham chiếu)",
+      "segment": "Hà Đông, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: KĐT Park City, Đường Lê Trọng Tấn, P. Dương Nội, Hà Nội.",
+        "Quy mô: 16.234 m2.",
+        "Pháp lý: Sở hữu lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/le-parc-place-park-city/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Le Parc Place – Park City."
+    },
+    {
+      "id": "legacy-alpha-valley",
+      "name": "Legacy Alpha Valley",
+      "shortName": "Legacy Alpha Valley",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.5396,
+        21.005
+      ],
+      "priceTag": "1,5–2,7 tỷ",
+      "priceRange": "1,5–2,7 tỷ (tham chiếu)",
+      "segment": "Thạch Thất, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Lô VP13 CNC Hoà Lạc, Km29 Đại lộ Thăng Long, Thạch Thất, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Hợp đồng thuê 38 năm."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/legacy-alpha-valley/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Legacy Alpha Valley."
+    },
+    {
+      "id": "legacy-hinoiri",
+      "name": "Legacy Hinoiri",
+      "shortName": "Legacy Hinoiri",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.5254,
+        21.0115
+      ],
+      "priceTag": "3,9–5,7 tỷ",
+      "priceRange": "3,9–5,7 tỷ (tham chiếu)",
+      "segment": "Thạch Thất, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Ô đất CT01, thuộc dự án Khu biệt thự ven suối Con Gái, Xã Hoà Lạc, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Tình trạng: Đang mở bán."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/legacy-hinoiri/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Legacy Hinoiri."
+    },
+    {
+      "id": "lumiere-hanoi-seasons-garden",
+      "name": "Lumière Hanoi Seasons Garden",
+      "shortName": "Lumière Hanoi Season…",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8164,
+        21.005
+      ],
+      "priceTag": "6,5–30,1 tỷ",
+      "priceRange": "6,5–30,1 tỷ (tham chiếu)",
+      "segment": "Thanh Xuân, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Đường Nguyễn Trãi, Thanh Xuân, Hà Nội.",
+        "Chủ đầu tư: Masterise Homes.",
+        "Tình trạng: Đang mở bán."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/lumiere-hanoi-seasons-garden/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Lumière Hanoi Seasons Garden."
+    },
+    {
+      "id": "masteri-sky-quarter",
+      "name": "Masteri Sky Quarter",
+      "shortName": "Masteri Sky Quarter",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.6806,
+        21.084
+      ],
+      "priceTag": "0,5–9,2 tỷ",
+      "priceRange": "0,5–9,2 tỷ (tham chiếu)",
+      "segment": "Đan Phượng, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Ô Diên, Đan Phượng, Hà Nội.",
+        "Quy mô: 13 ha.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/masteri-sky-quarter/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Masteri Sky Quarter."
+    },
+    {
+      "id": "metropoli5",
+      "name": "Metropoli5",
+      "shortName": "Metropoli5",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.6915,
+        21.0253
+      ],
+      "priceTag": "7,3–9,3 tỷ",
+      "priceRange": "7,3–9,3 tỷ (tham chiếu)",
+      "segment": "Hoài Đức, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Khu đô thị Nam An Khánh, Xã An Khánh, Thành phố Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Sở hữu lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/metropoli5/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Metropoli5."
+    },
+    {
+      "id": "moonlight-2",
+      "name": "Moonlight 2",
+      "shortName": "Moonlight 2",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7311,
+        21.019
+      ],
+      "priceTag": "4,2–6,6 tỷ",
+      "priceRange": "4,2–6,6 tỷ (tham chiếu)",
+      "segment": "Hoài Đức, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Mặt đại lộ Ánh Trăng 58m, Khu đô thị Anlac Green Symphony, Hoài Đức, Hà Nội.",
+        "Quy mô: 0.65 ha.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/moonlight-2/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Moonlight 2."
+    },
+    {
+      "id": "my-dinh-pearl",
+      "name": "Mỹ Đình Pearl",
+      "shortName": "Mỹ Đình Pearl",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7524,
+        21.0135
+      ],
+      "priceTag": "9,1–32,6 tỷ",
+      "priceRange": "9,1–32,6 tỷ (tham chiếu)",
+      "segment": "Nam Từ Liêm, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Số 01, Châu Văn Liêm, Từ Liêm, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/my-dinh-pearl/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Mỹ Đình Pearl."
+    },
+    {
+      "id": "noble-palace-tay-thang-long",
+      "name": "Noble Palace Tây Thăng Long",
+      "shortName": "Noble Palace Tây Thă…",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.6664,
+        21.0905
+      ],
+      "priceTag": "11,3–35,2 tỷ",
+      "priceRange": "11,3–35,2 tỷ (tham chiếu)",
+      "segment": "Đan Phượng, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Tân Lập, Đan Phượng, Hà Nội.",
+        "Quy mô: Liền Kề, Shophouse.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/noble-palace-tay-thang-long/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Noble Palace Tây Thăng Long."
+    },
+    {
+      "id": "sun-feliza-suites",
+      "name": "Sun Feliza Suites",
+      "shortName": "Sun Feliza Suites",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7844,
+        21.0385
+      ],
+      "priceTag": "Từ 14,1 tỷ",
+      "priceRange": "Từ 14,1 tỷ (tham chiếu)",
+      "segment": "Cầu Giấy, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: A1-2 Khu đô thị mới Cầu Giấy, Hà Nội.",
+        "Chủ đầu tư: Sun Group.",
+        "Pháp lý: Không thời hạn."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/sun-feliza-suites/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Sun Feliza Suites."
+    },
+    {
+      "id": "tara-maison",
+      "name": "Tara Maison",
+      "shortName": "Tara Maison",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7634,
+        20.995
+      ],
+      "priceTag": "3,9–16,5 tỷ",
+      "priceRange": "3,9–16,5 tỷ (tham chiếu)",
+      "segment": "Nam Từ Liêm, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Đình Thôn, Mỹ Đình, phường Từ Liêm, Hà Nội.",
+        "Quy mô: 27 tầng.",
+        "Pháp lý: Sở hữu lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/tara-maison/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Tara Maison."
+    },
+    {
+      "id": "the-flame-vine",
+      "name": "The Flame Vine",
+      "shortName": "The Flame Vine",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7057,
+        21.0454
+      ],
+      "priceTag": "4,6–8,3 tỷ",
+      "priceRange": "4,6–8,3 tỷ (tham chiếu)",
+      "segment": "Hoài Đức, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Khu đô thị mới Kim Chung - Di Trạch, xã Hoài Đức, TP.Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/the-flame-vine/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án The Flame Vine."
+    },
+    {
+      "id": "the-heritage-lang-ha",
+      "name": "The Heritage Láng Hạ",
+      "shortName": "The Heritage Láng Hạ",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8306,
+        21.015
+      ],
+      "priceTag": "56–73 tỷ",
+      "priceRange": "56–73 tỷ (tham chiếu)",
+      "segment": "Đống Đa, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Số 29 Láng Hạ, Quận Đống Đa, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Lâu Dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/the-heritage-lang-ha/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án The Heritage Láng Hạ."
+    },
+    {
+      "id": "the-legatus",
+      "name": "The Legatus",
+      "shortName": "The Legatus",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8226,
+        21.033
+      ],
+      "priceTag": "11,5–51,8 tỷ",
+      "priceRange": "11,5–51,8 tỷ (tham chiếu)",
+      "segment": "Ba Đình, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: 22 phố Liễu Giai, phường Ngọc Hà, quận Ba Đình, Hà Nội.",
+        "Quy mô: 1.328,77 m².",
+        "Pháp lý: Sổ hồng vĩnh viễn."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/the-legatus/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án The Legatus."
+    },
+    {
+      "id": "the-matrix-one-mansion",
+      "name": "The Matrix One Mansion",
+      "shortName": "The Matrix One Mansion",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7734,
+        21.018
+      ],
+      "priceTag": "Từ 98,7 tỷ",
+      "priceRange": "Từ 98,7 tỷ (tham chiếu)",
+      "segment": "Nam Từ Liêm, Hà Nội",
+      "status": "Sắp mở bán",
+      "highlights": [
+        "Địa chỉ: Đường Lê Quang Đạo, thuộc phường Từ Liêm, Hà Nội.",
+        "Chủ đầu tư: MIK Group.",
+        "Pháp lý: Sở hữu lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/the-matrix-one-mansion/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án The Matrix One Mansion."
+    },
+    {
+      "id": "the-matrix-one-premium",
+      "name": "The Matrix One Premium",
+      "shortName": "The Matrix One Premium",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7415,
+        21.0043
+      ],
+      "priceTag": "34,9–127,6 tỷ",
+      "priceRange": "34,9–127,6 tỷ (tham chiếu)",
+      "segment": "Nam Từ Liêm, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: 8 Đ.Lê Quang Đạo, Mễ Trì, Nam Từ Liêm, Hà Nội, Vietnam.",
+        "Chủ đầu tư: MIK Group.",
+        "Tình trạng: Đang mở bán."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/the-matrix-one-premium/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án The Matrix One Premium."
+    },
+    {
+      "id": "the-president-park",
+      "name": "The President Park",
+      "shortName": "The President Park",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7811,
+        20.998
+      ],
+      "priceTag": "43,7–156 tỷ",
+      "priceRange": "43,7–156 tỷ (tham chiếu)",
+      "segment": "Nam Từ Liêm, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Lô CQ1.1, Mễ Trì, Nam Từ Liêm, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/the-president-park/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án The President Park."
+    },
+    {
+      "id": "the-queen",
+      "name": "The Queen",
+      "shortName": "The Queen",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7845,
+        20.9913
+      ],
+      "priceTag": "8–11,7 tỷ",
+      "priceRange": "8–11,7 tỷ (tham chiếu)",
+      "segment": "Thanh Xuân, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Thuộc khu hỗn hợp Imperial Plaza, 360 Giải Phóng, Phương Liệt, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Sổ hồng lâu dài với người Việt, 50 năm với người nước ngoài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/the-queen/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án The Queen."
+    },
+    {
+      "id": "the-vista-van-la-thap-tang",
+      "name": "The Vista Van La (thấp tầng)",
+      "shortName": "The Vista Van La (th…",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7594,
+        20.96
+      ],
+      "priceTag": "15,4–31,8 tỷ",
+      "priceRange": "15,4–31,8 tỷ (tham chiếu)",
+      "segment": "Hà Đông, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Đường Quang Trung, Phường Kiến Hưng, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/the-vista-van-la-thap-tang/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án The Vista Van La (thấp tầng)."
+    },
+    {
+      "id": "the-vista-van-la",
+      "name": "The Vista Van La",
+      "shortName": "The Vista Van La",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7694,
+        20.983
+      ],
+      "priceTag": "5,1–8,7 tỷ",
+      "priceRange": "5,1–8,7 tỷ (tham chiếu)",
+      "segment": "Hà Đông, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Đ. Quang Trung, P. Kiến Hưng, Hà Nội.",
+        "Quy mô: 02 Tòa 25 Tầng Và 02 Hầm.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/the-vista-van-la/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án The Vista Van La."
+    },
+    {
+      "id": "tmdv-smart-city",
+      "name": "TMDV Smart City",
+      "shortName": "TMDV Smart City",
+      "type": "thap-tang",
+      "typeLabel": "Shophouse",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7557,
+        21.0244
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Nam Từ Liêm, Hà Nội",
+      "status": "Đã bán hết",
+      "highlights": [
+        "Địa chỉ: Vinhomes Smart City - Tây Mỗ - Nam Từ Liêm.",
+        "Chủ đầu tư: Vinhomes.",
+        "Pháp lý: 50 năm."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/tmdv-smart-city/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án TMDV Smart City."
+    },
+    {
+      "id": "vinhomes-the-gallery",
+      "name": "Vinhomes The Gallery",
+      "shortName": "Vinhomes The Gallery",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8084,
+        21.0395
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Ba Đình, Hà Nội",
+      "status": "Đã bán hết",
+      "highlights": [
+        "Địa chỉ: Số 148 Giảng Võ, Phường Kim Mã, Quận Ba Đình, TP Hà Nội..",
+        "Chủ đầu tư: Vinhomes.",
+        "Tình trạng: Đã bán hết."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/vinhomes-the-gallery/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Vinhomes The Gallery."
+    },
+    {
+      "id": "vinhomes-wonder-city",
+      "name": "Vinhomes Wonder City",
+      "shortName": "Vinhomes Wonder City",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.6774,
+        21.072
+      ],
+      "priceTag": "17,4–114,4 tỷ",
+      "priceRange": "17,4–114,4 tỷ (tham chiếu)",
+      "segment": "Đan Phượng, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Xã Tân Hội & Liên Trung, huyện Đan Phượng, Hà Nội.",
+        "Quy mô: 133,4ha.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/vinhomes-wonder-city/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Vinhomes Wonder City."
+    },
+    {
+      "id": "vista-nam-an-khanh",
+      "name": "Vista Nam An Khánh",
+      "shortName": "Vista Nam An Khánh",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7001,
+        21.011
+      ],
+      "priceTag": "30,3–60,6 tỷ",
+      "priceRange": "30,3–60,6 tỷ (tham chiếu)",
+      "segment": "Hoài Đức, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Xã An Khánh, thành phố Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/vista-nam-an-khanh/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Vista Nam An Khánh."
     }
   ],
   "infrastructure": [
@@ -130,15 +1055,33 @@
       "timeline": "Đã khai thác đồng bộ trục cao tốc & đường gom",
       "impact": "Xương sống kết nối Trung tâm Hội nghị Quốc gia – Nam Từ Liêm – Hoài Đức – Hòa Lạc.",
       "sample": true,
-      "focusCoords": [105.740, 21.007],
+      "focusCoords": [
+        105.74,
+        21.007
+      ],
       "focusZoom": 12.2,
       "geometryType": "LineString",
       "coordinates": [
-        [105.788, 21.006],
-        [105.764, 21.0065],
-        [105.740, 21.007],
-        [105.716, 21.008],
-        [105.695, 21.009]
+        [
+          105.788,
+          21.006
+        ],
+        [
+          105.764,
+          21.0065
+        ],
+        [
+          105.74,
+          21.007
+        ],
+        [
+          105.716,
+          21.008
+        ],
+        [
+          105.695,
+          21.009
+        ]
       ]
     },
     {
@@ -151,10 +1094,16 @@
       "timeline": "Đang thi công hầm chui & nhánh kết nối (tham chiếu)",
       "impact": "Gỡ điểm nghẽn lớn nhất giữa Hoài Đức – Smart City – An Lạc – Geleximco, tăng tốc kết nối Bắc – Nam Khu Tây.",
       "sample": true,
-      "focusCoords": [105.7295, 21.0068],
+      "focusCoords": [
+        105.7295,
+        21.0068
+      ],
       "focusZoom": 13.5,
       "geometryType": "Point",
-      "coordinates": [105.7295, 21.0068]
+      "coordinates": [
+        105.7295,
+        21.0068
+      ]
     },
     {
       "id": "truc-le-trong-tan-ha-dong",
@@ -166,14 +1115,29 @@
       "timeline": "Đã khai thác đồng bộ trục rộng ~42 m",
       "impact": "Kết nối chuỗi đô thị Geleximco – Dương Nội – Smart City – AEON Mall Hà Đông, tạo mặt bằng giá tham chiếu rõ rệt.",
       "sample": true,
-      "focusCoords": [105.740, 20.988],
+      "focusCoords": [
+        105.74,
+        20.988
+      ],
       "focusZoom": 12.6,
       "geometryType": "LineString",
       "coordinates": [
-        [105.755, 20.958],
-        [105.748, 20.974],
-        [105.740, 20.988],
-        [105.7295, 21.0068]
+        [
+          105.755,
+          20.958
+        ],
+        [
+          105.748,
+          20.974
+        ],
+        [
+          105.74,
+          20.988
+        ],
+        [
+          105.7295,
+          21.0068
+        ]
       ]
     },
     {
@@ -186,17 +1150,41 @@
       "timeline": "Nút giao khác mức Đại lộ Thăng Long đang triển khai (tham chiếu)",
       "impact": "Liên kết chuỗi đô thị Dương Nội – Geleximco – Smart City – An Lạc – Bắc Từ Liêm, giảm tải mạnh cho Vành đai 3.",
       "sample": true,
-      "focusCoords": [105.7295, 21.0068],
+      "focusCoords": [
+        105.7295,
+        21.0068
+      ],
       "focusZoom": 12.2,
       "geometryType": "LineString",
       "coordinates": [
-        [105.753, 20.954],
-        [105.746, 20.973],
-        [105.739, 20.990],
-        [105.7295, 21.0068],
-        [105.722, 21.028],
-        [105.725, 21.055],
-        [105.731, 21.080]
+        [
+          105.753,
+          20.954
+        ],
+        [
+          105.746,
+          20.973
+        ],
+        [
+          105.739,
+          20.99
+        ],
+        [
+          105.7295,
+          21.0068
+        ],
+        [
+          105.722,
+          21.028
+        ],
+        [
+          105.725,
+          21.055
+        ],
+        [
+          105.731,
+          21.08
+        ]
       ]
     },
     {
@@ -209,16 +1197,37 @@
       "timeline": "Đường song hành mục tiêu hoàn thiện 2025–2027 (tham chiếu)",
       "impact": "Mở rộng dư địa đô thị về phía Tây Hoài Đức – Đan Phượng và kết nối liên tỉnh sang Hưng Yên, Bắc Ninh.",
       "sample": true,
-      "focusCoords": [105.693, 20.986],
+      "focusCoords": [
+        105.693,
+        20.986
+      ],
       "focusZoom": 11.5,
       "geometryType": "LineString",
       "coordinates": [
-        [105.716, 20.928],
-        [105.702, 20.958],
-        [105.693, 20.986],
-        [105.686, 21.012],
-        [105.691, 21.042],
-        [105.698, 21.068]
+        [
+          105.716,
+          20.928
+        ],
+        [
+          105.702,
+          20.958
+        ],
+        [
+          105.693,
+          20.986
+        ],
+        [
+          105.686,
+          21.012
+        ],
+        [
+          105.691,
+          21.042
+        ],
+        [
+          105.698,
+          21.068
+        ]
       ]
     },
     {
@@ -231,16 +1240,37 @@
       "timeline": "Chuẩn bị đầu tư theo quy hoạch đường sắt đô thị Hà Nội",
       "impact": "Chạy dọc Đại lộ Thăng Long qua khu vực Vinhomes Smart City, là cú hích dài hạn cho giá trị căn hộ dọc tuyến.",
       "sample": true,
-      "focusCoords": [105.743, 21.0075],
+      "focusCoords": [
+        105.743,
+        21.0075
+      ],
       "focusZoom": 12.1,
       "geometryType": "LineString",
       "coordinates": [
-        [105.816, 21.041],
-        [105.792, 21.011],
-        [105.768, 21.0075],
-        [105.743, 21.0075],
-        [105.718, 21.0085],
-        [105.688, 21.0065]
+        [
+          105.816,
+          21.041
+        ],
+        [
+          105.792,
+          21.011
+        ],
+        [
+          105.768,
+          21.0075
+        ],
+        [
+          105.743,
+          21.0075
+        ],
+        [
+          105.718,
+          21.0085
+        ],
+        [
+          105.688,
+          21.0065
+        ]
       ]
     },
     {
@@ -253,15 +1283,33 @@
       "timeline": "Đã vận hành thương mại từ 11/2021",
       "impact": "Tuyến metro đầu tiên vận hành ổn định, nâng cao rõ rệt tỷ lệ lấp đầy cho thuê quanh ga Yên Nghĩa – Hà Đông.",
       "sample": true,
-      "focusCoords": [105.775, 20.972],
+      "focusCoords": [
+        105.775,
+        20.972
+      ],
       "focusZoom": 12.6,
       "geometryType": "LineString",
       "coordinates": [
-        [105.826, 21.028],
-        [105.805, 21.002],
-        [105.783, 20.976],
-        [105.764, 20.961],
-        [105.747, 20.953]
+        [
+          105.826,
+          21.028
+        ],
+        [
+          105.805,
+          21.002
+        ],
+        [
+          105.783,
+          20.976
+        ],
+        [
+          105.764,
+          20.961
+        ],
+        [
+          105.747,
+          20.953
+        ]
       ]
     }
   ]

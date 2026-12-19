@@ -18,9 +18,35 @@ const score = d.gates ? d.gates.phapLy + d.gates.haTang + d.gates.dongTien : 0;
   data-khu={d.khu.id} data-tinh={d.province} data-cdt={d.developer} data-loai={d.types.join('|')} data-tt={d.status}
   data-tu={giaSapXep(p)} data-gia={tamTienOrEmpty(d.priceFrom)} data-score={score} data-updated={d.updated?.getTime() ?? 0}>
   <div class="ph">
-    {img && <img src={img} alt={`Ảnh dự án ${d.name}`} loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />}
+    {img ? (
+      <img src={img} alt={`Ảnh dự án ${d.name}`} loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+    ) : (
+      <svg class="sky" viewBox="0 0 360 225" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="360" height="225" fill="#E8EDF3"/>
+        <circle cx="244" cy="64" r="18" fill="#FBF0CE"/>
+        <g fill="#B8C4D4">
+          <rect x="26" y="102" width="38" height="123" rx="2"/>
+          <rect x="74" y="68" width="46" height="157" rx="2"/>
+          <rect x="130" y="92" width="34" height="133" rx="2"/>
+          <rect x="174" y="48" width="52" height="177" rx="2"/>
+          <rect x="236" y="84" width="42" height="141" rx="2"/>
+          <rect x="288" y="64" width="46" height="161" rx="2"/>
+        </g>
+        <g fill="#D5DEE9">
+          <rect x="86" y="82" width="22" height="4" rx="1"/>
+          <rect x="86" y="94" width="22" height="4" rx="1"/>
+          <rect x="86" y="106" width="22" height="4" rx="1"/>
+          <rect x="188" y="64" width="24" height="4" rx="1"/>
+          <rect x="188" y="76" width="24" height="4" rx="1"/>
+          <rect x="188" y="88" width="24" height="4" rx="1"/>
+          <rect x="188" y="100" width="24" height="4" rx="1"/>
+          <rect x="300" y="80" width="22" height="4" rx="1"/>
+          <rect x="300" y="92" width="22" height="4" rx="1"/>
+        </g>
+        <path d="M0 198Q180 184 360 198V225H0Z" fill="#CBD5E1" fill-opacity="0.55"/>
+      </svg>
+    )}
     <span class:list={['badge', d.status]}>{STATUS_LABEL[d.status]}</span>
-    {!img && <span class="lb">Ảnh dự án</span>}
   </div>
   <div class="in">
     <span class="tag navy" style="align-self:flex-start">{d.types.join(' · ')}</span>

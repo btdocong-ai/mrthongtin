@@ -77,8 +77,8 @@ p{margin:0}
 
 /* Nút */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r-pill);font-family:var(--font-head);font-weight:700;font-size:15px;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:background .15s}
-.btn-gold{background:var(--gold);color:var(--navy)}
-.btn-gold:hover{background:var(--champagne)}
+.btn-gold{background:var(--gold);color:#FFFFFF}
+.btn-gold:hover{background:var(--champagne);color:#FFFFFF}
 .btn-navy{background:var(--navy);color:#fff}
 .btn-navy:hover{background:#1E293B}
 .btn-line{background:var(--surface);color:var(--ink);border-color:var(--hairline-strong)}
@@ -107,7 +107,8 @@ p{margin:0}
 
 /* Nhận định nhanh của chuyên gia */
 .expert{display:flex;gap:20px;align-items:flex-start;padding:24px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--hairline);border-left:4px solid var(--gold)}
-.expert .avatar{flex:none;width:72px;height:72px;border-radius:50%;font-size:11px;padding:6px}
+.expert .avatar{flex:none;flex-shrink:0;width:72px;height:72px;aspect-ratio:1/1;border-radius:50%;overflow:hidden;font-size:11px;padding:0}
+.expert .avatar img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%;display:block}
 .expert .body{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
 .expert .quote{font-family:var(--font-head);font-weight:600;font-size:18px;line-height:1.5;color:var(--ink)}
 .verdict{display:flex;gap:6px;flex-wrap:wrap}
@@ -178,7 +179,7 @@ p{margin:0}
   .site-footer .top{grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
-  &{--header-h:60px;--fs-h1:30px;--fs-h2:24px;--fs-h3:21px}
+  &{--header-h:var(--hdr);--fs-h1:30px;--fs-h2:24px;--fs-h3:21px}
   .wrap{padding:0 16px}
   .topline{display:none}
   .brand img{height:36px}
@@ -347,8 +348,8 @@ p{margin:0}
 .v2h .tag.navy{background:var(--navy-tint);color:var(--navy)}
 .v2h .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 20px;border-radius:var(--r-pill);border:1px solid transparent;font:700 15px/1 var(--f-head);white-space:nowrap}
 .v2h .btn svg{width:18px;height:18px}
-.v2h .btn-gold{background:var(--gold);color:var(--navy)}
-.v2h .btn-gold:hover{background:var(--champagne)}
+.v2h .btn-gold{background:var(--gold);color:#FFFFFF}
+.v2h .btn-gold:hover{background:var(--champagne);color:#FFFFFF}
 .v2h .btn-line{background:#fff;border-color:var(--line-2);color:var(--ink)}
 .v2h .btn-line:hover{border-color:var(--ink)}
 .v2h .gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:200px 200px;gap:12px}
@@ -369,8 +370,7 @@ p{margin:0}
 .v2h .spec .ico.gold{background:var(--gold-tint);color:var(--gold-ink)}
 @media (max-width:760px){.v2h .p-head{flex-direction:column;align-items:flex-start}.v2h .gal{grid-template-columns:1fr 1fr;grid-template-rows:180px 110px 110px}.v2h .gal .ph:first-child{grid-column:1/3;grid-row:auto}.v2h .gal .ph:nth-child(n+4){display:none}.v2h .spec{grid-template-columns:1fr 1fr}}
 }
-.bg{--header-h:72px}
-@media (max-width:760px){.bg{--header-h:60px}}
+.bg{--header-h:var(--hdr)}
 
 /* Quy tắc điện thoại của 2 thẻ BanGiao (từ xem-thu/dien-thoai), cột lưới minmax(0,1fr) để không tràn */
 @media (max-width:760px){

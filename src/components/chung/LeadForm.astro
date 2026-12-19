@@ -2,7 +2,7 @@
 /**
  * Biểu mẫu nhận tài liệu / tư vấn / bản tin, gửi qua Web3Forms.
  * ACCESS_KEY điền ở src/data/settings.json → forms.web3formsAccessKey (sửa được trong Pages CMS).
- * Chưa có key hoặc gửi lỗi: hiện nút mở thẳng Zalo để khách không bị kẹt.
+ * Chưa có key hoặc gửi lỗi: Hiện nút mở thẳng Zalo để khách không bị kẹt.
  * Trường ẩn `context` dùng để gửi kèm câu trả lời 3 câu hỏi trang chủ (tầm tài chính, mục đích, khu vực).
  */
 import { settings, links } from '@/lib/site';
@@ -20,8 +20,8 @@ const {
   variant = 'lead',
   subject,
   fields = [],
-  submitLabel = variant === 'newsletter' ? 'Đăng ký' : 'Gửi cho em',
-  okText = variant === 'newsletter' ? 'Cảm ơn anh chị, thứ Hai tới em gửi số đầu tiên.' : 'Em đã nhận thông tin, em sẽ liên hệ anh chị sớm.',
+  submitLabel = variant === 'newsletter' ? 'Đăng ký' : 'Gửi cho tôi',
+  okText = variant === 'newsletter' ? 'Cảm ơn anh chị, thứ Hai tới tôi gửi số đầu tiên.' : 'Tôi đã nhận thông tin, tôi sẽ liên hệ anh chị sớm.',
   note,
 } = Astro.props;
 const key = settings.forms.web3formsAccessKey;
@@ -61,7 +61,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 
   <div class="form-ok" role="status">{okText}</div>
   <div class="form-fallback" role="alert" hidden>
-    <span>Chưa gửi được lúc này. Anh chị nhắn em qua Zalo giúp em nhé.</span>
+    <span>Chưa gửi được lúc này. Anh chị nhắn tôi qua Zalo giúp tôi nhé.</span>
     <a class="btn btn-gold btn-sm" href={links.zalo} data-zalo {...ext}>Mở Zalo</a>
   </div>
 </form>

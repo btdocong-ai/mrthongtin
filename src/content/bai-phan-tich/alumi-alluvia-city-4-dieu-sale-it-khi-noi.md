@@ -1,13 +1,13 @@
 ---
 slug: alumi-alluvia-city-4-dieu-sale-it-khi-noi
 title: "Alumi Alluvia City: 4 điều sale ít khi nói"
-lede: Em đi xem tận nơi hai lần. Đây là bốn điểm trừ anh chị nên biết trước khi xuống cọc.
+lede: Tôi đi xem tận nơi hai lần. Đây là bốn điểm trừ anh chị nên biết trước khi xuống cọc.
 duAn: alumi-alluvia-city
 topic: Điểm trừ
 kind: diem-tru
 date: 2026-12-14
 readingTime: 8
-visited: true
+visited: True
 khu: [khu-dong]
 series: { name: Chuỗi Alumi Alluvia City, order: 2, total: 3 }
 summary:
@@ -26,7 +26,7 @@ sample: true
 
 ## 1. Cổng ra giờ cao điểm {#cong-ra}
 
-Em bấm giờ lúc 7h30 sáng thứ Ba: từ cổng chính ra đường lớn mất 12 phút, qua cầu thêm 15 phút so với giờ thấp điểm.
+Tôi bấm giờ lúc 7h30 sáng thứ Ba: Từ cổng chính ra đường lớn mất 12 phút, qua cầu thêm 15 phút so với giờ thấp điểm.
 
 ## 2. Nắng chiều căn hướng Tây {#nang-chieu}
 

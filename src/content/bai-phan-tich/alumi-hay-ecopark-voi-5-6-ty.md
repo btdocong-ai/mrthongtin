@@ -1,13 +1,13 @@
 ---
 slug: alumi-hay-ecopark-voi-5-6-ty
 title: "Alumi Alluvia City hay Ecopark với 5–6 tỷ?"
-lede: Cùng Văn Giang, cùng tầm tiền. Em đặt hai dự án lên bàn cân theo giá, phí, đường đi và dòng tiền cho thuê.
+lede: Cùng Văn Giang, cùng tầm tiền. Tôi đặt hai dự án lên bàn cân theo giá, phí, đường đi và dòng tiền cho thuê.
 duAn: alumi-alluvia-city
 topic: So sánh
 kind: so-sanh
 date: 2026-12-16
 readingTime: 9
-visited: true
+visited: True
 khu: [khu-dong]
 series: { name: Chuỗi Alumi Alluvia City, order: 3, total: 3 }
 summary:

@@ -29,6 +29,25 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
               </>))}
             </div>
           </>
+        ) : m.type === 'goc-nhin' ? (
+          <>
+            <p class="drawer-h">{m.label}</p>
+            <div class="drawer-hubs drawer-gn">
+              <a class="drawer-sub-all" href={nav.gocNhinAllHref} aria-current={nav.gocNhinAllActive ? 'page' : undefined}>
+                <span class="ico"><Icon name="eye" /></span>
+                <span><b>Tất cả Góc nhìn</b><small>{nav.gocNhinAllCount} bài phân tích theo số liệu</small></span>
+              </a>
+              {nav.gocNhinTopics.map((t) => (
+                <a href={t.href} aria-current={t.active ? 'page' : undefined}>
+                  <span class="ico"><Icon name={t.icon} /></span>
+                  <span>
+                    <b>{t.title}{t.isNew && <span class="tab-menu-new">Mới</span>}</b>
+                    <small>{t.count} bài viết</small>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </>
         ) : (
           <a href={m.href} aria-current={m.active ? 'page' : undefined}><Icon name={m.icon} />{m.label}</a>
         ),

@@ -22,9 +22,9 @@ const featured = posts.find((p) => p.data.featured && p.data.verdict) ?? posts.f
 const firstKhu = khu[0];
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 const paths = [
-  { md: 'de-o', icon: 'home2', title: MUC_DICH_LABEL['de-o'], p: 'Em xem trước: trường học, đường đi làm, khoản trả có vượt 40% thu nhập không.', go: 'Bài cho người mua ở' },
-  { md: 'cho-thue', icon: 'coins', title: MUC_DICH_LABEL['cho-thue'], p: 'Em xem trước: giá thuê thật đã giao dịch, tỷ suất, bao lâu thì dòng tiền dương.', go: 'Bài toán dòng tiền cho thuê' },
-  { md: 'giu-tien', icon: 'trend', title: MUC_DICH_LABEL['giu-tien'], p: 'Em xem trước: hạ tầng nào đã chạy thật, giá đã đi trước bao xa, dễ bán lại không.', go: `Bản đồ hạ tầng ${firstKhu?.data.name ?? ''}` },
+  { md: 'de-o', icon: 'home2', title: MUC_DICH_LABEL['de-o'], p: 'Tôi xem trước: trường học, đường đi làm, khoản trả có vượt 40% thu nhập không.', go: 'Bài cho người mua ở' },
+  { md: 'cho-thue', icon: 'coins', title: MUC_DICH_LABEL['cho-thue'], p: 'Tôi xem trước: giá thuê thật đã giao dịch, tỷ suất, bao lâu thì dòng tiền dương.', go: 'Bài toán dòng tiền cho thuê' },
+  { md: 'giu-tien', icon: 'trend', title: MUC_DICH_LABEL['giu-tien'], p: 'Tôi xem trước: hạ tầng nào đã chạy thật, giá đã đi trước bao xa, dễ bán lại không.', go: `Bản đồ hạ tầng ${firstKhu?.data.name ?? ''}` },
 ] as const;
 const reads = posts.slice(0, 6);
 const anySample = projects.some((p) => p.data.sample);
@@ -33,7 +33,7 @@ const anySample = projects.some((p) => p.data.sample);
   <HomeQuiz />
 
   <section class="h3-sec" aria-labelledby="loi-di"><div class="wrap">
-    <div class="h3-h"><span class="eyebrow">Mỗi mục đích một lối đi</span><h2 id="loi-di">Anh chị mua để làm gì, em xem trước điều đó</h2><p>Ba người cùng có 5 tỷ cần ba câu trả lời khác nhau. Lối đi anh chị chọn ở trên được tô vàng.</p></div>
+    <div class="h3-h"><span class="eyebrow">Mỗi mục đích một lối đi</span><h2 id="loi-di">Anh chị mua để làm gì, tôi xem trước điều đó</h2><p>Ba người cùng có 5 tỷ cần ba câu trả lời khác nhau. Lối đi anh chị chọn ở trên được tô vàng.</p></div>
     <div class="pa-paths">
       {paths.map((x) => (
         <a class="bento pa-path" data-path={x.md} href={routes.gocNhin({ mucDich: x.md })}>
@@ -57,9 +57,9 @@ const anySample = projects.some((p) => p.data.sample);
         </div>
       </div>
       <div class="pa-cta">
-        <span class="pa-live g"><i></i><span data-cta-state>Trả lời 3 câu ở trên để em tính đúng</span></span>
+        <span class="pa-live g"><i></i><span data-cta-state>Trả lời 3 câu ở trên để tôi tính đúng</span></span>
         <h3>Nhận bảng tính 25 năm cho đúng 3 dự án hợp với anh chị</h3>
-        <p>Em gửi qua Zalo: dòng tiền từng năm, mốc dòng tiền dương, và phương án vay em đề xuất. Không cần nhập lại gì.</p>
+        <p>Tôi gửi qua Zalo: dòng tiền từng năm, mốc dòng tiền dương, và phương án vay tôi đề xuất. Không cần nhập lại gì.</p>
         <a class="btn btn-gold btn-lg btn-block" href={links.zalo} data-zalo {...ext}>Nhận qua Zalo</a>
         <span class="pa-small"><Icon name="lock" size={14} />Không chia sẻ số của anh chị cho bên thứ ba</span>
       </div>
@@ -68,7 +68,6 @@ const anySample = projects.some((p) => p.data.sample);
 
   {featured?.data.verdict && (
     <section class="h3-sec"><div class="wrap">
-      <div class="h3-h row"><div><span class="eyebrow">Nhận định chuyên gia</span><h2>Thị trường lúc này, em nói thẳng</h2></div><a class="btn btn-line" href={routes.baiViet(featured.data.slug)}>Đọc bài đầy đủ <Icon name="arrow" /></a></div>
       <ExpertVerdict quote={featured.data.verdict.quote} conclusion={featured.data.verdict.conclusion} updated={featured.data.verdict.updated} />
       <div class="pa-paths" style="margin-top:16px">
         {khu.slice(0, 3).map((k) => (
@@ -84,7 +83,7 @@ const anySample = projects.some((p) => p.data.sample);
   )}
 
   <section class="h3-sec" id="tinh-nhanh"><div class="wrap">
-    <div class="h3-h"><span class="eyebrow">Công cụ</span><h2>Kéo thử: căn của anh chị tự nuôi được khoản vay không?</h2></div>
+    <div class="h3-h"><span class="eyebrow">Công cụ</span><h2>Kéo thử: Căn của anh chị tự nuôi được khoản vay không?</h2></div>
     <CashFlowQuick />
   </div></section>
 
@@ -92,22 +91,22 @@ const anySample = projects.some((p) => p.data.sample);
     <div class="bento conv">
       <div class="l">
         <span class="eyebrow">Tư vấn 1-1</span>
-        <h2>Đặt lịch nói chuyện 30 phút với em</h2>
+        <h2>Đặt lịch nói chuyện 30 phút với tôi</h2>
         <div class="me"><Avatar size={64} /><div><b style="font:800 15px/1.3 var(--f-head);display:block">{settings.author.fullName}</b><span class="ink2" style="font-size:13px">{settings.author.title}</span><div><Signature /></div></div></div>
         <ul class="ticks">
-          <li><Icon name="check" />Em đọc trước câu trả lời 3 câu của anh chị, không hỏi lại từ đầu</li>
+          <li><Icon name="check" />Tôi đọc trước câu trả lời 3 câu của anh chị, không hỏi lại từ đầu</li>
           <li><Icon name="check" />Bảng dòng tiền 25 năm cho 2–3 dự án hợp tầm tiền</li>
           <li><Icon name="check" />Nói thẳng điểm trừ, không ép xuống cọc</li>
         </ul>
         <div class="gift"><Icon name="gift" />Tặng bảng kiểm 12 điểm trước khi đặt cọc</div>
       </div>
       <div class="r">
-        <LeadForm subject="Đặt lịch tư vấn 1-1" submitLabel="Đặt lịch tư vấn 1-1" note="Em gọi lại trong giờ làm việc. Không chia sẻ số của anh chị cho bên thứ ba."
+        <LeadForm subject="Đặt lịch tư vấn 1-1" submitLabel="Đặt lịch tư vấn 1-1" note="Tôi gọi lại trong giờ làm việc. Không chia sẻ số của anh chị cho bên thứ ba."
           fields={[
             { name: 'ten', label: 'Họ tên', required: true, placeholder: 'Nguyễn Văn A' },
             { name: 'sdt', label: 'SĐT hoặc Zalo', type: 'tel', required: true, placeholder: '09xx xxx xxx' },
-            { name: 'thoi_gian', label: 'Thời gian tiện gọi', placeholder: 'Ví dụ: tối thứ Năm, sau 20h', full: true },
-            { name: 'ghi_chu', label: 'Anh chị đang băn khoăn điều gì?', type: 'textarea', full: true, placeholder: 'Ví dụ: có 2 tỷ, nên mua Vinhomes Ocean Park hay chờ?' },
+            { name: 'thoi_gian', label: 'Thời gian tiện gọi', placeholder: 'Ví dụ: Tối thứ Năm, sau 20h', full: true },
+            { name: 'ghi_chu', label: 'Anh chị đang băn khoăn điều gì?', type: 'textarea', full: true, placeholder: 'Ví dụ: Có 2 tỷ, nên mua Vinhomes Ocean Park hay chờ?' },
           ]} />
       </div>
     </div>
@@ -130,7 +129,7 @@ const anySample = projects.some((p) => p.data.sample);
     if (t) t.textContent = a.tam ? `3 bài người có ${labels[a.tam]} đọc nhiều nhất tuần này` : 'Bài người mua nhà đọc nhiều nhất tuần này';
     const done = ['tam', 'md', 'khu'].every((k) => k in a);
     const s = document.querySelector('[data-cta-state]');
-    if (s) s.textContent = done ? 'Anh chị đã trả lời 3 câu' : 'Trả lời 3 câu ở trên để em tính đúng';
+    if (s) s.textContent = done ? 'Anh chị đã trả lời 3 câu' : 'Trả lời 3 câu ở trên để tôi tính đúng';
   }
   document.addEventListener('mrt:quiz', (e) => applyQuiz((e as CustomEvent).detail));
   applyQuiz(JSON.parse(sessionStorage.getItem('mrt-quiz') || '{}'));

@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 39,9 tỷ đến 88 tỷ một căn, tuỳ l
 
 Chủ đầu tư giới thiệu dự án là “Sola - Tiên phong mang đến trải nghiệm sống quốc tế Trung tâm mới của TP. Hồ Chí Minh”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

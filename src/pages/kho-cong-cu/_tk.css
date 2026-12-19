@@ -1,6 +1,8 @@
 @layer components {
   /* ===== Công cụ trong Kho công cụ (dùng chung cho /kho-cong-cu/<slug>) ===== */
-  .tk-sel{appearance:none;-webkit-appearance:none;height:48px;width:100%;padding:0 40px 0 14px;border-radius:var(--r-ctl);border:1px solid var(--line-2);background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px;font:600 15px/1 var(--f-head);color:var(--ink)}
+  select.tk-sel,.tk-sel{-webkit-appearance:none!important;-moz-appearance:none!important;appearance:none!important;min-height:48px;height:auto;width:100%;padding:12px 40px 12px 14px;border-radius:var(--r-ctl);border:1px solid var(--line-2);background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/16px;font:600 15px/1.4 var(--f-head);color:var(--ink);cursor:pointer;display:flex;align-items:center}
+  select.tk-sel::picker-icon{display:none!important}
+  select.tk-sel::-ms-expand{display:none}
   .tk-chips{display:flex;flex-wrap:wrap;gap:8px}
   .tk-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--white);font:600 13.5px/1.2 var(--f-head);color:var(--ink-2);cursor:pointer}
   .tk-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}

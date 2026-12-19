@@ -27,4 +27,4 @@ Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và
 
 Chủ đầu tư giới thiệu dự án là “Khu đô thị phong cách Châu Âu sang trọng, đẳng cấp đầu tiên tại Thanh Hoá”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 3,4 tỷ đến 8,5 tỷ một căn, tuỳ l
 
 Chủ đầu tư giới thiệu dự án là “Resort dưỡng xuân giữa thung lũng bốn mùa hoa”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

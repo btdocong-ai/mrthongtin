@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 56 tỷ đến 73 tỷ một căn, tuỳ lo�
 
 Chủ đầu tư giới thiệu dự án là “Giá trị truyền đời – Sinh lời bền vững”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

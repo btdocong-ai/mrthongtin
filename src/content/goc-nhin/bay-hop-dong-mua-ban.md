@@ -1,7 +1,7 @@
 ---
 slug: bay-hop-dong-mua-ban
-title: "5 điều khoản trong hợp đồng mua bán mà khách của em suýt bỏ qua"
-lede: Đặt cọc xong mới đọc hợp đồng là quá muộn. Năm điều khoản này em luôn bắt khách đọc to trước khi ký.
+title: "5 điều khoản trong hợp đồng mua bán mà khách của tôi suýt bỏ qua"
+lede: Đặt cọc xong mới đọc hợp đồng là quá muộn. Năm điều khoản này tôi luôn bắt khách đọc to trước khi ký.
 chuyenDe: goc-khuat-kinh-nghiem
 kind: case-study
 mucDich: [de-o, giu-tien]

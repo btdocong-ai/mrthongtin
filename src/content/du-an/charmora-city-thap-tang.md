@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 11,7 tỷ đến 20,4 tỷ một căn, tuỳ
 
 Chủ đầu tư giới thiệu dự án là “Đô thị mô hình Sponge City đầu tiên tại Việt Nam”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

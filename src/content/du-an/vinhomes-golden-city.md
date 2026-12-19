@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 4,9 tỷ đến 37 tỷ một căn, tuỳ lo
 
 Chủ đầu tư giới thiệu dự án là “Biểu tượng mới của cuộc sống hiện đại tại Hải Phòng”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

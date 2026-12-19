@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 3,8 tỷ đến 12,1 tỷ một căn, tuỳ 
 
 Chủ đầu tư giới thiệu dự án là “Nơi giao thương thăng hoa, an cư vững chắc”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

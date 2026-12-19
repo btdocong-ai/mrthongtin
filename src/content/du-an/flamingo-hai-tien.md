@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 6,8 tỷ đến 22,9 tỷ một căn, tuỳ 
 
 Chủ đầu tư giới thiệu dự án là “Kiệt tác nghỉ dưỡng bên bờ di sản biển”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

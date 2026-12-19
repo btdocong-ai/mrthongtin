@@ -4,18 +4,16 @@ import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
 import SampleBadge from '@/components/chung/SampleBadge.astro';
 import ProjectCard from '@/components/du-an/ProjectCard.astro';
-import LeadForm from '@/components/chung/LeadForm.astro';
-import Avatar from '@/components/chung/Avatar.astro';
-import Signature from '@/components/chung/Signature.astro';
-import { routes, type KhuSlug } from '@/lib/routes';
-import { getKhuList, getDuAnList, getHaTangList, getGocNhinList, getChuyenDeList, resolveMany } from '@/lib/data';
-import { HA_TANG_STATUS, TAM_TIEN_LABEL, LOAI_HINH, isMien } from '@/lib/labels';
-import { seoProps } from '@/lib/seo';
+import { settings, links } from '@/lib/site';
 import RegionalInfraMap, { type RegionalMapData } from '@/components/map/RegionalInfraMap.astro';
 import mapDongData from '@/data/maps/khu-dong.json';
 import mapNamData from '@/data/maps/khu-nam.json';
 import mapTayData from '@/data/maps/khu-tay.json';
 import mapBacData from '@/data/maps/khu-bac.json';
+import { routes, type KhuSlug } from '@/lib/routes';
+import { getKhuList, getDuAnList, getHaTangList, getGocNhinList, getChuyenDeList, resolveMany } from '@/lib/data';
+import { HA_TANG_STATUS, TAM_TIEN_LABEL, isMien } from '@/lib/labels';
+import { seoProps } from '@/lib/seo';
 
 export async function getStaticPaths() {
   const khu = await getKhuList();
@@ -28,31 +26,32 @@ const allKhu = await getKhuList();
 const projects = (await getDuAnList()).filter((p) => p.data.khu.id === slug);
 const infra = (await getHaTangList()).filter((h) => h.data.khu.id === slug);
 const tiers = await Promise.all(d.capitalTiers.map(async (t) => ({ ...t, list: await resolveMany(t.projects) })));
-const types = LOAI_HINH;
-const counts = Object.fromEntries(types.map((t) => [t, projects.filter((p) => p.data.types.includes(t)).length]));
+const types = ['Chung cư', 'Liền kề', 'Biệt thự', 'Shophouse', 'Thấp tầng'] as const;
+const counts = Object.fromEntries(types.map((t) => [t, projects.filter((p) => p.data.types.includes(t as never)).length]));
 const cds = await getChuyenDeList();
 const posts = await getGocNhinList();
 const local = posts.filter((p) => p.data.khu.some((x) => x.id === slug));
 const spokes = cds.map((c) => ({ c, list: (local.filter((p) => p.data.chuyenDe.id === c.id).length ? local : posts).filter((p) => p.data.chuyenDe.id === c.id).slice(0, 3) }));
-// Gợi ý Hub kế tiếp trong cùng nhóm (4 khu Hà Nội hoặc 3 miền)
-const mien = isMien(slug);
-const group = allKhu.filter((x) => isMien(x.data.slug) === mien);
-const idx = group.findIndex((x) => x.data.slug === slug);
-const other = group[(idx + 1) % group.length] ?? allKhu.find((x) => x.data.slug !== slug)!;
+const other = allKhu.find((x) => x.data.slug !== slug && x.data.order === (d.order % allKhu.length) + 1) ?? allKhu.find((x) => x.data.slug !== slug)!;
+
 const MAP_BY_KHU: Partial<Record<KhuSlug, RegionalMapData>> = {
   'khu-dong': mapDongData as RegionalMapData,
   'khu-nam': mapNamData as RegionalMapData,
   'khu-tay': mapTayData as RegionalMapData,
   'khu-bac': mapBacData as RegionalMapData,
 };
-// Hub vùng miền chưa có bản đồ hạ tầng riêng: ẩn khối bản đồ
 const mapData = MAP_BY_KHU[slug];
-const provinces = [...new Set(projects.map((p) => p.data.province))]
-  .map((v) => [v, projects.filter((p) => p.data.province === v).length] as const)
-  .sort((a, b) => b[1] - a[1]);
-const prices = d.quarterlyPrices;
-const pMax = Math.max(...prices.map((p) => p.price), 1), pMin = Math.min(...prices.map((p) => p.price), 0);
-const seo = seoProps({ title: mien ? `Dự án ${d.name}: ${projects.length} dự án theo tỉnh thành, giá và chủ đầu tư` : `Hub ${d.name}: hạ tầng, giá theo quý và dự án đáng chú ý`, description: d.lede, seo: d.seo });
+const hasHanoiMap = !isMien(slug) && Boolean(mapData);
+
+const infraDone = infra.filter((h) => h.data.status === 'done').length;
+const infraDoing = infra.filter((h) => h.data.status === 'doing').length;
+const infraPlan = infra.length - infraDone - infraDoing;
+const donePct = infra.length ? (infraDone / infra.length) * 100 : 0;
+const doingPct = infra.length ? (infraDoing / infra.length) * 100 : 0;
+const accessKey = settings.forms.web3formsAccessKey;
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+
+const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và dự án đáng chú ý`, description: d.lede, seo: d.seo });
 ---
 <BaseLayout {...seo}>
   <div class="wrap"><Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: `Hub ${d.name}` }]} /></div>
@@ -65,132 +64,261 @@ const seo = seoProps({ title: mien ? `Dự án ${d.name}: ${projects.length} d�
     {d.sample && <p style="margin-top:14px"><SampleBadge note text="Số liệu mẫu, thay bằng số thật" /></p>}
   </div></section>
 
-  {mien && provinces.length > 0 && (
-    <section class="sec" style="padding-top:8px"><div class="wrap">
-      <div class="sec-hl"><div><span class="eyebrow">Theo tỉnh thành</span><h2 style="margin-top:10px">{d.name} có dự án ở đâu</h2></div></div>
-      <div class="hub-prov">
-        {provinces.map(([v, n]) => <a class="bento" href={routes.traCuu({ khu: slug, tinh: v })}><b>{v}</b><span>{n} dự án</span></a>)}
+  {hasHanoiMap && mapData && (
+    <section class="sec"><div class="wrap">
+      <div class="sec-hl hub-map-hl">
+        <div>
+          <span class="eyebrow">Bản đồ vệ tinh và hạ tầng</span>
+          <h2 style="margin-top:10px">Đường đi trước, giá đi sau</h2>
+          <p>Ảnh vệ tinh miễn phí Esri + bản đồ đường phố OpenStreetMap. Bật/tắt lớp hạ tầng và bấm ghim dự án để xem nhanh.</p>
+        </div>
+        <div class="hub-head-btns">
+          <a class="btn btn-line btn-sm" href={`/kho-cong-cu/ban-do-ha-tang-${slug}/`}>Mở trang bản đồ riêng <Icon name="arrow" size={15} /></a>
+          <a class="btn btn-line btn-sm" href="#du-an">Xem dự án <Icon name="arrow" size={15} /></a>
+        </div>
       </div>
+
+      <RegionalInfraMap data={mapData} mode="hub" showCtaBand={false} />
     </div></section>
   )}
 
-  {mapData && <section class="sec"><div class="wrap">
-    <div class="sec-hl">
-      <div>
-        <span class="eyebrow">Bản đồ vệ tinh và hạ tầng</span>
-        <h2 style="margin-top:10px">Đường đi trước, giá đi sau</h2>
-        <p>Ảnh vệ tinh miễn phí Esri + nhãn địa danh tiếng Việt OpenFreeMap. Bật/tắt lớp hạ tầng và bấm ghim dự án để xem nhanh.</p>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <a class="btn btn-line" href={`/kho-cong-cu/ban-do-ha-tang-${slug}/`}>Mở trang bản đồ riêng <Icon name="arrow" /></a>
-        <a class="btn btn-line" href="#du-an">Xem dự án <Icon name="arrow" /></a>
-      </div>
-    </div>
-
-    <RegionalInfraMap data={mapData} mode="hub" showCtaBand={false} />
-
-    {infra.length > 0 && (
-      <div class="bento clock" style="margin-top:20px">
-        <h3>Đồng hồ hạ tầng (dữ liệu quản trị)</h3>
-        <p class="ink2" style="font-size:14px">Em chỉ tính một công trình là xong khi xe đã chạy được.</p>
-        <div class="hub-clock-grid">
+  {infra.length > 0 && (
+    <section class="sec"><div class="wrap">
+      <div class="bento hub-clock-card">
+        <div class="hub-clock-hd">
+          <div>
+            <h3>Đồng hồ hạ tầng</h3>
+            <p class="ink2" style="font-size:14px;margin-top:4px">Tôi chỉ tính một công trình là xong khi xe đã chạy được.</p>
+          </div>
+          <div class="hub-clock-bar-wrap hub-mob-only">
+            <div class="hub-clock-bar" aria-hidden="true">
+              <i class="b-done" style={`width:${donePct}%`}></i>
+              <i class="b-doing" style={`width:${doingPct}%`}></i>
+            </div>
+            <div class="hub-clock-lg">
+              <span><i class="d-done"></i>{infraDone} đã xong</span>
+              <span><i class="d-doing"></i>{infraDoing} đang làm</span>
+              <span><i class="d-plan"></i>{infraPlan} trên giấy</span>
+            </div>
+          </div>
+        </div>
+        <div class="hub-clock-strip">
           {infra.map((h) => {
             const st = HA_TANG_STATUS[h.data.status];
             return (
-              <div class="ms" id={h.data.slug}>
-                <span class:list={['dot', st.cls]}>{st.dot}</span>
-                <div><b>{h.data.name}</b><small>{h.data.desc}{h.data.year && ` Dự kiến ${h.data.year}.`}</small><br /><span class:list={['st', st.cls]}>{st.label}</span>
-                  {h.data.projects.length > 0 && <small style="display:block;margin-top:4px">{h.data.projects.length} dự án hưởng lợi</small>}</div>
+              <div class="ms-item" id={h.data.slug}>
+                <span class:list={['ms-dot', st.cls]}>{st.dot}</span>
+                <div class="ms-body">
+                  <b>{h.data.name}</b>
+                  <small>{h.data.desc}{h.data.year && ` Dự kiến ${h.data.year}.`}</small>
+                  <span class:list={['st', st.cls]}>{st.label}</span>
+                </div>
               </div>
             );
           })}
         </div>
       </div>
-    )}
-  </div></section>}
-
-  {prices.length > 1 && (
-    <section class="sec"><div class="wrap">
-      <div class="sec-hl"><div><span class="eyebrow">Giá theo quý</span><h2 style="margin-top:10px">Giá căn hộ trung bình {d.name}</h2><p>Triệu đồng mỗi mét vuông, căn hộ sơ cấp.</p></div></div>
-      <div class="bento chart-card">
-        <svg class="ch" viewBox={`0 0 760 220`} role="img" aria-label={`Giá theo quý ${d.name}`}>
-          {prices.map((p, i) => {
-            const bw = 700 / prices.length, x = 40 + i * bw + bw * 0.2, h = ((p.price - pMin * 0.9) / (pMax - pMin * 0.9)) * 160;
-            return (<g><rect x={x} y={190 - h} width={bw * 0.6} height={h} rx="4" fill={i === prices.length - 1 ? '#C89B2B' : '#0F172A'} /><text x={x + bw * 0.3} y={184 - h} text-anchor="middle">{p.price.toLocaleString('vi-VN')}</text><text x={x + bw * 0.3} y="210" text-anchor="middle">{p.quarter}</text></g>);
-          })}
-        </svg>
-      </div>
     </div></section>
   )}
 
   <section class="sec"><div class="wrap">
-    <div class="sec-hl"><div><span class="eyebrow">Theo số vốn</span><h2 style="margin-top:10px">Với số vốn của anh chị, {d.name} có gì</h2></div></div>
-    <div class="cap3">
+    <div class="sec-hl"><div><span class="eyebrow">Theo số vốn</span><h2 style="margin-top:10px">Với số vốn của anh chị, {d.name} có gì?</h2></div></div>
+    <div class="cap3 hub-cap3">
       {tiers.map((t) => (
-        <a class="bento" href={routes.traCuu({ khu: slug, tamTien: t.tamTien })}>
-          <span class="cap">{TAM_TIEN_LABEL[t.tamTien]}</span><h3>{t.title}</h3><p>{t.desc}</p>
-          {t.list.length > 0 && <div class="pnames">{t.list.map((p) => <span>{p.data.name}</span>)}</div>}
+        <a class="bento hub-cap-card" href={routes.traCuu({ khu: slug, tamTien: t.tamTien })}>
+          <span class="cap">{TAM_TIEN_LABEL[t.tamTien]}</span>
+          <div class="hub-cap-body">
+            <h3>{t.title}</h3>
+            <p class="hub-cap-desc">{t.desc}</p>
+            {t.list.length > 0 && <div class="pnames">{t.list.map((p) => <span>{p.data.name}</span>)}</div>}
+          </div>
           <span class="go">Xem dự án phù hợp <Icon name="arrow" /></span>
         </a>
       ))}
     </div>
   </div></section>
 
-  {d.expert && (
-    <section class="sec"><div class="wrap">
-      <div class="bento expert-read" style="align-items:center"><Avatar size={64} /><div><b class="h">Nhận định {d.name}</b><p>{d.expert.quote}</p>
-        {d.expert.points.length > 0 && <ul class="ticks" style="margin-top:10px">{d.expert.points.map((x) => <li><Icon name="check" />{x}</li>)}</ul>}<Signature style="margin-top:8px" /></div></div>
-    </div></section>
-  )}
-
   <section class="sec" id="du-an"><div class="wrap">
-    <div class="sec-hl"><div><span class="eyebrow">Dự án</span><h2 style="margin-top:10px">Dự án em đang theo dõi</h2><p>Mỗi dự án có điểm ba cửa: pháp lý, hạ tầng, dòng tiền.</p></div><a class="btn btn-line" href={routes.traCuu({ khu: slug })}>Tra cứu toàn bộ <Icon name="arrow" /></a></div>
-    <div class="pills" data-hub-filter role="group" aria-label="Lọc theo loại hình" style="margin-bottom:20px">
+    <div class="sec-hl hub-proj-hl">
+      <div>
+        <span class="eyebrow">Dự án</span>
+        <h2 style="margin-top:10px">Dự án tôi đang theo dõi</h2>
+        <p>Mỗi dự án có điểm ba cửa: Pháp lý, hạ tầng, dòng tiền.</p>
+      </div>
+      <a class="btn btn-line btn-sm" href={routes.traCuu({ khu: slug })}>Tra cứu toàn bộ <Icon name="arrow" size={15} /></a>
+    </div>
+    <div class="pills hub-pills" data-hub-filter role="group" aria-label="Lọc theo loại hình">
       <button class="pill" type="button" aria-pressed="true" data-f="all">Tất cả <span class="c">{projects.length}</span></button>
       {types.filter((t) => counts[t] > 0).map((t) => <button class="pill" type="button" aria-pressed="false" data-f={t}>{t} <span class="c">{counts[t]}</span></button>)}
     </div>
-    <div class="pgrid" data-hub-grid>{projects.map((p) => <ProjectCard p={p} />)}</div>
+    <div class="pgrid hub-pgrid" data-hub-grid>
+      {projects.slice(0, 6).map((p) => <ProjectCard p={p} />)}
+    </div>
+    {projects.length > 6 && (
+      <div class="hub-more-wrap">
+        <a class="btn btn-line btn-sm" href={routes.traCuu({ khu: slug })}>Xem thêm dự án {d.name} <Icon name="arrow" size={15} /></a>
+      </div>
+    )}
     {projects.length === 0 && <p class="empty show">Chưa có dự án ở khu này. Thêm trong mục Dự án của trang quản trị.</p>}
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="sec-hl"><div><span class="eyebrow">Ma trận bài viết</span><h2 style="margin-top:10px">Đọc theo câu hỏi của anh chị</h2></div><a class="btn btn-line" href={routes.gocNhin()}>Góc nhìn Mr.Thông tin <Icon name="arrow" /></a></div>
-    <div class="spokes">
+    <div class="sec-hl"><div><span class="eyebrow">Ma trận bài viết</span><h2 style="margin-top:10px">Đọc theo câu hỏi của anh chị</h2></div><a class="btn btn-line btn-sm" href={routes.gocNhin()}>Góc nhìn Mr.Thông tin <Icon name="arrow" size={15} /></a></div>
+    <div class="spokes hub-spokes">
       {spokes.map(({ c, list }) => (
-        <div class="card"><h3>{c.data.name}</h3>
-          <ol>{list.length ? list.map((p, i) => <li><a href={routes.baiViet(p.data.slug)}><em>{String(i + 1).padStart(2, '0')}</em>{p.data.title}</a></li>) : <li><a href={routes.gocNhin({ chuyenDe: c.data.slug })}><em>—</em>Bài đang viết, xem chuyên đề</a></li>}</ol>
-          <a class="go" href={routes.gocNhin({ chuyenDe: c.data.slug })}>Tất cả bài <Icon name="arrow" /></a>
+        <div class="card">
+          <span class="sp-mob-ico" aria-hidden="true"><Icon name={c.data.icon} size={18} /></span>
+          <h3>{c.data.name}</h3>
+          <ol>{list.length ? list.map((p, i) => <li><a href={routes.baiViet(p.data.slug)}><em>{String(i + 1).padStart(2, '0')}</em>{p.data.title}</a></li>) : <li><a href={routes.chuyenDe(c.data.slug)}><em>—</em>Bài đang viết, xem chuyên đề</a></li>}</ol>
+          <a class="go" href={routes.chuyenDe(c.data.slug)}>Tất cả bài <Icon name="arrow" /></a>
         </div>
       ))}
     </div>
   </div></section>
 
   <section class="sec"><div class="wrap">
-    <div class="bento conv">
+    <div class="hub-survey-band">
       <div class="l">
-        <span class="eyebrow">Khảo sát thực địa</span>
-        <h2>Đi xem {d.name} cùng em một buổi sáng</h2>
-        <p class="ink2">Em đưa anh chị qua hai đến ba dự án hợp số vốn, chạy thử quãng đường đi làm, xem cả hàng xóm và hạ tầng thật quanh dự án.</p>
-        <ul class="ticks"><li><Icon name="check" />Lịch sáng thứ Bảy hoặc Chủ nhật</li><li><Icon name="check" />Bảng so sánh in sẵn cho từng dự án</li><li><Icon name="check" />Không mất phí</li></ul>
-        <a class="go" href={routes.hub(other.data.slug as KhuSlug)}>Hoặc xem Hub {other.data.name} <Icon name="arrow" /></a>
+        <span class="eyebrow" style="color:#E0B442">Khảo sát thực địa</span>
+        <h2>Đi xem {d.name} cùng tôi một buổi sáng</h2>
+        <p>Sáng thứ Bảy hoặc Chủ nhật · Có bảng so sánh in sẵn · Miễn phí</p>
       </div>
-      <div class="r">
-        <LeadForm subject={`Đặt lịch khảo sát ${d.name}`} submitLabel="Đặt lịch khảo sát" note="Em gọi lại trong giờ làm việc. Không chia sẻ số của anh chị cho bên thứ ba."
-          fields={[{ name: 'ten', label: 'Họ tên', required: true, placeholder: 'Nguyễn Văn A' }, { name: 'sdt', label: 'SĐT hoặc Zalo', type: 'tel', required: true, placeholder: '09xx xxx xxx' }, { name: 'du_an', label: 'Dự án quan tâm', full: true, placeholder: projects[0] ? `Ví dụ: ${projects[0].data.name}` : '' }]} />
-      </div>
+      <form class="hub-survey-form" data-hub-lead data-key={accessKey} data-subject={`Đặt lịch khảo sát ${d.name}`}>
+        <input class="hub-survey-inp" type="tel" name="sdt" required placeholder="SĐT hoặc Zalo của anh chị" aria-label="SĐT hoặc Zalo của anh chị" />
+        <button class="btn btn-gold hub-survey-btn" type="submit">Đặt lịch khảo sát</button>
+      </form>
+      <p class="hub-survey-msg" hidden data-hub-lead-msg>Đã nhận số! Tôi sẽ liên hệ sớm. <a href={links.zalo} data-zalo {...ext}>Hoặc nhắn Zalo trực tiếp →</a></p>
     </div>
   </div></section>
 </BaseLayout>
 
 <style>
-  .hub-clock-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin-top:12px}
-  .hub-prov{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
-  .hub-prov a{display:flex;flex-direction:column;gap:4px;padding:16px 18px}
-  .hub-prov b{font:700 17px/1.2 var(--f-head);color:var(--ink)}
-  .hub-prov span{font-size:14px;color:var(--ink-2)}
-  .hub-prov a:hover{border-color:var(--gold)}
-  @media (max-width:760px){.hub-prov{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:760px){.hub-clock-grid{grid-template-columns:minmax(0,1fr)}}
+  /* Item 12: 2 buttons compact & equal side-by-side on 1 horizontal row */
+  .hub-map-hl{align-items:flex-end}
+  .hub-head-btns{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;flex:none}
+  .hub-head-btns .btn{height:40px;padding:0 14px;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+
+  /* Item 13: Đồng hồ hạ tầng horizontal strip on desktop */
+  .hub-clock-card{padding:24px 28px}
+  .hub-clock-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line)}
+  .hub-mob-only{display:none}
+  .hub-clock-bar-wrap{min-width:240px;flex:0 1 320px}
+  .hub-clock-bar{display:flex;height:6px;border-radius:999px;background:var(--track);overflow:hidden;margin-bottom:8px}
+  .hub-clock-bar .b-done{display:block;background:#0F172A}
+  .hub-clock-bar .b-doing{display:block;background:var(--gold)}
+  .hub-clock-lg{display:flex;gap:12px;flex-wrap:wrap;font:600 12px/1 var(--f-head);color:var(--muted)}
+  .hub-clock-lg span{display:inline-flex;align-items:center;gap:5px}
+  .hub-clock-lg i{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .hub-clock-lg .d-done{background:#0F172A}
+  .hub-clock-lg .d-doing{background:var(--gold)}
+  .hub-clock-lg .d-plan{background:#CBD5E1}
+  .hub-clock-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:18px 20px;padding-top:18px}
+  .ms-item{display:flex;align-items:flex-start;gap:10px;min-width:0}
+  .ms-dot{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font:800 11px/1 var(--f-head);margin-top:2px}
+  .ms-dot.done{background:var(--pos-bg);color:var(--pos)}
+  .ms-dot.doing{background:var(--gold-tint);color:var(--gold-ink)}
+  .ms-dot.plan{background:var(--bg-2);color:var(--muted)}
+  .ms-body{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .ms-body b{font:700 14px/1.35 var(--f-head);color:var(--ink)}
+  .ms-body small{font-size:12.5px;line-height:1.45;color:var(--ink-2)}
+  .ms-body .st{font:700 10.5px/1 var(--f-head);letter-spacing:.05em;text-transform:uppercase;margin-top:2px}
+  .ms-body .st.done{color:var(--pos)}
+  .ms-body .st.doing{color:var(--gold-ink)}
+  .ms-body .st.plan{color:var(--muted)}
+
+  .hub-pills{margin-bottom:20px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+  .hub-pills::-webkit-scrollbar{display:none}
+  .hub-more-wrap{display:flex;justify-content:center;margin-top:22px}
+
+  /* Bottom dark survey CTA band (compact single-row per PDF p.9) */
+  .hub-survey-band{
+    background:#0F172A;color:#CBD5E1;border-radius:20px;
+    padding:26px 32px;display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;
+  }
+  .hub-survey-band h2{color:#fff;font-size:21px;line-height:1.3;margin-top:8px}
+  .hub-survey-band p{font-size:13.5px;color:#94A3B8;margin-top:6px}
+  .hub-survey-form{display:flex;align-items:center;gap:10px;width:100%}
+  .hub-survey-inp{
+    flex:1;min-width:0;height:46px;padding:0 16px;border-radius:12px;border:0;
+    background:#FFFFFF;color:#0F172A;font:500 14px/1 var(--f-body);outline:none;
+  }
+  .hub-survey-inp::placeholder{color:#64748B}
+  .hub-survey-btn{height:46px;padding:0 20px;font-size:14px;white-space:nowrap;flex:none}
+  .hub-survey-msg{grid-column:1/-1;margin:0;font:500 13.5px/1.4 var(--f-body);color:#E0B442}
+  .hub-survey-msg a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
+  .sp-mob-ico{display:none}
+
+  @media (max-width:760px){
+    .hub-map-hl{flex-direction:column;align-items:stretch;gap:12px}
+    .hub-head-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+    .hub-head-btns .btn{padding:0 10px;font-size:12.5px}
+
+    .hub-clock-card{padding:18px 16px}
+    .hub-clock-hd{padding-bottom:14px}
+    .hub-mob-only{display:block}
+    .hub-clock-bar-wrap{width:100%;flex:1 1 100%}
+    .hub-clock-strip{position:relative;grid-template-columns:minmax(0,1fr);gap:14px;padding-top:16px}
+    .hub-clock-strip::before{
+      content:"";position:absolute;left:9px;top:24px;bottom:14px;width:1.5px;background:var(--line);
+    }
+    .ms-item{position:relative;z-index:1;gap:12px}
+    .ms-dot{width:20px;height:20px;font-size:0;background:#FFFFFF!important;border:2px solid #CBD5E1;position:relative}
+    .ms-dot.done{border-color:#0F172A}
+    .ms-dot.done::after{content:"";width:8px;height:8px;border-radius:50%;background:#0F172A}
+    .ms-dot.doing{border-color:var(--gold)}
+    .ms-dot.doing::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
+    .ms-body .st{display:none}
+    .ms-body small{font-size:12.5px}
+    .ms-item:has(.ms-dot.done) .ms-body small{color:var(--pos);font-weight:500}
+    .ms-item:has(.ms-dot.doing) .ms-body small{color:var(--gold-ink);font-weight:500}
+
+    /* Theo số vốn: 1 thẻ trắng chia 3 hàng gọn đúng ảnh mobile */
+    .hub-cap3{
+      grid-template-columns:minmax(0,1fr);gap:0;
+      background:#FFFFFF;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;
+    }
+    .hub-cap-card{
+      display:grid!important;grid-template-columns:72px minmax(0,1fr) auto;
+      align-items:center;gap:12px;padding:14px!important;
+      border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;
+    }
+    .hub-cap-card:last-child{border-bottom:0!important}
+    .hub-cap-desc{display:none}
+    .hub-cap-card .cap{
+      margin:0;align-self:center;text-align:center;padding:8px 6px 10px;border-radius:10px;
+      background:#FBF6E9;color:var(--navy);font-size:11.5px;border-bottom:2.5px solid var(--gold);white-space:nowrap;
+    }
+    .hub-cap-body h3{font-size:14px;line-height:1.25}
+    .hub-cap-card .go{font-size:0;gap:0;color:var(--gold-ink)}
+    .hub-cap-card .pnames{margin-top:6px;gap:4px}
+    .hub-cap-card .pnames span{padding:3px 7px;font-size:10.5px;border-radius:999px;background:#F1F5F9}
+
+    /* Dự án Hub Mobile: Lưới 3 CỘT gọn (3x2 = 6 thẻ) đúng ảnh */
+    .hub-proj-hl{flex-direction:column;align-items:flex-start;gap:12px}
+    .hub-pgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+    .hub-pgrid :global(.pcard){border-radius:12px}
+    .hub-pgrid :global(.pcard .ph){aspect-ratio:4/3}
+    .hub-pgrid :global(.pcard .badge){left:5px;top:5px;padding:2px 6px;font-size:8.5px;gap:3px}
+    .hub-pgrid :global(.pcard .badge::before){width:5px;height:5px}
+    .hub-pgrid :global(.pcard .in){padding:8px 7px 10px;gap:4px}
+    .hub-pgrid :global(.pcard .tag),.hub-pgrid :global(.pcard .loc),.hub-pgrid :global(.pcard .dev),.hub-pgrid :global(.pcard .ft){display:none}
+    .hub-pgrid :global(.pcard h3){font-size:11.5px;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .hub-pgrid :global(.pcard .two){display:flex;align-items:baseline;gap:3px;border:0;padding:2px 0 0;margin:0}
+    .hub-pgrid :global(.pcard .two>div:nth-child(2)){display:none}
+    .hub-pgrid :global(.pcard .two span){display:inline;font-size:9.5px;margin:0;color:var(--muted)}
+    .hub-pgrid :global(.pcard .two b){display:inline;font-size:10.5px;color:var(--ink)}
+
+    /* Horizontal scroll spokes on mobile */
+    .hub-spokes{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none}
+    .hub-spokes::-webkit-scrollbar{display:none}
+    .hub-spokes .card{flex:0 0 210px;scroll-snap-align:start;padding:16px}
+    .sp-mob-ico{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:#0F172A;color:#E0B442;margin-bottom:4px}
+
+    .hub-survey-band{grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:14px;border-radius:18px}
+    .hub-survey-band h2{font-size:18px}
+    .hub-survey-form{flex-direction:column;align-items:stretch}
+    .hub-survey-btn{width:100%}
+  }
 </style>
 
 <script>
@@ -200,5 +328,31 @@ const seo = seoProps({ title: mien ? `Dự án ${d.name}: ${projects.length} d�
       bar.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       grid.querySelectorAll<HTMLElement>('.pcard').forEach((c) => c.classList.toggle('hide', b.dataset.f !== 'all' && !(c.dataset.loai ?? '').split('|').includes(b.dataset.f!)));
     }));
+  });
+
+  // Compact inline survey form (Web3Forms)
+  document.querySelectorAll<HTMLFormElement>('[data-hub-lead]').forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      const msg = form.parentElement?.querySelector<HTMLElement>('[data-hub-lead-msg]');
+      const key = form.dataset.key || '';
+      const fd = new FormData(form);
+      fd.append('access_key', key);
+      fd.append('subject', form.dataset.subject || 'Đặt lịch khảo sát');
+      btn.disabled = true;
+      try {
+        if (key) await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+        form.reset();
+        if (msg) msg.hidden = false;
+      } catch {
+        if (msg) {
+          msg.textContent = 'Không gửi được. Anh chị vui lòng nhắn Zalo giúp tôi.';
+          msg.hidden = false;
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
   });
 </script>

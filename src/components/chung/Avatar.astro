@@ -5,6 +5,6 @@ interface Props { size?: number; class?: string; label?: string }
 const { size = 64, class: cls, label = 'Ảnh thật của anh' } = Astro.props;
 const src = settings.author.avatar;
 ---
-<span class:list={['avatar', cls]} style={`width:${size}px;height:${size}px`} aria-hidden={src ? undefined : 'true'}>
-  {src ? <img src={src} alt={settings.author.fullName} width={size} height={size} loading="lazy" decoding="async" /> : size >= 56 ? label : null}
+<span class:list={['avatar', cls]} style={`width:${size}px;height:${size}px;aspect-ratio:1/1;flex:none;border-radius:50%`} aria-hidden={src ? undefined : 'true'}>
+  {src ? <img src={src} alt={settings.author.fullName} width={size} height={size} loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%" /> : size >= 56 ? label : null}
 </span>

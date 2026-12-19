@@ -1,32 +1,8 @@
 /* Thành phần riêng từng trang Bản 2, trích tự động từ khối <style> của từng trang trong xem-thu/ (chỉ giữ quy tắc có class đang dùng). Chữ trên nền vàng là xanh than. */
-:root{--navy:#0F172A; --gold:#C89B2B; --champagne:#E0B442; --slate:#475569; --white:#FFFFFF; --mist:#F8FAFC;
-  
-  --bg:#F8FAFC; --bg-2:#F1F5F9; --surface:#FFFFFF;
-  --ink:#0F172A; --ink-2:#475569; --muted:#64748B;
-  --line:rgba(15,23,42,.08); --line-2:rgba(15,23,42,.14);
-  --gold-ink:#8A6A1C;          
-  --gold-tint:#FBF6E9; --gold-ring:rgba(200,155,43,.40);
-  --navy-tint:#EEF2F7;
-  --track:#E9EEF4;             
-  --pos:#15803D; --pos-bg:#ECF7EF;
-  --neg:#B42318; --neg-bg:#FDF0EE;
-  --glass:rgba(248,250,252,.85);
-  
-  --f-head:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --f-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --h1:44px; --h2:28px; --h3:20px; --body:17px; --cap:13px;
-  
-  --r-bento:24px; --r-card:16px; --r-ctl:12px; --r-pill:999px;
-  --shadow:0 4px 20px rgba(15,23,42,.04);
-  --shadow-pop:0 18px 48px rgba(15,23,42,.14);
-  --blur:blur(12px);
-  
-  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:20px; --s6:24px; --s8:32px; --s10:40px; --s12:48px; --s16:64px; --s20:80px;
-  --container:1200px; --hdr:72px;}
 .r-samp{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:14px;font:600 12.5px/1 var(--f-head);color:var(--muted)}
 .r-samp svg{width:15px;height:15px;color:var(--gold)}
-.sw{width:44px;height:26px;border-radius:13px;background:var(--track);position:relative}
-.sw i{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.2)}
+.kit .sw{width:44px;height:26px;border-radius:13px;background:var(--track);position:relative}
+.kit .sw i{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(15,23,42,.2)}
 .h3-sec{padding:72px 0 0}
 .h3-h{max-width:760px;margin-bottom:28px}
 .h3-h h2{margin:12px 0 8px}

@@ -5,13 +5,11 @@ import { links } from '@/lib/site';
 import { getNav } from '@/lib/nav';
 
 const nav = await getNav(Astro.url.pathname);
-const cta = nav.headerCta.split(' ');
 ---
 <header class="hdr">
   <div class="wrap in">
     <a class="brand" href={routes.home()} aria-label="Mr Thông tin, về trang chủ">
-      <img class="full" src="/assets/logo/header-logo.svg" alt="Mr Thông tin. Thông thị trường, vững dòng tiền" width="229" height="46" />
-      <img class="gon" src="/assets/logo/header-logo-gon.svg" alt="Mr Thông tin" width="150" height="30" />
+      <img src="/assets/logo/header-logo.svg" alt="Mr Thông tin. Thông thị trường, vững dòng tiền" width="229" height="46" />
     </a>
 
     <nav class="tabs" aria-label="Chuyên mục chính">
@@ -31,6 +29,31 @@ const cta = nav.headerCta.split(' ');
               </>))}
             </div>
           </div>
+        ) : m.type === 'goc-nhin' ? (
+          <div class="tab-dd" data-dd>
+            <button type="button" class="tab-dd-btn" aria-haspopup="true" aria-expanded="false" aria-current={m.active ? 'page' : undefined}>
+              {m.label}<Icon name="chev" class="chev" size={14} />
+            </button>
+            <div class="tab-menu tab-menu-gn" role="menu" aria-label={m.label}>
+              <a class="tab-menu-all" href={nav.gocNhinAllHref} role="menuitem" aria-current={nav.gocNhinAllActive ? 'page' : undefined}>
+                <span class="ico"><Icon name="eye" /></span>
+                <span><b>Tất cả Góc nhìn Mr.Thông tin</b><small>{nav.gocNhinAllCount} bài phân tích thị trường bằng số liệu</small></span>
+                <Icon name="arrow" class="tab-menu-go" size={16} />
+              </a>
+              {nav.gocNhinTopics.map((t) => (
+                <a href={t.href} role="menuitem" aria-current={t.active ? 'page' : undefined}>
+                  <span class="ico"><Icon name={t.icon} /></span>
+                  <span>
+                    <b class="tab-menu-t">
+                      {t.title}
+                      {t.isNew && <span class="tab-menu-new">Mới</span>}
+                    </b>
+                    <small>{t.shortDesc} · {t.count} bài</small>
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
         ) : (
           <a href={m.href} aria-current={m.active ? 'page' : undefined}>{m.label}</a>
         ),
@@ -39,19 +62,32 @@ const cta = nav.headerCta.split(' ');
 
     <div class="acts">
       <button class="ibtn" type="button" data-spot-open aria-label="Tìm nhanh (Ctrl K)"><Icon name="search" /></button>
-      <a class="btn btn-gold" href={links.zalo} data-zalo {...(links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {})}><span>{cta[0]}{cta.length > 1 && <span class="xs-hide"> {cta.slice(1).join(' ')}</span>}</span></a>
+      <a class="btn btn-gold" href={links.zalo} data-zalo {...(links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {})}><span>{nav.headerCta}</span></a>
       <button class="ibtn burger" type="button" data-drawer-open aria-label="Mở menu" aria-controls="drawer" aria-expanded="false"><Icon name="menu" /></button>
     </div>
   </div>
 </header>
 
 <script>
-  // Bảng sổ Hub khu vực (máy tính và thanh tab điện thoại): bấm để mở/đóng, Esc hoặc bấm ra ngoài để đóng.
-  document.querySelectorAll<HTMLElement>('[data-dd]').forEach((dd) => {
+  // Bảng sổ menu thả xuống (máy tính và thanh tab điện thoại): bấm để mở/đóng, tự đóng bảng khác, Esc hoặc bấm ra ngoài để đóng.
+  const dds = [...document.querySelectorAll<HTMLElement>('[data-dd]')];
+  const setDd = (dd: HTMLElement, open: boolean) => {
+    dd.classList.toggle('open', open);
+    dd.querySelector('button')?.setAttribute('aria-expanded', String(open));
+  };
+  dds.forEach((dd) => {
     const btn = dd.querySelector('button')!;
-    const set = (open: boolean) => { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
-    btn.addEventListener('click', (e) => { e.stopPropagation(); set(!dd.classList.contains('open')); });
-    document.addEventListener('click', (e) => { if (!dd.contains(e.target as Node)) set(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !dd.classList.contains('open');
+      dds.forEach((other) => { if (other !== dd) setDd(other, false); });
+      setDd(dd, willOpen);
+    });
+  });
+  document.addEventListener('click', (e) => {
+    dds.forEach((dd) => { if (!dd.contains(e.target as Node)) setDd(dd, false); });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') dds.forEach((dd) => setDd(dd, false));
   });
 </script>

@@ -4,17 +4,14 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
 import Avatar from '@/components/chung/Avatar.astro';
-import Signature from '@/components/chung/Signature.astro';
 import SampleBadge from '@/components/chung/SampleBadge.astro';
-import ExpertVerdict from '@/components/chung/ExpertVerdict.astro';
 import ArticleCard from '@/components/bai-viet/ArticleCard.astro';
-import ReadingPath from '@/components/bai-viet/ReadingPath.astro';
-import LeadForm from '@/components/chung/LeadForm.astro';
 import { routes } from '@/lib/routes';
 import { settings, links } from '@/lib/site';
-import { getGocNhinList, getDuAnList, resolveMany, readingPathFor, type GocNhin } from '@/lib/data';
+import { getGocNhinList, type GocNhin } from '@/lib/data';
 import { KIND_LABEL } from '@/lib/labels';
 import { seoProps, articleLd } from '@/lib/seo';
+import { GOC_NHIN_TOPICS, getTopicLabel } from '@/lib/goc-nhin-topics';
 
 export async function getStaticPaths() {
   return (await getGocNhinList()).map((a) => ({ params: { slug: a.data.slug }, props: { a } }));
@@ -29,10 +26,6 @@ const related = [
   ...all.filter((x) => x.id !== a.id && x.data.chuyenDe.id === d.chuyenDe.id),
   ...all.filter((x) => x.id !== a.id && x.data.chuyenDe.id !== d.chuyenDe.id),
 ].slice(0, 3);
-const projects = await resolveMany(d.relatedProjects);
-const anchorProject = projects[0] ?? (await getDuAnList()).find((p) => d.khu.some((k) => k.id === p.data.khu.id)) ?? (await getDuAnList())[0];
-const steps = anchorProject ? await readingPathFor(anchorProject) : [];
-if (steps.length) steps[4] = { kind: 'Nhận định', title: d.title, href: routes.baiViet(d.slug), minutes: d.readingTime };
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 const fmtD = (x: Date) => x.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const url = routes.baiViet(d.slug);
@@ -41,69 +34,322 @@ const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imag
 <BaseLayout {...seo} mode="editorial" type="article" publishedTime={d.date} modifiedTime={d.updated} jsonLd={[articleLd({ title: d.title, description: seo.description, url, image: d.seo.ogImage || d.cover, date: d.date, updated: d.updated })]}>
   <div class="readbar" aria-hidden="true" data-readbar></div>
   <div class="wrap">
-    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Góc nhìn Mr.Thông tin', href: routes.gocNhin() }, { label: cd?.data.name ?? 'Chuyên đề', href: routes.gocNhin({ chuyenDe: d.chuyenDe.id }) }, { label: d.title }]} />
-    <header class="a-head">
-      <div style="display:flex;gap:8px;justify-content:inherit;flex-wrap:wrap"><span class="tag">{KIND_LABEL[d.kind]}</span><a class="tag navy" href={routes.gocNhin({ chuyenDe: d.chuyenDe.id })}>{cd?.data.name}</a><SampleBadge show={d.sample} /></div>
-      <h1>{d.title}</h1>
-      <p class="lede">{d.lede}</p>
-      <div class="meta"><span class="byline"><Avatar size={32} />{settings.author.fullName}</span><span><Icon name="clock" />{d.readingTime} phút đọc</span><span>{d.updated ? `Cập nhật ${fmtD(d.updated)}` : fmtD(d.date)}</span></div>
-    </header>
-    <div class="a-cover"><div class="ph">
-      {d.cover ? <img src={d.cover} alt={d.coverAlt || d.title} loading="eager" fetchpriority="high" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /> : <span class="lb">{d.coverLabel || 'Ảnh bìa bài viết'}</span>}
-    </div></div>
+    <Breadcrumb items={[
+      { label: 'Trang chủ', href: routes.home() },
+      { label: 'Góc nhìn Mr.Thông tin', href: routes.gocNhin() },
+      { label: getTopicLabel(d.chuyenDe.id, cd?.data.name), href: routes.chuyenDe(d.chuyenDe.id) },
+    ]} />
 
-    <div class="a-grid">
-      <nav class="toc" aria-label="Mục lục" data-toc>
+    <header class="art-hd">
+      <div class="art-tags">
+        <span class="tag">{KIND_LABEL[d.kind]}</span>
+        <a class="tag navy" href={routes.chuyenDe(d.chuyenDe.id)}>{getTopicLabel(d.chuyenDe.id, cd?.data.name)}</a>
+        <SampleBadge show={d.sample} />
+      </div>
+      <h1>{d.title}</h1>
+      <div class="art-meta">
+        <span class="byline"><Avatar size={28} /><span>{settings.author.fullName}</span></span>
+        <span class="art-mitem"><Icon name="clock" size={14} />{d.readingTime} phút đọc</span>
+        <span class="art-mitem">{d.updated ? `Cập nhật ${fmtD(d.updated)}` : fmtD(d.date)}</span>
+      </div>
+    </header>
+
+    <div class="a-cover">
+      <div class="ph">
+        {d.cover ? (
+          <img src={d.cover} alt={d.coverAlt || d.title} loading="eager" fetchpriority="high" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+        ) : (
+          <>
+            <svg class="sky" viewBox="0 0 960 410" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="960" height="410" fill="#E8EDF3"/>
+              <circle cx="670" cy="110" r="34" fill="#FBF0CE"/>
+              <g fill="#B8C4D4">
+                <rect x="64" y="176" width="94" height="234" rx="4"/>
+                <rect x="176" y="114" width="118" height="296" rx="4"/>
+                <rect x="316" y="156" width="84" height="254" rx="4"/>
+                <rect x="422" y="80" width="132" height="330" rx="4"/>
+                <rect x="576" y="146" width="102" height="264" rx="4"/>
+                <rect x="702" y="106" width="116" height="304" rx="4"/>
+                <rect x="836" y="168" width="76" height="242" rx="4"/>
+              </g>
+              <g fill="#D5DEE9">
+                <rect x="204" y="142" width="60" height="8" rx="2"/>
+                <rect x="204" y="164" width="60" height="8" rx="2"/>
+                <rect x="204" y="186" width="60" height="8" rx="2"/>
+                <rect x="454" y="112" width="68" height="8" rx="2"/>
+                <rect x="454" y="136" width="68" height="8" rx="2"/>
+                <rect x="454" y="160" width="68" height="8" rx="2"/>
+                <rect x="454" y="184" width="68" height="8" rx="2"/>
+                <rect x="728" y="138" width="62" height="8" rx="2"/>
+                <rect x="728" y="162" width="62" height="8" rx="2"/>
+              </g>
+              <path d="M0 364Q480 330 960 364V410H0Z" fill="#CBD5E1" fill-opacity="0.55"/>
+            </svg>
+            <span class="lb">{d.coverLabel || 'Ảnh bìa bài viết'}</span>
+          </>
+        )}
+      </div>
+    </div>
+
+    <div class="art-grid">
+      {/* Cột trái: Mục lục sticky */}
+      <nav class="art-toc" aria-label="Mục lục" data-toc>
         <b>Trong bài</b>
-        <a href="#tom-tat">Tóm tắt 30 giây</a>
-        {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+        {toc.map((h, i) => <a href={`#${h.slug}`} class:list={[{ on: i === 0 }]}>{h.text}</a>)}
       </nav>
 
-      <article>
-        <details class="toc-m"><summary>Mục lục bài viết</summary><a href="#tom-tat">Tóm tắt 30 giây</a>{toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}</details>
-        <div class="tldr" id="tom-tat"><b>Tóm tắt 30 giây</b>{d.summary.length ? <ul>{d.summary.map((s) => <li>{s}</li>)}</ul> : <p>{d.lede}</p>}</div>
-        {d.verdict && <div style="margin-bottom:28px"><ExpertVerdict quote={d.verdict.quote} conclusion={d.verdict.conclusion} updated={d.verdict.updated} /></div>}
-        <div class="prose"><Content /></div>
-        {d.takeaways.length > 0 && <div class="takeaway"><h4><Icon name="bulb" />Điều cần nhớ</h4><ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul></div>}
+      {/* Cột giữa: Thân bài giống ảnh mẫu */}
+      <article class="art-body">
+        <details class="art-toc-m">
+          <summary>Mục lục bài viết</summary>
+          <div class="art-toc-mlist">
+            {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
+          </div>
+        </details>
 
-        {projects.length > 0 && (
-          <div class="bento" style="margin-top:28px"><span class="eyebrow">Dự án nhắc trong bài</span>
-            <div class="pnames" style="margin-top:12px">{projects.map((p) => <a class="anc" href={routes.duAn(p.data.slug)}>{p.data.name}</a>)}</div></div>
+        <div class="prose art-prose"><Content /></div>
+
+        {/* 1 hộp duy nhất "Điều cần nhớ" nền kem #FBF6E9 giống ảnh */}
+        {d.takeaways.length > 0 && (
+          <div class="art-takeaway">
+            <h4><Icon name="bulb" size={16} />Điều cần nhớ</h4>
+            <ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul>
+          </div>
         )}
-
-        {steps.length > 0 && <div style="margin-top:28px"><ReadingPath steps={steps} current={4} title="Lộ trình đọc 5 bước" /></div>}
-
-        <div class="bento author">
-          <Avatar size={88} />
-          <div><span class="eyebrow">Tác giả</span><div style="margin-top:8px"><Signature /></div>
-            <b style="font:700 16px/1.3 var(--f-head);display:block;margin-top:6px">{settings.author.fullName} · {settings.author.title}</b>
-            <p>{settings.author.bio}</p></div>
-        </div>
-
-        <div class="bento" style="margin-top:20px" id="tu-van">
-          <h3>Muốn em tính cho trường hợp của anh chị?</h3>
-          <p class="ink2" style="font-size:15px;margin:6px 0 16px">Để lại số, em gọi lại trong giờ làm việc.</p>
-          <LeadForm subject={`Tư vấn từ bài: ${d.title}`} submitLabel="Nhận tư vấn" note="Em gọi lại trong giờ làm việc. Không chia sẻ số của anh chị cho bên thứ ba."
-            fields={[{ name: 'ten', label: 'Họ tên', required: true, placeholder: 'Nguyễn Văn A' }, { name: 'sdt', label: 'SĐT hoặc Zalo', type: 'tel', required: true, placeholder: '09xx xxx xxx' }, { name: 'du_an', label: 'Dự án quan tâm', full: true, placeholder: projects[0] ? `Ví dụ: ${projects[0].data.name}` : '' }]} />
-        </div>
       </article>
 
-      <aside class="a-rail">
-        <div class="card"><span class="ico gold"><Icon name="calc" /></span><h4 style="margin-top:12px">Thử với số của anh chị</h4><p>Kéo thanh trượt, xem khoản trả khi hết ưu đãi.</p>
-          <a class="btn btn-navy btn-sm btn-block" style="margin-top:12px" href={routes.tinhDongTien()}>Tính dòng tiền</a></div>
-        <div class="card"><h4>Chia sẻ bài</h4><div style="display:flex;gap:8px;margin-top:10px">
-          <button class="ibtn" type="button" data-share aria-label="Chép đường dẫn"><Icon name="share" /></button>
-          <a class="ibtn" href={links.zalo} data-zalo aria-label="Gửi qua Zalo" {...ext}><b style="font:800 9px/1 var(--f-head)">Zalo</b></a>
-          <button class="ibtn" type="button" data-print aria-label="In bài"><Icon name="print" /></button></div></div>
+      {/* Cột phải: Tiện ích sticky */}
+      <aside class="art-rail">
+        <div class="card art-rcard">
+          <span class="ico gold"><Icon name="calc" size={18} /></span>
+          <h4>Thử với số của anh chị</h4>
+          <p>Kéo thanh trượt, xem khoản trả khi hết ưu đãi.</p>
+          <a class="btn btn-navy btn-sm btn-block" href={routes.tinhDongTien()}>Tính dòng tiền</a>
+        </div>
+        <div class="card art-rcard">
+          <h4>Chia sẻ bài</h4>
+          <div class="art-share">
+            <a class="ibtn is-fb" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://mrthongtin.com${url}`)}`} target="_blank" rel="noopener" aria-label="Chia sẻ Facebook">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+            </a>
+            <button class="ibtn" type="button" data-share aria-label="Chép đường dẫn"><Icon name="share" size={16} /></button>
+            <a class="ibtn" href={links.zalo} data-zalo aria-label="Gửi qua Zalo" {...ext}><b style="font:800 9px/1 var(--f-head)">Zalo</b></a>
+            <button class="ibtn" type="button" data-print aria-label="In bài"><Icon name="print" size={16} /></button>
+          </div>
+        </div>
       </aside>
     </div>
 
+    {/* Liên kết sang các chuyên mục Góc nhìn */}
+    <section class="sec art-folders">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Chuyên mục Góc nhìn</span>
+          <h2 style="margin-top:8px">Đọc theo từng mục</h2>
+        </div>
+        <a class="btn btn-line btn-sm" href={routes.gocNhin()}>Tất cả ({all.length})</a>
+      </div>
+      <div class="art-fgrid">
+        {GOC_NHIN_TOPICS.map((t) => {
+          const cnt = t.slug === 'doc-bao-cung-toi'
+            ? all.length
+            : all.filter((x) => x.data.chuyenDe.id === t.slug).length;
+          const active = t.slug === d.chuyenDe.id;
+          return (
+            <a class:list={['bento art-fpill', { 'is-active': active }]} href={routes.chuyenDe(t.slug)} aria-current={active ? 'page' : undefined}>
+              <span class="ico"><Icon name={t.icon} size={16} /></span>
+              <span><b>{t.title}</b><small>{cnt} bài</small></span>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+
     {related.length > 0 && (
-      <section class="sec"><div class="sec-hl"><div><span class="eyebrow">Đọc tiếp</span><h2 style="margin-top:10px">Bài liên quan</h2></div></div>
-        <div class="alist">{related.map((r) => <ArticleCard a={r} />)}</div></section>
+      <section class="sec art-rel">
+        <div class="sec-hl">
+          <div>
+            <span class="eyebrow">Đọc tiếp</span>
+            <h2 style="margin-top:8px">Ba bài liên quan</h2>
+          </div>
+        </div>
+        <div class="alist art-rel-list">{related.map((r) => <ArticleCard a={r} />)}</div>
+      </section>
     )}
   </div>
 </BaseLayout>
+
+<style>
+  .art-hd{max-width:780px;margin:0 auto;text-align:center;padding:22px 0 26px}
+  .art-tags{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+  .art-hd h1{font-size:38px;line-height:1.24;margin:14px 0 0;color:var(--ink)}
+  .art-meta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 18px;margin-top:16px;font:500 13px/1 var(--f-head);color:var(--muted)}
+  .art-meta .byline{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink);white-space:nowrap}
+  .art-mitem{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+
+  .a-cover{max-width:1040px;margin:0 auto}
+  .a-cover .ph{aspect-ratio:21/9;border-radius:var(--r-bento);background:#E8EDF3}
+  .a-cover .lb{background:rgba(255,255,255,.92);color:var(--ink-2)}
+
+  .art-grid{
+    display:grid;grid-template-columns:196px minmax(0,700px) 224px;
+    gap:28px;justify-content:center;align-items:start;margin-top:34px;
+  }
+
+  /* Left sticky TOC */
+  .art-toc{position:sticky;top:calc(var(--hdr) + 24px);font-size:13px}
+  .art-toc b{display:block;font:800 11px/1 var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .art-toc a{display:block;padding:7px 0 7px 12px;border-left:2px solid var(--line);color:var(--ink-2);line-height:1.4;transition:color .15s,border-color .15s}
+  .art-toc a:hover{color:var(--ink)}
+  .art-toc a.on{border-color:var(--gold);color:var(--ink);font-weight:700}
+  .art-toc-m{display:none}
+
+  /* Center Article Column */
+  .art-body{min-width:0}
+  .art-prose{font-size:16.5px;line-height:1.75;color:var(--ink)}
+  .art-prose :global(h2){font-size:23px;line-height:1.32;margin:34px 0 12px;color:var(--ink)}
+  .art-prose :global(h2:first-child){margin-top:0}
+  .art-prose :global(p){margin:0 0 14px}
+  .art-prose :global(ul),.art-prose :global(ol){margin:0 0 16px;padding-left:22px}
+  .art-prose :global(li){margin:6px 0}
+  /* Inline links styled as crisp bordered pill buttons matching screenshot */
+  .art-prose :global(a){
+    display:inline-flex;align-items:center;padding:2px 10px;border-radius:8px;
+    background:#FFFFFF;border:1px solid var(--line-2);border-bottom:1.5px solid var(--line-2);
+    color:var(--ink);font:700 14.5px/1.4 var(--f-head);text-decoration:none;
+    box-shadow:0 1px 2px rgba(15,23,42,.05);vertical-align:baseline;
+  }
+  .art-prose :global(a:hover){border-color:var(--gold);background:#FBF6E9}
+
+  .art-prose :global(blockquote){
+    margin:22px 0;padding:12px 18px;border-radius:0;
+    background:transparent;border-left:3.5px solid var(--gold);
+    font:600 16.5px/1.55 var(--f-head);color:var(--ink);
+  }
+  .art-prose :global(blockquote p){margin:0}
+  .art-prose :global(blockquote cite){
+    display:block;margin-top:6px;font:500 12.5px/1.3 var(--f-body);font-style:normal;color:var(--muted);
+  }
+
+  /* Clean white rounded table + highlight row + negative red values */
+  .art-prose :global(table){
+    display:table;width:100%;border-collapse:separate;border-spacing:0;
+    margin:18px 0;border:1px solid var(--line);border-radius:14px;
+    overflow:hidden;background:#FFFFFF;font-size:13.5px;
+  }
+  .art-prose :global(th){
+    padding:12px 14px;background:#F8FAFC;color:var(--muted);
+    font:700 10.5px/1.2 var(--f-head);letter-spacing:.05em;text-transform:uppercase;
+    text-align:left;border-bottom:1px solid var(--line);
+  }
+  .art-prose :global(td){
+    padding:12px 14px;border-bottom:1px solid var(--line);
+    font-family:var(--f-head);font-variant-numeric:tabular-nums;color:var(--ink);
+  }
+  .art-prose :global(td:first-child){font-weight:700}
+  .art-prose :global(tr:last-child td){border-bottom:0}
+  .art-prose :global(tbody tr.hl){background:#FBF6E9}
+  .art-prose :global(td.neg){color:var(--neg);font-weight:700}
+  .art-prose :global(td.pos){color:var(--pos);font-weight:700}
+
+  /* Line chart figure */
+  .art-prose :global(.fig){
+    margin:20px 0;padding:18px 20px 14px;border-radius:16px;
+    background:#FFFFFF;border:1px solid var(--line);
+  }
+  .art-prose :global(.fig figcaption){
+    margin-top:8px;font-size:12px;color:var(--muted);text-align:center;
+  }
+
+  /* 2x2 scenario grid inside article */
+  .art-prose :global(.scen){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+  .art-prose :global(.scen > div){
+    padding:16px 18px;border-radius:14px;background:#FFFFFF;border:1px solid var(--line);
+  }
+  .art-prose :global(.scen small.cap){display:block;font:600 12px/1.2 var(--f-head);color:var(--muted);margin-bottom:5px}
+  .art-prose :global(.scen b){display:block;font:700 16px/1.3 var(--f-head);color:var(--ink);margin-bottom:6px}
+  .art-prose :global(.scen p){margin:0;font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+
+  /* Single full-width "Điều cần nhớ" card matching screenshot */
+  .art-takeaway{
+    margin-top:24px;padding:18px 22px;border-radius:16px;
+    background:#FBF6E9;border:1px solid rgba(200,155,43,.28);
+  }
+  .art-takeaway h4{
+    display:flex;align-items:center;gap:7px;margin:0 0 10px;
+    font:800 12px/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink);
+  }
+  .art-takeaway ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.6;color:var(--ink)}
+  .art-takeaway li{margin:4px 0}
+
+  /* Right sticky utility rail */
+  .art-rail{position:sticky;top:calc(var(--hdr) + 24px);display:flex;flex-direction:column;gap:12px}
+  .art-rcard{padding:16px;border-radius:16px;background:#FFFFFF;display:flex;flex-direction:column;gap:10px}
+  .art-rcard h4{margin:0;font:700 14.5px/1.3 var(--f-head);color:var(--ink)}
+  .art-rcard p{margin:0;font-size:13px;line-height:1.45;color:var(--ink-2)}
+  .art-share{display:flex;gap:8px;align-items:center}
+  .art-share .ibtn{width:36px;height:36px}
+  .art-share .is-fb{background:#1D4ED8;border-color:#1D4ED8;color:#FFFFFF}
+
+  /* Bottom topic folders + related articles */
+  .art-folders{padding-top:36px;border-top:1px solid var(--line);margin-top:44px}
+  .art-fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .art-fpill{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#FFFFFF;transition:border-color .15s,transform .15s}
+  .art-fpill:hover{border-color:var(--gold-ring);transform:translateY(-2px)}
+  .art-fpill.is-active{border-color:var(--gold);background:var(--gold-tint)}
+  .art-fpill .ico{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#FBF5E6;color:var(--gold)}
+  .art-fpill b{display:block;font:700 13px/1.25 var(--f-head);color:var(--ink)}
+  .art-fpill small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+  .art-rel{padding-top:36px;border-top:1px solid var(--line);margin-top:36px}
+  .art-rel-list :global(.acard .meta span){white-space:nowrap}
+
+  @media (max-width:1120px){
+    .art-grid{grid-template-columns:180px minmax(0,1fr)}
+    .art-rail{display:none}
+    .art-fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .art-hd{text-align:left;padding:12px 0 16px}
+    .art-tags{justify-content:flex-start}
+    .art-hd h1{font-size:26px;line-height:1.24}
+    .art-meta{justify-content:flex-start;font-size:12px;gap:8px 12px}
+    .a-cover .ph{aspect-ratio:16/10;border-radius:16px}
+
+    .art-grid{grid-template-columns:minmax(0,1fr);gap:0;margin-top:14px}
+    .art-toc,.art-rail{display:none}
+    .art-toc-m{
+      display:block;background:#FFFFFF;border:1px solid var(--line);
+      border-radius:14px;padding:12px 14px;margin-bottom:20px;
+    }
+    .art-toc-m summary{font:700 13.5px/1.3 var(--f-head);color:var(--ink);cursor:pointer;list-style:none}
+    .art-toc-m summary::before{content:"▸ ";color:var(--ink)}
+    .art-toc-m[open] summary::before{content:"▾ "}
+    .art-toc-mlist{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+    .art-toc-mlist a{font-size:13.5px;color:var(--ink-2);padding:3px 0}
+
+    .art-prose{font-size:15.5px;line-height:1.7}
+    .art-prose :global(h2){font-size:20px;margin:26px 0 10px}
+    .art-prose :global(table){display:block;overflow-x:auto;font-size:12.5px}
+    .art-prose :global(.scen){grid-template-columns:minmax(0,1fr);gap:10px}
+
+    .art-folders{padding-top:28px;margin-top:28px}
+    .art-fgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .art-fpill{padding:10px 12px}
+    .art-rel{padding-top:28px;margin-top:28px}
+    .art-rel-list{grid-template-columns:minmax(0,1fr);gap:10px}
+    .art-rel-list :global(.acard){
+      display:grid!important;grid-template-columns:104px minmax(0,1fr);
+      border-radius:14px;background:#FFFFFF;overflow:hidden;align-items:stretch;
+    }
+    .art-rel-list :global(.acard .ph){display:block!important;aspect-ratio:auto;min-height:86px;height:100%;border-radius:0}
+    .art-rel-list :global(.acard .ph .lb){display:none}
+    .art-rel-list :global(.acard .in){padding:10px 12px;gap:5px;justify-content:center}
+    .art-rel-list :global(.acard .tag){padding:3px 7px;font-size:9.5px;align-self:flex-start}
+    .art-rel-list :global(.acard h3){font-size:13.5px;line-height:1.32;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .art-rel-list :global(.acard p),.art-rel-list :global(.acard .meta .byline){display:none}
+    .art-rel-list :global(.acard .meta){font-size:11px;gap:6px}
+  }
+</style>
 
 <script>
   import '@/lib/reading.ts';

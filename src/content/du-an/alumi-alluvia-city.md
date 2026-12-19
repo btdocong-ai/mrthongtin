@@ -36,7 +36,7 @@ progress:
   - { label: Phần thân toà A1, percent: 45 }
   - { label: Hạ tầng nội khu, percent: 30 }
   - { label: Tiện ích trường học, percent: 10 }
-progressNote: Em đi xem ngày 12/12/2026. Toà A1 lên tới tầng 14, trường học mới san nền.
+progressNote: Tôi đi xem ngày 12/12/2026. Toà A1 lên tới tầng 14, trường học mới san nền.
 siteVisit: 2026-12-12
 verdict:
   quote: Giá đã phản ánh phần lớn lợi thế cây cầu mới. Mua để ở thì hợp lý với căn 2PN hướng Đông Nam. Mua giữ tiền nên chờ nhịp điều chỉnh sau bàn giao.
@@ -53,7 +53,7 @@ faq:
   - q: Pháp lý đã đủ chưa?
     a: Đã có giấy phép xây dựng. Hợp đồng mua bán cần đọc kỹ điều khoản phạt chậm bàn giao.
 gallery:
-  - { image: https://img.mrthongtin.com/du-an/alumi-alluvia-city.webp, label: Phối cảnh tổng }
+  - { image: Https://img.mrthongtin.com/du-an/alumi-alluvia-city.webp, label: Phối cảnh tổng }
   - { image: "", label: Căn mẫu }
   - { image: "", label: Tiện ích }
   - { image: "", label: Hồ bơi }

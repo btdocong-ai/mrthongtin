@@ -1,52 +1,71 @@
 ---
 import Icon from '@/components/chung/Icon.astro';
-import LeadForm from '@/components/chung/LeadForm.astro';
 import { routes } from '@/lib/routes';
 import { settings, links, display } from '@/lib/site';
 import { getNav } from '@/lib/nav';
 const nav = await getNav(Astro.url.pathname);
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 const year = new Date().getFullYear();
----
-<footer class="ftr" id="lien-he">
-  <div class="wrap">
-    <div class="ftr-top">
-      <div class="ftr-brand">
-        <img src="/assets/logo/header-logo-nen-toi.svg" alt="Mr Thông tin. Thông thị trường, vững dòng tiền" width="239" height="48" loading="lazy" />
-        <p>{settings.footer.intro}</p>
-      </div>
-      <div class="ftr-cta">
-        <a class="ftr-ct" href={links.tel}><Icon name="phone" /><span><small>Hotline</small><b>{display.hotline}</b></span></a>
-        <a class="ftr-ct" href={links.zalo} data-zalo {...ext}><i class="zl">Zalo</i><span><small>Nhắn Zalo</small><b>{display.zalo}</b></span></a>
-        <a class="ftr-ct" href={links.mail}><Icon name="mail" /><span><small>Email</small><b>{display.email}</b></span></a>
-      </div>
-    </div>
 
-    <div class="cols">
+const hanoiHubs = nav.hubs.filter((h) => h.group === 'Hà Nội');
+const regionalHubs = nav.hubs.filter((h) => h.group !== 'Hà Nội');
+---
+<footer class="ftr ftr-v2" id="lien-he">
+  <div class="wrap">
+    <div class="ftr-main">
+      {/* Cột 1: Thương hiệu + liên hệ */}
+      <div class="ftr-brand">
+        <img src="/assets/logo/header-logo-nen-toi.svg" alt="Mr Thông tin. Thông thị trường, vững dòng tiền" width="215" height="44" loading="lazy" />
+        <p>{settings.footer.intro}</p>
+        {/* Liên hệ dạng inline trên Desktop */}
+        <div class="ftr-contact-inline">
+          <a href={links.tel}><Icon name="phone" /><span>{display.hotline}</span></a>
+          <a href={links.zalo} data-zalo {...ext}><i class="zl">Zalo</i><span>{display.zalo}</span></a>
+          <a href={links.mail}><Icon name="mail" /><span>{display.email}</span></a>
+        </div>
+        {/* 3 ô liên hệ vuông trên Mobile */}
+        <div class="ftr-contact-grid">
+          <a href={links.tel}><Icon name="phone" /><span>Gọi</span></a>
+          <a href={links.zalo} data-zalo {...ext}><i class="zl">Zalo</i><span>Zalo</span></a>
+          <a href={links.mail}><Icon name="mail" /><span>Email</span></a>
+        </div>
+      </div>
+
+      {/* Cột 2: Khám phá */}
       <div class="ftr-col">
         <h4>Khám phá</h4>
-        <ul class="ftr-list">
-          {nav.footerExplore.map((f) => <li><a href={f.href}>{f.label}</a></li>)}
+        <ul class="ftr-explore">
+          {nav.footerExplore.slice(0, 4).map((f) => <li><a href={f.href}>{f.label}</a></li>)}
         </ul>
       </div>
-      <div class="ftr-col">
-        <h4>{nav.main.find((m) => m.type === 'hub')?.label ?? 'Hub khu vực'}</h4>
-        <ul class="ftr-hubs">
-          {nav.hubs.map((h) => (
-            <li><a href={h.href}><b>{h.name}</b><small>{h.districts}</small></a></li>
-          ))}
-        </ul>
-      </div>
-      <div class="ftr-col ftr-nlw">
-        <h4>{settings.footer.newsletterTitle}</h4>
-        <p>{settings.footer.newsletterInvite}</p>
-        <LeadForm variant="newsletter" subject="Đăng ký bản tin thứ Hai" />
+
+      {/* Cột 3: Hub khu vực (Hà Nội + Các miền) */}
+      <div class="ftr-col ftr-hub-col">
+        <h4>Hub khu vực</h4>
+        <div class="ftr-hub-grp">
+          <span class="ftr-hub-lbl">Hà Nội</span>
+          <div class="ftr-hub-pills">
+            {hanoiHubs.map((h) => <a href={h.href}>{h.name}</a>)}
+          </div>
+        </div>
+        {regionalHubs.length > 0 && (
+          <div class="ftr-hub-grp">
+            <span class="ftr-hub-lbl">Các miền</span>
+            <div class="ftr-hub-pills">
+              {regionalHubs.map((h) => <a href={h.href}>{h.name}</a>)}
+            </div>
+          </div>
+        )}
       </div>
     </div>
 
-    <div class="bot">
-      <span>© {year} mrthongtin.com · <em>{settings.slogan}</em></span>
-      <span class="bot-links"><a href={routes.mienTru()}>Miễn trừ trách nhiệm</a> · <a href={routes.baoMat()}>Chính sách bảo mật</a> · <a href={routes.heThongGiaoDien()} rel="nofollow">Hệ thống giao diện</a></span>
+    <div class="ftr-bot-v2">
+      <span>© {year} mrthongtin.com</span>
+      <span class="ftr-bot-links">
+        <a href={routes.mienTru()}>Miễn trừ trách nhiệm</a>
+        <i class="sep" aria-hidden="true">·</i>
+        <a href={routes.baoMat()}>Chính sách bảo mật</a>
+      </span>
     </div>
   </div>
 </footer>

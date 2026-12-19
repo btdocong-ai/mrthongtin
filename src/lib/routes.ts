@@ -33,6 +33,7 @@ export const routes = {
     const s = p.toString();
     return '/goc-nhin/' + (s ? `?${s}` : '');
   },
+  chuyenDe: (slug: string) => `/goc-nhin/chuyen-de/${slug}/`,
   baiViet: (slug: string, anchor?: string) => `/goc-nhin/${slug}/` + (anchor ? `#${anchor}` : ''),
   hub: (khu: KhuSlug, moc?: string) => `/hub/${khu}/` + (moc ? `#${moc}` : ''),
   traCuu: (q?: { khu?: KhuSlug; tamTien?: string; mucDich?: MucDich; tinh?: string; chuDauTu?: string }) => {

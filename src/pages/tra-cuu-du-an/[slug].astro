@@ -48,8 +48,8 @@ const hero = d.gallery.find((g) => g.image);
 const faq = d.faq.length ? d.faq : d.verdict ? [{ q: `Có nên mua ${d.name} giai đoạn này?`, a: d.verdict.quote }] : [
   { q: `Giá ${d.name} bao nhiêu?`, a: d.priceFrom != null ? `Giá chào bán đang từ khoảng ${giaKhoang} một căn, tuỳ loại căn, tầng và hướng. Giá thay đổi theo từng đợt mở bán, anh chị nhắn Zalo để nhận bảng giá mới nhất.` : `Giá ${d.name} đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá ngay khi chủ đầu tư công bố.` },
   ...(d.legal ? [{ q: `Pháp lý ${d.name} thế nào?`, a: `Theo thông tin chủ đầu tư công bố: ${d.legal}. Trước khi đặt cọc, anh chị nên đọc kỹ hợp đồng mua bán và giấy tờ dự án.` }] : []),
-  { q: `${d.name} nằm ở đâu?`, a: `${d.address || `${d.district}, ${d.province}`}. ${d.khu.id.startsWith('mien-') ? `Dự án thuộc Hub ${khu?.data.name ?? 'vùng miền'}, ${d.district}, ${d.province}.` : `Dự án thuộc ${khu?.data.name ?? 'khu vực'} trong cách em chia Hà Nội và vùng ven.`}` },
-  { q: `Có nên mua ${d.name} giai đoạn này?`, a: 'Em chưa chấm ba cửa (pháp lý, hạ tầng, dòng tiền) cho dự án này. Anh chị gửi tầm tiền và mục đích mua qua Zalo, em trả lời riêng.' },
+  { q: `${d.name} nằm ở đâu?`, a: `${d.address || `${d.district}, ${d.province}`}. ${d.khu.id.startsWith('mien-') ? `Dự án thuộc Hub ${khu?.data.name ?? 'vùng miền'}, ${d.district}, ${d.province}.` : `Dự án thuộc ${khu?.data.name ?? 'khu vực'} trong cách tôi chia Hà Nội và vùng ven.`}` },
+  { q: `Có nên mua ${d.name} giai đoạn này?`, a: 'Tôi chưa chấm ba cửa (pháp lý, hạ tầng, dòng tiền) cho dự án này. Anh chị gửi tầm tiền và mục đích mua qua Zalo, tôi trả lời riêng.' },
 ];
 const seo = seoProps({ title: `${d.name}: bảng giá, pháp lý, có nên mua?`, description: coBan
   ? `${d.name} ở ${d.district}, ${d.province}${d.developer !== 'Đang cập nhật' ? ` của ${d.developer}` : ''}. ${d.priceFrom != null ? `Giá từ ${giaKhoang}` : 'Giá đang cập nhật'}${d.scale ? `, ${d.scale}` : ''}${d.legal ? `, ${d.legal}` : ''}. Nhắn Zalo nhận bảng giá và chính sách mới nhất.`
@@ -105,7 +105,7 @@ const seo = seoProps({ title: `${d.name}: bảng giá, pháp lý, có nên mua?`
             <tr><td>Khoảng giá</td><td class="num">{giaKhoang}</td></tr>
             {d.serviceFee && <tr><td>Phí dịch vụ</td><td>{d.serviceFee.toLocaleString('vi-VN')} đ/m²/tháng</td></tr>}
           </tbody></table></div>
-          {coBan && <p class="basic-note">Hồ sơ cơ bản: thông tin lấy theo công bố của chủ đầu tư. Em chưa đi thực địa và chưa chấm ba cửa cho dự án này. Cần nhận xét riêng, anh chị <a class="anchor" href={links.zalo} data-zalo {...ext}>nhắn Zalo</a>.</p>}
+          {coBan && <p class="basic-note">Hồ sơ cơ bản: thông tin lấy theo công bố của chủ đầu tư. Tôi chưa đi thực địa và chưa chấm ba cửa cho dự án này. Cần nhận xét riêng, anh chị <a class="anchor" href={links.zalo} data-zalo {...ext}>nhắn Zalo</a>.</p>}
         </section>
 
         <section class="card box" id="bang-gia">
@@ -114,7 +114,7 @@ const seo = seoProps({ title: `${d.name}: bảng giá, pháp lý, có nên mua?`
           <p class="intro">{infra.length > 0 && 'Giá chịu ảnh hưởng trực tiếp từ hạ tầng: '}
             {infra.map((h, i) => <>{i > 0 && ', '}<a class="anchor" href={routes.hub(h.data.khu.id as KhuSlug, h.data.slug)}>{h.data.name}</a></>)}
             {infra.length > 0 && '. '}Nhìn theo <a class="anchor" href={hubHref}>chu kỳ dòng tiền {khu?.data.name}</a> để biết phần tăng nhanh nhất đã qua chưa.</p>
-          {rows.length === 0 && <p class="intro" style="margin-top:10px"><b>Khoảng giá: <span class="num">{giaKhoang}</span></b>{d.priceFrom != null ? ' một căn, tuỳ loại căn, tầng và hướng.' : '.'} Bảng giá chi tiết theo loại căn em gửi qua Zalo vì giá đổi theo từng đợt mở bán.</p>}
+          {rows.length === 0 && <p class="intro" style="margin-top:10px"><b>Khoảng giá: <span class="num">{giaKhoang}</span></b>{d.priceFrom != null ? ' một căn, tuỳ loại căn, tầng và hướng.' : '.'} Bảng giá chi tiết theo loại căn tôi gửi qua Zalo vì giá đổi theo từng đợt mở bán.</p>}
           {rows.length > 0 && (
             <div class="tbl-wrap" style="margin-top:16px"><table class="tbl">
               <thead><tr><th>Loại căn</th><th>Diện tích</th><th>Giá/m²</th><th>Tổng giá</th><th>Trả trước 30%</th><th>Trả mỗi tháng</th></tr></thead>
@@ -166,14 +166,14 @@ const seo = seoProps({ title: `${d.name}: bảng giá, pháp lý, có nên mua?`
               <div class="pc pro"><h3>Điểm cộng</h3><ul>{d.pros.map((x) => <li>{x}</li>)}</ul></div>
               <div class="pc con"><h3>Điểm trừ</h3><ul>{d.cons.map((x) => <li>{x}</li>)}</ul></div>
             </div>
-          ) : <p class="intro">Em chưa đi thực địa {d.name} nên chưa viết điểm cộng, điểm trừ ở đây. Anh chị cần nhận xét thật, <a class="anchor" href={links.zalo} data-zalo {...ext}>nhắn Zalo</a> để em gửi riêng.</p>}
+          ) : <p class="intro">Tôi chưa đi thực địa {d.name} nên chưa viết điểm cộng, điểm trừ ở đây. Anh chị cần nhận xét thật, <a class="anchor" href={links.zalo} data-zalo {...ext}>nhắn Zalo</a> để tôi gửi riêng.</p>}
         </section>
 
         <section class="card box" id="tien-do">
           <span class="eyebrow">Mục 4 · Tiến độ thực địa{d.siteVisit && ` · đi xem ${d.siteVisit.toLocaleDateString('vi-VN')}`}</span>
-          <h2 style="margin-top:8px">{d.siteVisit || d.progress.length ? 'Em đi xem tận nơi: đang tới đâu' : `Tiến độ ${d.name}`}</h2>
+          <h2 style="margin-top:8px">{d.siteVisit || d.progress.length ? 'Tôi đi xem tận nơi: đang tới đâu' : `Tiến độ ${d.name}`}</h2>
           {d.progress.length > 0 && <div class="prog" style="margin-top:14px">{d.progress.map((x) => <div><span>{x.label}</span><i style={`--w:${x.percent}%`}></i><b class="num">{x.percent}%</b></div>)}</div>}
-          {d.progressNote ? <p class="intro">{d.progressNote}</p> : !d.progress.length && <p class="intro">Chưa có cập nhật tiến độ cho dự án này. Em sẽ bổ sung ảnh và ghi chú sau buổi đi thực địa.</p>}
+          {d.progressNote ? <p class="intro">{d.progressNote}</p> : !d.progress.length && <p class="intro">Chưa có cập nhật tiến độ cho dự án này. Tôi sẽ bổ sung ảnh và ghi chú sau buổi đi thực địa.</p>}
           <div class="sec-head" style="margin:20px 0 0"><div><span class="eyebrow">Tầng 3 · Hạ tầng và vĩ mô khu vực</span><h3 style="margin-top:6px">Dự án này nằm trong Hub {khu?.data.name}</h3></div><a class="more" href={hubHref}>Mở Hub {khu?.data.name}</a></div>
           <div class="infra">
             {infra.map((h) => <a href={routes.hub(h.data.khu.id as KhuSlug, h.data.slug)}><b>{h.data.name}</b><span>{h.data.desc}</span><i>{HA_TANG_STATUS[h.data.status].label}{h.data.projects.length ? ` · ${h.data.projects.length} dự án hưởng lợi` : ''} →</i></a>)}
@@ -183,7 +183,7 @@ const seo = seoProps({ title: `${d.name}: bảng giá, pháp lý, có nên mua?`
 
         <section class="card box" id="co-nen-mua">
           <span class="eyebrow">Mục 5 · Có nên mua giai đoạn này?</span>
-          <h2 style="margin-top:8px">Câu hỏi khách hay hỏi em về {d.name}</h2>
+          <h2 style="margin-top:8px">Câu hỏi khách hay hỏi tôi về {d.name}</h2>
           <div class="faq">{faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
           <div class="vs-actions" style="margin-top:16px"><a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Hỏi anh qua Zalo</a>{d.verdict && <a class="btn btn-line" href="#nhan-dinh">Xem nhận định nhanh</a>}</div>
         </section>

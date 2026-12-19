@@ -23,10 +23,10 @@ updated: 2026-12-19
 source: salepro
 ---
 
-Salacia Villas là dự án thấp tầng tại Phú Mỹ, TP.HCM. Địa chỉ: phường Tân Thành, TP Hồ Chí Minh. Dự án có quy mô 333 căn, tổng diện tích 7.2ha, mật độ xây dựng ~35%.
+Salacia Villas là dự án thấp tầng tại Phú Mỹ, TP.HCM. Địa chỉ: Phường Tân Thành, TP Hồ Chí Minh. Dự án có quy mô 333 căn, tổng diện tích 7.2ha, mật độ xây dựng ~35%.
 
 Giá chào bán đang từ khoảng 4,6 tỷ đến 8,7 tỷ một căn, tuỳ loại căn và vị trí. Giá thay đổi theo từng đợt mở bán, anh chị nhắn Zalo để nhận bảng giá mới nhất.
 
 Chủ đầu tư giới thiệu dự án là “Đón đầu kỷ nguyên kết nối”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

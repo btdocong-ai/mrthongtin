@@ -34,7 +34,7 @@ const bpt = (await getBaiPhanTichList()).slice(0, 3);
 const anySample = projects.some((p) => p.data.sample);
 const daCham = projects.filter((p) => p.data.gates).length;
 ---
-<BaseLayout title="Tra cứu dự án bất động sản Hà Nội và toàn quốc" description={`${projects.length} dự án Hà Nội, miền Bắc, miền Trung, miền Nam: lọc theo khu vực, tỉnh thành, chủ đầu tư, loại hình, khoảng giá, tình trạng mở bán. Dự án đã thẩm định có điểm ba cửa: pháp lý, hạ tầng, dòng tiền.`}>
+<BaseLayout title="Tra cứu dự án bất động sản Hà Nội và toàn quốc" description={`${projects.length} dự án Hà Nội, miền Bắc, miền Trung, miền Nam: lọc theo khu vực, tỉnh thành, chủ đầu tư, loại hình, khoảng giá, tình trạng mở bán. Dự án đã thẩm định có điểm ba cửa: Pháp lý, hạ tầng, dòng tiền.`}>
   <div class="wrap">
     <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Tra cứu dự án' }]} />
     <div class="tool-head">
@@ -70,13 +70,16 @@ const daCham = projects.filter((p) => p.data.gates).length;
   <div class="wrap">
     <div class="resbar"><span>Hiển thị <b data-count>{projects.length}</b> dự án</span>
       <label><span class="sr-only">Sắp xếp</span><select class="inp" data-sort><option value="new">Mới cập nhật</option><option value="price">Giá thấp đến cao</option><option value="score">Điểm ba cửa cao nhất</option></select></label></div>
-    <div class="pgrid" data-grid>{projects.map((p) => <ProjectCard p={p} />)}</div>
-    <div class="empty" data-empty><b style="font:700 18px/1.3 var(--f-head);color:var(--ink)">Chưa có dự án khớp bộ lọc</b><p style="margin:8px 0 16px">Bỏ bớt một điều kiện, hoặc gửi tên dự án để em làm hồ sơ.</p><button class="btn btn-line" type="button" data-reset>Xoá bộ lọc</button></div>
+    <div class="pgrid pgrid-compact-m" data-grid>{projects.map((p) => <ProjectCard p={p} />)}</div>
+    <div class="tc-more-wrap" data-more-wrap hidden>
+      <button type="button" class="tc-more-btn" data-show-more>Xem thêm <Icon name="chev" size={16} /></button>
+    </div>
+    <div class="empty" data-empty><b style="font:700 18px/1.3 var(--f-head);color:var(--ink)">Chưa có dự án khớp bộ lọc</b><p style="margin:8px 0 16px">Bỏ bớt một điều kiện, hoặc gửi tên dự án để tôi làm hồ sơ.</p><button class="btn btn-line" type="button" data-reset>Xoá bộ lọc</button></div>
 
     <section class="sec"><div class="sec-hl"><div><span class="eyebrow">Bài phân tích dự án</span><h2 style="margin-top:10px">Điểm trừ, so sánh, bảng giá thực tế</h2></div><a class="btn btn-line" href={routes.baiPhanTichList()}>Xem tất cả bài <Icon name="arrow" /></a></div>
       <div class="alist">{bpt.map((a) => <ArticleCard a={a} />)}</div></section>
 
-    <section class="sec"><div class="band"><div><h2>Không thấy dự án anh chị cần?</h2><p>Gửi tên dự án, em thẩm định ba cửa và gửi hồ sơ qua Zalo.</p></div>
+    <section class="sec"><div class="band"><div><h2>Không thấy dự án anh chị cần?</h2><p>Gửi tên dự án, tôi thẩm định ba cửa và gửi hồ sơ qua Zalo.</p></div>
       <div class="acts"><a class="btn btn-gold btn-lg" href={links.zalo} data-zalo {...ext}>Gửi tên qua Zalo</a></div></div></section>
   </div>
 </BaseLayout>
@@ -98,7 +101,13 @@ const daCham = projects.filter((p) => p.data.gates).length;
   const resets = document.querySelectorAll<HTMLButtonElement>('[data-reset]');
   const fxReset = document.querySelector<HTMLButtonElement>('.pf-reset');
 
-  function apply() {
+  const PAGE_SIZE = 9;
+  let visibleLimit = PAGE_SIZE;
+  const moreWrap = document.querySelector<HTMLElement>('[data-more-wrap]');
+  const moreBtn = document.querySelector<HTMLButtonElement>('[data-show-more]');
+
+  function apply(resetPage = true) {
+    if (resetPage) visibleLimit = PAGE_SIZE;
     const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
     let n = 0;
     cards.forEach((c) => {
@@ -111,9 +120,11 @@ const daCham = projects.filter((p) => p.data.gates).length;
         (!sel.gia || (sel.gia === 'cap-nhat' ? !d.gia : d.gia === sel.gia)) &&
         (!sel.tt || d.tt === sel.tt) &&
         words.every((w) => norm(d.search ?? '').includes(w));
-      c.classList.toggle('hide', !ok);
       if (ok) n++;
+      const showCard = ok && n <= visibleLimit;
+      c.classList.toggle('hide', !showCard);
     });
+    if (moreWrap) moreWrap.hidden = n <= visibleLimit;
     document.querySelector('[data-count]')!.textContent = String(n);
     document.querySelector('[data-empty]')!.classList.toggle('show', n === 0);
     groupsEl.forEach((g) => {
@@ -204,7 +215,12 @@ const daCham = projects.filter((p) => p.data.gates).length;
     const key = sort.value;
     const val = (c: HTMLElement) => (key === 'price' ? Number(c.dataset.tu) : key === 'score' ? -Number(c.dataset.score) : -Number(c.dataset.updated));
     cards.sort((a, b) => val(a) - val(b)).forEach((c) => grid.appendChild(c));
+    apply(true);
   }
+  moreBtn?.addEventListener('click', () => {
+    visibleLimit += PAGE_SIZE;
+    apply(false);
+  });
   document.querySelectorAll<HTMLElement>('[data-filter]').forEach((g) =>
     g.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
       const k = g.dataset.filter!;
@@ -220,3 +236,13 @@ const daCham = projects.filter((p) => p.data.gates).length;
   });
   apply();
 </script>
+
+<style>
+  .tc-more-wrap{display:flex;justify-content:center;margin:28px 0 8px}
+  .tc-more-btn{
+    display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:999px;
+    border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);
+    font:600 14px/1 var(--f-head);cursor:pointer;transition:all .15s ease;
+  }
+  .tc-more-btn:hover{border-color:var(--gold);color:var(--navy);background:var(--gold-tint)}
+</style>

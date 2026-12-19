@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 4,2 tỷ đến 13,4 tỷ một căn, tuỳ 
 
 Chủ đầu tư giới thiệu dự án là “Bảo chứng đầu tư từ triết lý ngàn đời”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

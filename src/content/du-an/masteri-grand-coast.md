@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 2,1 tỷ đến 9,1 tỷ một căn, tuỳ l
 
 Chủ đầu tư giới thiệu dự án là “Sống phong thái tự do”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

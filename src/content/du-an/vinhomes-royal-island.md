@@ -27,4 +27,4 @@ Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và
 
 Chủ đầu tư giới thiệu dự án là “Vinhomes Royal Island là đại đô thị thông minh đẳng cấp quốc tế tọa lạc tại đảo Vũ Yên, thành phố Hải Phòng.”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

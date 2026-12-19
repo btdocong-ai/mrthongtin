@@ -175,15 +175,15 @@ const clientPayload = {
         <div class="bento expert-read">
           <span class="ico gold"><Icon name="sparkle" /></span>
           <div>
-            <b class="h">Em đọc kết quả</b>
-            <p id="dg-tip">Căn tầng trung hướng Đông Nam thường bán được ở nửa trên của khoảng giá. Nếu cần bán trong 30 ngày, em khuyên chào ở vùng nửa dưới của khoảng hợp lý.</p>
+            <b class="h">Tôi đọc kết quả</b>
+            <p id="dg-tip">Căn tầng trung hướng Đông Nam thường bán được ở nửa trên của khoảng giá. Nếu cần bán trong 30 ngày, tôi khuyên chào ở vùng nửa dưới của khoảng hợp lý.</p>
           </div>
         </div>
 
         <div class="out-acts tk-out-acts">
           <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
-            Nhờ em định giá kỹ qua Zalo
+            Nhờ tôi định giá kỹ qua Zalo
           </a>
         </div>
 
@@ -341,7 +341,7 @@ const clientPayload = {
       .join('');
 
     const dirNote = dirPct > 0 ? `hướng ${huong} thường bán được ở nửa trên của khoảng giá` : dirPct < 0 ? `hướng ${huong} thường cần chiết khấu nhẹ hoặc ưu tiên khách hợp hướng` : `hướng ${huong} bám sát mặt bằng chung của tòa`;
-    tipEl.textContent = `Căn ${curLoai} ${dt} m² tại ${proj.name} (${floorDesc.toLowerCase()}), ${dirNote}. Nếu cần bán trong 30 ngày, em khuyên chào khoảng ${fmtTy(quickSaleLow)}–${fmtTy(quickSaleHigh)}.`;
+    tipEl.textContent = `Căn ${curLoai} ${dt} m² tại ${proj.name} (${floorDesc.toLowerCase()}), ${dirNote}. Nếu cần bán trong 30 ngày, tôi khuyên chào khoảng ${fmtTy(quickSaleLow)}–${fmtTy(quickSaleHigh)}.`;
 
     sibHub.href = `/hub/${proj.khu}/`;
     sibLsg.href = `/kho-cong-cu/lich-su-gia/?khu=${proj.khu}`;

@@ -68,7 +68,7 @@ const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imag
         <div class="prose"><Content /></div>
         {d.takeaways.length > 0 && <div class="takeaway"><h4>Điều cần nhớ</h4><ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul></div>}
         <div id="nhan-dinh" style="margin-top:32px">
-          <div class="cta" style="padding:24px"><div><h2 style="font-size:20px">Muốn em tính cho căn {p.data.name} của anh chị?</h2><p>Gửi tầng, hướng và số vốn, em gửi lại bảng dòng tiền qua Zalo.</p></div><a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Nhắn Zalo cho anh</a></div>
+          <div class="cta" style="padding:24px"><div><h2 style="font-size:20px">Muốn tôi tính cho căn {p.data.name} của anh chị?</h2><p>Gửi tầng, hướng và số vốn, tôi gửi lại bảng dòng tiền qua Zalo.</p></div><a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Nhắn Zalo cho anh</a></div>
         </div>
         {readNext.length > 0 && (
           <section style="margin-top:32px"><span class="eyebrow">Đọc tiếp</span>
@@ -92,7 +92,7 @@ const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imag
           <div class="out">Mỗi tháng khoảng<b class="num">{fmtTr(cf.tra)}</b><a href={routes.tinhDongTien()} class="more">Tính với số của anh chị</a></div>
         </section>
         <section class="cta" style="padding:22px;flex-direction:column;align-items:flex-start">
-          <h2 style="font-size:18px">Muốn đi xem {p.data.name} cùng em?</h2>
+          <h2 style="font-size:18px">Muốn đi xem {p.data.name} cùng tôi?</h2>
           <a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Nhắn Zalo cho anh</a>
         </section>
       </aside>

@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 17 tỷ đến 145,1 tỷ một căn, tuỳ 
 
 Chủ đầu tư giới thiệu dự án là “Mảnh ghép hoàn hảo tạo nên phong cách sống thượng lưu tại Thành phố Công viên”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

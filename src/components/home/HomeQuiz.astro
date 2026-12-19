@@ -56,7 +56,7 @@ const c = settings.cashflow;
         <p class="pa-note">Căn mẫu, lãi {c.laiNhanh.toLocaleString('vi-VN')}%, vay {c.soNam} năm. Dòng tiền là tiền thuê ròng trừ khoản trả ngân hàng mỗi tháng.</p>
         <div data-rows></div>
         <div class="pa-more" data-more></div>
-        <div class="pa-say"><Avatar size={56} /><div><b>Nhận định của {settings.author.name}</b><p data-say>Trả lời 3 câu bên trái, em gợi ý dự án và mức vay an toàn cho đúng trường hợp của anh chị.</p><Signature /></div></div>
+        <div class="pa-say"><Avatar size={56} /><div><b>Nhận định của {settings.author.name}</b><p data-say>Trả lời 3 câu bên trái, tôi gợi ý dự án và mức vay an toàn cho đúng trường hợp của anh chị.</p><Signature /></div></div>
       </div>
     </div>
   </div>
@@ -103,7 +103,7 @@ const c = settings.cashflow;
         const q = qs[cur];
         $('[data-q]').textContent = q.q;
         const opts = q.opts.map((o) => `<button type="button" class="pa-op${ans[q.key] === o.v ? ' on' : ''}" aria-pressed="${ans[q.key] === o.v}" data-v="${o.v}"><span class="tx"><b>${esc(o.b)}</b><span>${esc(o.s)}</span></span>${ans[q.key] === o.v ? '<span class="pa-tick">✓</span>' : ''}</button>`);
-        if (q.key === 'khu') opts.push(`<button type="button" class="pa-op pa-unk" aria-pressed="false" data-v="chua-biet"><span class="ico">?</span><span class="tx"><b>Chưa biết khu nào</b><span>Em gợi ý khu hợp với tầm tiền và mục đích của anh chị</span></span></button>`);
+        if (q.key === 'khu') opts.push(`<button type="button" class="pa-op pa-unk" aria-pressed="false" data-v="chua-biet"><span class="ico">?</span><span class="tx"><b>Chưa biết khu nào</b><span>Tôi gợi ý khu hợp với tầm tiền và mục đích của anh chị</span></span></button>`);
         $('[data-ops]').innerHTML = opts.join('');
       }
       $('[data-edit]') && root!.querySelectorAll<HTMLElement>('[data-edit]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); cur = qs.findIndex((q) => q.key === a.dataset.edit); renderQuiz(); }));
@@ -131,13 +131,13 @@ const c = settings.cashflow;
         const bars = top.map((p) => `<li><span class="n">${esc(p.name)}</span><span class="tr"><i style="width:${p.nam65 ? Math.min(100, (p.nam65 / 25) * 100) : 100}%"></i></span><b>${p.nam65 ? `Năm ${p.nam65}` : 'Chưa'}</b></li>`).join('');
         $('[data-more]').innerHTML = `<div class="pa-sub"><span>Nên vay bao nhiêu? Ví dụ căn ${fmtNum(t.gia)} tỷ</span></div>
           <div class="pa-vcs"><div class="pa-vc${t.cf65 >= 0 ? ' on' : ''}"><div class="t"><b>Vay 65%</b></div><dl><div><dt>Vốn tự có</dt><dd>${fmtTyFromTr(t.von65)}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(t.tra65)}/tháng</dd></div><div><dt>Dòng tiền dương</dt><dd class="${t.nam65 === 1 ? 'pos' : 'neg'}">${t.nam65 === 1 ? 'ngay năm đầu' : t.nam65 ? `từ năm thứ ${t.nam65}` : 'chưa dương'}</dd></div></dl></div>
-          <div class="pa-vc${t.cf65 < 0 ? ' on' : ''}"><div class="t"><b>Vay 50%</b>${t.cf65 < 0 ? '<span class="tg">Em gợi ý</span>' : ''}</div><dl><div><dt>Vốn tự có</dt><dd>${fmtTyFromTr(t.von50)}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(t.tra50)}/tháng</dd></div><div><dt>Dòng tiền dương</dt><dd class="${t.nam50 === 1 ? 'pos' : 'neg'}">${t.nam50 === 1 ? 'ngay năm đầu' : t.nam50 ? `từ năm thứ ${t.nam50}` : 'chưa dương'}</dd></div></dl></div></div>
+          <div class="pa-vc${t.cf65 < 0 ? ' on' : ''}"><div class="t"><b>Vay 50%</b>${t.cf65 < 0 ? '<span class="tg">Tôi gợi ý</span>' : ''}</div><dl><div><dt>Vốn tự có</dt><dd>${fmtTyFromTr(t.von50)}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(t.tra50)}/tháng</dd></div><div><dt>Dòng tiền dương</dt><dd class="${t.nam50 === 1 ? 'pos' : 'neg'}">${t.nam50 === 1 ? 'ngay năm đầu' : t.nam50 ? `từ năm thứ ${t.nam50}` : 'chưa dương'}</dd></div></dl></div></div>
           <div class="pa-sub"><span>Bao lâu thì dòng tiền dương khi vay 65%</span><small>trên 25 năm vay</small></div><ul class="pa-bars">${bars}</ul>`;
         const negAll = top.every((p) => p.cf65 < 0);
         const best = [...top].sort((a, b) => b.cf50 - a.cf50)[0];
         $('[data-say]').textContent = Object.keys(ans).length === 0
-          ? 'Trả lời 3 câu bên trái, em gợi ý dự án và mức vay an toàn cho đúng trường hợp của anh chị.'
-          : `${negAll ? `Vay 65% thì cả ${top.length} căn đều phải bù hằng tháng.` : 'Có căn đã tự nuôi được khoản vay 65%.'} Nếu anh chị chuẩn bị được 50% vốn, ${best.name} là lựa chọn em ưu tiên${ans.md === 'de-o' ? ' cho gia đình ở thật' : ''}.`;
+          ? 'Trả lời 3 câu bên trái, tôi gợi ý dự án và mức vay an toàn cho đúng trường hợp của anh chị.'
+          : `${negAll ? `Vay 65% thì cả ${top.length} căn đều phải bù hằng tháng.` : 'Có căn đã tự nuôi được khoản vay 65%.'} Nếu anh chị chuẩn bị được 50% vốn, ${best.name} là lựa chọn tôi ưu tiên${ans.md === 'de-o' ? ' cho gia đình ở thật' : ''}.`;
       }
       document.querySelectorAll<HTMLElement>('[data-path]').forEach((el) => el.classList.toggle('on', el.dataset.path === ans.md));
       document.dispatchEvent(new CustomEvent('mrt:quiz', { detail: { ...ans } }));

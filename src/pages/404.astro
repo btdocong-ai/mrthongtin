@@ -13,7 +13,7 @@ const top = (await getDuAnList()).slice(0, 3);
   <section class="hero wrap" style="padding-bottom:8px">
     <span class="kicker"><i></i>Lỗi 404</span>
     <h1>Trang này <em>đã đổi chỗ</em>, nhưng dự án anh chị cần vẫn ở đây</h1>
-    <p class="lede">Gõ tên dự án, huyện hoặc câu hỏi. Hoặc nhắn em, em gửi đúng link qua Zalo.</p>
+    <p class="lede">Gõ tên dự án, huyện hoặc câu hỏi. Hoặc nhắn tôi, tôi gửi đúng link qua Zalo.</p>
     <form class="spotbar nf-search" action={routes.traCuu()} method="get" role="search" style="max-width:620px;margin:28px auto 0">
       <Icon name="search" /><label class="sr-only" for="nf-q">Tìm dự án</label>
       <input id="nf-q" name="q" type="search" placeholder="Ví dụ: Alumi, Văn Giang, Vinhomes" autocomplete="off" />
@@ -27,7 +27,7 @@ const top = (await getDuAnList()).slice(0, 3);
   </section>
   {top.length > 0 && (
     <section class="sec"><div class="wrap">
-      <div class="sec-hl"><div><span class="eyebrow">Nhiều người xem</span><h2 style="margin-top:10px">Dự án em vừa cập nhật</h2></div><a class="btn btn-line" href={routes.traCuu()}>Tra cứu toàn bộ <Icon name="arrow" /></a></div>
+      <div class="sec-hl"><div><span class="eyebrow">Nhiều người xem</span><h2 style="margin-top:10px">Dự án tôi vừa cập nhật</h2></div><a class="btn btn-line" href={routes.traCuu()}>Tra cứu toàn bộ <Icon name="arrow" /></a></div>
       <div class="pgrid">{top.map((p) => <ProjectCard p={p} />)}</div>
     </div></section>
   )}

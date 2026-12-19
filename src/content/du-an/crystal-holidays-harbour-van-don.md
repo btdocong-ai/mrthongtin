@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 2,3 tỷ đến 2,6 tỷ một căn, tuỳ l
 
 Chủ đầu tư giới thiệu dự án là “Chạm vịnh di sản, đón nhịp sống mới”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

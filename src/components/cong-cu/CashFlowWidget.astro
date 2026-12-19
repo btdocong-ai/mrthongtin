@@ -72,7 +72,7 @@ const adv = [
       <div class="bento kpi"><span>Trả ngân hàng tháng đầu</span><b data-o="k2"></b><small data-o="k2s"></small></div>
       <div class="bento kpi"><span>Tiền mặt cần có</span><b data-o="k4"></b><small data-o="k4s"></small></div>
     </div>
-    <div class="bento expert-read"><span class="ico gold"><Icon name="bulb" /></span><div><b class="h">Em đọc kết quả</b><p data-o="read"></p></div></div>
+    <div class="bento expert-read"><span class="ico gold"><Icon name="bulb" /></span><div><b class="h">Tôi đọc kết quả</b><p data-o="read"></p></div></div>
 
     <div class="bento chart-card"><div class="hd"><div><h3>Dòng tiền từng năm</h3><p>Cột là dòng tiền ròng của năm, đường vàng là luỹ kế.</p></div>
       <div class="lg"><span><i style="background:#B42318"></i>Âm</span><span><i style="background:#15803D"></i>Dương</span><span><i class="ln" style="background:#C89B2B"></i>Luỹ kế</span></div></div>
@@ -83,8 +83,8 @@ const adv = [
       <div class="more-row"><button class="btn btn-line btn-sm" type="button" data-more-btn>Xem đủ các năm <Icon name="chev" /></button></div></div>
 
     <div class="out-acts">
-      <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}><Icon name="share" />Gửi kết quả cho em qua Zalo</a>
-      <a class="btn btn-gold" href={`${routes.home()}#tu-van`}>Nhờ em tính theo số thật</a>
+      <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}><Icon name="share" />Gửi kết quả cho tôi qua Zalo</a>
+      <a class="btn btn-gold" href={`${routes.home()}#tu-van`}>Nhờ tôi tính theo số thật</a>
     </div>
     <p class="disclaim">Kết quả chỉ để tham khảo, chưa gồm chiết khấu, ân hạn gốc, phí trả nợ trước hạn và biến động lãi suất thực tế. Lãi thả nổi thường bằng lãi tiết kiệm 12 tháng cộng biên độ 3,5–4,5 điểm, mỗi ngân hàng một khác.</p>
   </div>
@@ -178,15 +178,15 @@ const adv = [
         `<div class="fx-c ${badge[0]}"><div class="hd"><span class="no">${n}</span><span class="bd ${badge[0]}">${badge[1]}</span></div><h3>${title}</h3><p class="sub">${sub}</p>
         <div class="fx-ba"><div><span>Trước</span><b class="neg">${fmtTr(f.now, true)}</b></div><span aria-hidden="true">→</span><div><span>Sau</span><b class="${cls(after)}">${fmtTr(after, true)}</b></div></div>
         ${g(after, after >= 0)}<div class="fx-f">${facts.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><p class="fx-n">${note}</p><a class="go" href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${cta} →</a></div>`;
-      return `<section class="fx"><div class="fx-h"><div class="l"><span class="fx-tag">Dòng tiền đang âm</span><h2>Anh chị đang phải bù <em>${fmtTr(-f.now)} mỗi tháng</em>.<br>Đây là 3 cách đưa về 0</h2><p>Em tính lại từng cách bằng đúng số của anh chị, kèm cái giá phải đánh đổi. Không có cách nào miễn phí.</p></div>${who}</div>
+      return `<section class="fx"><div class="fx-h"><div class="l"><span class="fx-tag">Dòng tiền đang âm</span><h2>Anh chị đang phải bù <em>${fmtTr(-f.now)} mỗi tháng</em>.<br>Đây là 3 cách đưa về 0</h2><p>Tôi tính lại từng cách bằng đúng số của anh chị, kèm cái giá phải đánh đổi. Không có cách nào miễn phí.</p></div>${who}</div>
       <div class="fx-3">
       ${card(1, badges[0], 'Giảm tỷ lệ vay', `${state.tyLeVay}% xuống ${f.giamVay.ltv}%`, f.giamVay.after, [['Tiền mặt cần có', `${fmtTyFromTr(f.giamVay.tienMatTruoc)} → ${fmtTyFromTr(f.giamVay.tienMatSau)}`], ['Khoản trả tháng', `${fmtTr(f.giamVay.traTruoc)} → ${fmtTr(f.giamVay.traSau)}`]], `Cần thêm ${fmtMoney(f.giamVay.them)} tiền mặt.`, `Nhận phương án vay ${f.giamVay.ltv}%`, zalo)}
-      ${card(2, badges[1], 'Kéo dài kỳ hạn vay', `${state.soNam} năm lên 35 năm`, f.keoDai.after, [['Khoản trả tháng', `${fmtTr(f.giamVay.traTruoc)} → ${fmtTr(f.keoDai.traSau)}`], ['Tổng tiền lãi', `${fmtTyFromTr(f.keoDai.laiTruoc)} → ${fmtTyFromTr(f.keoDai.laiSau)}`]], `Tổng lãi tăng thêm ${fmtTyFromTr(f.keoDai.laiSau - f.keoDai.laiTruoc)}. Em không khuyên dùng một mình.`, 'Thử sốc lãi suất', '#t-soc')}
+      ${card(2, badges[1], 'Kéo dài kỳ hạn vay', `${state.soNam} năm lên 35 năm`, f.keoDai.after, [['Khoản trả tháng', `${fmtTr(f.giamVay.traTruoc)} → ${fmtTr(f.keoDai.traSau)}`], ['Tổng tiền lãi', `${fmtTyFromTr(f.keoDai.laiTruoc)} → ${fmtTyFromTr(f.keoDai.laiSau)}`]], `Tổng lãi tăng thêm ${fmtTyFromTr(f.keoDai.laiSau - f.keoDai.laiTruoc)}. Tôi không khuyên dùng một mình.`, 'Thử sốc lãi suất', '#t-soc')}
       ${card(3, badges[2], 'Tăng tiền thuê', `${fmtNum(state.tienThue)} tr lên ${fmtNum(f.tangThue.rent)} tr mỗi tháng`, f.tangThue.after, [['Tỷ suất cho thuê', `${fmtNum(f.tangThue.ysTruoc, 2)}% → ${fmtNum(f.tangThue.ysSau, 2)}%`], ['Cách làm', 'Nội thất, thuê theo phòng']], 'Căn hộ Hà Nội hiếm khi đạt tỷ suất trên 8%. Chỉ hợp với căn góc, nội thất tốt hoặc cho thuê ngắn ngày.', 'Hỏi giá thuê thực tế', zalo)}
       </div>
-      <div class="fx-combo"><div class="l"><span class="fx-pick">Phương án em hay đề xuất</span><h3>Kết hợp cách 1 và cách 3: vay ${f.ketHop.ltv}%, đầu tư nội thất để cho thuê ${fmtNum(f.ketHop.rent)} tr</h3>
+      <div class="fx-combo"><div class="l"><span class="fx-pick">Phương án tôi hay đề xuất</span><h3>Kết hợp cách 1 và cách 3: vay ${f.ketHop.ltv}%, đầu tư nội thất để cho thuê ${fmtNum(f.ketHop.rent)} tr</h3>
       <div class="fx-cn"><div><span>Dòng tiền ròng</span><b class="${cls(f.ketHop.dongTien)}">${fmtTr(f.ketHop.dongTien, true)}/tháng</b></div><div><span>Tiền mặt cần có</span><b>${fmtTyFromTr(f.ketHop.tienMat)}</b></div><div><span>Dương từ</span><b>${f.ketHop.namDuong ? `năm ${f.ketHop.namDuong}` : 'chưa dương'}</b></div></div></div>
-      <div class="r"><a class="btn btn-gold btn-lg btn-block" href="${zalo}"${zalo.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>Nhận phương án chi tiết qua Zalo</a><p>Em gửi bảng tính đầy đủ cho cả 3 cách và phương án kết hợp.</p></div></div></section>`;
+      <div class="r"><a class="btn btn-gold btn-lg btn-block" href="${zalo}"${zalo.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>Nhận phương án chi tiết qua Zalo</a><p>Tôi gửi bảng tính đầy đủ cho cả 3 cách và phương án kết hợp.</p></div></div></section>`;
     };
 
     function render() {

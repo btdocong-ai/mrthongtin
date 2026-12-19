@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 52,1 tỷ đến 268,5 tỷ một căn, tu�
 
 Chủ đầu tư giới thiệu dự án là “Dấu ấn sống tinh hoa giữa cộng đồng tiêu chuẩn quốc tế”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

@@ -1,7 +1,7 @@
 ---
 slug: di-xem-du-an-can-nhin-gi
-title: "Đi xem dự án: 7 thứ em luôn kiểm tra tận nơi trước khi khuyên khách"
-lede: Phối cảnh đẹp không nói lên cổng ra giờ cao điểm hay nắng chiều. Đây là bảng kiểm em mang theo mỗi lần đi thực địa.
+title: "Đi xem dự án: 7 thứ tôi luôn kiểm tra tận nơi trước khi khuyên khách"
+lede: Phối cảnh đẹp không nói lên cổng ra giờ cao điểm hay nắng chiều. Đây là bảng kiểm tôi mang theo mỗi lần đi thực địa.
 chuyenDe: tham-dinh-thuc-dia
 kind: phuong-phap
 mucDich: [de-o]
@@ -22,7 +22,7 @@ sample: true
 
 ## Đi đúng giờ cao điểm {#gio-cao-diem}
 
-Em luôn đến lúc 7h30 và 17h30, bấm giờ từ cổng dự án ra trục chính. Con số này quyết định người thuê có ở lâu hay không.
+Tôi luôn đến lúc 7h30 và 17h30, bấm giờ từ cổng dự án ra trục chính. Con số này quyết định người thuê có ở lâu hay không.
 
 ## Nắng chiều và tiếng ồn {#nang-chieu}
 
@@ -30,4 +30,4 @@ Em luôn đến lúc 7h30 và 17h30, bấm giờ từ cổng dự án ra trục 
 
 ## Tiện ích thật so với tờ rơi {#tien-ich}
 
-Trường học, bệnh viện, siêu thị: cái nào đã chạy, cái nào còn là bãi đất. Em chỉ tính tiện ích đã mở cửa.
+Trường học, bệnh viện, siêu thị: Cái nào đã chạy, cái nào còn là bãi đất. Tôi chỉ tính tiện ích đã mở cửa.

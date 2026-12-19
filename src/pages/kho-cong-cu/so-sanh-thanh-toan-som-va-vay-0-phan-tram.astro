@@ -198,15 +198,15 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
         <div class="bento expert-read">
           <span class="ico gold"><Icon name="bulb" /></span>
           <div>
-            <b class="h">Em đọc kết quả</b>
+            <b class="h">Tôi đọc kết quả</b>
             <p id="tts-read"></p>
           </div>
         </div>
 
         <div class="bento tts-cta">
           <div>
-            <b>Gửi bảng giá dự án anh/chị định mua để em chạy kịch bản tối ưu dòng tiền</b>
-            <small>Em tính kèm tiến độ đóng tiền thực tế, phí trả nợ trước hạn và lãi suất thả nổi sau kỳ 0%.</small>
+            <b>Gửi bảng giá dự án anh/chị định mua để tôi chạy kịch bản tối ưu dòng tiền</b>
+            <small>Tôi tính kèm tiến độ đóng tiền thực tế, phí trả nợ trước hạn và lãi suất thả nổi sau kỳ 0%.</small>
           </div>
           <a class="btn btn-gold btn-lg" href={links.zalo} data-zalo {...ext}>
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
@@ -456,7 +456,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
         : `Do tỷ lệ chiết khấu lớn hơn hoặc bằng tỷ lệ vay, không có mức lãi suất nào giúp Vay 0% vượt qua Thanh toán sớm. `;
     } else if (vayWin) {
       readText = `Khi tiền nhàn rỗi sinh lời ${fmtNum(state.r, 1)}%/năm trong ${thang} tháng, phương án Vay hỗ trợ 0% đang lợi hơn khoảng ${fmtTr(-diff)} theo NPV. Tiền lãi gửi tiết kiệm ước đạt ${fmtTr(laiTietKiem)}. `;
-      readText += `Lưu ý: chỉ giữ phương án này nếu anh chị thực sự để khoản tiền đó sinh lời (không tiêu mất) và có kế hoạch tất toán trước khi hết ân hạn để tránh lãi thả nổi cao.`;
+      readText += `Lưu ý: Chỉ giữ phương án này nếu anh chị thực sự để khoản tiền đó sinh lời (không tiêu mất) và có kế hoạch tất toán trước khi hết ân hạn để tránh lãi thả nổi cao.`;
     } else {
       readText = `Hai phương án đang gần như ngang nhau ở mức lãi suất ${fmtNum(state.r, 1)}%/năm. Trong trường hợp hòa vốn, anh chị nên ưu tiên giữ tiền mặt linh hoạt nếu còn kế hoạch đầu tư khác, hoặc chọn TTS nếu muốn an tâm không nợ ngân hàng.`;
     }

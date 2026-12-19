@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 17,2 tỷ đến 52,5 tỷ một căn, tuỳ
 
 Chủ đầu tư giới thiệu dự án là “Thương phố khởi vận từ bản sắc tinh hoa”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

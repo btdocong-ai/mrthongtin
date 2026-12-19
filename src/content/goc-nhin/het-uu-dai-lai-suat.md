@@ -1,7 +1,7 @@
 ---
 slug: het-uu-dai-lai-suat
-title: "Hết ưu đãi lãi suất: khoản trả tăng bao nhiêu và chuẩn bị thế nào"
-lede: Tháng thứ 25 là lúc nhiều người giật mình. Em tính sẵn cho căn 5,2 tỷ để anh chị thấy khoản trả nhảy bao nhiêu.
+title: "Hết ưu đãi lãi suất: Khoản trả tăng bao nhiêu và chuẩn bị thế nào?"
+lede: Tháng thứ 25 là lúc nhiều người giật mình. Tôi tính sẵn cho căn 5,2 tỷ để anh chị thấy khoản trả nhảy bao nhiêu.
 chuyenDe: bai-toan-dong-tien
 kind: phan-tich
 mucDich: [cho-thue, de-o]

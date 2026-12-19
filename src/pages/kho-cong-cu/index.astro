@@ -39,7 +39,7 @@ const cats: { icon: 'coins' | 'pin' | 'shield' | 'compass' | 'sparkle' | 'key'; 
   <div class="wrap">
     <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ' }]} />
     <div class="tool-head">
-      <div><h1>Kho công cụ</h1><p>Công cụ em dùng hằng ngày khi tư vấn, nay mở cho anh chị dùng miễn phí.</p></div>
+      <div><h1>Kho công cụ</h1><p>Công cụ tôi dùng hằng ngày khi tư vấn, nay mở cho anh chị dùng miễn phí.</p></div>
       <label class="spotbar" style="min-width:360px"><Icon name="search" /><span class="sr-only">Tìm công cụ</span><input type="search" placeholder="Tìm công cụ, ví dụ: lãi suất" data-tq style="flex:1;border:0;outline:0;background:none;font:500 15px/1.2 var(--f-head);min-width:0" /></label>
     </div>
 
@@ -72,7 +72,7 @@ const cats: { icon: 'coins' | 'pin' | 'shield' | 'compass' | 'sparkle' | 'key'; 
     </div>
 
     <section class="sec">
-      <div class="sec-hl"><div><span class="eyebrow">Theo nhóm</span><h2 style="margin-top:10px">Sáu nhóm công cụ</h2><p>Nhãn Sắp có là công cụ em đang làm. Anh chị muốn dùng cái nào trước, nhắn em.</p></div></div>
+      <div class="sec-hl"><div><span class="eyebrow">Theo nhóm</span><h2 style="margin-top:10px">Sáu nhóm công cụ</h2><p>Nhãn Sắp có là công cụ tôi đang làm. Anh chị muốn dùng cái nào trước, nhắn tôi.</p></div></div>
       <div class="tool-cats">
         {cats.map((cat) => (
           <div class="bento" data-tool data-search={`${cat.title} ${cat.tools.map((t) => t.label).join(' ')}`}>
@@ -88,15 +88,15 @@ const cats: { icon: 'coins' | 'pin' | 'shield' | 'compass' | 'sparkle' | 'key'; 
           </div>
         ))}
       </div>
-      <p class="empty" data-tempty>Chưa có công cụ khớp từ khoá. Nhắn em qua Zalo, em tính giúp.</p>
+      <p class="empty" data-tempty>Chưa có công cụ khớp từ khoá. Nhắn tôi qua Zalo, tôi tính giúp.</p>
     </section>
 
     <section class="sec">
       <div class="band">
-        <div><h2>Cần một con số chưa có công cụ?</h2><p>Gửi em giá căn, số vốn và thu nhập. Em tính và gửi lại bảng qua Zalo.</p></div>
+        <div><h2>Cần một con số chưa có công cụ?</h2><p>Gửi tôi giá căn, số vốn và thu nhập. Tôi tính và gửi lại bảng qua Zalo.</p></div>
         <div class="acts">
           <a class="btn btn-gold btn-lg" href={links.zalo} data-zalo {...ext}>Nhắn Zalo</a>
-          <a class="btn btn-line btn-lg" href={links.tel}><Icon name="phone" />Gọi em</a>
+          <a class="btn btn-line btn-lg" href={links.tel}><Icon name="phone" />Gọi tôi</a>
         </div>
       </div>
     </section>

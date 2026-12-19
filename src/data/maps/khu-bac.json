@@ -4,7 +4,10 @@
   "subtitle": "Đông Anh – Mê Linh – Sóc Sơn",
   "updatedAt": "19/12/2026",
   "sampleNote": "Số liệu tham chiếu",
-  "center": [105.825, 21.116],
+  "center": [
+    105.825,
+    21.116
+  ],
   "zoom": 11.6,
   "minZoom": 9.5,
   "maxZoom": 18,
@@ -16,7 +19,10 @@
       "type": "hon-hop",
       "typeLabel": "Chung cư & Thấp tầng",
       "featured": true,
-      "coords": [105.8625, 21.0775],
+      "coords": [
+        105.8625,
+        21.0775
+      ],
       "priceTag": "95–135 tr/m²",
       "priceRange": "Cao tầng tham chiếu 95–135 tr/m² · Thấp tầng theo đợt",
       "segment": "Đại đô thị thương mại – triển lãm quốc tế",
@@ -27,14 +33,30 @@
         "Giá neo kỳ vọng hạ tầng tương lai cao, cần kiểm tra kỹ dòng tiền nắm giữ."
       ],
       "sample": true,
-      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi bảng giá và phân tích rủi ro – kỳ vọng Vinhomes Global Gate Cổ Loa.",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và phân tích rủi ro – kỳ vọng Vinhomes Global Gate Cổ Loa.",
       "polygon": [
-        [105.847, 21.090],
-        [105.878, 21.088],
-        [105.879, 21.067],
-        [105.848, 21.067],
-        [105.847, 21.090]
-      ]
+        [
+          105.847,
+          21.09
+        ],
+        [
+          105.878,
+          21.088
+        ],
+        [
+          105.879,
+          21.067
+        ],
+        [
+          105.848,
+          21.067
+        ],
+        [
+          105.847,
+          21.09
+        ]
+      ],
+      "detailUrl": "/tra-cuu-du-an/vinhomes-global-gate/"
     },
     {
       "id": "thanh-pho-thong-minh-bac-hn",
@@ -43,7 +65,10 @@
       "type": "hon-hop",
       "typeLabel": "Chung cư & Hỗn hợp",
       "featured": true,
-      "coords": [105.8145, 21.1165],
+      "coords": [
+        105.8145,
+        21.1165
+      ],
       "priceTag": "Đang cập nhật",
       "priceRange": "Đang chờ mở bán chính thức (số liệu tham chiếu)",
       "segment": "Siêu dự án trục Nhật Tân – Nội Bài",
@@ -54,13 +79,28 @@
         "Phù hợp theo dõi tiến độ thực địa thay vì mua lướt sóng theo tin đồn."
       ],
       "sample": true,
-      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi cập nhật tiến độ thực tế Thành phố Thông minh Bắc Hà Nội.",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi cập nhật tiến độ thực tế Thành phố Thông minh Bắc Hà Nội.",
       "polygon": [
-        [105.802, 21.126],
-        [105.826, 21.125],
-        [105.827, 21.106],
-        [105.803, 21.107],
-        [105.802, 21.126]
+        [
+          105.802,
+          21.126
+        ],
+        [
+          105.826,
+          21.125
+        ],
+        [
+          105.827,
+          21.106
+        ],
+        [
+          105.803,
+          21.107
+        ],
+        [
+          105.802,
+          21.126
+        ]
       ]
     },
     {
@@ -70,7 +110,10 @@
       "type": "thap-tang",
       "typeLabel": "Thấp tầng & Đất nền dự án",
       "featured": false,
-      "coords": [105.7385, 21.1685],
+      "coords": [
+        105.7385,
+        21.1685
+      ],
       "priceTag": "Tham chiếu 35–60 tr/m²",
       "priceRange": "Đất nền/Liền kề dự án tham chiếu 35–60 tr/m²",
       "segment": "Vùng đô thị giãn dân & công nghiệp phía Bắc",
@@ -81,14 +124,579 @@
         "Bắt buộc kiểm tra sổ đỏ từng lô, hạ tầng đấu nối và nhu cầu ở thực."
       ],
       "sample": true,
-      "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi kinh nghiệm rà soát pháp lý dự án khu vực Mê Linh.",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi kinh nghiệm rà soát pháp lý dự án khu vực Mê Linh.",
       "polygon": [
-        [105.720, 21.182],
-        [105.758, 21.181],
-        [105.759, 21.155],
-        [105.722, 21.156],
-        [105.720, 21.182]
+        [
+          105.72,
+          21.182
+        ],
+        [
+          105.758,
+          21.181
+        ],
+        [
+          105.759,
+          21.155
+        ],
+        [
+          105.722,
+          21.156
+        ],
+        [
+          105.72,
+          21.182
+        ]
       ]
+    },
+    {
+      "id": "astor",
+      "name": "Astor 1",
+      "shortName": "Astor 1",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8196,
+        21.064
+      ],
+      "priceTag": "4,7–8,7 tỷ",
+      "priceRange": "4,7–8,7 tỷ (tham chiếu)",
+      "segment": "Tây Hồ, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Lô IA25, KĐT Nam Thăng Long – Ciputra, Phú Thượng, Hà Nội.",
+        "Quy mô: 40 tầng nổi + 2 tầng hầm.",
+        "Pháp lý: Sổ hồng lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/astor/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Astor 1."
+    },
+    {
+      "id": "celestine-westlake",
+      "name": "Celestine Westlake",
+      "shortName": "Celestine Westlake",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8054,
+        21.0705
+      ],
+      "priceTag": "17,2–40,1 tỷ",
+      "priceRange": "17,2–40,1 tỷ (tham chiếu)",
+      "segment": "Tây Hồ, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Lô CHC1 khu D6, phường Phú Thượng, quận Tây Hồ, TP.Hà Nội.",
+        "Quy mô: 2 tòa tháp cao 23 tầng + 1 tầng mái + 4 tầng hầm.",
+        "Pháp lý: Sở hữu lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/celestine-westlake/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Celestine Westlake."
+    },
+    {
+      "id": "du-an-mau-dong-anh",
+      "name": "Dự án mẫu Đông Anh",
+      "shortName": "Dự án mẫu Đông Anh",
+      "type": "hon-hop",
+      "typeLabel": "Chung cư · Liền kề",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8506,
+        21.106
+      ],
+      "priceTag": "Từ 3,1 tỷ",
+      "priceRange": "Từ 3,1 tỷ (tham chiếu)",
+      "segment": "Đông Anh, Hà Nội",
+      "status": "Sắp mở bán",
+      "highlights": [
+        "Khu vực: Đông Anh, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Đang làm thủ tục."
+      ],
+      "sample": true,
+      "detailUrl": "/tra-cuu-du-an/du-an-mau-dong-anh/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Dự án mẫu Đông Anh."
+    },
+    {
+      "id": "eden-residences",
+      "name": "Eden Residences",
+      "shortName": "Eden Residences",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8164,
+        21.052
+      ],
+      "priceTag": "52,1–268,5 tỷ",
+      "priceRange": "52,1–268,5 tỷ (tham chiếu)",
+      "segment": "Tây Hồ, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Khu đô thị Nam Thăng Long - Ciputra, Phường Phú Thượng, Hà Nội.",
+        "Quy mô: 75 căn biệt thự.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/eden-residences/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Eden Residences."
+    },
+    {
+      "id": "flamingo-forest-city",
+      "name": "Flamingo Forest City",
+      "shortName": "Flamingo Forest City",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8364,
+        21.1125
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Đông Anh, Hà Nội",
+      "status": "Sắp mở bán",
+      "highlights": [
+        "Địa chỉ: Đường Cao Lỗ, Đông Anh, Hà Nội (trong Vành đai 3, liền kề Di tích Thành Cổ Loa).",
+        "Chủ đầu tư: Flamingo Holdings.",
+        "Tình trạng: Sắp mở bán."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/flamingo-forest-city/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Flamingo Forest City."
+    },
+    {
+      "id": "gia-by-kita",
+      "name": "Gia by KITA",
+      "shortName": "Gia by KITA",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8264,
+        21.075
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Tây Hồ, Hà Nội",
+      "status": "Đã bán hết",
+      "highlights": [
+        "Địa chỉ: Khu đô thị Nam Thăng Long (Ciputra), phường Phú Thượng, quận Tây Hồ, Hà Nội.",
+        "Chủ đầu tư: KITA Group.",
+        "Pháp lý: Sổ đỏ lâu dài cho từng lô (vĩnh viễn)."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/gia-by-kita/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Gia by KITA."
+    },
+    {
+      "id": "imperia-signature-co-loa",
+      "name": "Imperia Signature (Cổ Loa)",
+      "shortName": "Imperia Signature (C…",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8474,
+        21.094
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Đông Anh, Hà Nội",
+      "status": "Đã bán hết",
+      "highlights": [
+        "Địa chỉ: Vinhomes Global Gate, Đông Hội, Đông Anh, Hanoi, Vietnam.",
+        "Chủ đầu tư: MIK Group.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/imperia-signature-co-loa/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Imperia Signature (Cổ Loa)."
+    },
+    {
+      "id": "intercentral",
+      "name": "Intercentral",
+      "shortName": "Intercentral",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8574,
+        21.117
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Đông Anh, Hà Nội",
+      "status": "Sắp mở bán",
+      "highlights": [
+        "Địa chỉ: Đại lộ Võ Văn Kiệt, xã Vĩnh Thanh (huyện Đông Anh cũ), Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/intercentral/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Intercentral."
+    },
+    {
+      "id": "jade-square-tay-ho-tay",
+      "name": "Jade Square – Tây Hồ Tây",
+      "shortName": "Jade Square – Tây Hồ…",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7766,
+        21.068
+      ],
+      "priceTag": "12,5–16,2 tỷ",
+      "priceRange": "12,5–16,2 tỷ (tham chiếu)",
+      "segment": "Bắc Từ Liêm, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Đ. Nguyễn Đình Tứ, P. Đông Ngạc, Hà Nội.",
+        "Quy mô: 03 tòa.",
+        "Pháp lý: Sổ hồng lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/jade-square-tay-ho-tay/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Jade Square – Tây Hồ Tây."
+    },
+    {
+      "id": "maison-privee",
+      "name": "Maison Privée",
+      "shortName": "Maison Privée",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7945,
+        21.0613
+      ],
+      "priceTag": "15,8–54,2 tỷ",
+      "priceRange": "15,8–54,2 tỷ (tham chiếu)",
+      "segment": "Tây Hồ, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Khu đô thị Ciputra, phường Phú Thượng, Hà Nội.",
+        "Chủ đầu tư: CapitaLand.",
+        "Tình trạng: Đang mở bán."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/maison-privee/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Maison Privée."
+    },
+    {
+      "id": "masteri-grand-avenue",
+      "name": "Masteri Grand Avenue",
+      "shortName": "Masteri Grand Avenue",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8255,
+        21.1033
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Đông Anh, Hà Nội",
+      "status": "Đã bán hết",
+      "highlights": [
+        "Địa chỉ: Vinhomes Global Gate, Cổ Loa, Đông Anh, Hà Nội.",
+        "Quy mô: 1.640 căn hộ.",
+        "Pháp lý: Sổ đỏ lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/masteri-grand-avenue/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Masteri Grand Avenue."
+    },
+    {
+      "id": "masterise-homes-co-loa-lumiere-essence-peak",
+      "name": "Masterise Homes Cổ Loa – Lumière Essence Peak",
+      "shortName": "Masterise Homes Cổ L…",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8651,
+        21.097
+      ],
+      "priceTag": "4,3–33,9 tỷ",
+      "priceRange": "4,3–33,9 tỷ (tham chiếu)",
+      "segment": "Đông Anh, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Đường Trường Sa, Xã Đông Hội, Huyện Đông Anh, TP. Hà Nội.",
+        "Chủ đầu tư: Masterise Homes.",
+        "Tình trạng: Đang mở bán."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/masterise-homes-co-loa-lumiere-essence-peak/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Masterise Homes Cổ Loa – Lumière Essence Peak."
+    },
+    {
+      "id": "metro-grand-street",
+      "name": "Metro Grand Street",
+      "shortName": "Metro Grand Street",
+      "type": "thap-tang",
+      "typeLabel": "Shophouse",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7624,
+        21.0745
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Bắc Từ Liêm, Hà Nội",
+      "status": "Sắp mở bán",
+      "highlights": [
+        "Địa chỉ: Ngõ 187 Phú Diễn, Phường Phú Diễn, Hà Nội.",
+        "Quy mô: 14.351,6 m².",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/metro-grand-street/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Metro Grand Street."
+    },
+    {
+      "id": "noble-crystal-tay-ho",
+      "name": "Noble Crystal Tây Hồ",
+      "shortName": "Noble Crystal Tây Hồ",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8341,
+        21.055
+      ],
+      "priceTag": "17,8–76,8 tỷ",
+      "priceRange": "17,8–76,8 tỷ (tham chiếu)",
+      "segment": "Tây Hồ, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: KĐT Nam Thăng Long (Ciputra) phường Phú Thượng, thành phố Hà Nội.",
+        "Quy mô: 34.263 m2.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/noble-crystal-tay-ho/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Noble Crystal Tây Hồ."
+    },
+    {
+      "id": "noble-palace-tay-ho",
+      "name": "Noble Palace Tây Hồ",
+      "shortName": "Noble Palace Tây Hồ",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8087,
+        21.0814
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Tây Hồ, Hà Nội",
+      "status": "Sắp mở bán",
+      "highlights": [
+        "Địa chỉ: KĐT Nam Thăng Long - Ciputra, phường Phú Thượng Hà Nội.",
+        "Quy mô: 469 căn.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/noble-palace-tay-ho/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Noble Palace Tây Hồ."
+    },
+    {
+      "id": "pearl-rivera",
+      "name": "Pearl Rivera",
+      "shortName": "Pearl Rivera",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7426,
+        21.168
+      ],
+      "priceTag": "11,1–28,8 tỷ",
+      "priceRange": "11,1–28,8 tỷ (tham chiếu)",
+      "segment": "Mê Linh, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Xã Tiền Phong, huyện Mê Linh, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Tình trạng: Đang mở bán."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/pearl-rivera/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Pearl Rivera."
+    },
+    {
+      "id": "point-one-phu-dien",
+      "name": "Point One Phú Diễn",
+      "shortName": "Point One Phú Diễn",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7734,
+        21.056
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Bắc Từ Liêm, Hà Nội",
+      "status": "Sắp mở bán",
+      "highlights": [
+        "Địa chỉ: Ngõ 196 đường Hồ Tùng Mậu, phường Phú Diễn, Hà Nội.",
+        "Quy mô: 3204 m2.",
+        "Pháp lý: Sở hữu lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/point-one-phu-dien/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Point One Phú Diễn."
+    },
+    {
+      "id": "starlake-the-prime",
+      "name": "Starlake The Prime",
+      "shortName": "Starlake The Prime",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7834,
+        21.079
+      ],
+      "priceTag": "9,2–38,9 tỷ",
+      "priceRange": "9,2–38,9 tỷ (tham chiếu)",
+      "segment": "Bắc Từ Liêm, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: KĐT Tây Hồ Tây, Xuân Đỉnh, Hà Nội.",
+        "Quy mô: K8HH1: - Tổng số căn hộ: 284 căn - Số tòa: 2 tòa căn hộ và 1 tòa văn phòng K8CT1: - Tổng số căn hộ: 656 căn - Số tòa: 4 tòa căn hộ.",
+        "Pháp lý: Sở hữu lâu dài - người Việt Nam."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/starlake-the-prime/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Starlake The Prime."
+    },
+    {
+      "id": "sunshine-river-park",
+      "name": "Sunshine River Park",
+      "shortName": "Sunshine River Park",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8031,
+        21.047
+      ],
+      "priceTag": "8,1–12,4 tỷ",
+      "priceRange": "8,1–12,4 tỷ (tham chiếu)",
+      "segment": "Tây Hồ, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Phường Phú Thượng, TP. Hà Nội.",
+        "Quy mô: 1.4ha.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/sunshine-river-park/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Sunshine River Park."
+    },
+    {
+      "id": "the-reflection-west-lake",
+      "name": "The Reflection West Lake",
+      "shortName": "The Reflection West…",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.8406,
+        21.0709
+      ],
+      "priceTag": "Cập nhật",
+      "priceRange": "Đang cập nhật giá chào bán",
+      "segment": "Tây Hồ, Hà Nội",
+      "status": "Đã bán hết",
+      "highlights": [
+        "Địa chỉ: Lô A, Khu D1 Phường Tây Hồ, Thành phố Hà Nội.",
+        "Quy mô: Tháp căn hộ 20 tầng, tháp khách sạn 25 tầng.",
+        "Pháp lý: Sổ hồng lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/the-reflection-west-lake/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án The Reflection West Lake."
+    },
+    {
+      "id": "the-windsor-collection",
+      "name": "The Windsor Collection",
+      "shortName": "The Windsor Collection",
+      "type": "thap-tang",
+      "typeLabel": "Thấp tầng",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7885,
+        21.0721
+      ],
+      "priceTag": "76,7–277,6 tỷ",
+      "priceRange": "76,7–277,6 tỷ (tham chiếu)",
+      "segment": "Tây Hồ, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Phường Phú Thượng, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/the-windsor-collection/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án The Windsor Collection."
+    },
+    {
+      "id": "tmc-smart-home",
+      "name": "TMC Smart Home",
+      "shortName": "TMC Smart Home",
+      "type": "chung-cu",
+      "typeLabel": "Chung cư",
+      "featured": false,
+      "isCatalog": true,
+      "coords": [
+        105.7515,
+        21.0653
+      ],
+      "priceTag": "7,3–14,1 tỷ",
+      "priceRange": "7,3–14,1 tỷ (tham chiếu)",
+      "segment": "Bắc Từ Liêm, Hà Nội",
+      "status": "Đang mở bán",
+      "highlights": [
+        "Địa chỉ: Ô đất A3-NO2-1, KĐT Bắc Cổ Nhuế-Chèm, Bắc Từ Liêm, Hà Nội.",
+        "Chủ đầu tư: Đang cập nhật.",
+        "Pháp lý: Lâu dài."
+      ],
+      "sample": false,
+      "detailUrl": "/tra-cuu-du-an/tmc-smart-home/",
+      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án TMC Smart Home."
     }
   ],
   "infrastructure": [
@@ -102,13 +710,25 @@
       "timeline": "Chuẩn bị đầu tư, mục tiêu khởi công giai đoạn 2025–2027 (tham chiếu)",
       "impact": "Biến Cổ Loa – Đông Anh thành vùng nối thẳng Tây Hồ trong vài phút, là đòn bẩy lớn nhất của Khu Bắc.",
       "sample": true,
-      "focusCoords": [105.844, 21.063],
-      "focusZoom": 13.0,
+      "focusCoords": [
+        105.844,
+        21.063
+      ],
+      "focusZoom": 13,
       "geometryType": "LineString",
       "coordinates": [
-        [105.834, 21.055],
-        [105.844, 21.063],
-        [105.856, 21.072]
+        [
+          105.834,
+          21.055
+        ],
+        [
+          105.844,
+          21.063
+        ],
+        [
+          105.856,
+          21.072
+        ]
       ]
     },
     {
@@ -121,13 +741,25 @@
       "timeline": "Đã thông xe đồng bộ từ 01/2015",
       "impact": "Biểu tượng kết nối Tây Hồ – Đông Anh, đưa lưu lượng ổn định sang trục đại lộ Võ Nguyên Giáp.",
       "sample": true,
-      "focusCoords": [105.8195, 21.0895],
+      "focusCoords": [
+        105.8195,
+        21.0895
+      ],
       "focusZoom": 13.2,
       "geometryType": "LineString",
       "coordinates": [
-        [105.818, 21.073],
-        [105.8195, 21.0895],
-        [105.822, 21.105]
+        [
+          105.818,
+          21.073
+        ],
+        [
+          105.8195,
+          21.0895
+        ],
+        [
+          105.822,
+          21.105
+        ]
       ]
     },
     {
@@ -140,13 +772,25 @@
       "timeline": "Đã sửa chữa & khai thác đồng bộ trục Bắc Thăng Long – Nội Bài",
       "impact": "Kết nối trực tiếp phía Tây Bắc (Bắc Từ Liêm – Vành đai 3) sang Khu công nghiệp Bắc Thăng Long và Mê Linh.",
       "sample": true,
-      "focusCoords": [105.785, 21.100],
-      "focusZoom": 13.0,
+      "focusCoords": [
+        105.785,
+        21.1
+      ],
+      "focusZoom": 13,
       "geometryType": "LineString",
       "coordinates": [
-        [105.783, 21.088],
-        [105.785, 21.100],
-        [105.787, 21.112]
+        [
+          105.783,
+          21.088
+        ],
+        [
+          105.785,
+          21.1
+        ],
+        [
+          105.787,
+          21.112
+        ]
       ]
     },
     {
@@ -159,15 +803,33 @@
       "timeline": "Đã khai thác đồng bộ 6–8 làn xe",
       "impact": "Xương sống đối ngoại kết nối sân bay quốc tế Nội Bài với trung tâm Hà Nội, quy tụ loạt siêu dự án Khu Bắc.",
       "sample": true,
-      "focusCoords": [105.815, 21.148],
+      "focusCoords": [
+        105.815,
+        21.148
+      ],
       "focusZoom": 11.8,
       "geometryType": "LineString",
       "coordinates": [
-        [105.822, 21.105],
-        [105.819, 21.124],
-        [105.815, 21.148],
-        [105.811, 21.176],
-        [105.805, 21.213]
+        [
+          105.822,
+          21.105
+        ],
+        [
+          105.819,
+          21.124
+        ],
+        [
+          105.815,
+          21.148
+        ],
+        [
+          105.811,
+          21.176
+        ],
+        [
+          105.805,
+          21.213
+        ]
       ]
     },
     {
@@ -180,15 +842,33 @@
       "timeline": "Đang hoàn thiện các đoạn quy hoạch nối QL3 – Bắc Thăng Long",
       "impact": "Tạo vòng liên thông nội vùng Đông Anh – Gia Lâm – Bắc Từ Liêm, phục vụ vận hành khu triển lãm và đô thị mới.",
       "sample": true,
-      "focusCoords": [105.854, 21.115],
+      "focusCoords": [
+        105.854,
+        21.115
+      ],
       "focusZoom": 11.8,
       "geometryType": "LineString",
       "coordinates": [
-        [105.788, 21.104],
-        [105.819, 21.111],
-        [105.854, 21.115],
-        [105.878, 21.105],
-        [105.896, 21.092]
+        [
+          105.788,
+          21.104
+        ],
+        [
+          105.819,
+          21.111
+        ],
+        [
+          105.854,
+          21.115
+        ],
+        [
+          105.878,
+          21.105
+        ],
+        [
+          105.896,
+          21.092
+        ]
       ]
     },
     {
@@ -201,15 +881,33 @@
       "timeline": "Mục tiêu hoàn thành đường song hành 2025–2027 (tham chiếu)",
       "impact": "Kết nối Đan Phượng qua cầu Hồng Hà sang Mê Linh – Sóc Sơn, mở chu kỳ hạ tầng mới cho đất dự án Khu Bắc.",
       "sample": true,
-      "focusCoords": [105.764, 21.186],
+      "focusCoords": [
+        105.764,
+        21.186
+      ],
       "focusZoom": 11.3,
       "geometryType": "LineString",
       "coordinates": [
-        [105.702, 21.124],
-        [105.728, 21.158],
-        [105.764, 21.186],
-        [105.805, 21.202],
-        [105.855, 21.196]
+        [
+          105.702,
+          21.124
+        ],
+        [
+          105.728,
+          21.158
+        ],
+        [
+          105.764,
+          21.186
+        ],
+        [
+          105.805,
+          21.202
+        ],
+        [
+          105.855,
+          21.196
+        ]
       ]
     },
     {
@@ -222,16 +920,37 @@
       "timeline": "Quy hoạch dài hạn mạng lưới đường sắt đô thị Hà Nội",
       "impact": "Liên kết chuỗi đô thị Mê Linh – Đông Anh sang Long Biên và Hoàng Mai, mang tính kỳ vọng dài hạn.",
       "sample": true,
-      "focusCoords": [105.815, 21.135],
+      "focusCoords": [
+        105.815,
+        21.135
+      ],
       "focusZoom": 11.5,
       "geometryType": "LineString",
       "coordinates": [
-        [105.748, 21.168],
-        [105.782, 21.152],
-        [105.815, 21.135],
-        [105.845, 21.116],
-        [105.876, 21.084],
-        [105.898, 21.048]
+        [
+          105.748,
+          21.168
+        ],
+        [
+          105.782,
+          21.152
+        ],
+        [
+          105.815,
+          21.135
+        ],
+        [
+          105.845,
+          21.116
+        ],
+        [
+          105.876,
+          21.084
+        ],
+        [
+          105.898,
+          21.048
+        ]
       ]
     },
     {
@@ -244,14 +963,29 @@
       "timeline": "Quy hoạch dài hạn kết nối trung tâm Tây Hồ – sân bay Nội Bài",
       "impact": "Chạy dọc trục Nhật Tân – Nội Bài qua Thành phố Thông minh Bắc Hà Nội, củng cố sức hút thương mại – dịch vụ Khu Bắc.",
       "sample": true,
-      "focusCoords": [105.815, 21.148],
+      "focusCoords": [
+        105.815,
+        21.148
+      ],
       "focusZoom": 11.6,
       "geometryType": "LineString",
       "coordinates": [
-        [105.820, 21.072],
-        [105.819, 21.105],
-        [105.815, 21.148],
-        [105.805, 21.213]
+        [
+          105.82,
+          21.072
+        ],
+        [
+          105.819,
+          21.105
+        ],
+        [
+          105.815,
+          21.148
+        ],
+        [
+          105.805,
+          21.213
+        ]
       ]
     }
   ]

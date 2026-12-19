@@ -1,6 +1,6 @@
 ---
 /**
- * Tìm nhanh kiểu Spotlight (Ctrl K / kính lúp). Máy tính: hộp nổi giữa màn hình. Điện thoại: toàn màn hình.
+ * Tìm nhanh kiểu Spotlight (Ctrl K / kính lúp). Máy tính: Hộp nổi giữa màn hình. Điện thoại: toàn màn hình.
  * Dữ liệu lấy từ /search.json (tạo lúc build từ trang tĩnh và các content collection).
  */
 import Icon from '@/components/chung/Icon.astro';
@@ -36,7 +36,7 @@ import Icon from '@/components/chung/Icon.astro';
   }
   function render(list: Item[]) {
     sel = 0;
-    if (!list.length) { res.innerHTML = '<div class="spot-empty">Chưa thấy kết quả. Anh chị thử từ khác, hoặc nhắn em qua Zalo.</div>'; return; }
+    if (!list.length) { res.innerHTML = '<div class="spot-empty">Chưa thấy kết quả. Anh chị thử từ khác, hoặc nhắn tôi qua Zalo.</div>'; return; }
     const groups = new Map<string, Item[]>();
     list.slice(0, 30).forEach((i) => groups.set(i.g, [...(groups.get(i.g) ?? []), i]));
     let n = 0;

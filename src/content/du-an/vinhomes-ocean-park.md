@@ -32,7 +32,7 @@ cons:
 progress:
   - { label: Bàn giao căn hộ, percent: 100 }
   - { label: Tiện ích nội khu, percent: 95 }
-progressNote: Đã vận hành. Em đi xem ngày 05/12/2026.
+progressNote: Đã vận hành. Tôi đi xem ngày 05/12/2026.
 siteVisit: 2026-12-05
 verdict:
   quote: Dòng tiền cho thuê dễ nhất khu Đông. Vay 50% thì dương ngay năm đầu.
@@ -41,7 +41,7 @@ verdict:
 infra: [cau-vinh-tuy-2, cau-tran-hung-dao]
 compare: [alumi-alluvia-city, ecopark]
 gallery:
-  - { image: https://img.mrthongtin.com/du-an/vinhomes-ocean-park.webp, label: Phối cảnh tổng }
+  - { image: Https://img.mrthongtin.com/du-an/vinhomes-ocean-park.webp, label: Phối cảnh tổng }
   - { image: "", label: Căn mẫu }
   - { image: "", label: Hồ điều hoà }
 address: "Khu Đô Thị Vinhomes Ocean Park 1, Gia Lâm, Hà Nội"

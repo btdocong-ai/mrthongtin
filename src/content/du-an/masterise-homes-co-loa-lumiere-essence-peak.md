@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 4,3 tỷ đến 33,9 tỷ một căn, tuỳ 
 
 Chủ đầu tư giới thiệu dự án là “Biểu tượng chất sống tinh anh LUMIÈRE ESSENCE PEAK tại Trung tâm Quốc tế Global Gate, Cổ Loa, Hà Nội”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

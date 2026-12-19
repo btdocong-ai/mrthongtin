@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 8 tỷ đến 11,7 tỷ một căn, tuỳ lo
 
 Chủ đầu tư giới thiệu dự án là “Không chỉ là nơi ở, mà là môi trường sống chuẩn mực cho cư dân hiện đại”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

@@ -4,6 +4,7 @@ import Icon from '@/components/chung/Icon.astro';
 import { routes } from '@/lib/routes';
 import { KIND_LABEL } from '@/lib/labels';
 import { getEntry } from 'astro:content';
+import { getTopicLabel } from '@/lib/goc-nhin-topics';
 import type { GocNhin, BaiPhanTich } from '@/lib/data';
 
 interface Props { a: GocNhin | BaiPhanTich }
@@ -11,7 +12,7 @@ const { a } = Astro.props;
 const isGN = a.collection === 'goc-nhin';
 const href = isGN ? routes.baiViet(a.data.slug) : routes.baiPhanTich(a.data.slug);
 const cd = isGN ? await getEntry('chuyen-de', (a as GocNhin).data.chuyenDe.id) : undefined;
-const tag = isGN ? cd?.data.name ?? '' : (a as BaiPhanTich).data.topic || KIND_LABEL[a.data.kind];
+const tag = isGN ? getTopicLabel((a as GocNhin).data.chuyenDe.id, cd?.data.name) : (a as BaiPhanTich).data.topic || KIND_LABEL[a.data.kind];
 const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 ---
 <a class="card acard" href={href}
@@ -19,7 +20,34 @@ const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: 
   data-mucdich={isGN ? (a as GocNhin).data.mucDich.join(' ') : ''}
   data-search={`${a.data.title} ${a.data.lede}`}>
   <div class="ph">
-    {a.data.cover ? <img src={a.data.cover} alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /> : <span class="lb">Ảnh bìa bài viết</span>}
+    {a.data.cover ? (
+      <img src={a.data.cover} alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+    ) : (
+      <svg class="sky" viewBox="0 0 360 225" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="360" height="225" fill="#E8EDF3"/>
+        <circle cx="244" cy="64" r="18" fill="#FBF0CE"/>
+        <g fill="#B8C4D4">
+          <rect x="26" y="102" width="38" height="123" rx="2"/>
+          <rect x="74" y="68" width="46" height="157" rx="2"/>
+          <rect x="130" y="92" width="34" height="133" rx="2"/>
+          <rect x="174" y="48" width="52" height="177" rx="2"/>
+          <rect x="236" y="84" width="42" height="141" rx="2"/>
+          <rect x="288" y="64" width="46" height="161" rx="2"/>
+        </g>
+        <g fill="#D5DEE9">
+          <rect x="86" y="82" width="22" height="4" rx="1"/>
+          <rect x="86" y="94" width="22" height="4" rx="1"/>
+          <rect x="86" y="106" width="22" height="4" rx="1"/>
+          <rect x="188" y="64" width="24" height="4" rx="1"/>
+          <rect x="188" y="76" width="24" height="4" rx="1"/>
+          <rect x="188" y="88" width="24" height="4" rx="1"/>
+          <rect x="188" y="100" width="24" height="4" rx="1"/>
+          <rect x="300" y="80" width="22" height="4" rx="1"/>
+          <rect x="300" y="92" width="22" height="4" rx="1"/>
+        </g>
+        <path d="M0 198Q180 184 360 198V225H0Z" fill="#CBD5E1" fill-opacity="0.55"/>
+      </svg>
+    )}
   </div>
   <div class="in">
     <span class:list={['tag', { navy: a.data.kind === 'case-study' }]} style="align-self:flex-start">{tag}</span>

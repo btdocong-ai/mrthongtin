@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 2 tỷ đến 8,1 tỷ một căn, tuỳ lo�
 
 Chủ đầu tư giới thiệu dự án là “Tâm điểm vượng khí, vị thế phồn vinh”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

@@ -23,10 +23,10 @@ updated: 2026-12-19
 source: salepro
 ---
 
-Ramond Urbaniz Hải Phòng là dự án thấp tầng của Ramond Holdings tại Dương Kinh, Hải Phòng. Địa chỉ: xã Kiến Minh, TP Hải Phòng. Dự án có quy mô 11.8 ha, tổng diện tích 11.8 ha.
+Ramond Urbaniz Hải Phòng là dự án thấp tầng của Ramond Holdings tại Dương Kinh, Hải Phòng. Địa chỉ: Xã Kiến Minh, TP Hải Phòng. Dự án có quy mô 11.8 ha, tổng diện tích 11.8 ha.
 
 Giá chào bán đang từ khoảng 3,5 tỷ đến 9,1 tỷ một căn, tuỳ loại căn và vị trí. Giá thay đổi theo từng đợt mở bán, anh chị nhắn Zalo để nhận bảng giá mới nhất.
 
 Chủ đầu tư giới thiệu dự án là “Tôn vinh chất sống của người đất Cảng”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

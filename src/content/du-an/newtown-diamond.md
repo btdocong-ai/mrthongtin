@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 3,5 tỷ đến 14,2 tỷ một căn, tuỳ 
 
 Chủ đầu tư giới thiệu dự án là “Kim Cương Từ Vị Trí - Phú Quý ở Tầm Nhìn”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

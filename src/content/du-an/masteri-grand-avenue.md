@@ -27,4 +27,4 @@ Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và
 
 Chủ đầu tư giới thiệu dự án là “SỐNG CHỌN DÒNG THỜI ĐẠI Dự án thuộc Bộ sưu tập Masteri Collection đầu tiên và duy nhất tại Vinhomes Global Gate, Hà Nội”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

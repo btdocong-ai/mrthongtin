@@ -23,10 +23,10 @@ updated: 2026-12-19
 source: salepro
 ---
 
-Khu đô thị Sala Thủ Thiêm là dự án căn hộ cao tầng tại Thủ Đức, TP.HCM. Địa chỉ: số 10 Mai Chí Thọ, Khu đô thị mới Thủ Thiêm, phường An Khánh, TP. Hồ Chí Minh. Dự án có quy mô 106,9 ha, tổng diện tích 106,9 ha.
+Khu đô thị Sala Thủ Thiêm là dự án căn hộ cao tầng tại Thủ Đức, TP.HCM. Địa chỉ: Số 10 Mai Chí Thọ, Khu đô thị mới Thủ Thiêm, phường An Khánh, TP. Hồ Chí Minh. Dự án có quy mô 106,9 ha, tổng diện tích 106,9 ha.
 
 Giá chào bán đang từ khoảng 11,8 tỷ đến 26,3 tỷ một căn, tuỳ loại căn và vị trí. Giá thay đổi theo từng đợt mở bán, anh chị nhắn Zalo để nhận bảng giá mới nhất.
 
 Chủ đầu tư giới thiệu dự án là “Sala – Nơi thiên nhiên và nhịp sống giao hòa”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

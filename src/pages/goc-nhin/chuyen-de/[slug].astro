@@ -1,0 +1,196 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import ArticleCard from '@/components/bai-viet/ArticleCard.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import { getGocNhinList } from '@/lib/data';
+import { GOC_NHIN_TOPICS, GOC_NHIN_TOPIC_ART, type GocNhinTopicDef } from '@/lib/goc-nhin-topics';
+
+export async function getStaticPaths() {
+  return GOC_NHIN_TOPICS.map((topic) => ({
+    params: { slug: topic.slug },
+    props: { topic },
+  }));
+}
+
+const { topic } = Astro.props as { topic: GocNhinTopicDef };
+const allPosts = await getGocNhinList();
+const isDocBao = topic.slug === 'doc-bao-cung-toi';
+const posts = isDocBao
+  ? allPosts
+  : allPosts.filter((p) => p.data.chuyenDe.id === topic.slug);
+
+const topicCount = (slug: string) =>
+  slug === 'doc-bao-cung-toi'
+    ? allPosts.length
+    : allPosts.filter((p) => p.data.chuyenDe.id === slug).length;
+
+const art = GOC_NHIN_TOPIC_ART[topic.slug] ?? GOC_NHIN_TOPIC_ART['quy-hoach-chu-ky'];
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+---
+<BaseLayout
+  title={`${topic.title} · Góc nhìn Mr.Thông tin`}
+  description={topic.desc}
+  mode="editorial"
+>
+  <div class="wrap">
+    <Breadcrumb items={[
+      { label: 'Trang chủ', href: routes.home() },
+      { label: 'Góc nhìn Mr.Thông tin', href: routes.gocNhin() },
+      { label: topic.title },
+    ]} />
+  </div>
+
+  <section class="hero cd-hero">
+    <div class="wrap">
+      <div class:list={['bento cd-head', { 'cd-head-dark': isDocBao }]}>
+        <div class="cd-head-copy">
+          <span class="kicker"><i></i>Chuyên mục Góc nhìn · {posts.length} bài viết</span>
+          <h1>{topic.title}</h1>
+          <p class="lede">{topic.desc}</p>
+          {isDocBao && (
+            <p class="cd-note">Tuyển chọn các bài kiểm chứng số liệu thực tế trước những thông tin thị trường phổ biến.</p>
+          )}
+          <div class="cd-acts">
+            <a class="btn btn-line btn-sm" href={routes.gocNhin()}>
+              <Icon name="eye" size={16} />Tất cả Góc nhìn
+            </a>
+            <a class="btn btn-gold btn-sm" href={routes.gocNhin() + '#hoi-dap'}>
+              Gửi câu hỏi cần kiểm chứng
+            </a>
+          </div>
+        </div>
+        <div class="cd-art" set:html={art}></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Bài viết trong chuyên mục</span>
+          <h2 style="margin-top:8px">{posts.length} bài phân tích</h2>
+        </div>
+        <a class="btn btn-line btn-sm" href={routes.gocNhin()}>Xem tất cả ({allPosts.length})</a>
+      </div>
+
+      {posts.length > 0 ? (
+        <div class="alist cd-alist">
+          {posts.map((p) => <ArticleCard a={p} />)}
+        </div>
+      ) : (
+        <div class="bento" style="padding:28px;text-align:center">
+          <p class="muted">Chuyên mục đang được cập nhật thêm bài viết mới.</p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  {/* Liên kết chéo giữa 5 thư mục chuyên mục */}
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Chuyên mục khác</span>
+          <h2 style="margin-top:8px">Khám phá các mục trong Góc nhìn</h2>
+        </div>
+      </div>
+      <div class="cd-folders">
+        {GOC_NHIN_TOPICS.map((t) => {
+          const active = t.slug === topic.slug;
+          return (
+            <a
+              class:list={['bento cd-folder', { 'is-active': active, 'is-dark': t.isNew && !active }]}
+              href={routes.chuyenDe(t.slug)}
+              aria-current={active ? 'page' : undefined}
+            >
+              <span class="ico"><Icon name={t.icon} size={18} /></span>
+              <div class="cd-folder-body">
+                <b>{t.title}{t.isNew && <span class="tab-menu-new">Mới</span>}</b>
+                <small>{t.shortDesc}</small>
+              </div>
+              <span class="cd-folder-cnt">{topicCount(t.slug)} bài</span>
+            </a>
+          );
+        })}
+      </div>
+
+      <div class="band cd-cta" style="margin-top:28px">
+        <div>
+          <span class="eyebrow" style="color:var(--champagne)">Hỏi đáp số liệu</span>
+          <h2>Cần phân tích riêng trường hợp của anh chị?</h2>
+          <p>Nhắn trực tiếp Zalo để tôi kiểm tra pháp lý, dòng tiền và hạ tầng thực tế theo nhu cầu.</p>
+        </div>
+        <div class="acts">
+          <a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Hỏi qua Zalo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cd-hero{padding-top:16px}
+  .cd-head{
+    display:grid;grid-template-columns:minmax(0,1.35fr) minmax(240px,360px);
+    gap:28px;align-items:center;padding:28px 32px;background:#FFFFFF;
+  }
+  .cd-head-copy h1{margin:12px 0 8px;font-size:34px;line-height:1.2}
+  .cd-head-copy .lede{margin:0;font-size:16px;line-height:1.6;color:var(--ink-2)}
+  .cd-note{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+  .cd-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .cd-art{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9}
+  .cd-art :global(svg){width:100%;height:100%;display:block}
+  .cd-head-dark{background:#0F172A;color:#FFFFFF;border-color:rgba(255,255,255,.12)}
+  .cd-head-dark .kicker{background:rgba(255,255,255,.12);color:#FBF6E9}
+  .cd-head-dark h1{color:#FFFFFF}
+  .cd-head-dark .lede,.cd-head-dark .cd-note{color:#CBD5E1}
+  .cd-head-dark .btn-line{background:rgba(255,255,255,.08);color:#FFFFFF;border-color:rgba(255,255,255,.22)}
+  .cd-head-dark .cd-art{border-color:rgba(255,255,255,.16)}
+
+  .cd-folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .cd-folder{
+    display:flex;align-items:center;gap:12px;padding:16px 18px;background:#FFFFFF;
+    transition:transform .15s,border-color .15s,box-shadow .15s;
+  }
+  .cd-folder:hover{transform:translateY(-2px);border-color:var(--gold-ring);box-shadow:var(--shadow-pop)}
+  .cd-folder.is-active{border-color:var(--gold);background:var(--gold-tint)}
+  .cd-folder.is-dark{background:#0F172A;color:#FFFFFF}
+  .cd-folder.is-dark small{color:#CBD5E1}
+  .cd-folder .ico{
+    flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+    background:#FBF5E6;color:var(--gold);
+  }
+  .cd-folder.is-dark .ico{background:rgba(255,255,255,.12);color:var(--champagne)}
+  .cd-folder-body{flex:1;min-width:0}
+  .cd-folder-body b{display:block;font:700 14.5px/1.3 var(--f-head)}
+  .cd-folder-body small{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--muted)}
+  .cd-folder-cnt{
+    flex:none;padding:4px 9px;border-radius:999px;background:var(--bg-2);
+    font:700 11.5px/1 var(--f-head);color:var(--ink-2);white-space:nowrap;
+  }
+  .cd-folder.is-active .cd-folder-cnt{background:var(--navy);color:#FFFFFF}
+  .cd-folder.is-dark .cd-folder-cnt{background:rgba(255,255,255,.14);color:#FFFFFF}
+
+  @media (max-width:960px){
+    .cd-head{grid-template-columns:minmax(0,1fr);padding:20px}
+    .cd-folders{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:760px){
+    .cd-head-copy h1{font-size:26px}
+    .cd-folders{grid-template-columns:minmax(0,1fr);gap:8px}
+    .cd-alist{grid-template-columns:minmax(0,1fr);gap:10px}
+    .cd-alist :global(.acard){
+      display:grid!important;grid-template-columns:104px minmax(0,1fr);
+      border-radius:14px;background:#FFFFFF;overflow:hidden;align-items:stretch;
+    }
+    .cd-alist :global(.acard .ph){display:block!important;aspect-ratio:auto;min-height:86px;height:100%;border-radius:0}
+    .cd-alist :global(.acard .in){padding:10px 12px;gap:5px;justify-content:center}
+    .cd-alist :global(.acard .tag){padding:3px 7px;font-size:9.5px;align-self:flex-start}
+    .cd-alist :global(.acard h3){font-size:13.5px;line-height:1.32}
+    .cd-alist :global(.acard .meta){font-size:11px;gap:6px}
+  }
+</style>

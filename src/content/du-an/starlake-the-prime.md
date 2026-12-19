@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 9,2 tỷ đến 38,9 tỷ một căn, tuỳ 
 
 Chủ đầu tư giới thiệu dự án là “Hơn Cả Một Ngôi Nhà. Là Biểu Tượng Của Phong Cách Sống Thượng Lưu”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

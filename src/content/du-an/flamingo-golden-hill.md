@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 5,2 tỷ đến 16 tỷ một căn, tuỳ lo
 
 Chủ đầu tư giới thiệu dự án là “Khu đô thị bảo chứng kinh doanh duy nhất tại phía nam thủ đô”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

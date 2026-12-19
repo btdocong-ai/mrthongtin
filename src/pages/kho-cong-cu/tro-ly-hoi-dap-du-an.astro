@@ -363,7 +363,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
       html: p.verdictQuote
         ? `Nhận định của anh Thông (${esc(p.verdictConclusion)}): ${esc(p.verdictQuote)}`
         : `${esc(p.name)} hiện đang ở trạng thái <b>${esc(p.statusLabel)}</b>, điểm 3 cửa thẩm định đạt Pháp lý ${p.gates.phapLy}/5 · Hạ tầng ${p.gates.haTang}/5 · Dòng tiền ${p.gates.dongTien}/5.`,
-      source: `Nhận định nhanh của chuyên gia · cập nhật ${p.verdictUpdated || p.updated}`,
+      source: `Nhận định nhanh của tác giả · cập nhật ${p.verdictUpdated || p.updated}`,
     });
 
     if (p.serviceFee != null) {
@@ -446,7 +446,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
       }
       return {
         role: 'ai',
-        html: `Hiện hồ sơ ${esc(p.name)} chưa có dữ liệu giá thuê thực tế (hoặc dự án chưa bàn giao). Anh chị có thể thử công cụ Gợi ý giá cho thuê hoặc nhắn Zalo để em cập nhật sát nhất.`,
+        html: `Hiện hồ sơ ${esc(p.name)} chưa có dữ liệu giá thuê thực tế (hoặc dự án chưa bàn giao). Anh chị có thể thử công cụ Gợi ý giá cho thuê hoặc nhắn Zalo để tôi cập nhật sát nhất.`,
         source: `Hồ sơ dự án ${p.name} · cập nhật ${p.updated}`,
         link: { label: 'Gợi ý giá cho thuê', href: `/kho-cong-cu/goi-y-gia-cho-thue/?du-an=${encodeURIComponent(p.slug)}` },
       };

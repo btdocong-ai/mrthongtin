@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 6,7 tỷ đến 31,8 tỷ một căn, tuỳ 
 
 Chủ đầu tư giới thiệu dự án là “Thành phố bốn mùa rực rỡ sắc Xuân”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

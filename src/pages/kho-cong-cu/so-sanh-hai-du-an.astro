@@ -209,7 +209,7 @@ const latestDate = projects.map((p) => p.updated).find(Boolean) ?? '18/12/2026';
 
     <div class="tk-three">
       <div class="bento tk-big">
-        <span class="r" id="win-kicker">Mua để ở, em nghiêng về</span>
+        <span class="r" id="win-kicker">Mua để ở, tôi nghiêng về</span>
         <b class="v" id="win-name" style="font-size:28px">{initB?.name ?? '—'}</b>
         <span class="r" id="win-reason">Đang tính toán từ hồ sơ hai dự án...</span>
       </div>
@@ -677,9 +677,9 @@ const latestDate = projects.map((p) => p.updated).find(Boolean) ?? '18/12/2026';
     const other = sa >= sb ? projB : projA;
 
     const purposeMap: Record<Purpose, { kicker: string; altHead: string; altMode: Purpose }> = {
-      o: { kicker: 'Mua để ở, em nghiêng về', altHead: 'Nếu mua để giữ tiền', altMode: 'giu-tien' },
-      'cho-thue': { kicker: 'Mua cho thuê, em nghiêng về', altHead: 'Nếu mua để ở', altMode: 'o' },
-      'giu-tien': { kicker: 'Giữ tiền chờ tăng giá, em nghiêng về', altHead: 'Nếu mua để ở', altMode: 'o' },
+      o: { kicker: 'Mua để ở, tôi nghiêng về', altHead: 'Nếu mua để giữ tiền', altMode: 'giu-tien' },
+      'cho-thue': { kicker: 'Mua cho thuê, tôi nghiêng về', altHead: 'Nếu mua để ở', altMode: 'o' },
+      'giu-tien': { kicker: 'Giữ tiền chờ tăng giá, tôi nghiêng về', altHead: 'Nếu mua để ở', altMode: 'o' },
     };
 
     document.getElementById('win-kicker')!.textContent = purposeMap[purpose].kicker;

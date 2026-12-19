@@ -27,4 +27,4 @@ Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và
 
 Chủ đầu tư giới thiệu dự án là “Tổ hợp căn hộ du lịch giải trí âm nhạc All-In-One thế hệ mới tại Cara World Cam Ranh”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

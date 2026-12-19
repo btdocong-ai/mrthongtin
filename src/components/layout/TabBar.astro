@@ -21,6 +21,28 @@ const nav = await getNav(Astro.url.pathname);
           </>))}
         </div>
       </div>
+    ) : m.type === 'goc-nhin' ? (
+      <div class="tb-dd" data-dd>
+        <button type="button" class="tb-btn" aria-haspopup="true" aria-expanded="false" aria-current={m.active ? 'page' : undefined}>
+          <Icon name={m.icon} /><span>{m.mobileLabel}</span>
+        </button>
+        <div class="tb-sheet" role="menu" aria-label={m.label}>
+          <p class="tb-sheet-h">{m.label}</p>
+          <a class="tb-sheet-all" href={nav.gocNhinAllHref} role="menuitem" aria-current={nav.gocNhinAllActive ? 'page' : undefined}>
+            <span class="ico"><Icon name="eye" /></span>
+            <span><b>Tất cả Góc nhìn</b><small>{nav.gocNhinAllCount} bài phân tích bằng số liệu</small></span>
+          </a>
+          {nav.gocNhinTopics.map((t) => (
+            <a href={t.href} role="menuitem" aria-current={t.active ? 'page' : undefined}>
+              <span class="ico"><Icon name={t.icon} /></span>
+              <span>
+                <b>{t.title}{t.isNew && <span class="tab-menu-new">Mới</span>}</b>
+                <small>{t.count} bài viết</small>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
     ) : (
       <a href={m.href} aria-current={m.active ? 'page' : undefined}><Icon name={m.icon} /><span>{m.mobileLabel}</span></a>
     ),

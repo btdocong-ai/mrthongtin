@@ -74,7 +74,7 @@ export async function readingPathFor(p: DuAn) {
   return steps;
 }
 
-/** Trả góp mỗi tháng cho bảng giá dự án: vay 70%, 20 năm, lãi 9%, trả đều (theo ghi chú bản vẽ). */
+/** Trả góp mỗi tháng cho bảng giá dự án: Vay 70%, 20 năm, lãi 9%, trả đều (theo ghi chú bản vẽ). */
 export function unitRow(u: { type: string; area: number; pricePerM2: number }) {
   const tong = (u.area * u.pricePerM2) / 1000; // tỷ
   const vay = tong * 1000 * 0.7;

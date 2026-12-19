@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 12,6 tỷ đến 33,9 tỷ một căn, tuỳ
 
 Chủ đầu tư giới thiệu dự án là “Kiến tạo một diện mạo mới cho cuộc sống thượng lưu”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.

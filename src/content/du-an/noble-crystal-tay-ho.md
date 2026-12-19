@@ -29,4 +29,4 @@ Giá chào bán đang từ khoảng 17,8 tỷ đến 76,8 tỷ một căn, tuỳ
 
 Chủ đầu tư giới thiệu dự án là “Biểu tượng của nghệ thuật sống tinh tuyển”.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi em đi thực địa.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
