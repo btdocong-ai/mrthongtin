@@ -65,19 +65,7 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
   </div></section>
 
   {hasHanoiMap && mapData && (
-    <section class="sec"><div class="wrap">
-      <div class="sec-hl hub-map-hl">
-        <div>
-          <span class="eyebrow">Bản đồ vệ tinh và hạ tầng</span>
-          <h2 style="margin-top:10px">Đường đi trước, giá đi sau</h2>
-          <p>Ảnh vệ tinh miễn phí Esri + bản đồ đường phố OpenStreetMap. Bật/tắt lớp hạ tầng và bấm ghim dự án để xem nhanh.</p>
-        </div>
-        <div class="hub-head-btns">
-          <a class="btn btn-line btn-sm" href={`/kho-cong-cu/ban-do-ha-tang-${slug}/`}>Mở trang bản đồ riêng <Icon name="arrow" size={15} /></a>
-          <a class="btn btn-line btn-sm" href="#du-an">Xem dự án <Icon name="arrow" size={15} /></a>
-        </div>
-      </div>
-
+    <section class="sec hub-map-sec"><div class="wrap">
       <RegionalInfraMap data={mapData} mode="hub" showCtaBand={false} />
     </div></section>
   )}
@@ -193,10 +181,7 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
 </BaseLayout>
 
 <style>
-  /* Item 12: 2 buttons compact & equal side-by-side on 1 horizontal row */
-  .hub-map-hl{align-items:flex-end}
-  .hub-head-btns{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;flex:none}
-  .hub-head-btns .btn{height:40px;padding:0 14px;font-size:13px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center}
+  .hub-map-sec{padding-top:28px}
 
   /* Item 13: Đồng hồ hạ tầng horizontal strip on desktop */
   .hub-clock-card{padding:24px 28px}
@@ -249,10 +234,7 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
   .sp-mob-ico{display:none}
 
   @media (max-width:760px){
-    .hub-map-hl{flex-direction:column;align-items:stretch;gap:12px}
-    .hub-head-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
-    .hub-head-btns .btn{padding:0 10px;font-size:12.5px}
-
+    .hub-map-sec{padding-top:20px}
     .hub-clock-card{padding:18px 16px}
     .hub-clock-hd{padding-bottom:14px}
     .hub-mob-only{display:block}

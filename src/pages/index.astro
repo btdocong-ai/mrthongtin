@@ -3,46 +3,23 @@
  *  → nhận định chuyên gia → tính nhanh → tư vấn 1-1. Không chào dự án kiểu sàn rao vặt. */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Icon from '@/components/chung/Icon.astro';
-import ExpertVerdict from '@/components/chung/ExpertVerdict.astro';
 import Avatar from '@/components/chung/Avatar.astro';
 import Signature from '@/components/chung/Signature.astro';
-import SampleBadge from '@/components/chung/SampleBadge.astro';
 import LeadForm from '@/components/chung/LeadForm.astro';
 import HomeQuiz from '@/components/home/HomeQuiz.astro';
 import CashFlowQuick from '@/components/cong-cu/CashFlowQuick.astro';
 import { routes, type KhuSlug } from '@/lib/routes';
 import { settings, links } from '@/lib/site';
-import { getGocNhinList, getKhuList, getDuAnList } from '@/lib/data';
-import { MUC_DICH_LABEL, TAM_TIEN_LABEL } from '@/lib/labels';
+import { getGocNhinList, getKhuList } from '@/lib/data';
+import { TAM_TIEN_LABEL } from '@/lib/labels';
 
 const posts = await getGocNhinList();
 const khu = await getKhuList();
-const projects = await getDuAnList();
-const featured = posts.find((p) => p.data.featured && p.data.verdict) ?? posts.find((p) => p.data.verdict);
-const firstKhu = khu[0];
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
-const paths = [
-  { md: 'de-o', icon: 'home2', title: MUC_DICH_LABEL['de-o'], p: 'Tôi xem trước: trường học, đường đi làm, khoản trả có vượt 40% thu nhập không.', go: 'Bài cho người mua ở' },
-  { md: 'cho-thue', icon: 'coins', title: MUC_DICH_LABEL['cho-thue'], p: 'Tôi xem trước: giá thuê thật đã giao dịch, tỷ suất, bao lâu thì dòng tiền dương.', go: 'Bài toán dòng tiền cho thuê' },
-  { md: 'giu-tien', icon: 'trend', title: MUC_DICH_LABEL['giu-tien'], p: 'Tôi xem trước: hạ tầng nào đã chạy thật, giá đã đi trước bao xa, dễ bán lại không.', go: `Bản đồ hạ tầng ${firstKhu?.data.name ?? ''}` },
-] as const;
 const reads = posts.slice(0, 6);
-const anySample = projects.some((p) => p.data.sample);
 ---
 <BaseLayout title="Mr Thông tin" description={settings.description}>
   <HomeQuiz />
-
-  <section class="h3-sec" aria-labelledby="loi-di"><div class="wrap">
-    <div class="h3-h"><span class="eyebrow">Mỗi mục đích một lối đi</span><h2 id="loi-di">Anh chị mua để làm gì, tôi xem trước điều đó</h2><p>Ba người cùng có 5 tỷ cần ba câu trả lời khác nhau. Lối đi anh chị chọn ở trên được tô vàng.</p></div>
-    <div class="pa-paths">
-      {paths.map((x) => (
-        <a class="bento pa-path" data-path={x.md} href={routes.gocNhin({ mucDich: x.md })}>
-          <span class:list={['ico', { gold: x.md === 'cho-thue' }]}><Icon name={x.icon} /></span>
-          <h3>{x.title}</h3><p>{x.p}</p><span class="go">{x.go} <Icon name="arrow" /></span>
-        </a>
-      ))}
-    </div>
-  </div></section>
 
   <section class="h3-sec"><div class="wrap">
     <div class="pa-two">
@@ -66,21 +43,18 @@ const anySample = projects.some((p) => p.data.sample);
     </div>
   </div></section>
 
-  {featured?.data.verdict && (
-    <section class="h3-sec"><div class="wrap">
-      <ExpertVerdict quote={featured.data.verdict.quote} conclusion={featured.data.verdict.conclusion} updated={featured.data.verdict.updated} />
-      <div class="pa-paths" style="margin-top:16px">
-        {khu.slice(0, 3).map((k) => (
-          <a class="bento pa-path" href={routes.hub(k.data.slug as KhuSlug)}>
-            <span class="eyebrow">Hub {k.data.name}</span>
-            <h3>{k.data.titleLead} {k.data.titleEm}</h3>
-            <p>{k.data.expert?.quote ?? k.data.lede}</p>
-            <span class="go">Xem hạ tầng và dự án <Icon name="arrow" /></span>
-          </a>
-        ))}
-      </div>
-    </div></section>
-  )}
+  <section class="h3-sec"><div class="wrap">
+    <div class="pa-paths">
+      {khu.slice(0, 3).map((k) => (
+        <a class="bento pa-path" href={routes.hub(k.data.slug as KhuSlug)}>
+          <span class="eyebrow">Hub {k.data.name}</span>
+          <h3>{k.data.titleLead} {k.data.titleEm}</h3>
+          <p>{k.data.expert?.quote ?? k.data.lede}</p>
+          <span class="go">Xem hạ tầng và dự án <Icon name="arrow" /></span>
+        </a>
+      ))}
+    </div>
+  </div></section>
 
   <section class="h3-sec" id="tinh-nhanh"><div class="wrap">
     <div class="h3-h"><span class="eyebrow">Công cụ</span><h2>Kéo thử: Căn của anh chị tự nuôi được khoản vay không?</h2></div>
@@ -110,7 +84,6 @@ const anySample = projects.some((p) => p.data.sample);
           ]} />
       </div>
     </div>
-    {anySample && <p class="h3-samp"><SampleBadge text="Số liệu mẫu, tính bằng công thức thật. Thay bằng số liệu thật trước khi chạy." note /></p>}
   </div></section>
 </BaseLayout>
 

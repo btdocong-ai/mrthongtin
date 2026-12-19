@@ -4,12 +4,10 @@
  * kết quả 3 dự án hợp tầm tiền kèm dòng tiền ở 2 mức vay 65% và 50%. Câu trả lời lưu sessionStorage để
  * các form tư vấn gửi kèm (anh biết khách trước khi gọi).
  */
-import Icon from '@/components/chung/Icon.astro';
 import Avatar from '@/components/chung/Avatar.astro';
 import Signature from '@/components/chung/Signature.astro';
 import { getDuAnList, getKhuList, projectCashflow } from '@/lib/data';
 import { tamTienOf, TAM_TIEN, TAM_TIEN_LABEL, MUC_DICH, MUC_DICH_LABEL, STATUS_LABEL } from '@/lib/labels';
-import { routes } from '@/lib/routes';
 import { settings } from '@/lib/site';
 
 const khu = await getKhuList();
@@ -33,7 +31,7 @@ const c = settings.cashflow;
 <div class="pa-hero" data-quiz data-projects={JSON.stringify(data)} data-questions={JSON.stringify(questions)} data-khu={JSON.stringify(khuName)}>
   <div class="wrap in">
     <div class="l">
-      <span class="eyebrow">Trang chủ · Bắt đầu từ con số của anh chị</span>
+      <span class="eyebrow">Trang chủ</span>
       <h1>Bắt đầu từ <em>con số của anh chị</em>, không phải từ dự án</h1>
       <p class="lede">Trả lời 3 câu, mất khoảng 20 giây. Trang đổi theo đúng tầm tiền và mục đích của anh chị, kèm dòng tiền tính sẵn.</p>
       <div class="pa-quiz bento">
@@ -46,7 +44,6 @@ const c = settings.cashflow;
           </div>
           <button type="button" class="btn btn-text" data-skip style="margin-top:10px">Bỏ qua câu này →</button>
         </div>
-        <a class="btn btn-gold btn-lg btn-block" href={routes.traCuu()} data-go>Xem 3 dự án hợp với anh chị <Icon name="arrow" /></a>
       </div>
     </div>
     <div class="r">
@@ -60,7 +57,6 @@ const c = settings.cashflow;
       </div>
     </div>
   </div>
-  <p class="pa-small wrap" style="justify-content:flex-start;margin-top:14px"><Icon name="lock" size={14} />Không cần đăng nhập. Câu trả lời chỉ lưu trên máy của anh chị.</p>
 </div>
 
 <script>
@@ -107,11 +103,6 @@ const c = settings.cashflow;
         $('[data-ops]').innerHTML = opts.join('');
       }
       $('[data-edit]') && root!.querySelectorAll<HTMLElement>('[data-edit]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); cur = qs.findIndex((q) => q.key === a.dataset.edit); renderQuiz(); }));
-      const p = new URLSearchParams();
-      if (ans.khu && ans.khu !== 'chua-biet') p.set('khu', ans.khu);
-      if (ans.tam) p.set('tam-tien', ans.tam);
-      if (ans.md) p.set('muc-dich', ans.md);
-      ($('[data-go]') as HTMLAnchorElement).href = `/tra-cuu-du-an/${p.toString() ? `?${p}` : ''}`;
       sessionStorage.setItem('mrt-quiz', JSON.stringify(ans));
       sessionStorage.setItem('mrt-answers', qs.filter((q) => q.key in ans).map((q) => `${q.title}: ${label(q, ans[q.key])}`).join(' · '));
       renderRes();
@@ -139,7 +130,6 @@ const c = settings.cashflow;
           ? 'Trả lời 3 câu bên trái, tôi gợi ý dự án và mức vay an toàn cho đúng trường hợp của anh chị.'
           : `${negAll ? `Vay 65% thì cả ${top.length} căn đều phải bù hằng tháng.` : 'Có căn đã tự nuôi được khoản vay 65%.'} Nếu anh chị chuẩn bị được 50% vốn, ${best.name} là lựa chọn tôi ưu tiên${ans.md === 'de-o' ? ' cho gia đình ở thật' : ''}.`;
       }
-      document.querySelectorAll<HTMLElement>('[data-path]').forEach((el) => el.classList.toggle('on', el.dataset.path === ans.md));
       document.dispatchEvent(new CustomEvent('mrt:quiz', { detail: { ...ans } }));
     }
     root.addEventListener('click', (e) => {
