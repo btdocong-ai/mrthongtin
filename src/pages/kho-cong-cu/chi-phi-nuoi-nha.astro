@@ -1,0 +1,702 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import './_tk.css';
+
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+
+const segments = [
+  { id: 'trung-cap', label: 'Chung cư Trung cấp', short: 'CC Trung cấp', desc: 'QL 10k/m² · Ô tô 1,2 tr', ql: 10000, oto: 1200000, xemay: 80000 },
+  { id: 'cao-cap', label: 'Chung cư Cao cấp', short: 'CC Cao cấp', desc: 'QL 18k/m² · Ô tô 1,8 tr', ql: 18000, oto: 1800000, xemay: 120000 },
+  { id: 'lien-ke', label: 'Liền kề / Biệt thự', short: 'LK / Biệt thự', desc: 'QL 12k/m² · Đỗ gara 0đ', ql: 12000, oto: 0, xemay: 0 },
+];
+---
+<BaseLayout title="Dự toán chi phí nuôi nhà hàng tháng" description="Ước tính phí quản lý, gửi xe ô tô, xe máy, điện nước, internet và quỹ bảo trì hàng tháng tại Hà Nội cho chung cư và liền kề, biệt thự.">
+  <div class="wrap nn-page">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Chi phí nuôi nhà hàng tháng' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Tài chính và dòng tiền</span>
+        <h1 style="margin-top:12px">Dự toán chi phí nuôi nhà hàng tháng</h1>
+        <p>Tính trước tổng phí vận hành cố định mỗi tháng và mỗi năm khi về ở thật, theo đơn giá tham chiếu tại Hà Nội.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="nn-print-head" aria-hidden="true">
+      <b>DỰ TOÁN CHI PHÍ NUÔI NHÀ HÀNG THÁNG · mrthongtin.com</b>
+      <div id="nn-print-meta"></div>
+    </div>
+
+    <div class="tool">
+      <form class="bento inputs" id="nn-form" onsubmit="return false">
+        <h3>Thông tin sử dụng</h3>
+
+        <div class="ig">
+          <div class="lab">
+            <span>Phân khúc bất động sản</span>
+            <small class="nn-custom-badge" id="nn-custom-badge" hidden>Đã sửa đơn giá</small>
+          </div>
+          <div class="nn-segs" role="radiogroup" aria-label="Phân khúc bất động sản" id="nn-seg">
+            {segments.map((s, i) => (
+              <button
+                type="button"
+                class="nn-pill"
+                role="radio"
+                data-seg={s.id}
+                data-ql={s.ql}
+                data-oto={s.oto}
+                data-xemay={s.xemay}
+                aria-checked={i === 0 ? 'true' : 'false'}
+              >
+                <b>{s.label}</b>
+                <small>{s.desc}</small>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="nn-dt-num">Diện tích căn hộ / đất</label>
+            <b class="num" id="nn-dt-txt">80 m²</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="nn-dt-num" type="number" inputmode="decimal" min="20" max="1000" step="1" value="80" />
+            <em>m²</em>
+          </div>
+          <input id="nn-dt-sl" type="range" min="30" max="300" step="5" value="80" style="--p:18.5%" aria-label="Thanh trượt diện tích" />
+          <div class="ticks"><span>30 m²</span><span>165 m²</span><span>300 m²</span></div>
+        </div>
+
+        <div class="ig">
+          <div class="lab">
+            <span>Số lượng ô tô</span>
+            <b class="num" id="nn-oto-txt">1 xe</b>
+          </div>
+          <div class="seg nn-cnt-seg" role="group" aria-label="Số lượng ô tô" id="nn-oto-group">
+            {[0, 1, 2, 3].map((n) => (
+              <button type="button" data-val={n} aria-pressed={n === 1 ? 'true' : 'false'}>{n}</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="ig">
+          <div class="lab">
+            <span>Số lượng xe máy</span>
+            <b class="num" id="nn-xm-txt">2 xe</b>
+          </div>
+          <div class="seg nn-cnt-seg" role="group" aria-label="Số lượng xe máy" id="nn-xm-group">
+            {[0, 1, 2, 3, 4].map((n) => (
+              <button type="button" data-val={n} aria-pressed={n === 2 ? 'true' : 'false'}>{n}</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="ig">
+          <div class="lab">
+            <span>Số nhân khẩu ở thực</span>
+            <b class="num" id="nn-nk-txt">4 người</b>
+          </div>
+          <div class="nn-stepper" role="group" aria-label="Số nhân khẩu">
+            <button type="button" id="nn-nk-minus" aria-label="Giảm số người">−</button>
+            <div class="nn-step-val"><b id="nn-nk-val">4</b><small>người</small></div>
+            <button type="button" id="nn-nk-plus" aria-label="Tăng số người">+</button>
+          </div>
+        </div>
+
+        <details class="nn-acc" id="nn-acc">
+          <summary>
+            <span>
+              <b>Tùy chỉnh đơn giá & quỹ dự phòng</b>
+              <small>Phí QL, gửi xe, điện nước, internet, sửa chữa nhỏ</small>
+            </span>
+            <svg class="nn-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+          <div class="nn-acc-body">
+            <div class="nn-acc-grid">
+              <label class="nn-fld">
+                <span>Phí quản lý</span>
+                <div class="tk-ein p">
+                  <input id="nn-p-ql" type="number" inputmode="numeric" min="0" step="1000" value="10000" />
+                  <em>đ/m²</em>
+                </div>
+              </label>
+              <label class="nn-fld">
+                <span>Gửi ô tô</span>
+                <div class="tk-ein p">
+                  <input id="nn-p-oto" type="number" inputmode="numeric" min="0" step="50000" value="1200000" />
+                  <em>đ/xe</em>
+                </div>
+              </label>
+              <label class="nn-fld">
+                <span>Gửi xe máy</span>
+                <div class="tk-ein p">
+                  <input id="nn-p-xm" type="number" inputmode="numeric" min="0" step="10000" value="80000" />
+                  <em>đ/xe</em>
+                </div>
+              </label>
+              <label class="nn-fld">
+                <span>Điện & Nước / người</span>
+                <div class="tk-ein p">
+                  <input id="nn-p-dn" type="number" inputmode="numeric" min="0" step="50000" value="450000" />
+                  <em>đ/người</em>
+                </div>
+              </label>
+              <label class="nn-fld">
+                <span>Internet & Truyền hình</span>
+                <div class="tk-ein p">
+                  <input id="nn-p-net" type="number" inputmode="numeric" min="0" step="10000" value="250000" />
+                  <em>đ/tháng</em>
+                </div>
+              </label>
+              <label class="nn-fld">
+                <span>Dự phòng sửa chữa nhỏ</span>
+                <div class="tk-ein p">
+                  <input id="nn-p-dp" type="number" inputmode="numeric" min="0" step="50000" value="500000" />
+                  <em>đ/tháng</em>
+                </div>
+              </label>
+            </div>
+            <button type="button" class="btn btn-text nn-reset-price" id="nn-reset-price">Khôi phục đơn giá chuẩn theo phân khúc</button>
+          </div>
+        </details>
+
+        <button class="btn btn-gold btn-lg btn-block tk-calc" type="button" id="nn-btn">Xem dự toán</button>
+      </form>
+
+      <div class="out" id="nn-out">
+        <div class="nn-kpis">
+          <div class="bento nn-kpi nn-kpi-hl">
+            <span>Tổng chi phí cố định hàng tháng</span>
+            <b id="kpi-thang">4,71 tr</b>
+            <small id="kpi-thang-sub">4.710.000 đ/tháng · ~58.875 đ/m²</small>
+          </div>
+          <div class="bento nn-kpi">
+            <span>Tổng chi phí vận hành / năm</span>
+            <b id="kpi-nam">56,52 tr</b>
+            <small id="kpi-nam-sub">56.520.000 đ/năm (12 tháng)</small>
+          </div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Tỷ trọng chi phí hàng tháng</h3>
+              <p id="nn-bar-sub">Chung cư Trung cấp · 80 m² · 1 ô tô, 2 xe máy · 4 người ở.</p>
+            </div>
+          </div>
+
+          <div class="nn-stack-bar" role="img" id="nn-stack-bar" aria-label="Biểu đồ tỷ trọng chi phí nuôi nhà">
+            <i class="s-ql" id="bar-ql" style="width:17%"></i>
+            <i class="s-xe" id="bar-xe" style="width:28.9%"></i>
+            <i class="s-dn" id="bar-dn" style="width:43.5%"></i>
+            <i class="s-dp" id="bar-dp" style="width:10.6%"></i>
+          </div>
+
+          <div class="nn-legend" id="nn-legend"></div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Bóc tách chi tiết từng khoản</h3>
+              <p>Đơn giá có thể sửa trực tiếp trong mục <b>Tùy chỉnh đơn giá & quỹ dự phòng</b>.</p>
+            </div>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="tbl tk-tbl nn-tbl">
+              <thead>
+                <tr>
+                  <th>Khoản mục</th>
+                  <th class="r">Hàng tháng</th>
+                  <th class="r">Hàng năm</th>
+                </tr>
+              </thead>
+              <tbody id="nn-tbody"></tbody>
+              <tfoot id="nn-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="sparkle" /></span>
+          <div>
+            <b class="h">Em đọc kết quả</b>
+            <p id="nn-read">Ngoài khoản trả góp ngân hàng, anh chị nên giữ riêng phần phí nuôi nhà cố định này trong ngân sách sinh hoạt để tránh bị hụt tiền vào mùa hè (khi điện điều hòa thường tăng 30–50%).</p>
+          </div>
+        </div>
+
+        <div class="out-acts nn-acts">
+          <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+            Gửi dự toán cho em qua Zalo
+          </a>
+          <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        </div>
+
+        <p class="disclaim">Đơn giá phí quản lý, gửi xe là mức tham khảo phổ biến tại Hà Nội năm 2026 và khác nhau theo từng chủ đầu tư, ban quản trị. Điện nước chưa bao gồm chênh lệch bậc thang mùa cao điểm.</p>
+      </div>
+    </div>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Tài chính và dòng tiền</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" href={routes.tinhDongTien()}>
+          <span class="ico gold"><Icon name="coins" /></span>
+          <span><b>Tính dòng tiền khi vay mua nhà</b><small>Xem lịch trả nợ từng năm, lúc hết ưu đãi và thử sốc lãi suất.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/thue-hay-mua-nha/">
+          <span class="ico"><Icon name="scale" /></span>
+          <span><b>Nên thuê nhà hay vay mua nhà?</b><small>So sánh tài sản ròng sau 5–15 năm giữa đi thuê và vay mua.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/dao-no-tra-truoc-han/">
+          <span class="ico"><Icon name="sparkle" /></span>
+          <span><b>Đảo nợ & trả nợ trước hạn</b><small>Tính thời điểm hòa vốn khi chuyển gói vay lãi suất thấp hơn.</small></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .nn-segs{display:flex;flex-direction:column;gap:8px}
+  .nn-pill{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;border-radius:var(--r-ctl);border:1px solid var(--line-2);background:var(--white);text-align:left;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  .nn-pill b{font:700 14px/1.25 var(--f-head);color:var(--ink)}
+  .nn-pill small{font:500 12px/1.25 var(--f-body);color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .nn-pill[aria-checked=true]{background:var(--navy);border-color:var(--navy)}
+  .nn-pill[aria-checked=true] b{color:#fff}
+  .nn-pill[aria-checked=true] small{color:var(--champagne)}
+  .nn-custom-badge{font:700 10.5px/1 var(--f-head);padding:4px 7px;border-radius:6px;background:var(--gold-tint);color:var(--gold-ink);border:1px solid var(--gold-ring);white-space:nowrap}
+
+  .nn-cnt-seg{width:100%;height:46px}
+  .nn-cnt-seg button{flex:1 1 0;min-height:44px;font-variant-numeric:tabular-nums;font-size:15px}
+
+  .nn-stepper{display:flex;align-items:center;gap:8px;padding:4px;border-radius:var(--r-ctl);background:var(--track)}
+  .nn-stepper button{flex:none;width:48px;height:44px;border:0;border-radius:9px;background:var(--white);color:var(--ink);font:700 22px/1 var(--f-head);cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.10);display:grid;place-items:center}
+  .nn-stepper button:disabled{opacity:.4;cursor:not-allowed}
+  .nn-step-val{flex:1;text-align:center;display:flex;align-items:baseline;justify-content:center;gap:5px;font-variant-numeric:tabular-nums}
+  .nn-step-val b{font:800 19px/1.2 var(--f-head);color:var(--ink)}
+  .nn-step-val small{font:600 13px/1 var(--f-head);color:var(--muted)}
+
+  .nn-acc{border:1px solid var(--line-2);border-radius:var(--r-ctl);background:var(--bg);overflow:hidden}
+  .nn-acc summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;cursor:pointer;min-height:52px}
+  .nn-acc summary::-webkit-details-marker{display:none}
+  .nn-acc summary b{display:block;font:700 14px/1.3 var(--f-head);color:var(--ink)}
+  .nn-acc summary small{display:block;font:500 12px/1.35 var(--f-body);color:var(--muted);margin-top:2px}
+  .nn-chev{flex:none;color:var(--ink-2);transition:transform .2s ease}
+  .nn-acc[open] .nn-chev{transform:rotate(180deg)}
+  .nn-acc-body{padding:12px 14px 14px;border-top:1px solid var(--line);background:var(--white);display:flex;flex-direction:column;gap:10px}
+  .nn-acc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .nn-fld{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .nn-fld>span{font:600 12px/1.2 var(--f-head);color:var(--ink-2)}
+  .nn-acc-body .tk-ein{height:42px}
+  .nn-acc-body .tk-ein em{font-size:11.5px;margin-left:4px}
+  .nn-reset-price{align-self:flex-start;min-height:36px;padding:0;font-size:13px;color:var(--gold-ink)}
+
+  .nn-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .nn-kpi{padding:24px;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .nn-kpi>span{font:700 13px/1.35 var(--f-head);color:var(--ink-2)}
+  .nn-kpi>b{font:800 clamp(26px,3.2vw,36px)/1.12 var(--f-head);letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+  .nn-kpi>small{font:600 13px/1.35 var(--f-head);color:var(--muted);font-variant-numeric:tabular-nums}
+  .nn-kpi-hl{background:var(--gold-tint);border-color:var(--gold-ring)}
+  .nn-kpi-hl>span{color:var(--gold-ink)}
+  .nn-kpi-hl>b{color:var(--navy)}
+  .nn-kpi-hl>small{color:var(--ink-2)}
+
+  .nn-stack-bar{display:flex;height:14px;border-radius:8px;overflow:hidden;background:var(--track);gap:2px}
+  .nn-stack-bar i{display:block;height:100%;transition:width .25s ease}
+  .nn-stack-bar .s-ql{background:#0F172A}
+  .nn-stack-bar .s-xe{background:#C89B2B}
+  .nn-stack-bar .s-dn{background:#475569}
+  .nn-stack-bar .s-dp{background:#15803D}
+
+  .nn-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}
+  :global(.nn-lg-item){display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:var(--bg);min-width:0}
+  :global(.nn-lg-l){display:flex;align-items:center;gap:8px;min-width:0;font:600 13px/1.25 var(--f-head);color:var(--ink-2)}
+  :global(.nn-lg-l i){flex:none;width:10px;height:10px;border-radius:3px;display:block}
+  :global(.nn-lg-l span){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  :global(.nn-lg-r){flex:none;text-align:right;font-variant-numeric:tabular-nums}
+  :global(.nn-lg-r b){display:block;font:700 13.5px/1.2 var(--f-head);color:var(--ink)}
+  :global(.nn-lg-r small){display:block;font:600 11.5px/1.2 var(--f-head);color:var(--muted)}
+
+  .nn-tbl .r{text-align:right}
+  :global(#nn-tbody td.r),:global(#nn-tfoot td.r){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700;color:var(--ink)}
+  :global(.nn-note){display:block;font:500 12px/1.35 var(--f-body);color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+  :global(#nn-tfoot td){font-weight:800;background:var(--gold-tint);color:var(--ink);border-bottom:0;border-top:1.5px solid var(--gold-ring);font-variant-numeric:tabular-nums}
+
+  .nn-acts{display:flex;gap:10px;flex-wrap:wrap}
+  .nn-print-head{display:none;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #0F172A}
+  .nn-print-head b{display:block;font:800 16px/1.3 var(--f-head);color:#0F172A}
+  .nn-print-head div{font-size:13px;color:#334155;margin-top:4px}
+
+  @media (max-width:760px){
+    .nn-pill{flex-direction:column;align-items:flex-start;gap:2px}
+    .nn-acc-grid{grid-template-columns:minmax(0,1fr)}
+    .nn-kpis{gap:10px}
+    .nn-kpi{padding:16px 14px}
+    .nn-kpi>span{font-size:12px}
+    .nn-kpi>b{font-size:24px}
+    .nn-kpi>small{font-size:11.5px}
+    .nn-legend{grid-template-columns:minmax(0,1fr);gap:8px}
+    .nn-tbl{font-size:13.5px;min-width:0}
+    :global(#nn-out .nn-tbl th),:global(#nn-tbody td),:global(#nn-tfoot td){padding:10px 8px;white-space:normal}
+    :global(#nn-out .nn-tbl th:first-child),:global(#nn-tbody td:first-child),:global(#nn-tfoot td:first-child){padding-left:10px;position:static}
+    :global(#nn-tbody td.r),:global(#nn-tfoot td.r){white-space:nowrap}
+    .nn-acts .btn{flex:1 1 auto}
+  }
+
+  @media print{
+    :global(body:has(.nn-page) .hdr),:global(body:has(.nn-page) .ftr),:global(body:has(.nn-page) .fab),:global(body:has(.nn-page) .tabbar),:global(.nn-page .crumb),:global(.nn-page .tool-head),:global(.nn-page .inputs),:global(.nn-page .tk-more),:global(.nn-acts),:global(.nn-page .disclaim){display:none!important}
+    .nn-print-head{display:block!important}
+    :global(.nn-page .tool){display:block!important}
+    :global(.nn-page .nn-kpis){grid-template-columns:repeat(2,1fr)!important;gap:10px!important;margin-bottom:14px!important}
+    :global(.nn-page .nn-kpi),:global(.nn-page .tk-card),:global(.nn-page .expert-read){box-shadow:none!important;border:1px solid #CBD5E1!important}
+    :global(.nn-page .nn-kpi-hl){background:#FBF6E9!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .nn-stack-bar i,:global(.nn-lg-l i){-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  }
+</style>
+
+<script>
+  type SegId = 'trung-cap' | 'cao-cap' | 'lien-ke';
+  const SEG_DEFAULTS: Record<SegId, { label: string; ql: number; oto: number; xemay: number; dn: number; net: number; dp: number }> = {
+    'trung-cap': { label: 'Chung cư Trung cấp', ql: 10000, oto: 1200000, xemay: 80000, dn: 450000, net: 250000, dp: 500000 },
+    'cao-cap': { label: 'Chung cư Cao cấp', ql: 18000, oto: 1800000, xemay: 120000, dn: 450000, net: 250000, dp: 500000 },
+    'lien-ke': { label: 'Liền kề / Biệt thự', ql: 12000, oto: 0, xemay: 0, dn: 450000, net: 250000, dp: 500000 },
+  };
+
+  let segId: SegId = 'trung-cap';
+  let cars = 1;
+  let bikes = 2;
+  let people = 4;
+
+  const segBtns = document.querySelectorAll<HTMLButtonElement>('#nn-seg .nn-pill');
+  const customBadge = document.getElementById('nn-custom-badge')!;
+  const dtNum = document.getElementById('nn-dt-num') as HTMLInputElement;
+  const dtSl = document.getElementById('nn-dt-sl') as HTMLInputElement;
+  const dtTxt = document.getElementById('nn-dt-txt')!;
+  const otoBtns = document.querySelectorAll<HTMLButtonElement>('#nn-oto-group button');
+  const otoTxt = document.getElementById('nn-oto-txt')!;
+  const xmBtns = document.querySelectorAll<HTMLButtonElement>('#nn-xm-group button');
+  const xmTxt = document.getElementById('nn-xm-txt')!;
+  const nkMinus = document.getElementById('nn-nk-minus') as HTMLButtonElement;
+  const nkPlus = document.getElementById('nn-nk-plus') as HTMLButtonElement;
+  const nkVal = document.getElementById('nn-nk-val')!;
+  const nkTxt = document.getElementById('nn-nk-txt')!;
+
+  const pQl = document.getElementById('nn-p-ql') as HTMLInputElement;
+  const pOto = document.getElementById('nn-p-oto') as HTMLInputElement;
+  const pXm = document.getElementById('nn-p-xm') as HTMLInputElement;
+  const pDn = document.getElementById('nn-p-dn') as HTMLInputElement;
+  const pNet = document.getElementById('nn-p-net') as HTMLInputElement;
+  const pDp = document.getElementById('nn-p-dp') as HTMLInputElement;
+
+  const kpiThang = document.getElementById('kpi-thang')!;
+  const kpiThangSub = document.getElementById('kpi-thang-sub')!;
+  const kpiNam = document.getElementById('kpi-nam')!;
+  const kpiNamSub = document.getElementById('kpi-nam-sub')!;
+  const barSub = document.getElementById('nn-bar-sub')!;
+  const barQl = document.getElementById('bar-ql') as HTMLElement;
+  const barXe = document.getElementById('bar-xe') as HTMLElement;
+  const barDn = document.getElementById('bar-dn') as HTMLElement;
+  const barDp = document.getElementById('bar-dp') as HTMLElement;
+  const stackBar = document.getElementById('nn-stack-bar')!;
+  const legendEl = document.getElementById('nn-legend')!;
+  const tbody = document.getElementById('nn-tbody')!;
+  const tfoot = document.getElementById('nn-tfoot')!;
+  const readEl = document.getElementById('nn-read')!;
+  const printMeta = document.getElementById('nn-print-meta')!;
+
+  const toNum = (el: HTMLInputElement, fallback = 0) => {
+    const v = Number(el.value);
+    return Number.isFinite(v) && v >= 0 ? v : fallback;
+  };
+  const fmtVnd = (n: number) => `${Math.round(n).toLocaleString('vi-VN')} đ`;
+  const fmtShort = (n: number) => {
+    if (n === 0) return '0 đ';
+    if (n >= 1_000_000) {
+      const tr = n / 1_000_000;
+      const fixed = tr >= 100 ? tr.toFixed(1) : tr.toFixed(2);
+      return `${fixed.replace(/\.?0+$/, '').replace('.', ',')} tr`;
+    }
+    if (n >= 1_000) return `${Math.round(n / 1_000).toLocaleString('vi-VN')}k`;
+    return `${Math.round(n).toLocaleString('vi-VN')} đ`;
+  };
+  const fmtPct = (v: number) => `${v.toFixed(1).replace('.', ',')}%`;
+
+  const applySegmentPrices = (id: SegId) => {
+    const d = SEG_DEFAULTS[id];
+    pQl.value = String(d.ql);
+    pOto.value = String(d.oto);
+    pXm.value = String(d.xemay);
+    pDn.value = String(d.dn);
+    pNet.value = String(d.net);
+    pDp.value = String(d.dp);
+    customBadge.hidden = true;
+  };
+
+  const checkCustom = () => {
+    const d = SEG_DEFAULTS[segId];
+    const isCustom =
+      toNum(pQl) !== d.ql ||
+      toNum(pOto) !== d.oto ||
+      toNum(pXm) !== d.xemay ||
+      toNum(pDn) !== d.dn ||
+      toNum(pNet) !== d.net ||
+      toNum(pDp) !== d.dp;
+    customBadge.hidden = !isCustom;
+  };
+
+  const render = () => {
+    const areaRaw = Number(dtNum.value);
+    const area = Number.isFinite(areaRaw) && areaRaw > 0 ? Math.min(1000, areaRaw) : 80;
+    const pctSl = Math.max(0, Math.min(100, ((area - 30) / (300 - 30)) * 100));
+    dtSl.style.setProperty('--p', `${pctSl.toFixed(1)}%`);
+    dtTxt.textContent = `${area.toLocaleString('vi-VN')} m²`;
+    otoTxt.textContent = `${cars} xe`;
+    xmTxt.textContent = `${bikes} xe`;
+    nkVal.textContent = String(people);
+    nkTxt.textContent = `${people} người`;
+    nkMinus.disabled = people <= 1;
+    nkPlus.disabled = people >= 8;
+
+    const unitQl = toNum(pQl);
+    const unitOto = toNum(pOto);
+    const unitXm = toNum(pXm);
+    const unitDn = toNum(pDn);
+    const unitNet = toNum(pNet);
+    const unitDp = toNum(pDp);
+
+    const phiQl = area * unitQl;
+    const phiOto = cars * unitOto;
+    const phiXm = bikes * unitXm;
+    const phiXe = phiOto + phiXm;
+    const phiDn = people * unitDn;
+    const phiNet = unitNet;
+    const phiDienNuocNet = phiDn + phiNet;
+    const phiDp = unitDp;
+
+    const tongThang = phiQl + phiXe + phiDienNuocNet + phiDp;
+    const tongNam = tongThang * 12;
+    const perM2 = area > 0 ? tongThang / area : 0;
+    const perPerson = people > 0 ? tongThang / people : 0;
+
+    kpiThang.textContent = fmtShort(tongThang);
+    kpiThangSub.textContent = `${fmtVnd(tongThang)} · ~${Math.round(perM2).toLocaleString('vi-VN')} đ/m²`;
+    kpiNam.textContent = fmtShort(tongNam);
+    kpiNamSub.textContent = `${fmtVnd(tongNam)} / 12 tháng`;
+
+    const segLabel = SEG_DEFAULTS[segId].label;
+    barSub.textContent = `${segLabel} · ${area.toLocaleString('vi-VN')} m² · ${cars} ô tô, ${bikes} xe máy · ${people} người ở.`;
+
+    const groups = [
+      { key: 'ql', name: 'Phí quản lý', color: '#0F172A', val: phiQl },
+      { key: 'xe', name: 'Gửi xe', color: '#C89B2B', val: phiXe },
+      { key: 'dn', name: 'Điện, nước, net', color: '#475569', val: phiDienNuocNet },
+      { key: 'dp', name: 'Quỹ dự phòng', color: '#15803D', val: phiDp },
+    ];
+    const pctOf = (v: number) => (tongThang > 0 ? (v / tongThang) * 100 : 0);
+    barQl.style.width = `${pctOf(phiQl).toFixed(1)}%`;
+    barXe.style.width = `${pctOf(phiXe).toFixed(1)}%`;
+    barDn.style.width = `${pctOf(phiDienNuocNet).toFixed(1)}%`;
+    barDp.style.width = `${pctOf(phiDp).toFixed(1)}%`;
+    stackBar.setAttribute(
+      'aria-label',
+      groups.map((g) => `${g.name} ${fmtPct(pctOf(g.val))}`).join(', ')
+    );
+
+    legendEl.innerHTML = groups.map((g) => `
+      <div class="nn-lg-item">
+        <span class="nn-lg-l"><i style="background:${g.color}"></i><span>${g.name}</span></span>
+        <span class="nn-lg-r"><b>${fmtShort(g.val)}</b><small>${fmtPct(pctOf(g.val))}</small></span>
+      </div>
+    `).join('');
+
+    const rows = [
+      {
+        name: 'Phí quản lý vận hành',
+        note: `${area.toLocaleString('vi-VN')} m² × ${fmtVnd(unitQl)}/m²`,
+        m: phiQl,
+      },
+      {
+        name: 'Gửi xe ô tô',
+        note: segId === 'lien-ke' && unitOto === 0 ? 'Đỗ gara riêng (0 đ)' : `${cars} xe × ${fmtVnd(unitOto)}/xe`,
+        m: phiOto,
+      },
+      {
+        name: 'Gửi xe máy',
+        note: segId === 'lien-ke' && unitXm === 0 ? 'Đỗ gara riêng (0 đ)' : `${bikes} xe × ${fmtVnd(unitXm)}/xe`,
+        m: phiXm,
+      },
+      {
+        name: 'Điện & Nước (ước tính)',
+        note: `${people} người × ${fmtVnd(unitDn)}/người`,
+        m: phiDn,
+      },
+      {
+        name: 'Internet & Truyền hình',
+        note: 'Mức gói cáp quang hộ gia đình',
+        m: phiNet,
+      },
+      {
+        name: 'Quỹ dự phòng sửa chữa nhỏ',
+        note: 'Bảo dưỡng điều hòa, thay đèn, lọc nước...',
+        m: phiDp,
+      },
+    ];
+
+    tbody.innerHTML = rows.map((r) => `
+      <tr>
+        <td>${r.name}<small class="nn-note">${r.note}</small></td>
+        <td class="r">${fmtVnd(r.m)}</td>
+        <td class="r">${fmtShort(r.m * 12)}</td>
+      </tr>
+    `).join('');
+
+    tfoot.innerHTML = `
+      <tr>
+        <td>Tổng cộng ước tính<small class="nn-note">Trung bình ~${fmtVnd(perPerson)}/người/tháng</small></td>
+        <td class="r">${fmtVnd(tongThang)}</td>
+        <td class="r">${fmtShort(tongNam)}</td>
+      </tr>
+    `;
+
+    const tips: string[] = [];
+    if (tongThang >= 8_000_000) {
+      tips.push(`Chi phí nuôi nhà khoảng ${fmtShort(tongThang)}/tháng (gần ${fmtShort(tongNam)}/năm). Khi lập bài toán tài chính mua nhà, anh chị nhớ cộng thêm khoản này vào chi phí cố định hàng tháng cùng tiền trả góp ngân hàng.`);
+    } else {
+      tips.push(`Mỗi tháng anh chị cần dự trù khoảng ${fmtShort(tongThang)} để vận hành căn nhà ổn định (tương đương ~${fmtVnd(perPerson)}/người). Vào các tháng hè nắng nóng, tiền điện điều hòa thường tăng thêm 30–50%.`);
+    }
+    if (segId === 'lien-ke') {
+      tips.push('Với nhà liền kề / biệt thự, tuy không tốn phí gửi xe hầm nhưng điện chiếu sáng, bơm nước và bảo dưỡng ngoại thất/sân vườn thường phát sinh cao hơn chung cư.');
+    } else if (cars >= 2) {
+      tips.push('Nhà có từ 2 ô tô trở lên nên hỏi kỹ Ban quản lý về hạn mức suất đỗ xe theo căn hộ trước khi mua — nhiều chung cư tại Hà Nội chỉ ưu tiên suất thứ nhất.');
+    }
+    if (segId === 'cao-cap' && unitQl >= 18000) {
+      tips.push('Một số dự án cao cấp có thể thu thêm phí dịch vụ tiện ích (bể bơi bốn mùa, gym) hoặc điều chỉnh biểu phí sau khi thành lập Ban quản trị — anh chị nên xác nhận trong nội quy vận hành.');
+    }
+    readEl.textContent = tips.join(' ');
+
+    printMeta.textContent = `${segLabel} · ${area} m² · ${cars} ô tô, ${bikes} xe máy · ${people} người · Tổng: ${fmtVnd(tongThang)}/tháng (${fmtVnd(tongNam)}/năm) · Ngày in: ${new Date().toLocaleDateString('vi-VN')}`;
+    checkCustom();
+  };
+
+  segBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      segId = (btn.dataset.seg as SegId) || 'trung-cap';
+      segBtns.forEach((b) => b.setAttribute('aria-checked', String(b === btn)));
+      applySegmentPrices(segId);
+      render();
+    });
+  });
+
+  dtSl.addEventListener('input', () => {
+    dtNum.value = dtSl.value;
+    render();
+  });
+  dtNum.addEventListener('input', () => {
+    const v = Number(dtNum.value);
+    if (Number.isFinite(v) && v >= 30) dtSl.value = String(Math.min(300, v));
+    render();
+  });
+
+  otoBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      cars = Number(btn.dataset.val) || 0;
+      otoBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      render();
+    });
+  });
+
+  xmBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      bikes = Number(btn.dataset.val) || 0;
+      xmBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      render();
+    });
+  });
+
+  nkMinus.addEventListener('click', () => {
+    if (people > 1) { people--; render(); }
+  });
+  nkPlus.addEventListener('click', () => {
+    if (people < 8) { people++; render(); }
+  });
+
+  [pQl, pOto, pXm, pDn, pNet, pDp].forEach((el) => el.addEventListener('input', render));
+
+  document.getElementById('nn-reset-price')?.addEventListener('click', () => {
+    applySegmentPrices(segId);
+    render();
+  });
+
+  document.getElementById('nn-btn')?.addEventListener('click', () => {
+    render();
+    if (window.innerWidth <= 760) {
+      document.getElementById('nn-out')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const url = new URL(location.href);
+      url.searchParams.set('seg', segId);
+      url.searchParams.set('dt', dtNum.value);
+      url.searchParams.set('oto', String(cars));
+      url.searchParams.set('xm', String(bikes));
+      url.searchParams.set('nk', String(people));
+      try { await navigator.clipboard.writeText(url.toString()); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', url.toString()); }
+    })
+  );
+
+  // Restore from query params if shared
+  const params = new URLSearchParams(location.search);
+  const qSeg = params.get('seg') as SegId | null;
+  if (qSeg && qSeg in SEG_DEFAULTS) {
+    segId = qSeg;
+    segBtns.forEach((b) => b.setAttribute('aria-checked', String(b.dataset.seg === segId)));
+    applySegmentPrices(segId);
+  }
+  const qDt = Number(params.get('dt'));
+  if (Number.isFinite(qDt) && qDt >= 20 && qDt <= 1000) {
+    dtNum.value = String(qDt);
+    dtSl.value = String(Math.max(30, Math.min(300, qDt)));
+  }
+  const qOto = params.get('oto');
+  if (qOto !== null) {
+    const n = Math.max(0, Math.min(3, Math.round(Number(qOto) || 0)));
+    cars = n;
+    otoBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.val) === cars)));
+  }
+  const qXm = params.get('xm');
+  if (qXm !== null) {
+    const n = Math.max(0, Math.min(4, Math.round(Number(qXm) || 0)));
+    bikes = n;
+    xmBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.val) === bikes)));
+  }
+  const qNk = params.get('nk');
+  if (qNk !== null) {
+    people = Math.max(1, Math.min(8, Math.round(Number(qNk) || 4)));
+  }
+
+  render();
+</script>

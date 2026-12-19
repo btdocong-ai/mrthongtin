@@ -1,0 +1,721 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import './_tk.css';
+
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+
+interface CheckItem {
+  id: string;
+  title: string;
+  hint: string;
+}
+interface CheckGroup {
+  id: string;
+  title: string;
+  items: CheckItem[];
+}
+
+const groups: CheckGroup[] = [
+  {
+    id: 'hs',
+    title: '1. Hồ sơ & Diện tích thông thủy',
+    items: [
+      { id: 'hs-1', title: 'Đối chiếu diện tích thông thủy thực tế với HĐMB', hint: 'Đo lại bằng thước laser, kiểm tra chênh lệch so với biên độ trong hợp đồng.' },
+      { id: 'hs-2', title: 'Ghi chỉ số công tơ điện, nước nóng/lạnh ban đầu', hint: 'Chụp ảnh rõ mặt đồng hồ và ngày giờ bàn giao để đối chiếu kỳ hóa đơn đầu.' },
+      { id: 'hs-3', title: 'Kiểm tra biên bản nghiệm thu PCCC của tòa nhà', hint: 'Xác nhận tòa nhà đã đủ điều kiện bàn giao theo quy định hiện hành.' },
+      { id: 'hs-4', title: 'Đối chiếu danh mục vật tư, thương hiệu bàn giao', hint: 'So sánh từng thiết bị (cửa, sàn, thiết bị vệ sinh, bếp) với phụ lục HĐMB.' },
+      { id: 'hs-5', title: 'Xác nhận công nợ phí quản lý & quỹ bảo trì', hint: 'Lưu lại biên lai đã nộp trước khi ký biên bản nhận bàn giao chìa khóa.' },
+    ],
+  },
+  {
+    id: 'cua',
+    title: '2. Cửa chính, Cửa thông phòng & Lô gia',
+    items: [
+      { id: 'cua-1', title: 'Test khóa từ, vân tay, mã số & chốt phụ cửa chính', hint: 'Thử mở bằng chìa cơ dự phòng, kiểm tra chuông cửa và độ nhạy tay nắm.' },
+      { id: 'cua-2', title: 'Đóng mở thử toàn bộ cửa thông phòng & bản lề', hint: 'Kiểm tra cửa không bị xệ cánh, không cạ nền và khóa trái hoạt động trơn.' },
+      { id: 'cua-3', title: 'Kiểm tra gioăng cao su chống ồn & độ khít khung bao', hint: 'Đóng cửa nghe thử độ cách âm và soi khe sáng quanh mép, chân cửa.' },
+      { id: 'cua-4', title: 'Kiểm tra cửa kính lô gia & độ kín nước mưa', hint: 'Đẩy ray trượt êm, khóa chốt chắc, kiểm tra đường keo silicon quanh khung kính.' },
+      { id: 'cua-5', title: 'Kiểm tra lan can lô gia chắc chắn, đúng cao độ', hint: 'Dùng tay rung thử chân trụ, mối hàn và đảm bảo không có khe hở nguy hiểm.' },
+    ],
+  },
+  {
+    id: 'tts',
+    title: '3. Tường, Trần & Sàn',
+    items: [
+      { id: 'tts-1', title: 'Gõ gạch kiểm tra bộp/rỗng ở sàn, WC và ban công', hint: 'Dùng cây gõ/chuôi tua-vít gõ từng góc viên; dán băng dính giấy đánh dấu viên bộp.' },
+      { id: 'tts-2', title: 'Soi độ phẳng sơn bả tường & trần nhà', hint: 'Dùng đèn pin soi chếch dọc mặt tường để thấy vết lồi lõm, loang màu hoặc trầy xước.' },
+      { id: 'tts-3', title: 'Kiểm tra vết nứt, thấm ẩm cổ trần & quanh cửa sổ', hint: 'Chú ý các góc vuông, mép hộp kỹ thuật và chân tường giáp nhà vệ sinh.' },
+      { id: 'tts-4', title: 'Kiểm tra mặt sàn gỗ, độ phồng và phào chân tường', hint: 'Đi thử toàn phòng xem có chỗ lún, kêu cót két hay hở mép hèm khóa không.' },
+      { id: 'tts-5', title: 'Kiểm tra trần thạch cao & vết ố khu vực điều hòa', hint: 'Xem mặt trần phẳng, không võng, không ố vàng quanh cửa gió và nắp thăm trần.' },
+    ],
+  },
+  {
+    id: 'wc',
+    title: '4. Phòng vệ sinh & Chống thấm',
+    items: [
+      { id: 'wc-1', title: 'Thử xả nước kiểm tra độ dốc thoát sàn WC & lô gia', hint: 'Đổ 1–2 xô nước xem nước thoát hết nhanh về phễu thu hay bị đọng vũng.' },
+      { id: 'wc-2', title: 'Kiểm tra áp lực vòi sen, lavabo, vòi xịt & bồn cầu', hint: 'Mở đồng thời các vòi, xả bồn cầu 2 lần và sờ kiểm tra rò rỉ dưới gầm chậu.' },
+      { id: 'wc-3', title: 'Kiểm tra mùi hôi cống & bẫy nước thoát sàn', hint: 'Đóng kín cửa WC vài phút rồi ngửi thử quanh phễu thu sàn và ống xả lavabo.' },
+      { id: 'wc-4', title: 'Kiểm tra bình nóng lạnh & đường keo chống thấm', hint: 'Thử bật nước nóng, xem van an toàn, vách kính tắm và silicon quanh chân bồn cầu.' },
+      { id: 'wc-5', title: 'Kiểm tra quạt hút mùi WC hoạt động êm & hút tốt', hint: 'Đưa mẩu giấy mỏng lại gần cửa hút để kiểm tra lực hút và nghe độ ồn.' },
+    ],
+  },
+  {
+    id: 'dien',
+    title: '5. Hệ thống Điện & Bếp',
+    items: [
+      { id: 'dien-1', title: 'Test từng ổ cắm điện trong nhà (bút thử/sạc)', hint: 'Cắm thử sạc điện thoại hoặc thiết bị test cực, kiểm tra mặt ổ không lỏng.' },
+      { id: 'dien-2', title: 'Bấm nút TEST kiểm tra aptomat chống giật (RCCB)', hint: 'Aptomat phải nhảy ngắt điện tức thì; kiểm tra nhãn dán từng nhánh trong tủ điện.' },
+      { id: 'dien-3', title: 'Thử toàn bộ công tắc đảo chiều & đèn chiếu sáng', hint: 'Bật/tắt thử các đèn trần, đèn ngủ, đèn hắt, đèn WC xem có nhấp nháy không.' },
+      { id: 'dien-4', title: 'Kiểm tra đầu chờ điện, ống đồng & thoát nước điều hòa', hint: 'Đảm bảo đúng vị trí các phòng, ống thoát nước có độ dốc chảy ra ngoài.' },
+      { id: 'dien-5', title: 'Kiểm tra đầu chờ bếp từ, máy hút mùi & máy giặt', hint: 'Xem dây nguồn đủ tiết diện, ổ cắm chống ẩm và vị trí thoát nước máy giặt.' },
+    ],
+  },
+  {
+    id: 'at',
+    title: '6. An toàn & Bàn giao vật tư',
+    items: [
+      { id: 'at-1', title: 'Kiểm tra đầu báo cháy / báo khói & sprinkler PCCC', hint: 'Đảm bảo đầu phun còn nguyên tem, không bị dính sơn bả hay che chắn bởi trần.' },
+      { id: 'at-2', title: 'Thử chuông hình Intercom gọi lễ tân / sảnh', hint: 'Kiểm tra độ nét màn hình, micro hai chiều và nút mở cửa sảnh (nếu có).' },
+      { id: 'at-3', title: 'Đếm đủ bộ chìa khóa cơ, thẻ từ & điều khiển', hint: 'Kiểm tra từng thẻ thang máy quẹt thử và ghi rõ số lượng vào biên bản.' },
+      { id: 'at-4', title: 'Kiểm tra an toàn cạnh kính, đá bếp & lan can', hint: 'Rà các mép cắt sắc nhọn, góc cửa sổ cao để kịp dán bo góc nếu nhà có trẻ nhỏ.' },
+      { id: 'at-5', title: 'Nhận phiếu bảo hành thiết bị & đầu mối báo sửa BQL', hint: 'Lưu số kỹ thuật tòa nhà, thời hạn bảo hành kết cấu và thiết bị hoàn thiện.' },
+    ],
+  },
+];
+
+const totalItems = groups.reduce((s, g) => s + g.items.length, 0);
+const allIds = groups.flatMap((g) => g.items.map((it) => it.id));
+---
+<BaseLayout title="Checklist nghiệm thu & nhận bàn giao nhà" description="30 hạng mục thực chiến kiểm tra căn hộ, nhà ở khi nhận bàn giao: hồ sơ, cửa, tường sàn, chống thấm WC, điện bếp và PCCC. Tự lưu trên điện thoại, xuất PDF biên bản lỗi.">
+  <div class="wrap nt-page">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Nghiệm thu & nhận bàn giao nhà' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Pháp lý và hồ sơ</span>
+        <h1 style="margin-top:12px">Checklist nghiệm thu & nhận bàn giao nhà</h1>
+        <p>30 mục thực chiến dùng trực tiếp trên điện thoại tại công trường. Tự động lưu ngay cả khi tắt màn hình hay mất sóng 4G.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In / Lưu PDF biên bản lỗi</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <!-- Thông tin đầu trang (không bắt buộc, dùng để xuất biên bản) -->
+    <div class="bento nt-meta">
+      <div class="nt-meta-head">
+        <b>Thông tin biên bản bàn giao <small>(không bắt buộc)</small></b>
+        <span class="nt-saved-pill" id="nt-saved-pill">Tự động lưu trên máy</span>
+      </div>
+      <div class="nt-meta-grid">
+        <label class="nt-field">
+          <span>Tên dự án</span>
+          <input class="inp" id="nt-project" type="text" placeholder="VD: Masteri West Heights" autocomplete="off" />
+        </label>
+        <label class="nt-field">
+          <span>Mã căn</span>
+          <input class="inp" id="nt-unit" type="text" placeholder="VD: B-1508" autocomplete="off" />
+        </label>
+        <label class="nt-field">
+          <span>Ngày kiểm tra</span>
+          <input class="inp" id="nt-date" type="date" />
+        </label>
+      </div>
+    </div>
+
+    <!-- Thanh tóm tắt nhanh trên mobile -->
+    <div class="bento nt-mob-bar" id="nt-mob-bar" aria-live="polite">
+      <div class="nt-mob-stats">
+        <span class="s-ok"><b id="m-ok">0</b> Đạt</span>
+        <span class="s-bad"><b id="m-bad">0</b> Lỗi</span>
+        <span class="s-todo"><b id="m-todo">{totalItems}</b> Chưa KT</span>
+      </div>
+      <div class="nt-pbar" aria-hidden="true">
+        <i class="p-ok" id="mp-ok" style="width:0%"></i>
+        <i class="p-bad" id="mp-bad" style="width:0%"></i>
+        <i class="p-skip" id="mp-skip" style="width:0%"></i>
+      </div>
+    </div>
+
+    <!-- Header chỉ hiện khi In / Lưu PDF -->
+    <div class="nt-print-head" aria-hidden="true">
+      <div class="nt-ph-top">
+        <b>BIÊN BẢN NGHIỆM THU & GHI NHẬN LỖI BÀN GIAO NHÀ</b>
+        <span>mrthongtin.com</span>
+      </div>
+      <div class="nt-ph-meta" id="nt-print-meta"></div>
+      <div class="nt-ph-sum" id="nt-print-sum"></div>
+    </div>
+
+    <div class="tk-ckgrid">
+      <div class="nt-main">
+        <!-- Bộ lọc nhanh -->
+        <div class="nt-filters" role="tablist" aria-label="Lọc danh sách kiểm tra" id="nt-filters">
+          <button type="button" class="nt-flt" data-filter="all" aria-pressed="true">Tất cả (<span id="f-all">{totalItems}</span>)</button>
+          <button type="button" class="nt-flt" data-filter="todo" aria-pressed="false">Chưa KT (<span id="f-todo">{totalItems}</span>)</button>
+          <button type="button" class="nt-flt" data-filter="bad" aria-pressed="false">Lỗi cần sửa (<span id="f-bad">0</span>)</button>
+          <button type="button" class="nt-flt" data-filter="ok" aria-pressed="false">Đạt (<span id="f-ok">0</span>)</button>
+        </div>
+
+        <p class="nt-empty-filter bento" id="nt-empty-filter" hidden>Không có hạng mục nào khớp bộ lọc này.</p>
+
+        <div class="tk-cklist" id="nt-list">
+          {groups.map((group) => (
+            <section class="bento tk-card nt-group" data-group={group.id}>
+              <div class="nt-gh">
+                <h3>{group.title}</h3>
+                <span class="nt-gcnt" data-gcnt={group.id}>0/{group.items.length}</span>
+              </div>
+              <ul class="nt-items">
+                {group.items.map((item) => (
+                  <li class="nt-item" data-item={item.id} data-group-id={group.id} data-status="todo">
+                    <div class="nt-item-top">
+                      <b>{item.title}</b>
+                      <small>{item.hint}</small>
+                    </div>
+                    <div class="nt-acts-row" role="group" aria-label={`Trạng thái: ${item.title}`}>
+                      <button type="button" class="nt-btn ok" data-set="ok" data-id={item.id} aria-pressed="false">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg>
+                        Đạt
+                      </button>
+                      <button type="button" class="nt-btn bad" data-set="bad" data-id={item.id} aria-pressed="false">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5M12 16.5h.01" /><circle cx="12" cy="12" r="9" /></svg>
+                        Lỗi cần sửa
+                      </button>
+                      <button type="button" class="nt-btn skip" data-set="skip" data-id={item.id} aria-pressed="false">
+                        Bỏ qua
+                      </button>
+                    </div>
+                    <div class="nt-note-wrap" data-note-wrap={item.id} hidden>
+                      <label for={`note-${item.id}`} class="sr-only">Ghi chú lỗi: {item.title}</label>
+                      <textarea
+                        id={`note-${item.id}`}
+                        class="nt-note"
+                        data-note={item.id}
+                        rows="2"
+                        placeholder="Ghi vị trí & mô tả lỗi (VD: Gạch góc phải WC master bị bộp)"
+                      ></textarea>
+                    </div>
+                    <div class="nt-print-row" aria-hidden="true">
+                      <span class="nt-pr-st" data-pr-st={item.id}>Chưa kiểm tra</span>
+                      <span class="nt-pr-note" data-pr-note={item.id}></span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+
+        <!-- Khối chữ ký chỉ hiện khi in PDF -->
+        <div class="nt-print-sig" aria-hidden="true">
+          <div>
+            <b>ĐẠI DIỆN BÊN GIAO (CĐT / BQL)</b>
+            <small>(Ký, ghi rõ họ tên)</small>
+          </div>
+          <div>
+            <b>ĐẠI DIỆN BÊN NHẬN (CHỦ CĂN HỘ)</b>
+            <small>(Ký, ghi rõ họ tên)</small>
+          </div>
+        </div>
+
+        <!-- Trường hợp in biên bản lỗi khi chưa có lỗi nào -->
+        <div class="nt-print-noloi" id="nt-print-noloi" aria-hidden="true" hidden>
+          Hiện chưa ghi nhận hạng mục lỗi nào trong biên bản này.
+        </div>
+      </div>
+
+      <aside class="tk-side">
+        <div class="bento tk-big nt-progress-card">
+          <span class="r">Tiến độ kiểm tra</span>
+          <b class="v" id="nt-score">0/{totalItems}</b>
+          <div class="nt-pbar" aria-hidden="true">
+            <i class="p-ok" id="p-ok" style="width:0%"></i>
+            <i class="p-bad" id="p-bad" style="width:0%"></i>
+            <i class="p-skip" id="p-skip" style="width:0%"></i>
+          </div>
+          <div class="nt-stat-grid">
+            <div class="ok"><b id="s-ok">0</b><span>Đạt</span></div>
+            <div class="bad"><b id="s-bad">0</b><span>Lỗi</span></div>
+            <div class="todo"><b id="s-todo">{totalItems}</b><span>Chưa KT</span></div>
+          </div>
+          <small class="nt-skip-line" id="s-skip-line" hidden>Đã bỏ qua: <b id="s-skip">0</b> mục</small>
+
+          <label class="nt-print-mode">
+            <input type="checkbox" id="nt-only-bad" checked />
+            <span>Chỉ in danh sách mục <b>Lỗi cần sửa</b> + ghi chú</span>
+          </label>
+
+          <button class="btn btn-gold btn-lg btn-block" type="button" data-print>
+            <Icon name="print" />
+            In / Lưu PDF biên bản lỗi
+          </button>
+          <button type="button" class="btn btn-text tk-reset" id="nt-reset">Đặt lại danh sách</button>
+        </div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="sparkle" /></span>
+          <div>
+            <b class="h">Mẹo nghiệm thu thực chiến</b>
+            <p id="nt-tip">Nên đi nhận nhà vào ban ngày (9h–15h), mang theo bút thử điện, thước cuộn/laser, xô nước nhỏ và cuộn băng dính giấy để dán đánh dấu trực tiếp lên vị trí gạch bộp hoặc tường lỗi.</p>
+          </div>
+        </div>
+
+        <a class="btn btn-navy btn-lg btn-block" href={links.zalo} data-zalo {...ext}>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+          Gửi danh sách lỗi nhờ em tư vấn
+        </a>
+      </aside>
+    </div>
+
+    <p class="disclaim">Danh sách lưu tự động trên trình duyệt thiết bị của anh chị (không cần mạng khi đang ở tầng hầm hay thang máy). Mọi lỗi quan trọng về kết cấu, chống thấm và PCCC nên yêu cầu CĐT/BQL ký xác nhận tiến độ khắc phục trước khi chốt nhận nhà.</p>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Pháp lý và hồ sơ</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" href="/kho-cong-cu/bang-kiem-dat-coc/">
+          <span class="ico"><Icon name="shield" /></span>
+          <span><b>Bảng kiểm trước khi đặt cọc</b><small>16 việc cần xem trước khi chuyển tiền cọc, đánh dấu từng việc.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/doc-nhanh-hop-dong/">
+          <span class="ico"><Icon name="doc" /></span>
+          <span><b>Đọc nhanh hợp đồng mua bán</b><small>Xem ngay các điều khoản quan trọng cần hỏi lại trước khi ký.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/thue-phi-mua-ban/">
+          <span class="ico"><Icon name="scale" /></span>
+          <span><b>Thuế và phí khi mua bán</b><small>Thuế thu nhập, lệ phí trước bạ, công chứng: ai trả, trả bao nhiêu.</small></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="nt-data" set:html={JSON.stringify({ allIds, totalItems })}></script>
+</BaseLayout>
+
+<style>
+  .nt-meta{padding:18px 20px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+  .nt-meta-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .nt-meta-head b{font:700 15px/1.3 var(--f-head);color:var(--ink)}
+  .nt-meta-head small{font:500 13px/1.3 var(--f-body);color:var(--muted)}
+  .nt-saved-pill{font:700 11px/1 var(--f-head);color:var(--pos);background:var(--pos-bg);padding:5px 9px;border-radius:var(--r-pill);white-space:nowrap}
+  .nt-meta-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
+  .nt-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .nt-field span{font:600 12.5px/1.2 var(--f-head);color:var(--ink-2)}
+  .nt-field .inp{height:44px;font-size:15px}
+
+  .nt-mob-bar{display:none}
+  .nt-main{display:flex;flex-direction:column;gap:16px;min-width:0}
+
+  .nt-filters{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .nt-filters::-webkit-scrollbar{display:none}
+  .nt-flt{flex:none;min-height:40px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--white);font:600 13px/1 var(--f-head);color:var(--ink-2);cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .15s,border-color .15s,color .15s}
+  .nt-flt[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .nt-empty-filter{padding:20px;text-align:center;color:var(--muted);font-size:14.5px}
+
+  .nt-gh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .nt-gh h3{margin:0}
+  .nt-gcnt{flex:none;font:700 12px/1 var(--f-head);color:var(--ink-2);background:var(--track);padding:5px 9px;border-radius:var(--r-pill);font-variant-numeric:tabular-nums}
+
+  .nt-items{list-style:none;margin:0;padding:0}
+  .nt-item{padding:14px 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+  .nt-item:first-child{border-top:0;padding-top:4px}
+  .nt-item:last-child{padding-bottom:2px}
+  .nt-item[hidden],.nt-group[hidden]{display:none!important}
+  .nt-item-top b{display:block;font:700 15px/1.4 var(--f-head);color:var(--ink)}
+  .nt-item-top small{display:block;font-size:13px;line-height:1.45;color:var(--muted);margin-top:3px}
+
+  .nt-acts-row{display:grid;grid-template-columns:1fr 1.25fr .85fr;gap:8px}
+  .nt-btn{min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line-2);background:var(--white);color:var(--ink-2);font:700 13.5px/1.1 var(--f-head);display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+  .nt-btn svg{flex:none}
+  .nt-btn.ok[aria-pressed=true]{background:var(--pos);border-color:var(--pos);color:#fff}
+  .nt-btn.bad[aria-pressed=true]{background:var(--neg);border-color:var(--neg);color:#fff}
+  .nt-btn.skip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+
+  .nt-item[data-status="bad"] .nt-item-top b{color:var(--neg)}
+  .nt-item[data-status="ok"] .nt-item-top b{color:var(--ink)}
+  .nt-item[data-status="skip"] .nt-item-top b{color:var(--muted)}
+
+  .nt-note-wrap{margin-top:0}
+  .nt-note{width:100%;min-height:68px;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(180,35,24,.35);background:#FEF2F2;font:500 14px/1.45 var(--f-body);color:var(--ink);resize:vertical;outline:none}
+  .nt-note:focus{border-color:var(--neg);background:#fff}
+
+  .nt-pbar{display:flex;width:100%;height:10px;border-radius:5px;background:var(--track);overflow:hidden;margin:4px 0}
+  .nt-pbar i{display:block;height:100%;transition:width .2s ease}
+  .nt-pbar .p-ok{background:var(--pos)}
+  .nt-pbar .p-bad{background:var(--neg)}
+  .nt-pbar .p-skip{background:#64748B}
+
+  .nt-progress-card{background:var(--gold-tint);border-color:var(--gold-ring)}
+  .nt-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;margin:4px 0}
+  .nt-stat-grid>div{padding:10px 8px;border-radius:12px;background:var(--white);border:1px solid var(--line);text-align:center;font-variant-numeric:tabular-nums}
+  .nt-stat-grid b{display:block;font:800 22px/1.1 var(--f-head)}
+  .nt-stat-grid span{display:block;font:600 11.5px/1.2 var(--f-head);color:var(--muted);margin-top:2px}
+  .nt-stat-grid .ok b{color:var(--pos)}
+  .nt-stat-grid .bad b{color:var(--neg)}
+  .nt-stat-grid .todo b{color:var(--navy)}
+  .nt-skip-line{font:600 12.5px/1.2 var(--f-head);color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .nt-print-mode{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:12px;background:var(--white);border:1px solid var(--line);font:500 13px/1.35 var(--f-body);color:var(--ink-2);width:100%;cursor:pointer;margin-top:4px}
+  .nt-print-mode input{margin-top:2px;width:16px;height:16px;flex:none;accent-color:var(--navy)}
+
+  .nt-print-head,.nt-print-row,.nt-print-sig,.nt-print-noloi{display:none}
+
+  @media (max-width:760px){
+    .nt-meta{padding:14px 16px}
+    .nt-meta-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+    .nt-mob-bar{display:flex;flex-direction:column;gap:8px;padding:12px 16px;margin-bottom:14px;position:sticky;top:calc(var(--hdr) + 6px);z-index:12;background:var(--gold-tint);border-color:var(--gold-ring);box-shadow:0 6px 20px rgba(15,23,42,.08)}
+    .nt-mob-stats{display:flex;justify-content:space-between;align-items:center;gap:8px;font:600 13px/1.2 var(--f-head);font-variant-numeric:tabular-nums}
+    .nt-mob-stats b{font-size:15px}
+    .nt-mob-stats .s-ok{color:var(--pos)}
+    .nt-mob-stats .s-bad{color:var(--neg)}
+    .nt-mob-stats .s-todo{color:var(--navy)}
+    .nt-acts-row{grid-template-columns:1fr 1.35fr .8fr;gap:6px}
+    .nt-btn{padding:0 6px;font-size:12.5px;gap:4px}
+    .nt-btn svg{width:14px;height:14px}
+  }
+
+  @media print{
+    :global(body:has(.nt-page) .hdr),
+    :global(body:has(.nt-page) .ftr),
+    :global(body:has(.nt-page) .fab),
+    :global(body:has(.nt-page) .tabbar),
+    :global(body:has(.nt-page) .mm),
+    :global(body:has(.nt-page) .so),
+    :global(.nt-page .crumb),
+    :global(.nt-page .tool-head),
+    :global(.nt-page .nt-meta),
+    :global(.nt-page .nt-mob-bar),
+    :global(.nt-page .nt-filters),
+    :global(.nt-page .nt-empty-filter),
+    :global(.nt-page .tk-side),
+    :global(.nt-page .tk-more),
+    :global(.nt-page .disclaim),
+    :global(.nt-page .nt-acts-row),
+    :global(.nt-page .nt-note-wrap),
+    :global(.nt-page .nt-item-top small),
+    :global(.nt-page .nt-gcnt){display:none!important}
+
+    :global(body:has(.nt-page) .site-main){padding:0!important}
+    :global(.nt-page){max-width:none!important;padding:0!important}
+    :global(.nt-page .tk-ckgrid){display:block!important}
+    :global(.nt-page .nt-group){box-shadow:none!important;border:1px solid #CBD5E1!important;border-radius:8px!important;padding:12px 14px!important;margin-bottom:12px!important;break-inside:avoid}
+    :global(.nt-page .nt-group[hidden]){display:block!important}
+    :global(.nt-page .nt-item[hidden]){display:flex!important}
+    :global(.nt-page .nt-item){padding:8px 0!important;gap:4px!important;border-top:1px solid #E2E8F0!important}
+
+    /* Chế độ chỉ in mục Lỗi cần sửa */
+    :global(.nt-page.print-only-bad .nt-item:not([data-status="bad"])){display:none!important}
+    :global(.nt-page.print-only-bad .nt-group.no-bad-in-group){display:none!important}
+    :global(.nt-page.print-only-bad #nt-print-noloi:not([hidden])){display:block!important;padding:16px;border:1px dashed #94A3B8;border-radius:8px;text-align:center;color:#334155;font-size:13px;margin:12px 0}
+
+    .nt-print-head{display:block!important;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid #0F172A}
+    .nt-ph-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+    .nt-ph-top b{font:800 15pt/1.2 var(--f-head);color:#0F172A}
+    .nt-ph-top span{font:600 9pt/1 var(--f-head);color:#64748B}
+    .nt-ph-meta{font-size:10.5pt;color:#0F172A;margin-top:6px}
+    .nt-ph-sum{font-size:9.5pt;color:#334155;margin-top:3px;font-variant-numeric:tabular-nums}
+
+    .nt-print-row{display:flex!important;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:10pt}
+    .nt-pr-st{font:700 9pt/1.2 var(--f-head);padding:2px 7px;border-radius:4px;border:1px solid #CBD5E1;color:#0F172A}
+    :global(.nt-item[data-status="bad"] .nt-pr-st){border-color:#B42318;color:#B42318;background:#FEF2F2;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    :global(.nt-item[data-status="ok"] .nt-pr-st){border-color:#15803D;color:#15803D}
+    .nt-pr-note{color:#0F172A;font-style:italic}
+
+    .nt-print-sig{display:grid!important;grid-template-columns:1fr 1fr;gap:24px;text-align:center;margin-top:28px;padding-top:12px;break-inside:avoid}
+    .nt-print-sig b{display:block;font:700 10pt/1.3 var(--f-head);color:#0F172A}
+    .nt-print-sig small{display:block;font-size:9pt;color:#475569;margin-top:4px;margin-bottom:56px}
+  }
+</style>
+
+<script>
+  type ItemStatus = 'todo' | 'ok' | 'bad' | 'skip';
+  type FilterMode = 'all' | 'todo' | 'bad' | 'ok';
+  interface ItemState { status: ItemStatus; note: string; }
+  interface SavedData {
+    meta: { project: string; unit: string; date: string };
+    items: Record<string, ItemState>;
+  }
+
+  const STORAGE_KEY = 'mrt_nghiemthu_v1';
+  const raw = document.getElementById('nt-data')?.textContent;
+  const parsed = raw ? (JSON.parse(raw) as { allIds: string[]; totalItems: number }) : { allIds: [], totalItems: 0 };
+
+  const todayIso = () => {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  };
+
+  const makeEmpty = (): SavedData => ({
+    meta: { project: '', unit: '', date: todayIso() },
+    items: Object.fromEntries(parsed.allIds.map((id) => [id, { status: 'todo', note: '' }])),
+  });
+
+  let data: SavedData = makeEmpty();
+  try {
+    const str = localStorage.getItem(STORAGE_KEY);
+    if (str) {
+      const obj = JSON.parse(str) as Partial<SavedData>;
+      if (obj.meta) {
+        data.meta.project = typeof obj.meta.project === 'string' ? obj.meta.project : '';
+        data.meta.unit = typeof obj.meta.unit === 'string' ? obj.meta.unit : '';
+        data.meta.date = typeof obj.meta.date === 'string' && obj.meta.date ? obj.meta.date : todayIso();
+      }
+      if (obj.items) {
+        parsed.allIds.forEach((id) => {
+          const it = obj.items?.[id];
+          if (it && (it.status === 'todo' || it.status === 'ok' || it.status === 'bad' || it.status === 'skip')) {
+            data.items[id] = { status: it.status, note: typeof it.note === 'string' ? it.note : '' };
+          }
+        });
+      }
+    }
+  } catch { /* ignore storage errors */ }
+
+  let activeFilter: FilterMode = 'all';
+
+  const pageEl = document.querySelector<HTMLElement>('.nt-page')!;
+  const projectEl = document.getElementById('nt-project') as HTMLInputElement;
+  const unitEl = document.getElementById('nt-unit') as HTMLInputElement;
+  const dateEl = document.getElementById('nt-date') as HTMLInputElement;
+  const savedPill = document.getElementById('nt-saved-pill')!;
+  const onlyBadEl = document.getElementById('nt-only-bad') as HTMLInputElement;
+  const emptyFilterEl = document.getElementById('nt-empty-filter')!;
+  const printMetaEl = document.getElementById('nt-print-meta')!;
+  const printSumEl = document.getElementById('nt-print-sum')!;
+  const printNoLoiEl = document.getElementById('nt-print-noloi')!;
+  const tipEl = document.getElementById('nt-tip')!;
+
+  projectEl.value = data.meta.project;
+  unitEl.value = data.meta.unit;
+  dateEl.value = data.meta.date;
+
+  let saveTimer: number | undefined;
+  const save = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      savedPill.textContent = 'Đã lưu tự động';
+      clearTimeout(saveTimer);
+      saveTimer = window.setTimeout(() => {
+        savedPill.textContent = 'Tự động lưu trên máy';
+      }, 1500);
+    } catch { /* ignore storage errors */ }
+  };
+
+  const ST_LABEL: Record<ItemStatus, string> = {
+    todo: 'Chưa kiểm tra',
+    ok: 'Đạt',
+    bad: 'Lỗi cần sửa',
+    skip: 'Bỏ qua',
+  };
+
+  const fmtDateVi = (iso: string) => {
+    if (!iso) return new Date().toLocaleDateString('vi-VN');
+    const [y, m, d] = iso.split('-');
+    return d && m && y ? `${d}/${m}/${y}` : iso;
+  };
+
+  const render = () => {
+    let ok = 0, bad = 0, skip = 0, todo = 0;
+    let visibleTotal = 0;
+    const groupDone: Record<string, number> = {};
+    const groupTotal: Record<string, number> = {};
+    const groupBad: Record<string, number> = {};
+
+    parsed.allIds.forEach((id) => {
+      const it = data.items[id];
+      if (it.status === 'ok') ok++;
+      else if (it.status === 'bad') bad++;
+      else if (it.status === 'skip') skip++;
+      else todo++;
+
+      const li = document.querySelector<HTMLElement>(`.nt-item[data-item="${id}"]`);
+      if (!li) return;
+      const gid = li.dataset.groupId || '';
+      groupTotal[gid] = (groupTotal[gid] || 0) + 1;
+      if (it.status !== 'todo') groupDone[gid] = (groupDone[gid] || 0) + 1;
+      if (it.status === 'bad') groupBad[gid] = (groupBad[gid] || 0) + 1;
+
+      li.dataset.status = it.status;
+      li.querySelectorAll<HTMLButtonElement>('.nt-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.dataset.set === it.status));
+      });
+
+      const noteWrap = li.querySelector<HTMLElement>(`[data-note-wrap="${id}"]`)!;
+      const noteInput = li.querySelector<HTMLTextAreaElement>(`[data-note="${id}"]`)!;
+      noteWrap.hidden = it.status !== 'bad';
+      if (noteInput.value !== it.note) noteInput.value = it.note;
+
+      const prSt = li.querySelector<HTMLElement>(`[data-pr-st="${id}"]`)!;
+      const prNote = li.querySelector<HTMLElement>(`[data-pr-note="${id}"]`)!;
+      prSt.textContent = ST_LABEL[it.status];
+      prNote.textContent = it.status === 'bad' ? (it.note.trim() || 'Chưa ghi vị trí lỗi') : '';
+
+      const matchFilter =
+        activeFilter === 'all' ||
+        (activeFilter === 'todo' && it.status === 'todo') ||
+        (activeFilter === 'bad' && it.status === 'bad') ||
+        (activeFilter === 'ok' && it.status === 'ok');
+      li.hidden = !matchFilter;
+      if (matchFilter) visibleTotal++;
+    });
+
+    document.querySelectorAll<HTMLElement>('.nt-group').forEach((sec) => {
+      const gid = sec.dataset.group || '';
+      const cntEl = sec.querySelector<HTMLElement>(`[data-gcnt="${gid}"]`);
+      if (cntEl) cntEl.textContent = `${groupDone[gid] || 0}/${groupTotal[gid] || 0}`;
+      const anyVisible = sec.querySelector('.nt-item:not([hidden])') !== null;
+      sec.hidden = !anyVisible;
+      sec.classList.toggle('no-bad-in-group', (groupBad[gid] || 0) === 0);
+    });
+
+    emptyFilterEl.hidden = visibleTotal > 0;
+
+    const total = parsed.totalItems;
+    const checked = ok + bad + skip;
+    const pOk = total ? (ok / total) * 100 : 0;
+    const pBad = total ? (bad / total) * 100 : 0;
+    const pSkip = total ? (skip / total) * 100 : 0;
+
+    document.getElementById('nt-score')!.textContent = `${checked}/${total}`;
+    document.getElementById('s-ok')!.textContent = String(ok);
+    document.getElementById('s-bad')!.textContent = String(bad);
+    document.getElementById('s-todo')!.textContent = String(todo);
+    document.getElementById('s-skip')!.textContent = String(skip);
+    document.getElementById('s-skip-line')!.hidden = skip === 0;
+
+    document.getElementById('m-ok')!.textContent = String(ok);
+    document.getElementById('m-bad')!.textContent = String(bad);
+    document.getElementById('m-todo')!.textContent = String(todo);
+
+    document.getElementById('f-all')!.textContent = String(total);
+    document.getElementById('f-todo')!.textContent = String(todo);
+    document.getElementById('f-bad')!.textContent = String(bad);
+    document.getElementById('f-ok')!.textContent = String(ok);
+
+    (['p-ok', 'mp-ok'] as const).forEach((id) => ((document.getElementById(id) as HTMLElement).style.width = `${pOk.toFixed(1)}%`));
+    (['p-bad', 'mp-bad'] as const).forEach((id) => ((document.getElementById(id) as HTMLElement).style.width = `${pBad.toFixed(1)}%`));
+    (['p-skip', 'mp-skip'] as const).forEach((id) => ((document.getElementById(id) as HTMLElement).style.width = `${pSkip.toFixed(1)}%`));
+
+    // Print header & mode
+    const onlyBad = onlyBadEl.checked;
+    pageEl.classList.toggle('print-only-bad', onlyBad);
+    printNoLoiEl.hidden = !(onlyBad && bad === 0);
+
+    const metaParts = [
+      data.meta.project.trim() ? `Dự án: ${data.meta.project.trim()}` : 'Dự án: ............................',
+      data.meta.unit.trim() ? `Mã căn: ${data.meta.unit.trim()}` : 'Mã căn: ............',
+      `Ngày kiểm tra: ${fmtDateVi(data.meta.date)}`,
+    ];
+    printMetaEl.textContent = metaParts.join('  ·  ');
+    printSumEl.textContent = `Tổng kết: ${ok} Đạt · ${bad} Lỗi cần sửa · ${skip} Bỏ qua · ${todo} Chưa kiểm tra (Chế độ in: ${onlyBad ? 'Chỉ mục lỗi' : 'Toàn bộ danh sách'})`;
+
+    if (bad > 0) {
+      tipEl.textContent = `Đã ghi nhận ${bad} lỗi cần sửa. Với mỗi lỗi, anh chị nhớ chụp ảnh cận cảnh + ảnh toàn cảnh phòng để gửi kèm biên bản PDF cho Chủ đầu tư / Ban quản lý.`;
+    } else if (todo === 0) {
+      tipEl.textContent = 'Anh chị đã rà xong toàn bộ 30 hạng mục và chưa ghi nhận lỗi nào. Trước khi ký nhận bàn giao, nhớ chụp lại chỉ số đồng hồ điện nước và đếm đủ chìa khóa.';
+    } else {
+      tipEl.textContent = 'Nên đi nhận nhà vào ban ngày (9h–15h), mang theo bút thử điện, thước cuộn/laser, xô nước nhỏ và cuộn băng dính giấy để dán đánh dấu trực tiếp lên vị trí gạch bộp hoặc tường lỗi.';
+    }
+  };
+
+  // Event delegation for status buttons
+  document.getElementById('nt-list')?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.nt-btn');
+    if (!btn) return;
+    const id = btn.dataset.id!;
+    const next = btn.dataset.set as ItemStatus;
+    const cur = data.items[id].status;
+    data.items[id].status = cur === next ? 'todo' : next;
+    save();
+    render();
+    if (data.items[id].status === 'bad') {
+      const noteEl = document.getElementById(`note-${id}`) as HTMLTextAreaElement | null;
+      noteEl?.focus({ preventScroll: false });
+    }
+  });
+
+  // Auto-save note input
+  document.getElementById('nt-list')?.addEventListener('input', (e) => {
+    const ta = (e.target as HTMLElement).closest<HTMLTextAreaElement>('textarea[data-note]');
+    if (!ta) return;
+    const id = ta.dataset.note!;
+    data.items[id].note = ta.value;
+    const prNote = document.querySelector<HTMLElement>(`[data-pr-note="${id}"]`);
+    if (prNote && data.items[id].status === 'bad') {
+      prNote.textContent = ta.value.trim() || 'Chưa ghi vị trí lỗi';
+    }
+    save();
+  });
+
+  // Meta fields
+  [projectEl, unitEl, dateEl].forEach((el) => {
+    el.addEventListener('input', () => {
+      data.meta.project = projectEl.value;
+      data.meta.unit = unitEl.value;
+      data.meta.date = dateEl.value;
+      save();
+      render();
+    });
+  });
+
+  // Filters
+  document.querySelectorAll<HTMLButtonElement>('#nt-filters .nt-flt').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeFilter = (btn.dataset.filter as FilterMode) || 'all';
+      document.querySelectorAll<HTMLButtonElement>('#nt-filters .nt-flt').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      render();
+    });
+  });
+
+  // Print mode toggle
+  onlyBadEl.addEventListener('change', render);
+
+  // Reset
+  document.getElementById('nt-reset')?.addEventListener('click', () => {
+    if (!confirm('Xóa toàn bộ kết quả kiểm tra và ghi chú lỗi để bắt đầu lại?')) return;
+    data = makeEmpty();
+    projectEl.value = '';
+    unitEl.value = '';
+    dateEl.value = data.meta.date;
+    activeFilter = 'all';
+    document.querySelectorAll<HTMLButtonElement>('#nt-filters .nt-flt').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.filter === 'all'));
+    });
+    save();
+    render();
+  });
+
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => {
+    render();
+    print();
+  }));
+
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', location.href); }
+    })
+  );
+
+  render();
+</script>
