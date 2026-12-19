@@ -4,6 +4,9 @@ name: Deploy lên GitHub Pages
 on:
   push:
     branches: [main]
+    # Commit chỉ sửa công cụ nội bộ (tools/) thì không cần build lại web
+    paths-ignore:
+      - 'tools/**'
   workflow_dispatch:
 
 permissions:
