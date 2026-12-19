@@ -5,10 +5,11 @@ import Icon from '@/components/chung/Icon.astro';
 import { routes } from '@/lib/routes';
 import { links, settings } from '@/lib/site';
 import { getCollection } from 'astro:content';
+import { getDuAnDanhGia } from '@/lib/data';
 import './_tk.css';
 
 const aiWorkerUrl = (import.meta.env.PUBLIC_AI_WORKER_URL ?? '').trim().replace(/\/+$/, '');
-const rawProjects = await getCollection('du-an');
+const rawProjects = await getDuAnDanhGia();
 
 const projects = rawProjects
   .map((p) => {

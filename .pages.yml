@@ -192,12 +192,13 @@ content:
         type: select
         required: true
         options: { values: [Hà Nội, Hưng Yên, Bắc Ninh] }
+      - { name: address, label: Địa chỉ đầy đủ, type: string }
       - { name: developer, label: Chủ đầu tư, type: string, default: Đang cập nhật }
       - name: types
         label: Loại hình
         type: select
         required: true
-        options: { multiple: true, values: [Chung cư, Liền kề, Biệt thự, Shophouse] }
+        options: { multiple: true, values: [Chung cư, Thấp tầng, Liền kề, Biệt thự, Shophouse] }
       - name: status
         label: Tình trạng
         type: select
@@ -206,18 +207,20 @@ content:
           values:
             - { value: mo, label: Đang mở bán }
             - { value: sap, label: Sắp mở bán }
+            - { value: het, label: Đã bán hết }
             - { value: giao, label: Đã bàn giao }
-      - { name: priceFrom, label: Giá từ (tỷ), type: number, required: true }
+      - { name: priceFrom, label: Giá từ (tỷ) · để trống = Đang cập nhật, type: number }
+      - { name: priceTo, label: Giá đến (tỷ), type: number }
       - { name: pricePerM2, label: Giá trung bình (triệu/m²), type: number }
       - { name: handover, label: Bàn giao, type: string }
+      - { name: scale, label: Quy mô (số tòa, số tầng, số căn), type: string }
       - { name: area, label: Tổng diện tích, type: string }
       - { name: density, label: Mật độ xây dựng, type: string }
       - { name: legal, label: Pháp lý (ngắn), type: string }
       - { name: score, label: Điểm Mr Thông tin (thang 10), type: number, options: { min: 0, max: 10 } }
       - name: gates
-        label: Ba cửa thẩm định (1–5)
+        label: Ba cửa thẩm định (1–5) · để trống = hồ sơ cơ bản, chưa thẩm định
         type: object
-        required: true
         fields:
           - { name: phapLy, label: Pháp lý, type: number, required: true, options: { min: 1, max: 5 } }
           - { name: haTang, label: Hạ tầng, type: number, required: true, options: { min: 1, max: 5 } }
@@ -271,6 +274,7 @@ content:
           - { name: label, label: Chú thích, type: string, required: true }
           - { name: alt, label: Mô tả ảnh (Alt) thật, type: string }
       - { name: updated, label: Ngày cập nhật, type: date, options: { format: yyyy-MM-dd } }
+      - { name: source, label: Nguồn nhập dữ liệu (nội bộ, không hiện trên web), type: string }
       - { name: seo, component: seo }
       - { name: sample, label: Đang là số liệu mẫu, type: boolean, default: false }
       - { name: body, label: Tổng quan và Pháp lý, type: rich-text }

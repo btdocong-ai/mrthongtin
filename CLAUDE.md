@@ -51,6 +51,8 @@ src/pages/search.json.ts chỉ mục Ctrl K
 
 ## Content collections
 `khu-vuc` (yml, 4 khu cố định) · `ha-tang` (yml, slug = neo `#` trên Hub) · `du-an` (md, body = Tổng quan) · `chuyen-de` (yml) · `goc-nhin` (md) · `bai-phan-tich` (md). Bản ghi mẫu có `sample: true` → nhãn "Số liệu mẫu". Mỗi dự án/khu/bài có cụm `seo {title, description, ogImage, noindex}`. Neo tiêu đề bài: `## Tiêu đề {#neo}` hoặc tự sinh không dấu (`src/lib/remark-heading-ids.mjs`).
+- Dự án **hồ sơ cơ bản**: không có `gates` (chưa chấm ba cửa), `priceFrom` có thể trống (= "Đang cập nhật"). Thẻ/trang tự đổi cách hiện. Công cụ chấm điểm, so sánh, trợ lý, quiz chỉ dùng dự án đã thẩm định (`getDuAnDanhGia()` trong `lib/data.ts`). Loại hình/tình trạng: `LOAI_HINH`, `TINH_TRANG` trong `lib/labels.ts`.
+- 93 dự án Hà Nội – Hưng Yên nhập từ salepro.com ngày 19/12/2026 (`source: salepro`), script ở `tools/nhap-du-an/` (tải API công khai → sinh md + ảnh WebP → đẩy R2 `du-an/`). Chạy lại sẽ ghi đè file có `source: salepro`, không đụng hồ sơ tự viết. Khi đã viết tay một hồ sơ nhập, xoá dòng `source` để khỏi bị ghi đè. **Dự án đã có hồ sơ thì không xoá, không tạo bản trùng**: khai báo trong `MERGE` của script, script chỉ cập nhật ảnh bìa + địa chỉ, chủ đầu tư, tình trạng, giá, diện tích, mật độ, pháp lý vào hồ sơ cũ (đang gộp: alumi → alumi-alluvia-city, vinhomes-ocean-park-1 → vinhomes-ocean-park). Không nhập bảng hàng, quỹ căn, liên hệ nhân viên, link Drive.
 
 ## Hạ tầng (đã dựng 19/12/2026)
 - GitHub Pages (repo `btdocong-ai/mrthongtin`, build từ Actions, Enforce HTTPS) sau Cloudflare proxy (cam), SSL Full (strict), Always Use HTTPS, Bot Fight Mode, Always Online.

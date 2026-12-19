@@ -5,7 +5,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { KHU, KET_LUAN, MUC_DICH, TAM_TIEN } from './lib/labels';
+import { KHU, KET_LUAN, MUC_DICH, TAM_TIEN, LOAI_HINH, TINH_TRANG } from './lib/labels';
 
 /** Ngày từ Pages CMS lưu dạng chuỗi yyyy-MM-dd */
 const date = z.coerce.date();
@@ -82,17 +82,22 @@ const duAn = defineCollection({
     khu: reference('khu-vuc'),
     district: z.string(),
     province: z.enum(['Hà Nội', 'Hưng Yên', 'Bắc Ninh']),
+    address: str,
     developer: z.string().default('Đang cập nhật'),
-    types: z.array(z.enum(['Chung cư', 'Liền kề', 'Biệt thự', 'Shophouse'])).min(1),
-    status: z.enum(['mo', 'sap', 'giao']),
-    priceFrom: z.number(),
+    types: z.array(z.enum(LOAI_HINH)).min(1),
+    status: z.enum(TINH_TRANG),
+    /** Để trống = giá đang cập nhật */
+    priceFrom: z.number().optional(),
+    priceTo: z.number().optional(),
     pricePerM2: z.number().optional(),
     handover: str,
+    scale: str,
     area: str,
     density: str,
     legal: str,
     score: z.number().min(0).max(10).optional(),
-    gates: z.object({ phapLy: z.number().min(1).max(5), haTang: z.number().min(1).max(5), dongTien: z.number().min(1).max(5) }),
+    /** Để trống = hồ sơ cơ bản, chưa thẩm định (không vào các công cụ chấm điểm) */
+    gates: z.object({ phapLy: z.number().min(1).max(5), haTang: z.number().min(1).max(5), dongTien: z.number().min(1).max(5) }).optional(),
     units: z.array(z.object({ type: z.string(), area: z.number(), pricePerM2: z.number() })).default([]),
     serviceFee: z.number().optional(),
     commuteMinutes: z.number().optional(),
@@ -110,6 +115,8 @@ const duAn = defineCollection({
     faq: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
     gallery: z.array(z.object({ image: str, label: z.string(), alt: str })).default([]),
     updated: date.optional(),
+    /** Nguồn nhập dữ liệu (nội bộ, không hiện trên web) */
+    source: str,
     seo,
     sample: z.boolean().default(false),
   }),

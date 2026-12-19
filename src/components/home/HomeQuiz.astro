@@ -13,7 +13,7 @@ import { routes } from '@/lib/routes';
 import { settings } from '@/lib/site';
 
 const khu = await getKhuList();
-const projects = (await getDuAnList()).filter((p) => p.data.rentPerMonth);
+const projects = (await getDuAnList()).filter((p) => p.data.rentPerMonth && p.data.gates && p.data.priceFrom != null);
 const data = projects.map((p) => {
   const a = projectCashflow(p, 65), b = projectCashflow(p, 50);
   return {

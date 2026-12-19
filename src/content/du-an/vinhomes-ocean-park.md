@@ -4,15 +4,15 @@ name: Vinhomes Ocean Park
 khu: khu-dong
 district: Gia Lâm
 province: Hà Nội
-developer: Vinhomes
+developer: "Vinhomes"
 types: [Chung cư, Shophouse]
-status: giao
+status: het
 priceFrom: 3.2
 pricePerM2: 55
 handover: Đã bàn giao
-area: 420 ha
-density: 19%
-legal: Có sổ hồng
+area: "423.6 ha"
+density: "19.2%"
+legal: "Sổ đỏ lâu dài"
 score: 8.3
 gates: { phapLy: 5, haTang: 5, dongTien: 4 }
 units:
@@ -41,10 +41,12 @@ verdict:
 infra: [cau-vinh-tuy-2, cau-tran-hung-dao]
 compare: [alumi-alluvia-city, ecopark]
 gallery:
-  - { image: "", label: Phối cảnh tổng }
+  - { image: https://img.mrthongtin.com/du-an/vinhomes-ocean-park.webp, label: Phối cảnh tổng }
   - { image: "", label: Căn mẫu }
   - { image: "", label: Hồ điều hoà }
-updated: 2026-12-05
+address: "Khu Đô Thị Vinhomes Ocean Park 1, Gia Lâm, Hà Nội"
+scale: "66 tòa căn hộ & 3.500 căn nhà ở thấp tầng"
+updated: 2026-12-19
 sample: true
 ---
 Vinhomes Ocean Park ở Gia Lâm đã bàn giao, có sổ hồng, cư dân đông.

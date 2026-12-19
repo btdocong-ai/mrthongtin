@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
 import { getCollection } from 'astro:content';
+import { getDuAnDanhGia } from '@/lib/data';
 import { routes } from '@/lib/routes';
 import { links } from '@/lib/site';
 import extraData from '@/data/cong-cu-gia.json';
@@ -11,7 +12,7 @@ import './_tk.css';
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 
 const khuList = (await getCollection('khu-vuc')).sort((a, b) => a.data.order - b.data.order);
-const allProjects = await getCollection('du-an');
+const allProjects = await getDuAnDanhGia();
 
 const valMeta = extraData.valuationMeta as Record<
   string,

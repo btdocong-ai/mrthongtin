@@ -35,7 +35,9 @@ export const KIND_LABEL = {
   'diem-tru': 'Điểm trừ',
 } as const;
 
-export const STATUS_LABEL = { mo: 'Đang mở bán', sap: 'Sắp mở bán', giao: 'Đã bàn giao' } as const;
+export const LOAI_HINH = ['Chung cư', 'Thấp tầng', 'Liền kề', 'Biệt thự', 'Shophouse'] as const;
+export const TINH_TRANG = ['mo', 'sap', 'het', 'giao'] as const;
+export const STATUS_LABEL = { mo: 'Đang mở bán', sap: 'Sắp mở bán', het: 'Đã bán hết', giao: 'Đã bàn giao' } as const;
 export const HA_TANG_STATUS = {
   'da-xong': { label: 'Đã xong', cls: 'done', dot: '✓' },
   'dang-lam': { label: 'Đang làm', cls: 'doing', dot: '…' },
@@ -44,3 +46,5 @@ export const HA_TANG_STATUS = {
 
 /** Tầm tiền theo giá căn (tỷ) */
 export const tamTienOf = (ty: number): TamTien => (ty < 4 ? 'duoi-4' : ty <= 8 ? '4-8' : 'tren-8');
+/** Như tamTienOf nhưng chấp nhận giá trống (đang cập nhật) */
+export const tamTienOrEmpty = (ty?: number) => (ty == null ? '' : tamTienOf(ty));

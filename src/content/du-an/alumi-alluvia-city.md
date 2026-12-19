@@ -7,12 +7,12 @@ province: Hưng Yên
 developer: Đang cập nhật
 types: [Chung cư, Liền kề]
 status: mo
-priceFrom: 3.9
+priceFrom: 2.3
 pricePerM2: 62.5
 handover: Q4/2028
-area: 28 ha
-density: 32%
-legal: Có giấy phép XD
+area: "~8.2 ha"
+density: "~21%"
+legal: "Sở hữu lâu dài"
 score: 7.4
 gates: { phapLy: 4, haTang: 4, dongTien: 3 }
 units:
@@ -53,12 +53,14 @@ faq:
   - q: Pháp lý đã đủ chưa?
     a: Đã có giấy phép xây dựng. Hợp đồng mua bán cần đọc kỹ điều khoản phạt chậm bàn giao.
 gallery:
-  - { image: "", label: Phối cảnh tổng }
+  - { image: https://img.mrthongtin.com/du-an/alumi-alluvia-city.webp, label: Phối cảnh tổng }
   - { image: "", label: Căn mẫu }
   - { image: "", label: Tiện ích }
   - { image: "", label: Hồ bơi }
   - { image: "", label: Ảnh thực địa }
-updated: 2026-12-18
+address: "Trung tâm phân khu Alluvia Onsen, Alluvia City, Văn Giang, Hưng Yên"
+priceTo: 9.6
+updated: 2026-12-19
 sample: true
 ---
 Alumi Alluvia City nằm ở Văn Giang, Hưng Yên, cách cầu Trần Hưng Đạo tương lai khoảng 9 km. Dự án gồm căn hộ và liền kề, mật độ xây dựng 32%.

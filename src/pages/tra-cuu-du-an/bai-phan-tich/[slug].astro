@@ -82,7 +82,7 @@ const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imag
         <section class="card" style="padding:20px">
           <span class="eyebrow">Dự án trong bài</span>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px"><b style="font-family:var(--font-head);font-size:18px">{p.data.name}</b>{p.data.score && <span class="score">{fmtNum(p.data.score)}<small>/10</small></span>}</div>
-          <p class="muted" style="font-size:14px;margin-top:6px">{khu?.data.name} · giá từ <span class="num" style="color:var(--ink);font-weight:700">{fmtNum(p.data.priceFrom)} tỷ</span>{p.data.pricePerM2 && <> · {fmtNum(p.data.pricePerM2)} tr/m²</>}</p>
+          <p class="muted" style="font-size:14px;margin-top:6px">{khu?.data.name} · giá từ <span class="num" style="color:var(--ink);font-weight:700">{p.data.priceFrom != null ? `${fmtNum(p.data.priceFrom)} tỷ` : 'đang cập nhật'}</span>{p.data.pricePerM2 && <> · {fmtNum(p.data.pricePerM2)} tr/m²</>}</p>
           <a class="more" href={routes.duAn(p.data.slug)} style="display:inline-block;margin-top:12px">Mở hồ sơ dự án</a>
         </section>
         <section class="card calc" style="padding:20px">

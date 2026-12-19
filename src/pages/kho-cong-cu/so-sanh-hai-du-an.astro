@@ -5,12 +5,13 @@ import Icon from '@/components/chung/Icon.astro';
 import { routes } from '@/lib/routes';
 import { links } from '@/lib/site';
 import { getCollection } from 'astro:content';
+import { getDuAnDanhGia } from '@/lib/data';
 import { STATUS_LABEL, KET_LUAN_LABEL } from '@/lib/labels';
 import './_tk.css';
 
 const khuList = await getCollection('khu-vuc');
 const haTangList = await getCollection('ha-tang');
-const rawProjects = await getCollection('du-an');
+const rawProjects = await getDuAnDanhGia();
 
 const khuMap = new Map(khuList.map((k) => [k.data.slug, k.data.name]));
 const haTangMap = new Map(haTangList.map((h) => [h.data.slug, h.data.name]));

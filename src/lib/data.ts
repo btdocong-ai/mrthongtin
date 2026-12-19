@@ -16,6 +16,12 @@ export const getKhuList = async () => (await getCollection('khu-vuc')).sort((a, 
 export const getKhu = (slug: KhuSlug) => getEntry('khu-vuc', slug);
 export const getDuAnList = async () =>
   (await getCollection('du-an')).sort((a, b) => (b.data.updated?.getTime() ?? 0) - (a.data.updated?.getTime() ?? 0));
+/** Dự án đã thẩm định (có điểm ba cửa và giá): dùng cho công cụ chấm điểm, so sánh, trợ lý. */
+export type DuAnDanhGia = DuAn & { data: DuAn['data'] & { gates: NonNullable<DuAn['data']['gates']>; priceFrom: number } };
+export const daThamDinh = (p: DuAn): p is DuAnDanhGia => !!p.data.gates && p.data.priceFrom != null;
+export const getDuAnDanhGia = async () => (await getDuAnList()).filter(daThamDinh);
+/** Giá dùng để sắp xếp: dự án chưa có giá xuống cuối */
+export const giaSapXep = (p: DuAn) => p.data.sampleUnitPrice ?? p.data.priceFrom ?? 99999;
 export const getHaTangList = async () => (await getCollection('ha-tang')).sort((a, b) => a.data.order - b.data.order);
 export const getChuyenDeList = async () => (await getCollection('chuyen-de')).sort((a, b) => a.data.order - b.data.order);
 export const getChuyenDeMap = async () => new Map((await getCollection('chuyen-de')).map((c) => [c.id, c.data]));
@@ -31,7 +37,7 @@ export async function resolveMany<C extends 'du-an' | 'ha-tang' | 'khu-vuc' | 'g
 
 /** Dòng tiền căn mẫu của dự án ở 2 mức vay (trang chủ, thẻ kết quả). */
 export function projectCashflow(p: DuAn, ltv: number) {
-  const gia = p.data.sampleUnitPrice ?? p.data.priceFrom;
+  const gia = p.data.sampleUnitPrice ?? p.data.priceFrom ?? 0;
   const thue = p.data.rentPerMonth ?? 0;
   const c = settings.cashflow;
   const r = quick(gia, ltv, c.laiNhanh, c.soNam, thue, { thangTrong: c.thangTrong, chiPhiVanHanh: c.chiPhiVanHanh, tangGiaThue: c.tangGiaThue, tinhThue: true });
@@ -57,7 +63,10 @@ export async function readingPathFor(p: DuAn) {
       ? { kind: 'So sánh', title: cmp.data.title, href: routes.baiPhanTich(cmp.data.slug), minutes: cmp.data.readingTime }
       : { kind: 'So sánh', title: 'Bài phân tích dự án', href: routes.baiPhanTichList() },
     { kind: 'Hub khu vực', title: khu ? `Hub ${khu.data.name}: hạ tầng và giá theo quý` : 'Hub khu vực', href: routes.hub(p.data.khu.id as KhuSlug) },
-    { kind: 'Bài toán tiền', title: `Tính dòng tiền căn ${(p.data.sampleUnitPrice ?? p.data.priceFrom).toLocaleString('vi-VN')} tỷ`, href: routes.tinhDongTien() },
+    (() => {
+      const gia = p.data.sampleUnitPrice ?? p.data.priceFrom;
+      return { kind: 'Bài toán tiền', title: gia != null ? `Tính dòng tiền căn ${gia.toLocaleString('vi-VN')} tỷ` : 'Tính dòng tiền khi vay mua căn này', href: routes.tinhDongTien() };
+    })(),
     view
       ? { kind: 'Nhận định', title: view.data.title, href: routes.baiViet(view.data.slug), minutes: view.data.readingTime }
       : { kind: 'Nhận định', title: 'Góc nhìn Mr.Thông tin', href: routes.gocNhin() },
