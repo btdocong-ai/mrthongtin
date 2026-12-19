@@ -22,12 +22,13 @@ const cta = nav.headerCta.split(' ');
               {m.label}<Icon name="chev" class="chev" size={14} />
             </button>
             <div class="tab-menu" role="menu" aria-label={m.label}>
-              {nav.hubs.map((h) => (
+              {nav.hubs.map((h) => (<>
+                {h.groupStart && <span class="hub-grp" role="presentation">{h.group}</span>}
                 <a href={h.href} role="menuitem" aria-current={h.active ? 'page' : undefined}>
                   <span class="ico"><Icon name={h.slug} /></span>
                   <span><b>{h.name}</b><small>{h.districts}</small></span>
                 </a>
-              ))}
+              </>))}
             </div>
           </div>
         ) : (

@@ -3,7 +3,7 @@
  * không viết tay chuỗi "/..." trong component để tránh link chết.
  */
 
-export type KhuSlug = 'khu-dong' | 'khu-tay' | 'khu-nam' | 'khu-bac';
+export type KhuSlug = 'khu-dong' | 'khu-tay' | 'khu-nam' | 'khu-bac' | 'mien-bac' | 'mien-trung' | 'mien-nam';
 
 export interface HubInfo {
   slug: KhuSlug;
@@ -11,12 +11,15 @@ export interface HubInfo {
   districts: string;
 }
 
-/** 4 Hub khu vực theo menu đã chốt 18/12/2026. */
+/** 4 Hub khu vực Hà Nội (chốt 18/12/2026) + 3 Hub vùng miền (19/12/2026). */
 export const HUBS: HubInfo[] = [
   { slug: 'khu-dong', name: 'Khu Đông', districts: 'Gia Lâm, Long Biên, Văn Giang' },
   { slug: 'khu-tay', name: 'Khu Tây', districts: 'Nam Từ Liêm, Hà Đông, Hoài Đức' },
   { slug: 'khu-nam', name: 'Khu Nam', districts: 'Hoàng Mai, Thanh Trì, Thường Tín' },
   { slug: 'khu-bac', name: 'Khu Bắc', districts: 'Đông Anh, Mê Linh, Sóc Sơn' },
+  { slug: 'mien-bac', name: 'Miền Bắc', districts: 'Quảng Ninh, Hải Phòng, Bắc Ninh, Ninh Bình, Phú Thọ' },
+  { slug: 'mien-trung', name: 'Miền Trung', districts: 'Thanh Hóa, Nghệ An, Đà Nẵng, Khánh Hòa' },
+  { slug: 'mien-nam', name: 'Miền Nam', districts: 'TP.HCM, Đồng Nai, Tây Ninh, An Giang' },
 ];
 
 export type MucDich = 'de-o' | 'cho-thue' | 'giu-tien';
@@ -32,9 +35,11 @@ export const routes = {
   },
   baiViet: (slug: string, anchor?: string) => `/goc-nhin/${slug}/` + (anchor ? `#${anchor}` : ''),
   hub: (khu: KhuSlug, moc?: string) => `/hub/${khu}/` + (moc ? `#${moc}` : ''),
-  traCuu: (q?: { khu?: KhuSlug; tamTien?: string; mucDich?: MucDich }) => {
+  traCuu: (q?: { khu?: KhuSlug; tamTien?: string; mucDich?: MucDich; tinh?: string; chuDauTu?: string }) => {
     const p = new URLSearchParams();
     if (q?.khu) p.set('khu', q.khu);
+    if (q?.tinh) p.set('tinh', q.tinh);
+    if (q?.chuDauTu) p.set('chu-dau-tu', q.chuDauTu);
     if (q?.tamTien) p.set('tam-tien', q.tamTien);
     if (q?.mucDich) p.set('muc-dich', q.mucDich);
     const s = p.toString();

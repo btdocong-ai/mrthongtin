@@ -21,11 +21,12 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
           <>
             <p class="drawer-h">{m.label}</p>
             <div class="drawer-hubs">
-              {nav.hubs.map((h) => (
+              {nav.hubs.map((h) => (<>
+                {h.groupStart && <span class="hub-grp">{h.group}</span>}
                 <a href={h.href} aria-current={h.active ? 'page' : undefined}>
                   <span class="ico"><Icon name={h.slug} /></span><span><b>{h.name}</b><small>{h.districts}</small></span>
                 </a>
-              ))}
+              </>))}
             </div>
           </>
         ) : (

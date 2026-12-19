@@ -187,11 +187,7 @@ content:
       - { name: name, label: Tên dự án, type: string, required: true }
       - { name: khu, component: khu-ref, required: true }
       - { name: district, label: Huyện / quận, type: string, required: true }
-      - name: province
-        label: Tỉnh / thành
-        type: select
-        required: true
-        options: { values: [Hà Nội, Hưng Yên, Bắc Ninh] }
+      - { name: province, label: 'Tỉnh / thành (địa giới mới, ví dụ Hà Nội, Quảng Ninh, TP.HCM)', type: string, required: true }
       - { name: address, label: Địa chỉ đầy đủ, type: string }
       - { name: developer, label: Chủ đầu tư, type: string, default: Đang cập nhật }
       - name: types
@@ -295,7 +291,7 @@ content:
         type: select
         required: true
         readonly: true
-        options: { values: [khu-dong, khu-tay, khu-nam, khu-bac] }
+        options: { values: [khu-dong, khu-tay, khu-nam, khu-bac, mien-bac, mien-trung, mien-nam] }
       - { name: name, label: Tên khu, type: string, required: true }
       - { name: districts, label: Quận huyện (hiện ở menu, chân trang), type: string, required: true }
       - { name: order, label: Thứ tự, type: number }

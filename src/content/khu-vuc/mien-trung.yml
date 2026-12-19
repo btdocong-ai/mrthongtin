@@ -1,0 +1,20 @@
+slug: mien-trung
+name: Miền Trung
+districts: "Đà Nẵng, Thanh Hóa, Khánh Hòa, Nghệ An, Quảng Trị"
+order: 6
+updatedLabel: cập nhật 19/12/2026
+titleLead: "Miền Trung:"
+titleEm: "Đà Nẵng, Nha Trang"
+titleTail: "và trục Thanh Hóa – Nghệ An"
+lede: "Thanh Hóa, Nghệ An, Quảng Trị, Đà Nẵng, Khánh Hòa. Căn hộ ven sông ven biển ở Đà Nẵng, đô thị biển Nha Trang – Cam Ranh và đô thị mới ở Thanh Hóa, Vinh."
+stats:
+  - { label: Dự án đang theo dõi, value: "37 dự án", note: "5 tỉnh thành" }
+  - { label: Đang mở bán, value: "27 dự án", note: "2 dự án sắp mở bán" }
+  - { label: Giá chào thấp nhất, value: "từ 1,1 tỷ", note: Giá chào đang công bố }
+  - { label: Nhiều dự án nhất, value: "Đà Nẵng", note: "17 dự án" }
+capitalTiers:
+  - { tamTien: duoi-4, title: "Căn hộ dưới 4 tỷ", desc: "Căn hộ 1–2 phòng ngủ ở đô thị mới, dễ cho thuê. 14 dự án có giá trong tầm này.", projects: [] }
+  - { tamTien: 4-8, title: "Căn hộ lớn, nhà phố nhỏ", desc: "Ở thật hoặc giữ tài sản ở đô thị đã có dân. 8 dự án có giá trong tầm này.", projects: [] }
+  - { tamTien: tren-8, title: "Liền kề, biệt thự, căn cao cấp", desc: "Quỹ đất lớn ven biển, ven sông, chu kỳ giữ dài. 5 dự án có giá trong tầm này.", projects: [] }
+quarterlyPrices: []
+sample: false

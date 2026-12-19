@@ -81,7 +81,8 @@ const duAn = defineCollection({
     name: z.string(),
     khu: reference('khu-vuc'),
     district: z.string(),
-    province: z.enum(['Hà Nội', 'Hưng Yên', 'Bắc Ninh']),
+    /** Tỉnh/thành theo địa giới mới (2025), ví dụ Hà Nội, Quảng Ninh, TP.HCM */
+    province: z.string(),
     address: str,
     developer: z.string().default('Đang cập nhật'),
     types: z.array(z.enum(LOAI_HINH)).min(1),

@@ -126,6 +126,17 @@ a.pa-row:hover{border-color:rgba(224,180,66,.6)}
 .pc-basic{font-size:12px;line-height:1.35;color:var(--muted)}
 .clamp1{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pcard .two>div{min-width:0}
+/* ===== Menu Hub: 2 nhóm (Hà Nội · Toàn quốc) ===== */
+.hub-grp{grid-column:1/-1;padding:10px 12px 4px;font:700 11px/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.hub-grp:first-child{padding-top:4px}
+@media (min-width:761px){
+  .tab-dd:hover .tab-menu,.tab-dd:focus-within .tab-menu,.tab-dd.open .tab-menu{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tab-menu{width:620px}
+  .tab-menu a,.tab-menu a>span:last-child{min-width:0}
+  .tab-menu small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media (max-width:760px){.tb-sheet{max-height:70vh;overflow:auto}}
+
 /* ===== Thanh lọc Tra cứu dự án: 5 nút thả xuống trên một hàng ===== */
 .pf{padding:12px 0}
 .pf-in{display:flex;align-items:center;gap:14px}
@@ -143,6 +154,7 @@ a.pa-row:hover{border-color:rgba(224,180,66,.6)}
 .fdd.open .fdd-c{transform:rotate(180deg)}
 .fdd-pop{position:absolute;top:calc(100% + 8px);left:0;z-index:30;min-width:248px;max-width:min(360px,calc(100vw - 32px));padding:6px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-pop,0 20px 48px rgba(15,23,42,.16))}
 .fdd-head{display:none}
+@media (min-width:761px){.fdd-pop{max-height:min(440px,62vh);overflow:auto;overscroll-behavior:contain}}
 .fdd-opts{display:flex;flex-direction:column;gap:2px}
 .fdd-o{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 15px/1.2 var(--f-head);text-align:left;cursor:pointer}
 .fdd-o small{font:600 12px/1 var(--f-head);color:var(--muted);font-variant-numeric:tabular-nums}

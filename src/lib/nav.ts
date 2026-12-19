@@ -6,6 +6,7 @@
 import nav from '@/data/navigation.json';
 import { getKhuList } from './data';
 import { routes, type KhuSlug } from './routes';
+import { isMien } from './labels';
 
 export type NavIcon = 'home' | 'book' | 'pin' | 'search' | 'calc' | 'doc' | 'building' | 'chart' | 'compass' | 'key';
 
@@ -14,9 +15,13 @@ const norm = (p: string) => (p.endsWith('/') ? p : p + '/');
 export async function getNav(pathname: string) {
   const path = norm(pathname);
   const khu = await getKhuList();
-  const hubs = khu.map((k) => {
+  // Hai nhóm trong menu: 4 khu Hà Nội, rồi 3 Hub vùng miền; groupStart = dòng đầu nhóm (hiện tiêu đề nhóm)
+  const hubs = khu.map((k, i) => {
     const href = routes.hub(k.data.slug as KhuSlug);
-    return { slug: k.data.slug as KhuSlug, name: k.data.name, districts: k.data.districts, href, active: path === href };
+    const group = isMien(k.data.slug) ? 'Toàn quốc' : 'Hà Nội';
+    const prev = khu[i - 1];
+    const groupStart = !prev || isMien(prev.data.slug) !== isMien(k.data.slug);
+    return { slug: k.data.slug as KhuSlug, name: k.data.name, districts: k.data.districts, href, active: path === href, group, groupStart };
   });
   const isActive = (type: string, href: string) => {
     if (type === 'hub') return path.startsWith('/hub/');

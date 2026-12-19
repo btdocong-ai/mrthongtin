@@ -12,12 +12,13 @@ const nav = await getNav(Astro.url.pathname);
         </button>
         <div class="tb-sheet" role="menu" aria-label={m.label}>
           <p class="tb-sheet-h">{m.label}</p>
-          {nav.hubs.map((h) => (
+          {nav.hubs.map((h) => (<>
+            {h.groupStart && <span class="hub-grp" role="presentation">{h.group}</span>}
             <a href={h.href} role="menuitem" aria-current={h.active ? 'page' : undefined}>
               <span class="ico"><Icon name={h.slug} /></span>
               <span><b>{h.name}</b><small>{h.districts}</small></span>
             </a>
-          ))}
+          </>))}
         </div>
       </div>
     ) : (

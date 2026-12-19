@@ -48,7 +48,7 @@ const hero = d.gallery.find((g) => g.image);
 const faq = d.faq.length ? d.faq : d.verdict ? [{ q: `Có nên mua ${d.name} giai đoạn này?`, a: d.verdict.quote }] : [
   { q: `Giá ${d.name} bao nhiêu?`, a: d.priceFrom != null ? `Giá chào bán đang từ khoảng ${giaKhoang} một căn, tuỳ loại căn, tầng và hướng. Giá thay đổi theo từng đợt mở bán, anh chị nhắn Zalo để nhận bảng giá mới nhất.` : `Giá ${d.name} đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá ngay khi chủ đầu tư công bố.` },
   ...(d.legal ? [{ q: `Pháp lý ${d.name} thế nào?`, a: `Theo thông tin chủ đầu tư công bố: ${d.legal}. Trước khi đặt cọc, anh chị nên đọc kỹ hợp đồng mua bán và giấy tờ dự án.` }] : []),
-  { q: `${d.name} nằm ở đâu?`, a: `${d.address || `${d.district}, ${d.province}`}. Dự án thuộc ${khu?.data.name ?? 'khu vực'} trong cách em chia Hà Nội và vùng ven.` },
+  { q: `${d.name} nằm ở đâu?`, a: `${d.address || `${d.district}, ${d.province}`}. ${d.khu.id.startsWith('mien-') ? `Dự án thuộc Hub ${khu?.data.name ?? 'vùng miền'}, ${d.district}, ${d.province}.` : `Dự án thuộc ${khu?.data.name ?? 'khu vực'} trong cách em chia Hà Nội và vùng ven.`}` },
   { q: `Có nên mua ${d.name} giai đoạn này?`, a: 'Em chưa chấm ba cửa (pháp lý, hạ tầng, dòng tiền) cho dự án này. Anh chị gửi tầm tiền và mục đích mua qua Zalo, em trả lời riêng.' },
 ];
 const seo = seoProps({ title: `${d.name}: bảng giá, pháp lý, có nên mua?`, description: coBan

@@ -1,5 +1,7 @@
 /** Danh mục cố định và nhãn tiếng Việt dùng chung (schema, CMS, giao diện). */
-export const KHU = ['khu-dong', 'khu-tay', 'khu-nam', 'khu-bac'] as const;
+export const KHU = ['khu-dong', 'khu-tay', 'khu-nam', 'khu-bac', 'mien-bac', 'mien-trung', 'mien-nam'] as const;
+/** Hub vùng miền (ngoài Hà Nội): chưa có bản đồ hạ tầng riêng */
+export const isMien = (slug: string) => slug.startsWith('mien-');
 export const KET_LUAN = ['nen-mua-o', 'mua-giu-tien', 'cho-nhip-dieu-chinh'] as const;
 export const MUC_DICH = ['de-o', 'cho-thue', 'giu-tien'] as const;
 export const TAM_TIEN = ['duoi-4', '4-8', 'tren-8'] as const;
