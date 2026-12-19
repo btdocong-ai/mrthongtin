@@ -1,0 +1,27 @@
+# Công cụ nội bộ đăng ảnh lên kho R2 (mrthongtin-media → img.mrthongtin.com).
+# Không thuộc web Astro. Triển khai: cd tools/dang-anh ; npx wrangler@4 deploy
+name = "mrthongtin-dang-anh"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+# Chỉ mở qua tên miền riêng (đứng sau Cloudflare Access), tắt địa chỉ *.workers.dev
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "dang-anh.mrthongtin.com", custom_domain = true }]
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "mrthongtin-media"
+
+# Dùng nguyên file logo đóng dấu của web (không sao chép, không sửa)
+[[rules]]
+type = "Data"
+globs = ["**/*.png"]
+fallthrough = true
+
+[vars]
+PUBLIC_BASE = "https://img.mrthongtin.com"
+# Điền sau khi tạo ứng dụng Access (Zero Trust → Access → Applications).
+# Khi còn trống, Worker từ chối mọi yêu cầu (đóng cửa an toàn).
+ACCESS_TEAM_DOMAIN = "mute-butterfly-5d4a.cloudflareaccess.com"
+ACCESS_AUD = "423b7544d8ad5c96636713151a60e2fded7779d6d74cea0d7f585c39e6d7f37d"

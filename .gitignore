@@ -25,3 +25,6 @@ _handoff/
 
 # Cấu hình máy cục bộ của Claude Code
 .claude/settings.local.json
+
+# Wrangler (công cụ đăng ảnh)
+tools/dang-anh/.wrangler/

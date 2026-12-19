@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Đăng ảnh · Mr Thông tin</title>
+<style>
+  :root { --navy:#0F172A; --gold:#C89B2B; --champ:#E0B442; --press:#B8891F; --ink2:#475569; --muted:#64748B; --bg:#F8FAFC; --line:rgba(15,23,42,.1); --pos:#15803D; --neg:#B42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; font: 16px/1.6 system-ui, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--navy); }
+  header { background:var(--navy); color:#fff; padding:16px 24px; }
+  header h1 { margin:0; font-size:20px; } header p { margin:2px 0 0; color:#94A3B8; font-size:14px; }
+  main { max-width:1000px; margin:0 auto; padding:24px 16px 80px; }
+  .bar { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-bottom:16px; }
+  label.f { display:flex; flex-direction:column; gap:4px; font-size:14px; color:var(--ink2); }
+  select, input[type=text] { font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:#fff; min-height:44px; color:var(--navy); }
+  .drop { border:2px dashed #CBD5E1; border-radius:16px; background:#fff; padding:40px 16px; text-align:center; cursor:pointer; color:var(--ink2); }
+  .drop.on { border-color:var(--gold); background:#FBF6E9; }
+  .drop b { color:var(--navy); }
+  button { font:inherit; font-weight:600; min-height:44px; padding:10px 18px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--navy); cursor:pointer; }
+  button.gold { background:var(--gold); border-color:var(--gold); color:var(--navy); }
+  button.gold:hover { background:var(--champ); } button.gold:active { background:var(--press); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .list { display:grid; gap:12px; margin-top:16px; }
+  .item { display:grid; grid-template-columns:160px minmax(0,1fr); gap:16px; background:#fff; border:1px solid var(--line); border-radius:16px; padding:12px; }
+  .item img { width:160px; height:120px; object-fit:contain; background:#E2E8F0; border-radius:12px; cursor:zoom-in; }
+  .meta { font-size:13px; color:var(--muted); }
+  .row { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:8px; }
+  .row input[type=text] { flex:1 1 220px; min-width:0; }
+  .suffix { color:var(--muted); }
+  .st { font-size:14px; margin-top:6px; } .st.ok { color:var(--pos); } .st.err { color:var(--neg); }
+  .link { display:flex; gap:8px; margin-top:8px; } .link input { flex:1; min-width:0; font-size:14px; }
+  .big { position:fixed; inset:0; background:rgba(15,23,42,.85); display:none; align-items:center; justify-content:center; padding:16px; z-index:9; }
+  .big.on { display:flex; } .big img { max-width:100%; max-height:100%; }
+  @media (max-width:760px) { .item { grid-template-columns:minmax(0,1fr); } .item img { width:100%; height:200px; } }
+</style>
+</head>
+<body>
+<header><h1>Đăng ảnh lên kho img.mrthongtin.com</h1><p>Tự nén WebP (cạnh dài ≤ 2000px) · tự đóng dấu logo ở góc · trả link để dán vào Pages CMS</p></header>
+<main>
+  <div class="bar">
+    <label class="f">Thư mục
+      <select id="folder">
+        <option value="du-an">du-an/ (ảnh dự án)</option>
+        <option value="thuc-dia">thuc-dia/ (ảnh thực địa)</option>
+        <option value="goc-nhin">goc-nhin/ (ảnh bài Góc nhìn)</option>
+      </select>
+    </label>
+    <label class="f">Góc đóng dấu
+      <select id="corner">
+        <option value="br">Dưới phải</option><option value="bl">Dưới trái</option>
+        <option value="tr">Trên phải</option><option value="tl">Trên trái</option>
+      </select>
+    </label>
+    <label class="f">Tiền tố tên (tuỳ chọn)
+      <input type="text" id="prefix" placeholder="vd. the-matrix-one">
+    </label>
+  </div>
+
+  <div class="drop" id="drop" tabindex="0" role="button"><b>Kéo thả ảnh vào đây</b><br>hoặc bấm để chọn (JPG, PNG, WebP; được chọn nhiều ảnh)</div>
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" multiple hidden>
+
+  <div class="row" style="margin-top:16px">
+    <button class="gold" id="upAll" disabled>Đăng tất cả</button>
+    <button id="copyAll" disabled>Copy tất cả link</button>
+    <button id="clear">Xoá danh sách</button>
+  </div>
+  <div class="list" id="list"></div>
+</main>
+<div class="big" id="big"><img alt=""></div>
+
+<script>
+const MAX = 2000, QUALITY = 0.82;
+const $ = (s) => document.querySelector(s);
+const items = [];
+let dau;
+
+const dauReady = new Promise((res, rej) => { const i = new Image(); i.onload = () => res(dau = i); i.onerror = rej; i.src = '/dau.png'; });
+
+function slug(s) {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[đĐ]/g, 'd').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 90);
+}
+const kb = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
+
+async function processFile(file) {
+  let bmp;
+  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch { throw new Error('Trình duyệt không đọc được ảnh này (ảnh HEIC của iPhone: hãy đổi sang JPG trước).'); }
+  const r = Math.min(1, MAX / Math.max(bmp.width, bmp.height));
+  const w = Math.round(bmp.width * r), h = Math.round(bmp.height * r);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d');
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(bmp, 0, 0, w, h); bmp.close();
+
+  await dauReady;
+  const short = Math.min(w, h);
+  const size = Math.max(48, Math.round(short * 0.14));
+  const m = Math.max(8, Math.round(short * 0.025));
+  const corner = $('#corner').value;
+  const x = corner.endsWith('r') ? w - size - m : m;
+  const y = corner.startsWith('b') ? h - size - m : m;
+  g.drawImage(dau, x, y, size, size); // giữ nguyên màu logo
+
+  const blob = await new Promise((res) => c.toBlob(res, 'image/webp', QUALITY));
+  if (!blob || blob.type !== 'image/webp') throw new Error('Trình duyệt này không xuất được WebP. Hãy dùng Chrome hoặc Edge.');
+  return { blob, w, h };
+}
+
+function addFiles(files) {
+  for (const file of files) {
+    if (!file.type.startsWith('image/')) continue;
+    const base = slug(file.name.replace(/\.[^.]+$/, '')) || 'anh';
+    const pre = slug($('#prefix').value);
+    const it = { file, name: pre ? `${pre}-${base}` : base, state: 'xuly' };
+    it.el = document.createElement('div'); it.el.className = 'item';
+    it.el.innerHTML = `<img alt=""><div><div class="meta"></div>
+      <div class="row"><input type="text" spellcheck="false" aria-label="Tên file"><span class="suffix">.webp</span>
+      <button class="gold up">Đăng</button><button class="rm" aria-label="Bỏ ảnh">Bỏ</button></div>
+      <div class="st">Đang nén và đóng dấu…</div><div class="link" hidden><input type="text" readonly><button class="cp">Copy</button></div></div>`;
+    const inp = it.el.querySelector('.row input'); inp.value = it.name;
+    inp.addEventListener('input', () => { it.name = inp.value; });
+    inp.addEventListener('blur', () => { inp.value = it.name = slug(inp.value); });
+    it.el.querySelector('.up').onclick = () => upload(it);
+    it.el.querySelector('.rm').onclick = () => { it.el.remove(); items.splice(items.indexOf(it), 1); sync(); };
+    it.el.querySelector('.cp').onclick = (e) => copy(it.url, e.target);
+    it.el.querySelector('img').onclick = () => { $('#big img').src = it.preview; $('#big').classList.add('on'); };
+    $('#list').append(it.el); items.push(it);
+    processFile(file).then(({ blob, w, h }) => {
+      it.blob = blob; it.state = 'san';
+      it.preview = URL.createObjectURL(blob);
+      it.el.querySelector('img').src = it.preview;
+      it.el.querySelector('.meta').textContent = `${file.name} · gốc ${kb(file.size)} → WebP ${w}×${h}, ${kb(blob.size)}`;
+      status(it, 'Sẵn sàng đăng. Kiểm tra lại tên file (không dấu, nối bằng gạch ngang).');
+      sync();
+    }).catch((e) => { it.state = 'loi'; status(it, e.message, 'err'); sync(); });
+  }
+  sync();
+}
+
+function status(it, msg, cls = '') { const s = it.el.querySelector('.st'); s.textContent = msg; s.className = 'st ' + cls; }
+function sync() {
+  $('#upAll').disabled = !items.some((i) => i.state === 'san');
+  $('#copyAll').disabled = !items.some((i) => i.url);
+}
+
+async function upload(it, overwrite = false) {
+  if (it.state !== 'san' && !(overwrite && it.state === 'trung')) return;
+  it.name = slug(it.name); it.el.querySelector('.row input').value = it.name;
+  if (!it.name) return status(it, 'Hãy đặt tên file.', 'err');
+  const folder = $('#folder').value;
+  it.state = 'dang'; status(it, 'Đang đăng…'); sync();
+  const q = new URLSearchParams({ folder, name: it.name }); if (overwrite) q.set('overwrite', '1');
+  try {
+    const r = await fetch('/api/upload?' + q, { method: 'PUT', headers: { 'content-type': 'image/webp' }, body: it.blob });
+    const d = await r.json().catch(() => ({ error: 'Phiên đăng nhập có thể đã hết hạn, hãy tải lại trang.' }));
+    if (r.status === 409) {
+      it.state = 'trung';
+      status(it, `Đã có ${folder}/${it.name}.webp trên kho. Đổi tên rồi bấm Đăng, hoặc `, 'err');
+      const b = document.createElement('button'); b.textContent = 'Ghi đè ảnh cũ'; b.style.marginLeft = '4px';
+      b.onclick = () => { if (confirm('Ghi đè ảnh cũ? Ảnh cũ sẽ mất, link giữ nguyên.')) upload(it, true); };
+      it.el.querySelector('.st').append(b);
+      it.el.querySelector('.up').onclick = () => { it.state = 'san'; upload(it); };
+      return sync();
+    }
+    if (!r.ok || !d.ok) throw new Error(d.error || 'Lỗi ' + r.status);
+    it.state = 'xong'; it.url = d.url;
+    status(it, `Đã đăng (${kb(d.bytes)}). Link để dán vào Pages CMS:`, 'ok');
+    const l = it.el.querySelector('.link'); l.hidden = false; l.querySelector('input').value = d.url;
+    it.el.querySelector('.up').disabled = true; it.el.querySelector('.row input').disabled = true;
+  } catch (e) { it.state = 'san'; status(it, 'Không đăng được: ' + e.message, 'err'); }
+  sync();
+}
+
+async function copy(t, btn) {
+  try { await navigator.clipboard.writeText(t); } catch { prompt('Copy link:', t); return; }
+  const o = btn.textContent; btn.textContent = 'Đã copy ✓'; setTimeout(() => (btn.textContent = o), 1500);
+}
+
+const drop = $('#drop'), file = $('#file');
+drop.onclick = () => file.click();
+drop.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); file.click(); } };
+file.onchange = () => { addFiles(file.files); file.value = ''; };
+['dragenter', 'dragover'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('on'); }));
+['dragleave', 'drop'].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove('on'); }));
+drop.addEventListener('drop', (e) => addFiles(e.dataTransfer.files));
+window.addEventListener('dragover', (e) => e.preventDefault());
+window.addEventListener('drop', (e) => { e.preventDefault(); if (!drop.contains(e.target)) addFiles(e.dataTransfer.files); });
+window.addEventListener('paste', (e) => addFiles([...e.clipboardData.files]));
+$('#upAll').onclick = async () => { for (const it of items.filter((i) => i.state === 'san')) await upload(it); };
+$('#copyAll').onclick = (e) => copy(items.filter((i) => i.url).map((i) => i.url).join('\n'), e.target);
+$('#clear').onclick = () => { items.splice(0).forEach((i) => i.el.remove()); sync(); };
+$('#big').onclick = () => $('#big').classList.remove('on');
+</script>
+</body>
+</html>
