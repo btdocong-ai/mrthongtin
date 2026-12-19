@@ -33,6 +33,13 @@ const { title, description = settings.description, image = '/og-default.jpg', no
 const fullTitle = rawTitle ? title : title === settings.siteName ? `${settings.siteName} · ${settings.slogan}` : `${title} · ${settings.siteName}`;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
 const ogImage = new URL(image, SITE_URL).href;
+const isHome = Astro.url.pathname === '/';
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: settings.siteName,
+  url: SITE_URL,
+};
 const org = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -53,8 +60,11 @@ const org = {
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#0F172A" />
     <link rel="icon" href="/assets/logo/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/assets/logo/favicon-48.png" sizes="48x48" type="image/png" />
+    <link rel="icon" href="/assets/logo/icon-192.png" sizes="192x192" type="image/png" />
     <link rel="icon" href="/assets/logo/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="apple-touch-icon" href="/assets/logo/apple-touch-icon-180.png" />
+    <link rel="icon" href="/assets/logo/favicon-16.png" sizes="16x16" type="image/png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/logo/apple-touch-icon-180.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={settings.siteName} />
@@ -75,6 +85,7 @@ const org = {
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify(website)} />}
     <script type="application/ld+json" set:html={JSON.stringify(org)} />
     {jsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
     <Analytics />
