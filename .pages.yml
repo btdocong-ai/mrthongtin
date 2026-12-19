@@ -1,6 +1,8 @@
 # Pages CMS (https://app.pagescms.org) · quản trị nội dung mrthongtin.com
 # Khớp 100% với src/content.config.ts. Sửa schema ở đâu thì sửa cả hai nơi.
-# Tham chiếu lưu bằng trường slug (trùng tên file). Ảnh tải lên nằm ở public/uploads, lưu đường dẫn /uploads/...
+# Tham chiếu lưu bằng trường slug (trùng tên file).
+# Ảnh nội dung (bìa, dự án, chia sẻ) để trên Cloudflare R2: tải ảnh vào bucket mrthongtin-media, dán link https://img.mrthongtin.com/...
+# Ảnh nhẹ (ảnh đại diện, chữ ký) tải thẳng qua Pages CMS vào public/uploads, lưu đường dẫn /uploads/...
 
 media:
   input: public/uploads
@@ -13,7 +15,7 @@ components:
     fields:
       - { name: title, label: "seo_title: Tiêu đề Google (dưới 60 ký tự, có từ khoá như 'có nên mua', 'bảng giá thực tế')", type: string, options: { maxlength: 70 } }
       - { name: description, label: "seo_description: Mô tả Google (140–160 ký tự, trả lời thẳng câu hỏi)", type: text, options: { maxlength: 170 } }
-      - { name: ogImage, label: "og_image: Ảnh chia sẻ 1200×630 (WebP hoặc JPG, tên file không dấu)", type: image }
+      - { name: ogImage, label: 'og_image: Link ảnh chia sẻ 1200×630 trên R2 (https://img.mrthongtin.com/...)', type: string, pattern: '^(https://img\.mrthongtin\.com/\S+|/uploads/\S+|/assets/\S+)?$' }
       - { name: noindex, label: Ẩn khỏi Google, type: boolean, default: false }
   verdict:
     label: Nhận định nhanh của chuyên gia
@@ -265,7 +267,7 @@ content:
         type: object
         list: true
         fields:
-          - { name: image, label: 'Ảnh (WebP, tên file không dấu, ví dụ tien-do-alluvia-city-t12-2026.webp)', type: image }
+          - { name: image, label: 'Link ảnh R2, ví dụ https://img.mrthongtin.com/du-an/tien-do-alluvia-city-t12-2026.webp', type: string, pattern: '^(https://img\.mrthongtin\.com/\S+|/uploads/\S+|/assets/\S+)?$' }
           - { name: label, label: Chú thích, type: string, required: true }
           - { name: alt, label: Mô tả ảnh (Alt) thật, type: string }
       - { name: updated, label: Ngày cập nhật, type: date, options: { format: yyyy-MM-dd } }
@@ -436,7 +438,7 @@ content:
       - { name: date, label: Ngày đăng, type: date, required: true, options: { format: yyyy-MM-dd } }
       - { name: updated, label: Ngày cập nhật, type: date, options: { format: yyyy-MM-dd } }
       - { name: readingTime, label: Thời gian đọc (phút), type: number }
-      - { name: cover, label: 'Ảnh bìa (WebP, tên file không dấu)', type: image }
+      - { name: cover, label: 'Link ảnh bìa R2, ví dụ https://img.mrthongtin.com/goc-nhin/ten-anh.webp', type: string, pattern: '^(https://img\.mrthongtin\.com/\S+|/uploads/\S+|/assets/\S+)?$' }
       - { name: coverLabel, label: Chú thích ảnh bìa, type: string }
       - { name: coverAlt, label: Mô tả ảnh bìa (Alt), type: string }
       - { name: summary, label: Tóm tắt 30 giây (mỗi dòng một ý), type: string, list: { max: 4 } }
@@ -490,7 +492,7 @@ content:
           - { name: name, label: Tên chuỗi, type: string, required: true }
           - { name: order, label: Thứ tự trong chuỗi, type: number, required: true }
           - { name: total, label: Tổng số bài, type: number, required: true }
-      - { name: cover, label: 'Ảnh bìa (WebP, tên file không dấu)', type: image }
+      - { name: cover, label: 'Link ảnh bìa R2, ví dụ https://img.mrthongtin.com/goc-nhin/ten-anh.webp', type: string, pattern: '^(https://img\.mrthongtin\.com/\S+|/uploads/\S+|/assets/\S+)?$' }
       - { name: coverLabel, label: Chú thích ảnh bìa, type: string }
       - { name: coverAlt, label: Mô tả ảnh bìa (Alt), type: string }
       - { name: summary, label: Tóm tắt 30 giây, type: string, list: { max: 4 } }

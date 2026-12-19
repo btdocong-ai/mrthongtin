@@ -52,6 +52,13 @@ src/pages/search.json.ts chỉ mục Ctrl K
 ## Content collections
 `khu-vuc` (yml, 4 khu cố định) · `ha-tang` (yml, slug = neo `#` trên Hub) · `du-an` (md, body = Tổng quan) · `chuyen-de` (yml) · `goc-nhin` (md) · `bai-phan-tich` (md). Bản ghi mẫu có `sample: true` → nhãn "Số liệu mẫu". Mỗi dự án/khu/bài có cụm `seo {title, description, ogImage, noindex}`. Neo tiêu đề bài: `## Tiêu đề {#neo}` hoặc tự sinh không dấu (`src/lib/remark-heading-ids.mjs`).
 
+## Hạ tầng (đã dựng 19/12/2026)
+- GitHub Pages (repo `btdocong-ai/mrthongtin`, build từ Actions, Enforce HTTPS) sau Cloudflare proxy (cam), SSL Full (strict), Always Use HTTPS, Bot Fight Mode, Always Online.
+- Lỗi 526 = chứng chỉ GitHub hết hạn do proxy: tạm chuyển 4 A + CNAME www về DNS only, chờ GitHub cấp lại, bật cam lại.
+- Email Routing: `lienhe@mrthongtin.com` → Gmail chủ web (MX/SPF/DKIM do Cloudflare khoá).
+- Ảnh nội dung: Cloudflare R2 bucket `mrthongtin-media` (APAC) tại `https://img.mrthongtin.com/` (thư mục `du-an/`, `thuc-dia/`, `goc-nhin/`). Trong `.pages.yml` các ô cover/gallery/ogImage là ô dán link (string có pattern); avatar/chữ ký vẫn upload vào `public/uploads`.
+- Logo, favicon, `og-default.jpg` để trong repo.
+
 ## SEO
 Title/description/canonical/OG/Twitter tự sinh (BaseLayout). JSON-LD: Organization (mọi trang), BreadcrumbList, Article (bài), FAQPage (Có nên mua). Sitemap loại trừ trang nội bộ/redirect. Ảnh hero `loading=eager fetchpriority=high`, còn lại lazy. Ảnh tải lên: WebP, tên không dấu, có Alt.
 
