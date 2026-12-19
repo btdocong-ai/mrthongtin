@@ -53,14 +53,6 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
           {isDocBao && (
             <p class="cd-note">Tuyển chọn các bài kiểm chứng số liệu thực tế trước những thông tin thị trường phổ biến.</p>
           )}
-          <div class="cd-acts">
-            <a class="btn btn-line btn-sm" href={routes.gocNhin()}>
-              <Icon name="eye" size={16} />Tất cả Góc nhìn
-            </a>
-            <a class="btn btn-gold btn-sm" href={routes.gocNhin() + '#hoi-dap'}>
-              Gửi câu hỏi cần kiểm chứng
-            </a>
-          </div>
         </div>
         <div class="cd-art" set:html={art}></div>
       </div>
@@ -141,14 +133,12 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
   .cd-head-copy h1{margin:12px 0 8px;font-size:34px;line-height:1.2}
   .cd-head-copy .lede{margin:0;font-size:16px;line-height:1.6;color:var(--ink-2)}
   .cd-note{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
-  .cd-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
   .cd-art{border-radius:16px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9}
   .cd-art :global(svg){width:100%;height:100%;display:block}
   .cd-head-dark{background:#0F172A;color:#FFFFFF;border-color:rgba(255,255,255,.12)}
   .cd-head-dark .kicker{background:rgba(255,255,255,.12);color:#FBF6E9}
   .cd-head-dark h1{color:#FFFFFF}
   .cd-head-dark .lede,.cd-head-dark .cd-note{color:#CBD5E1}
-  .cd-head-dark .btn-line{background:rgba(255,255,255,.08);color:#FFFFFF;border-color:rgba(255,255,255,.22)}
   .cd-head-dark .cd-art{border-color:rgba(255,255,255,.16)}
 
   .cd-folders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
