@@ -85,6 +85,10 @@ const infraGroups: Array<{ key: MapInfra['category']; label: string; badgeCls: s
   { key: 'truc-lon', label: 'Đường trục / Tiện ích lớn', badgeCls: 'cat-truc-lon' },
 ];
 
+const hasOverlayImages = data.projects.some(
+  (p) => Boolean(p.overlayImage?.imageUrl && p.overlayImage?.coordinates)
+);
+
 const payload = JSON.stringify({
   ...data,
   zaloUrl: links.zalo,
@@ -124,22 +128,24 @@ const payload = JSON.stringify({
         <button type="button" class="rmap-bm-btn" data-bm="streets" aria-pressed="false">Bản đồ mặc định</button>
       </div>
 
-      <div class="rmap-opacity-card">
-        <div class="rmap-opacity-head">
-          <label for={`${mapId}-op`}>Độ đậm mặt bằng</label>
-          <span data-rmap-op-val>65%</span>
+      {hasOverlayImages && (
+        <div class="rmap-opacity-card">
+          <div class="rmap-opacity-head">
+            <label for={`${mapId}-op`}>Độ đậm mặt bằng</label>
+            <span data-rmap-op-val>65%</span>
+          </div>
+          <input
+            id={`${mapId}-op`}
+            type="range"
+            min="0"
+            max="100"
+            value="65"
+            step="5"
+            class="rmap-slider"
+            data-rmap-opacity
+          />
         </div>
-        <input
-          id={`${mapId}-op`}
-          type="range"
-          min="0"
-          max="100"
-          value="65"
-          step="5"
-          class="rmap-slider"
-          data-rmap-opacity
-        />
-      </div>
+      )}
     </div>
 
     {/* Dòng trạng thái & nút tiện ích góc trên phải */}
@@ -189,7 +195,11 @@ const payload = JSON.stringify({
   {/* Ghi chú dữ liệu tham chiếu */}
   <div class="rmap-meta-note">
     <span class="rmap-sample-pill">{data.sampleNote ?? 'Số liệu tham chiếu'}</span>
-    <span>Chuyển nhanh giữa Vệ tinh &amp; Bản đồ mặc định ở góc trái; kéo thanh trượt để chỉnh độ đậm vùng mặt bằng dự án. Bấm ghim hoặc mục bên dưới để xem chi tiết.</span>
+    <span>
+      {hasOverlayImages
+        ? 'Chuyển nhanh giữa Vệ tinh & Bản đồ mặc định ở góc trái; kéo thanh trượt để chỉnh độ đậm ảnh mặt bằng. Bấm ghim hoặc mục bên dưới để xem chi tiết.'
+        : 'Chuyển nhanh giữa Vệ tinh & Bản đồ mặc định ở góc trái. Bấm ghim dự án hoặc chọn mục hạ tầng bên dưới để phóng tới vị trí.'}
+    </span>
   </div>
 
   {/* Chuyển tab gọn trên Mobile (390px) */}
@@ -768,20 +778,6 @@ const payload = JSON.stringify({
     const mobCountEl = root.querySelector<HTMLElement>('[data-mob-pcount]');
     const projSubEl = root.querySelector<HTMLElement>('[data-proj-subtitle]');
 
-    const polygonFeatures: GeoJSON.Feature<GeoJSON.Polygon>[] = cfg.projects
-      .filter((p) => Array.isArray(p.polygon) && p.polygon.length >= 4)
-      .map((p) => {
-        const ring = p.polygon!.slice();
-        const first = ring[0];
-        const last = ring[ring.length - 1];
-        if (first[0] !== last[0] || first[1] !== last[1]) ring.push(first);
-        return {
-          type: 'Feature',
-          properties: { id: p.id, name: p.shortName, featured: Boolean(p.featured) },
-          geometry: { type: 'Polygon', coordinates: [ring] },
-        };
-      });
-
     const infraLineFeatures: GeoJSON.Feature<GeoJSON.LineString>[] = cfg.infrastructure
       .filter((h) => h.geometryType === 'LineString' && Array.isArray(h.coordinates) && (h.coordinates as unknown[]).length >= 2)
       .map((h) => ({
@@ -834,13 +830,13 @@ const payload = JSON.stringify({
       }
     });
 
-    // Optional raster overlay images (supports both overlayImage and masterplan fields)
+    // Optional 2D raster overlay images (overlayImage)
     const overlaySources: Record<string, maplibregl.ImageSourceSpecification> = {};
     const overlayLayers: maplibregl.RasterLayerSpecification[] = [];
     const overlayLayerIds: string[] = [];
 
     cfg.projects.forEach((p) => {
-      const img = p.overlayImage ?? p.masterplan;
+      const img = p.overlayImage;
       if (!img?.imageUrl || !img?.coordinates) return;
       const srcId = `overlay-src-${p.id}`;
       const lyrId = `overlay-lyr-${p.id}`;
@@ -860,7 +856,7 @@ const payload = JSON.stringify({
 
     // Explicitly ordered style layers from bottom to top:
     // 1) Basemaps: satellite-layer, satellite-labels-layer, street-layer
-    // 2) Middle: project-polygons-fill, project-polygons-line, optional raster overlays
+    // 2) Middle: optional 2D raster overlayImage layers
     // 3) Top: infra-ringroads, infra-bridges, infra-metro (+ casing, points, stations)
     const map = new maplibregl.Map({
       container: canvas,
@@ -889,10 +885,6 @@ const payload = JSON.stringify({
             tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
             tileSize: 256,
             maxzoom: 19,
-          },
-          'project-polygons': {
-            type: 'geojson',
-            data: { type: 'FeatureCollection', features: polygonFeatures },
           },
           ...overlaySources,
           'infra-lines': {
@@ -932,26 +924,7 @@ const payload = JSON.stringify({
             paint: { 'raster-fade-duration': 150 },
           },
 
-          // 2) Middle: project polygons & optional masterplan images
-          {
-            id: 'project-polygons-fill',
-            type: 'fill',
-            source: 'project-polygons',
-            paint: {
-              'fill-color': '#C89B2B',
-              'fill-opacity': 0.45,
-            },
-          },
-          {
-            id: 'project-polygons-line',
-            type: 'line',
-            source: 'project-polygons',
-            paint: {
-              'line-color': '#C89B2B',
-              'line-width': 2,
-              'line-opacity': 0.95,
-            },
-          },
+          // 2) Middle: optional 2D masterplan overlayImage layers
           ...overlayLayers,
 
           // 3) Top: Highlight glow + 3 Infrastructure groups
@@ -1141,13 +1114,6 @@ const payload = JSON.stringify({
       const ratio = Math.max(0, Math.min(1, valPct / 100));
       if (opacityVal) opacityVal.textContent = `${valPct}%`;
 
-      // Default 65% -> fill-opacity ~0.45 (range 0.0 -> 0.70)
-      if (map.getLayer('project-polygons-fill')) {
-        map.setPaintProperty('project-polygons-fill', 'fill-opacity', Number((ratio * 0.7).toFixed(3)));
-      }
-      if (map.getLayer('project-polygons-line')) {
-        map.setPaintProperty('project-polygons-line', 'line-opacity', Number(Math.max(0.15, ratio).toFixed(3)));
-      }
       overlayLayerIds.forEach((id) => {
         if (map.getLayer(id)) {
           map.setPaintProperty(id, 'raster-opacity', ratio);
@@ -1174,14 +1140,10 @@ const payload = JSON.stringify({
 
     function applyTypeFilter(typeVal: string) {
       let count = 0;
-      const allowedIds: string[] = [];
 
       cfg.projects.forEach((p) => {
         const show = matchesType(p, typeVal);
-        if (show) {
-          count++;
-          allowedIds.push(p.id);
-        }
+        if (show) count++;
         const m = markers.get(p.id);
         if (m) m.el.style.display = show ? 'inline-flex' : 'none';
         const card = root.querySelector<HTMLElement>(`[data-proj-card="${p.id}"]`);
@@ -1192,11 +1154,6 @@ const payload = JSON.stringify({
       if (mobCountEl) mobCountEl.textContent = String(count);
       if (projSubEl) projSubEl.textContent = `${count} dự án khớp bộ lọc`;
 
-      if (map.getLayer('project-polygons-fill')) {
-        const f: maplibregl.FilterSpecification = ['in', ['get', 'id'], ['literal', allowedIds]];
-        map.setFilter('project-polygons-fill', f);
-        map.setFilter('project-polygons-line', f);
-      }
       if (currentPopup && count === 0) currentPopup.remove();
     }
 
