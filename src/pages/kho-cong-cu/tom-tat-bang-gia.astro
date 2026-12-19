@@ -1,0 +1,664 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links, settings } from '@/lib/site';
+import { getCollection } from 'astro:content';
+import './_tk.css';
+
+const aiWorkerUrl = (import.meta.env.PUBLIC_AI_WORKER_URL ?? '').trim().replace(/\/+$/, '');
+const rawProjects = await getCollection('du-an');
+
+const projects = rawProjects
+  .map((p) => {
+    const d = p.data;
+    return {
+      slug: d.slug,
+      name: d.name,
+      district: d.district,
+      priceFrom: d.priceFrom,
+      pricePerM2: d.pricePerM2 ?? null,
+      units: d.units,
+      sampleUnitPrice: d.sampleUnitPrice ?? null,
+      sample: d.sample,
+    };
+  })
+  .sort((a, b) => {
+    const prio = (slug: string) => (slug === 'alumi-alluvia-city' ? 0 : slug === 'ecopark' ? 1 : 2);
+    const diff = prio(a.slug) - prio(b.slug);
+    return diff !== 0 ? diff : a.name.localeCompare(b.name, 'vi');
+  });
+
+const defaultRate = settings.cashflow.laiThaNoi || 10;
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+
+const bonusItems = [
+  { label: 'Ân hạn nợ gốc', value: '24 tháng' },
+  { label: 'Quà tặng', value: 'Gói nội thất 120 triệu, trừ thẳng vào giá' },
+];
+
+const askItems = [
+  'Giá trên đã gồm VAT và phí bảo trì 2% chưa?',
+  'Chiết khấu 9% và gói nội thất có cộng dồn được không?',
+  'Hết 18 tháng hỗ trợ, lãi thả nổi tính theo công thức nào?',
+  'Bảng giá áp dụng tới ngày nào?',
+];
+---
+<BaseLayout title="Tóm tắt bảng giá chủ đầu tư" description="Tải bảng giá chủ đầu tư (PDF/ảnh) để gom lại theo loại căn, tính giá sau chiết khấu và xem rõ 3 phương án thanh toán.">
+  <div class="wrap bg-page">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Tóm tắt bảng giá chủ đầu tư' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Trực quan và AI</span>
+        <h1 style="margin-top:12px">Tóm tắt bảng giá chủ đầu tư</h1>
+        <p>Tải bảng giá của chủ đầu tư lên. Em gom lại theo loại căn, tính giá sau chiết khấu và chỉ ra điều cần hỏi.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tool">
+      <div class="bento inputs">
+        <div class="bg-inp-top">
+          <h3>Bảng giá chủ đầu tư</h3>
+          <span class:list={['tk-st', aiWorkerUrl ? 'ok' : 'warn']} id="bg-mode-badge">
+            {aiWorkerUrl ? 'AI trực tuyến' : 'Chế độ Demo'}
+          </span>
+        </div>
+
+        <div class="tk-drop" id="bg-drop" role="region" aria-label="Tải bảng giá chủ đầu tư">
+          <Icon name="doc" />
+          <b>Kéo bảng giá vào đây</b>
+          <small>PDF hoặc ảnh chụp. Ảnh rõ chữ sẽ đọc chính xác hơn.</small>
+          <input id="bg-file-input" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.csv,.txt" hidden />
+          <button class="btn btn-line" type="button" id="bg-pick-btn">Chọn tệp</button>
+        </div>
+
+        <div class="tk-file" id="bg-file-card">
+          <Icon name="doc" />
+          <div>
+            <b id="bg-file-name">Bang-gia-dot-3-mau.pdf</b>
+            <small id="bg-file-meta">6 trang · 214 căn · dữ liệu mẫu</small>
+          </div>
+          <span class="tk-st ok" id="bg-file-status">Xong</span>
+          <button class="bg-clear" type="button" id="bg-file-clear" title="Quay về tệp mẫu" aria-label="Bỏ tệp đã chọn" hidden>×</button>
+        </div>
+
+        <div class="ig">
+          <div class="lab"><label for="c-da">Dự án</label></div>
+          <select class="tk-sel" id="c-da">
+            {projects.map((p) => (
+              <option value={p.slug}>{p.name}</option>
+            ))}
+            <option value="khac">Khác (dùng bảng mẫu)</option>
+          </select>
+        </div>
+
+        <div class="bg-env-note" id="bg-env-note" hidden={Boolean(aiWorkerUrl)}>
+          <b>Đang chạy chế độ Demo (phản hồi mẫu)</b>
+          <small>Chưa gắn biến <code>PUBLIC_AI_WORKER_URL</code> nên chưa gửi tệp lên AI máy chủ. Anh chị vẫn xem đủ bảng tóm tắt mẫu theo từng dự án và thử tải tệp ngay tại trình duyệt.</small>
+        </div>
+
+        <!-- Bản máy tính: Ưu đãi khác & Điều cần hỏi lại nằm cột trái -->
+        <div class="tk-sidepol bg-desk-only">
+          <h4>Ưu đãi khác</h4>
+          <div class="tk-lines" id="bg-bonus-desk">
+            {bonusItems.map((b) => (
+              <div><span>{b.label}</span><b>{b.value}</b></div>
+            ))}
+          </div>
+        </div>
+
+        <div class="tk-sidepol bg-desk-only">
+          <h4>Điều cần hỏi lại chủ đầu tư</h4>
+          <ul class="tk-asks" id="bg-asks-desk">
+            {askItems.map((txt) => (
+              <li><Icon name="warn" /><span>{txt}</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="out">
+        <div class="kpis">
+          <div class="bento kpi">
+            <span>Số căn trong bảng</span>
+            <b id="bg-kpi-count">214 căn</b>
+            <small id="bg-kpi-types">4 loại căn</small>
+          </div>
+          <div class="bento kpi">
+            <span>Giá thấp nhất</span>
+            <b id="bg-kpi-min">1,85 tỷ</b>
+            <small id="bg-kpi-min-sub">Studio 32 m²</small>
+          </div>
+          <div class="bento kpi">
+            <span>Giá cao nhất</span>
+            <b id="bg-kpi-max">6,10 tỷ</b>
+            <small id="bg-kpi-max-sub">3PN 98 m²</small>
+          </div>
+          <div class="bento kpi hero-k ok">
+            <span>Sau chiết khấu 9%</span>
+            <b class="pos" id="bg-kpi-disc">Từ 1,68 tỷ</b>
+            <small>Khi thanh toán sớm 95%</small>
+          </div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Theo loại căn</h3>
+              <p>Đã gồm VAT, chưa gồm phí bảo trì 2%. Bấm vào một dòng để tính phương án thanh toán theo căn đó.</p>
+            </div>
+            <span class="tk-sample" id="bg-badge">Số liệu mẫu</span>
+          </div>
+          <div class="tbl-wrap tk-pinwrap">
+            <table class="tbl tk-tbl tk-pin" id="bg-table">
+              <thead>
+                <tr><th>Loại căn</th><th>Diện tích</th><th>Giá từ – đến</th><th>Giá TB/m²</th></tr>
+              </thead>
+              <tbody id="bg-tbody"></tbody>
+            </table>
+          </div>
+          <small class="hint tk-pinhint">Vuốt ngang để xem thêm cột, cột Loại căn luôn đứng yên ›</small>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Phương án thanh toán</h3>
+              <p id="bg-pay-desc">Tính cho căn 2PN giá niêm yết 4,5 tỷ. Thanh toán sớm và theo tiến độ không cộng dồn với hỗ trợ lãi vay.</p>
+            </div>
+            <span class="tk-sample" id="bg-pay-badge">Số liệu mẫu</span>
+          </div>
+          <div class="tk-pays" id="bg-pays"></div>
+        </div>
+
+        <!-- Bản điện thoại: Ưu đãi khác & Điều cần hỏi lại nằm dưới kết quả -->
+        <div class="tk-two bg-mob-only">
+          <div class="bento tk-card">
+            <div class="tk-ch"><div><h3>Ưu đãi khác</h3></div></div>
+            <div class="tk-lines" id="bg-bonus-mob">
+              {bonusItems.map((b) => (
+                <div><span>{b.label}</span><b>{b.value}</b></div>
+              ))}
+            </div>
+          </div>
+          <div class="bento tk-card">
+            <div class="tk-ch"><div><h3>Điều cần hỏi lại chủ đầu tư</h3></div></div>
+            <ul class="tk-asks" id="bg-asks-mob">
+              {askItems.map((txt) => (
+                <li><Icon name="warn" /><span>{txt}</span></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="sparkle" /></span>
+          <div>
+            <b class="h">Em đọc kết quả</b>
+            <p id="bg-read">Căn 2PN sau chiết khấu 9% về khoảng 3,8–4,4 tỷ, ngang mặt bằng thứ cấp quanh đó. Chính sách hỗ trợ lãi 18 tháng chỉ có lợi nếu anh chị chắc chắn trả được khi lãi thả nổi.</p>
+          </div>
+        </div>
+
+        <div class="out-acts bg-acts">
+          <a class="btn btn-gold" href={routes.tinhDongTien()} id="bg-cf-link">
+            <Icon name="calc" />
+            <span>Tính dòng tiền chi tiết</span>
+          </a>
+          <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+            <span>Gửi bảng chi tiết qua Zalo</span>
+          </a>
+        </div>
+
+        <p class="disclaim">Bảng tóm tắt đọc tự động (hoặc dùng dữ liệu mẫu khi chưa kết nối AI máy chủ), anh chị đối chiếu lại với bảng giá gốc trước khi đặt cọc.</p>
+      </div>
+    </div>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Trực quan và AI</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" id="sib-ask" href="/kho-cong-cu/tro-ly-hoi-dap-du-an/">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="4" /><path d="M12 4v4M9 13h.01M15 13h.01" /><path d="M9.5 16.2h5" /></svg>
+          </span>
+          <span><b>Trợ lý hỏi đáp dự án</b><small>Hỏi về giá, pháp lý, tiến độ một dự án, trả lời từ hồ sơ trên web.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" id="sib-ss" href="/kho-cong-cu/so-sanh-hai-du-an/">
+          <span class="ico"><Icon name="layers" /></span>
+          <span><b>So sánh hai dự án</b><small>Đặt hai dự án cạnh nhau theo giá, phí, pháp lý, hạ tầng.</small></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="bg-data" set:html={JSON.stringify({ projects, aiWorkerUrl, defaultRate })}></script>
+</BaseLayout>
+
+<style>
+  .bg-inp-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .tk-drop{border:1.5px dashed rgba(200,155,43,.6);border-radius:20px;background:var(--gold-tint);padding:26px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;transition:border-color .15s,background .15s}
+  .tk-drop.drag{border-color:var(--navy);background:#F5ECD2}
+  .tk-drop :global(svg){width:30px;height:30px;color:var(--gold-ink)}
+  .tk-drop b{font:700 15px/1.3 var(--f-head)}
+  .tk-drop small{font-size:13px;color:var(--ink-2)}
+  .tk-file{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
+  .tk-file :global(svg){width:22px;height:22px;color:var(--navy);flex:none}
+  .tk-file b{display:block;font:700 14px/1.3 var(--f-head);overflow-wrap:anywhere}
+  .tk-file small{font-size:12.5px;color:var(--muted)}
+  .bg-clear{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);background:var(--white);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;font:700 16px/1 var(--f-head);padding:0}
+  .bg-clear:hover{border-color:var(--neg);color:var(--neg)}
+  .bg-env-note{padding:12px 14px;border-radius:12px;background:var(--gold-tint);border:1px solid var(--gold-ring);display:flex;flex-direction:column;gap:4px}
+  .bg-env-note[hidden]{display:none}
+  .bg-env-note b{font:700 12.5px/1.3 var(--f-head);color:var(--gold-ink)}
+  .bg-env-note small{font-size:12px;line-height:1.45;color:var(--ink-2)}
+  .bg-env-note code{font-size:11px;background:rgba(15,23,42,.06);padding:1px 5px;border-radius:4px}
+
+  .tk-sidepol{border-top:1px solid var(--line);padding-top:16px}
+  .tk-sidepol h4{font:700 15px/1.3 var(--f-head);margin:0 0 4px}
+  .tk-sidepol .tk-lines>div{display:block;padding:10px 0}
+  .tk-sidepol .tk-lines span{display:block;font-size:13px;color:var(--muted)}
+  .tk-sidepol .tk-lines b{display:block;white-space:normal;margin-top:3px;line-height:1.4}
+  .tk-asks{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+  .tk-asks li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+  .tk-asks :global(svg){width:18px;height:18px;color:var(--gold-ink);margin-top:2px}
+
+  :global(.tk-pays){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  :global(.tk-pay){display:block;padding:18px;border-radius:var(--r-card);border:1px solid var(--line-2);background:var(--white);border-top:4px solid var(--gold)}
+  :global(.tk-pay.navy){border-top-color:var(--navy)}
+  :global(.tk-pay.pos){border-top-color:var(--pos)}
+  :global(.tk-payh b){display:block;font:700 16px/1.3 var(--f-head);color:var(--ink)}
+  :global(.tk-payck){display:inline-block;margin-top:6px;padding:3px 8px;border-radius:999px;background:var(--gold-tint);color:var(--gold-ink);font:700 12px/1.3 var(--f-head)}
+  :global(.tk-pay.navy .tk-payck){background:var(--navy-tint);color:var(--navy)}
+  :global(.tk-pay.pos .tk-payck){background:var(--pos-bg);color:var(--pos)}
+  :global(.tk-payv){margin:14px 0 10px}
+  :global(.tk-payv small){display:block;font-size:12.5px;color:var(--muted)}
+  :global(.tk-payv b){display:block;font:800 26px/1.2 var(--f-head);color:var(--ink);font-variant-numeric:tabular-nums}
+  :global(.tk-pays .tk-pbar){display:flex;height:10px;border-radius:5px;overflow:hidden;gap:2px;background:var(--track)}
+  :global(.tk-pays .tk-pbar i){display:block;height:100%;border-radius:0}
+  :global(.tk-paycap){display:block;margin-top:6px;font-size:12px;color:var(--muted);line-height:1.4}
+  :global(.tk-payf){margin-top:12px;border-top:1px solid var(--line)}
+  :global(.tk-payf>div){padding:9px 0;border-bottom:1px solid var(--line)}
+  :global(.tk-payf>div:last-child){border-bottom:0}
+  :global(.tk-payf span){display:block;font-size:12.5px;color:var(--muted)}
+  :global(.tk-payf b){display:block;font:700 14.5px/1.35 var(--f-head);color:var(--ink);font-variant-numeric:tabular-nums}
+
+  #bg-tbody :global(tr){cursor:pointer;transition:background .15s}
+  #bg-tbody :global(tr:hover td){background:var(--bg)}
+  #bg-tbody :global(tr.hl td){background:var(--gold-tint)}
+
+  .bg-mob-only{display:none}
+  .bg-acts{display:flex;gap:10px;flex-wrap:wrap}
+
+  @media (max-width:760px){
+    .bg-desk-only{display:none}
+    .bg-mob-only{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+    :global(.tk-pays){grid-template-columns:minmax(0,1fr);gap:12px}
+    .tk-pin{min-width:440px;border-collapse:separate;border-spacing:0}
+    .tk-pin :global(th),.tk-pin :global(td){white-space:nowrap}
+    .bg-acts .btn{flex:1 1 auto}
+  }
+</style>
+
+<script>
+  interface UnitRaw { type: string; area: number; pricePerM2: number; }
+  interface ProjectRaw {
+    slug: string;
+    name: string;
+    district: string;
+    priceFrom: number;
+    pricePerM2: number | null;
+    units: UnitRaw[];
+    sampleUnitPrice: number | null;
+    sample: boolean;
+  }
+  interface SummaryRow {
+    label: string;
+    areaText: string;
+    areaMid: number;
+    minTy: number;
+    maxTy: number;
+    avgM2: number;
+  }
+  interface SummaryData {
+    totalUnits: number;
+    rows: SummaryRow[];
+    earlyDiscountPct: number;
+    progressDiscountPct: number;
+    loanMonthsZero: number;
+    graceMonths: number;
+    bonus: { label: string; value: string }[];
+    asks: string[];
+    sourceLabel: string;
+    isSample: boolean;
+  }
+
+  const raw = document.getElementById('bg-data')?.textContent;
+  const parsed: { projects: ProjectRaw[]; aiWorkerUrl: string; defaultRate: number } = raw
+    ? JSON.parse(raw)
+    : { projects: [], aiWorkerUrl: '', defaultRate: 10 };
+
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]!));
+  const fmtVN = (n: number, dec = 2) => n.toFixed(dec).replace('.', ',');
+
+  const sampleDefault: SummaryData = {
+    totalUnits: 214,
+    rows: [
+      { label: 'Studio', areaText: '32–35 m²', areaMid: 33.5, minTy: 1.85, maxTy: 2.05, avgM2: 58.5 },
+      { label: '1PN+', areaText: '48–52 m²', areaMid: 50, minTy: 2.95, maxTy: 3.30, avgM2: 62.0 },
+      { label: '2PN', areaText: '68–76 m²', areaMid: 72, minTy: 4.15, maxTy: 4.80, avgM2: 62.8 },
+      { label: '3PN', areaText: '92–98 m²', areaMid: 95, minTy: 5.60, maxTy: 6.10, avgM2: 61.2 },
+    ],
+    earlyDiscountPct: 9,
+    progressDiscountPct: 2,
+    loanMonthsZero: 18,
+    graceMonths: 24,
+    bonus: [
+      { label: 'Ân hạn nợ gốc', value: '24 tháng' },
+      { label: 'Quà tặng', value: 'Gói nội thất 120 triệu, trừ thẳng vào giá' },
+    ],
+    asks: [
+      'Giá trên đã gồm VAT và phí bảo trì 2% chưa?',
+      'Chiết khấu 9% và gói nội thất có cộng dồn được không?',
+      'Hết 18 tháng hỗ trợ, lãi thả nổi tính theo công thức nào?',
+      'Bảng giá áp dụng tới ngày nào?',
+    ],
+    sourceLabel: 'Số liệu mẫu',
+    isSample: true,
+  };
+
+  const buildSummaryFromProject = (p: ProjectRaw | undefined): SummaryData => {
+    if (!p || p.units.length === 0) return { ...sampleDefault };
+    const rows: SummaryRow[] = p.units.map((u) => {
+      const baseTy = (u.area * u.pricePerM2) / 1000;
+      const minTy = Number((baseTy * 0.94).toFixed(2));
+      const maxTy = Number((baseTy * 1.07).toFixed(2));
+      return {
+        label: u.type,
+        areaText: `${Math.round(u.area * 0.95)}–${Math.round(u.area * 1.05)} m²`,
+        areaMid: u.area,
+        minTy,
+        maxTy,
+        avgM2: u.pricePerM2,
+      };
+    });
+    return {
+      ...sampleDefault,
+      totalUnits: rows.length * 48 + 22,
+      rows,
+      sourceLabel: p.sample ? 'Số liệu mẫu' : 'Hồ sơ dự án',
+      isSample: p.sample,
+    };
+  };
+
+  const selEl = document.getElementById('c-da') as HTMLSelectElement;
+  const tbodyEl = document.getElementById('bg-tbody')!;
+  const paysEl = document.getElementById('bg-pays')!;
+  const fileNameEl = document.getElementById('bg-file-name')!;
+  const fileMetaEl = document.getElementById('bg-file-meta')!;
+  const fileStatusEl = document.getElementById('bg-file-status')!;
+  const fileClearBtn = document.getElementById('bg-file-clear')!;
+
+  const params = new URLSearchParams(location.search);
+  const initSlug = params.get('du-an');
+  if (initSlug && parsed.projects.some((p) => p.slug === initSlug)) {
+    selEl.value = initSlug;
+  }
+
+  let currentSummary: SummaryData = buildSummaryFromProject(parsed.projects.find((p) => p.slug === selEl.value));
+  let selectedRowIdx = Math.max(0, currentSummary.rows.findIndex((r) => /2pn/i.test(r.label)));
+  let uploadedFile: File | null = null;
+
+  const monthlyAnnuityTr = (loanTy: number, rateYearPct: number, years: number) => {
+    const P = loanTy * 1000;
+    const r = rateYearPct / 100 / 12;
+    const n = years * 12;
+    if (r === 0) return P / n;
+    return (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+  };
+
+  const renderPolicyLists = (data: SummaryData) => {
+    const bonusHtml = data.bonus.map((b) => `<div><span>${esc(b.label)}</span><b>${esc(b.value)}</b></div>`).join('');
+    document.getElementById('bg-bonus-desk')!.innerHTML = bonusHtml;
+    document.getElementById('bg-bonus-mob')!.innerHTML = bonusHtml;
+
+    const warnSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 21h20z"/><path d="M12 10v5M12 18h.01"/></svg>';
+    const asksHtml = data.asks.map((txt) => `<li>${warnSvg}<span>${esc(txt)}</span></li>`).join('');
+    document.getElementById('bg-asks-desk')!.innerHTML = asksHtml;
+    document.getElementById('bg-asks-mob')!.innerHTML = asksHtml;
+  };
+
+  const render = () => {
+    const d = currentSummary;
+    if (!d.rows.length) return;
+    if (selectedRowIdx >= d.rows.length) selectedRowIdx = 0;
+
+    const minRow = d.rows.reduce((a, b) => (a.minTy <= b.minTy ? a : b));
+    const maxRow = d.rows.reduce((a, b) => (a.maxTy >= b.maxTy ? a : b));
+    const discMin = minRow.minTy * (1 - d.earlyDiscountPct / 100);
+
+    document.getElementById('bg-kpi-count')!.textContent = `${d.totalUnits} căn`;
+    document.getElementById('bg-kpi-types')!.textContent = `${d.rows.length} loại căn`;
+    document.getElementById('bg-kpi-min')!.textContent = `${fmtVN(minRow.minTy)} tỷ`;
+    document.getElementById('bg-kpi-min-sub')!.textContent = `${minRow.label} ${minRow.areaText}`;
+    document.getElementById('bg-kpi-max')!.textContent = `${fmtVN(maxRow.maxTy)} tỷ`;
+    document.getElementById('bg-kpi-max-sub')!.textContent = `${maxRow.label} ${maxRow.areaText}`;
+    document.getElementById('bg-kpi-disc')!.textContent = `Từ ${fmtVN(discMin)} tỷ`;
+
+    document.getElementById('bg-badge')!.textContent = d.sourceLabel;
+    document.getElementById('bg-pay-badge')!.textContent = d.sourceLabel;
+
+    tbodyEl.innerHTML = d.rows
+      .map(
+        (r, idx) => `
+        <tr class="${idx === selectedRowIdx ? 'hl' : ''}" data-row-idx="${idx}">
+          <td><b>${esc(r.label)}</b></td>
+          <td>${esc(r.areaText)}</td>
+          <td>${fmtVN(r.minTy)}–${fmtVN(r.maxTy)} tỷ</td>
+          <td>${fmtVN(r.avgM2, 1)} tr</td>
+        </tr>`
+      )
+      .join('');
+
+    tbodyEl.querySelectorAll<HTMLTableRowElement>('tr').forEach((tr) => {
+      tr.addEventListener('click', () => {
+        selectedRowIdx = Number(tr.dataset.rowIdx ?? 0);
+        render();
+      });
+    });
+
+    const row = d.rows[selectedRowIdx];
+    const baseTy = (row.minTy + row.maxTy) / 2;
+    const earlyTy = baseTy * (1 - d.earlyDiscountPct / 100);
+    const earlyNowTy = earlyTy * 0.95;
+    const earlySaveTr = Math.round((baseTy - earlyTy) * 1000);
+
+    const progTy = baseTy * (1 - d.progressDiscountPct / 100);
+    const progNowTy = progTy * 0.2;
+
+    const down30Ty = baseTy * 0.3;
+    const loan70Ty = baseTy * 0.7;
+    const monthlyAfterTr = monthlyAnnuityTr(loan70Ty, parsed.defaultRate, 25);
+
+    document.getElementById('bg-pay-desc')!.textContent = `Tính cho căn ${row.label} giá niêm yết ${fmtVN(baseTy)} tỷ. Thanh toán sớm và theo tiến độ không cộng dồn với hỗ trợ lãi vay.`;
+
+    paysEl.innerHTML = `
+      <div class="tk-pay gold">
+        <div class="tk-payh"><b>Thanh toán sớm 95%</b><span class="tk-payck">Chiết khấu ${d.earlyDiscountPct}%</span></div>
+        <div class="tk-payv"><small>Giá căn sau ưu đãi</small><b class="num">${fmtVN(earlyTy)} tỷ</b></div>
+        <div class="tk-pbar"><i style="width:95%;background:#C89B2B" title="95% trong 30 ngày"></i><i style="width:5%;background:#E0B442" title="5% khi nhận sổ"></i></div>
+        <small class="tk-paycap">95% trong 30 ngày · 5% khi nhận sổ</small>
+        <div class="tk-payf">
+          <div><span>Cần chuẩn bị ngay</span><b>${fmtVN(earlyNowTy)} tỷ</b></div>
+          <div><span>Đóng 5% còn lại</span><b>Khi nhận sổ</b></div>
+          <div><span>Tiết kiệm so với giá gốc</span><b>${earlySaveTr.toLocaleString('vi-VN')} tr</b></div>
+        </div>
+      </div>
+
+      <div class="tk-pay navy">
+        <div class="tk-payh"><b>Thanh toán theo tiến độ</b><span class="tk-payck">Chiết khấu ${d.progressDiscountPct}%</span></div>
+        <div class="tk-payv"><small>Giá căn sau ưu đãi</small><b class="num">${fmtVN(progTy)} tỷ</b></div>
+        <div class="tk-pbar"><i style="width:20%;background:#0F172A" title="20% khi ký"></i><i style="width:50%;background:#475569" title="5 đợt × 10%"></i><i style="width:25%;background:#94A3B8" title="25% bàn giao"></i><i style="width:5%;background:#CBD5E1" title="5% nhận sổ"></i></div>
+        <small class="tk-paycap">Ký 20% · 5 đợt 10% · bàn giao 25% · sổ 5%</small>
+        <div class="tk-payf">
+          <div><span>Cần chuẩn bị ngay</span><b>${fmtVN(progNowTy)} tỷ (20%)</b></div>
+          <div><span>Các đợt sau</span><b>10% mỗi 3 tháng, 5 đợt</b></div>
+          <div><span>Khi bàn giao</span><b>25%, còn 5% khi nhận sổ</b></div>
+        </div>
+      </div>
+
+      <div class="tk-pay pos">
+        <div class="tk-payh"><b>Vay ngân hàng</b><span class="tk-payck">Hỗ trợ lãi 0% trong ${d.loanMonthsZero} tháng</span></div>
+        <div class="tk-payv"><small>Giá căn sau ưu đãi</small><b class="num">${fmtVN(baseTy)} tỷ</b></div>
+        <div class="tk-pbar"><i style="width:30%;background:#15803D" title="30% tự có"></i><i style="width:70%;background:#86C99A" title="70% ngân hàng giải ngân"></i></div>
+        <small class="tk-paycap">Ân hạn nợ gốc ${d.graceMonths} tháng · lãi giả định ${String(parsed.defaultRate).replace('.', ',')}%/năm, 25 năm</small>
+        <div class="tk-payf">
+          <div><span>Tự có 30%</span><b>${fmtVN(down30Ty)} tỷ, chia theo đợt</b></div>
+          <div><span>Ngân hàng cho vay 70%</span><b>${fmtVN(loan70Ty)} tỷ</b></div>
+          <div><span>Trả mỗi tháng sau ưu đãi</span><b>khoảng ${fmtVN(monthlyAfterTr, 1)} tr</b></div>
+        </div>
+      </div>`;
+
+    document.getElementById('bg-read')!.textContent =
+      `Căn ${row.label} sau chiết khấu ${d.earlyDiscountPct}% về khoảng ${fmtVN(row.minTy * (1 - d.earlyDiscountPct / 100), 1)}–${fmtVN(row.maxTy * (1 - d.earlyDiscountPct / 100), 1)} tỷ. Chính sách hỗ trợ lãi ${d.loanMonthsZero} tháng chỉ có lợi nếu anh chị chắc chắn trả được khoảng ${fmtVN(monthlyAfterTr, 1)} tr/tháng khi hết ưu đãi.`;
+
+    renderPolicyLists(d);
+
+    const slug = selEl.value;
+    if (slug && slug !== 'khac') {
+      const sibAsk = document.getElementById('sib-ask') as HTMLAnchorElement | null;
+      if (sibAsk) sibAsk.href = `/kho-cong-cu/tro-ly-hoi-dap-du-an/?du-an=${encodeURIComponent(slug)}`;
+      const sibSs = document.getElementById('sib-ss') as HTMLAnchorElement | null;
+      if (sibSs) sibSs.href = `/kho-cong-cu/so-sanh-hai-du-an/?a=${encodeURIComponent(slug)}`;
+    }
+  };
+
+  const fmtBytes = (n: number) => (n >= 1024 * 1024 ? `${(n / (1024 * 1024)).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+
+  /**
+   * Gửi tệp bảng giá lên Cloudflare Worker khi đã cấu hình PUBLIC_AI_WORKER_URL.
+   * Contract: POST ${aiWorkerUrl}/api/summarize-pricelist (FormData: file, projectSlug)
+   * Response JSON: SummaryData
+   */
+  const handleFile = async (file: File) => {
+    uploadedFile = file;
+    fileNameEl.textContent = file.name;
+    fileClearBtn.hidden = false;
+    fileStatusEl.className = 'tk-st warn';
+    fileStatusEl.textContent = 'Đang đọc';
+    fileMetaEl.textContent = `${fmtBytes(file.size)} · đang xử lý...`;
+
+    if (parsed.aiWorkerUrl) {
+      try {
+        const fd = new FormData();
+        fd.append('file', file);
+        fd.append('projectSlug', selEl.value);
+        const res = await fetch(`${parsed.aiWorkerUrl}/api/summarize-pricelist`, {
+          method: 'POST',
+          body: fd,
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = (await res.json()) as Partial<SummaryData>;
+        if (Array.isArray(data.rows) && data.rows.length > 0) {
+          currentSummary = {
+            ...sampleDefault,
+            ...data,
+            sourceLabel: 'AI đã đọc tệp',
+            isSample: false,
+          };
+          fileStatusEl.className = 'tk-st ok';
+          fileStatusEl.textContent = 'Xong';
+          fileMetaEl.textContent = `${fmtBytes(file.size)} · đã phân tích ${currentSummary.rows.length} loại căn`;
+          render();
+          return;
+        }
+      } catch {
+        // Rơi về Demo mượt nếu worker chưa sẵn sàng hoặc lỗi mạng
+      }
+    } else {
+      await new Promise((r) => setTimeout(r, 420));
+    }
+
+    const proj = parsed.projects.find((p) => p.slug === selEl.value);
+    currentSummary = buildSummaryFromProject(proj);
+    currentSummary.sourceLabel = 'Demo (tệp trên máy)';
+    fileStatusEl.className = 'tk-st ok';
+    fileStatusEl.textContent = 'Demo';
+    fileMetaEl.textContent = `${fmtBytes(file.size)} · hiển thị bản tóm tắt mẫu (chưa gắn AI máy chủ)`;
+    render();
+  };
+
+  selEl.addEventListener('change', () => {
+    const slug = selEl.value;
+    const u = new URL(location.href);
+    if (slug && slug !== 'khac') u.searchParams.set('du-an', slug);
+    else u.searchParams.delete('du-an');
+    window.history.replaceState(null, '', u.pathname + (u.searchParams.toString() ? `?${u.searchParams.toString()}` : ''));
+
+    if (!uploadedFile) {
+      currentSummary = buildSummaryFromProject(parsed.projects.find((p) => p.slug === slug));
+      selectedRowIdx = Math.max(0, currentSummary.rows.findIndex((r) => /2pn/i.test(r.label)));
+      render();
+    }
+  });
+
+  const dropZone = document.getElementById('bg-drop')!;
+  const fileInput = document.getElementById('bg-file-input') as HTMLInputElement;
+  const pickBtn = document.getElementById('bg-pick-btn')!;
+
+  pickBtn.addEventListener('click', () => fileInput.click());
+  dropZone.addEventListener('click', (e) => {
+    if (e.target !== pickBtn) fileInput.click();
+  });
+  fileInput.addEventListener('change', () => {
+    const f = fileInput.files?.[0];
+    if (f) void handleFile(f);
+  });
+  ['dragenter', 'dragover'].forEach((ev) =>
+    dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('drag'); })
+  );
+  ['dragleave', 'drop'].forEach((ev) =>
+    dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('drag'); })
+  );
+  dropZone.addEventListener('drop', (e) => {
+    const f = e.dataTransfer?.files?.[0];
+    if (f) void handleFile(f);
+  });
+
+  fileClearBtn.addEventListener('click', () => {
+    uploadedFile = null;
+    fileInput.value = '';
+    fileNameEl.textContent = 'Bang-gia-dot-3-mau.pdf';
+    fileMetaEl.textContent = '6 trang · 214 căn · dữ liệu mẫu';
+    fileStatusEl.className = 'tk-st ok';
+    fileStatusEl.textContent = 'Xong';
+    fileClearBtn.hidden = true;
+    currentSummary = buildSummaryFromProject(parsed.projects.find((p) => p.slug === selEl.value));
+    selectedRowIdx = Math.max(0, currentSummary.rows.findIndex((r) => /2pn/i.test(r.label)));
+    render();
+  });
+
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', location.href); }
+    })
+  );
+
+  render();
+</script>

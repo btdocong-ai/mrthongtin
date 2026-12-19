@@ -1,0 +1,653 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import { getCollection } from 'astro:content';
+import { STATUS_LABEL, KET_LUAN_LABEL } from '@/lib/labels';
+import './_tk.css';
+
+const aiWorkerUrl = (import.meta.env.PUBLIC_AI_WORKER_URL ?? '').trim().replace(/\/+$/, '');
+
+const khuList = await getCollection('khu-vuc');
+const haTangList = await getCollection('ha-tang');
+const rawProjects = await getCollection('du-an');
+const rawBaiPT = await getCollection('bai-phan-tich');
+
+const khuMap = new Map(khuList.map((k) => [k.data.slug, k.data.name]));
+const haTangMap = new Map(haTangList.map((h) => [h.data.slug, h.data.name]));
+const nameMap = new Map(rawProjects.map((p) => [p.data.slug, p.data.name]));
+
+const fmtDate = (d?: Date) => (d ? d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : '');
+
+const projects = rawProjects
+  .map((p) => {
+    const d = p.data;
+    const khuId = typeof d.khu === 'string' ? d.khu : d.khu.id;
+    const unit2pn = d.units.find((u) => /2pn/i.test(u.type)) ?? d.units[0] ?? null;
+    const infraNames = d.infra
+      .map((ref) => haTangMap.get(typeof ref === 'string' ? ref : ref.id) ?? '')
+      .filter(Boolean);
+    const compareNames = d.compare
+      .map((ref) => {
+        const s = typeof ref === 'string' ? ref : ref.id;
+        return { slug: s, name: nameMap.get(s) ?? s };
+      })
+      .filter((x) => x.name);
+    const relatedArticles = rawBaiPT
+      .filter((a) => (typeof a.data.duAn === 'string' ? a.data.duAn : a.data.duAn.id) === d.slug)
+      .map((a) => ({ slug: a.data.slug, title: a.data.title, lede: a.data.lede }));
+    const coverImg = d.gallery.find((g) => g.image && g.image.trim().length > 0)?.image ?? '';
+
+    return {
+      slug: d.slug,
+      name: d.name,
+      khuName: khuMap.get(khuId as any) ?? khuId,
+      district: d.district,
+      province: d.province,
+      developer: d.developer,
+      types: d.types,
+      statusLabel: STATUS_LABEL[d.status],
+      priceFrom: d.priceFrom,
+      pricePerM2: d.pricePerM2 ?? unit2pn?.pricePerM2 ?? null,
+      units: d.units,
+      handover: d.handover || 'Đang cập nhật',
+      area: d.area || 'Đang cập nhật',
+      density: d.density || 'Đang cập nhật',
+      legal: d.legal || 'Đang cập nhật',
+      score: d.score ?? null,
+      gates: d.gates,
+      serviceFee: d.serviceFee ?? null,
+      commuteMinutes: d.commuteMinutes ?? null,
+      sampleUnitPrice: d.sampleUnitPrice ?? null,
+      rentPerMonth: d.rentPerMonth ?? null,
+      pros: d.pros,
+      cons: d.cons,
+      progress: d.progress,
+      progressNote: d.progressNote,
+      verdictQuote: d.verdict?.quote ?? '',
+      verdictConclusion: d.verdict ? KET_LUAN_LABEL[d.verdict.conclusion] : '',
+      verdictUpdated: fmtDate(d.verdict?.updated ?? d.updated),
+      infraNames,
+      compareNames,
+      faq: d.faq,
+      relatedArticles,
+      updated: fmtDate(d.updated) || '18/12/2026',
+      coverImg,
+      sample: d.sample,
+    };
+  })
+  .sort((a, b) => {
+    const prio = (slug: string) => (slug === 'alumi-alluvia-city' ? 0 : slug === 'ecopark' ? 1 : 2);
+    const diff = prio(a.slug) - prio(b.slug);
+    return diff !== 0 ? diff : a.name.localeCompare(b.name, 'vi');
+  });
+
+const initProj = projects[0] ?? null;
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+---
+<BaseLayout title="Trợ lý hỏi đáp dự án" description="Hỏi nhanh về giá bán, pháp lý, tiến độ, phí quản lý và khả năng cho thuê của từng dự án. Có ghi nguồn từ hồ sơ trên mrthongtin.com.">
+  <div class="wrap qa-page">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Trợ lý hỏi đáp dự án' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Trực quan và AI</span>
+        <h1 style="margin-top:12px">Trợ lý hỏi đáp nhanh dự án</h1>
+        <p>Hỏi về giá, pháp lý, tiến độ một dự án. Trợ lý trả lời từ hồ sơ trên web và ghi rõ nguồn.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tk-chatgrid">
+      <aside class="bento tk-card tk-chatside">
+        <div class="qa-side-top">
+          <h3>Đang hỏi về</h3>
+          <span class:list={['tk-st', aiWorkerUrl ? 'ok' : 'warn']} id="qa-mode-badge">
+            {aiWorkerUrl ? 'AI trực tuyến' : 'Chế độ Demo'}
+          </span>
+        </div>
+
+        <div class="tk-proj">
+          <div class="ph tk-thumb" id="qa-thumb">
+            {initProj?.coverImg ? (
+              <img src={initProj.coverImg} alt={initProj.name} loading="lazy" />
+            ) : (
+              <svg class="sky" viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <defs><linearGradient id="qa-g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3F6FA" /><stop offset="1" stop-color="#E6ECF3" /></linearGradient></defs>
+                <rect width="320" height="200" fill="url(#qa-g1)" /><circle cx="43" cy="51" r="16" fill="#F4E3B3" opacity=".75" />
+                <rect x="22" y="52" width="19" height="148" fill="#CBD5E1" /><rect x="44" y="94" width="24" height="106" fill="#B8C4D3" />
+                <rect x="70" y="91" width="23" height="109" fill="#CBD5E1" /><rect x="100" y="110" width="24" height="90" fill="#B8C4D3" />
+                <rect x="126" y="93" width="26" height="107" fill="#B8C4D3" /><rect x="154" y="114" width="27" height="86" fill="#94A3B8" />
+                <rect x="184" y="60" width="18" height="140" fill="#B8C4D3" /><rect x="210" y="80" width="28" height="120" fill="#B8C4D3" />
+                <rect x="242" y="117" width="23" height="83" fill="#B8C4D3" /><rect x="271" y="55" width="33" height="145" fill="#94A3B8" />
+                <path d="M0 182 Q80 170 160 180 T320 176 V200 H0z" fill="#A7B4C4" opacity=".6" />
+                <rect y="190" width="320" height="10" fill="#64748B" opacity=".35" />
+              </svg>
+            )}
+          </div>
+          <div class="qa-proj-txt">
+            <b id="qa-proj-name">{initProj?.name ?? 'Chưa chọn dự án'}</b>
+            <small id="qa-proj-loc">{initProj ? `${initProj.district}, ${initProj.khuName}` : ''}</small>
+          </div>
+        </div>
+
+        <div class="ig" style="gap:6px">
+          <label class="lab" for="qa-proj-sel" style="font-size:13px">Đổi dự án</label>
+          <select class="tk-sel" id="qa-proj-sel">
+            {projects.map((p) => (
+              <option value={p.slug}>{p.name} ({p.district})</option>
+            ))}
+          </select>
+        </div>
+
+        <a class="btn btn-line btn-sm btn-block" id="qa-proj-link" href={initProj ? routes.duAn(initProj.slug) : routes.traCuu()}>
+          Xem hồ sơ dự án <Icon name="arrow" />
+        </a>
+
+        <p class="hint">Trợ lý chỉ trả lời từ hồ sơ dự án, bài phân tích và nhận định trên mrthongtin.com. Câu nào không có trong hồ sơ, trợ lý chuyển cho anh Thông.</p>
+
+        <div class="qa-env-note" id="qa-env-note" hidden={Boolean(aiWorkerUrl)}>
+          <b>Đang chạy phản hồi mẫu (Demo)</b>
+          <small>Chưa gắn biến <code>PUBLIC_AI_WORKER_URL</code>. Câu trả lời hiện trích trực tiếp từ hồ sơ dự án trên trình duyệt để không lộ API key.</small>
+        </div>
+
+        <a class="btn btn-navy btn-sm btn-block" href={links.zalo} data-zalo {...ext}>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+          Hỏi thẳng anh Thông
+        </a>
+      </aside>
+
+      <div class="bento tk-chat">
+        <div class="tk-chat-h">
+          <span class="ico gold">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="8" width="15" height="11" rx="4" /><path d="M12 4v4M9 13h.01M15 13h.01" /><path d="M9.5 16.2h5" /></svg>
+          </span>
+          <div class="qa-chat-ht">
+            <b>Trợ lý hỏi đáp dự án</b>
+            <small id="qa-chat-sub">Trả lời kèm nguồn trong hồ sơ</small>
+          </div>
+          <button type="button" class="btn btn-line btn-sm qa-clear" id="qa-clear">Làm mới</button>
+        </div>
+
+        <div class="tk-msgs" id="qa-msgs" aria-live="polite"></div>
+
+        <div class="tk-sug" id="qa-sug"></div>
+
+        <form class="tk-ask" id="qa-form" autocomplete="off">
+          <label class="sr-only" for="c-ask">Câu hỏi</label>
+          <input class="inp" id="c-ask" name="question" placeholder="Hỏi về giá, pháp lý, tiến độ, cho thuê..." required />
+          <button class="btn btn-gold" type="submit" id="qa-send" aria-label="Gửi câu hỏi">
+            <Icon name="arrow" />
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <p class="disclaim">Câu trả lời lấy từ dữ liệu trên web, có thể chưa kịp cập nhật. Trước khi xuống tiền, anh chị hỏi lại anh Thông.</p>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Trực quan và AI</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" id="sib-ss" href="/kho-cong-cu/so-sanh-hai-du-an/">
+          <span class="ico"><Icon name="layers" /></span>
+          <span><b>So sánh hai dự án</b><small>Đặt hai dự án cạnh nhau theo giá, phí, pháp lý, hạ tầng.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" id="sib-bg" href="/kho-cong-cu/tom-tat-bang-gia/">
+          <span class="ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2" /><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10" /></svg>
+          </span>
+          <span><b>Tóm tắt bảng giá chủ đầu tư</b><small>Tải bảng giá lên, ra bảng gọn theo loại căn và chính sách bán.</small></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script type="application/json" id="qa-data" set:html={JSON.stringify({ projects, aiWorkerUrl, zaloHref: links.zalo })}></script>
+</BaseLayout>
+
+<style>
+  .tk-chatgrid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+  .tk-chatside{gap:14px}
+  .qa-side-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .tk-proj{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}
+  .qa-proj-txt{min-width:0}
+  .tk-proj b{display:block;font:700 15px/1.3 var(--f-head);color:var(--ink)}
+  .tk-proj small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .tk-thumb{aspect-ratio:1/1;border-radius:12px;width:64px;height:64px;overflow:hidden}
+  .tk-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .qa-env-note{padding:12px 14px;border-radius:12px;background:var(--gold-tint);border:1px solid var(--gold-ring);display:flex;flex-direction:column;gap:4px}
+  .qa-env-note[hidden]{display:none}
+  .qa-env-note b{font:700 12.5px/1.3 var(--f-head);color:var(--gold-ink)}
+  .qa-env-note small{font-size:12px;line-height:1.45;color:var(--ink-2)}
+  .qa-env-note code{font-size:11px;background:rgba(15,23,42,.06);padding:1px 5px;border-radius:4px}
+  .tk-chat{padding:0;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+  .tk-chat-h{display:flex;gap:12px;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+  .qa-chat-ht{flex:1;min-width:0}
+  .tk-chat-h b{display:block;font:700 15px/1.3 var(--f-head)}
+  .tk-chat-h small{display:block;font-size:12.5px;color:var(--muted)}
+  .qa-clear{flex:none}
+  .tk-msgs{display:flex;flex-direction:column;gap:14px;padding:22px;min-height:360px;max-height:560px;overflow-y:auto}
+  :global(.tk-msg){max-width:82%;padding:12px 16px;border-radius:18px;font-size:15px;line-height:1.58;overflow-wrap:anywhere}
+  :global(.tk-msg.me){align-self:flex-end;background:var(--navy);color:#fff;border-bottom-right-radius:6px}
+  :global(.tk-msg.ai){align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--ink)}
+  :global(.tk-msg.ai.typing){color:var(--muted);font-style:italic}
+  :global(.tk-src){display:block;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line-2);font:600 12px/1.4 var(--f-head);color:var(--muted)}
+  :global(.tk-msg-link){display:inline-flex;align-items:center;gap:4px;margin-top:6px;font:700 12.5px/1.2 var(--f-head);color:var(--gold-ink);text-decoration:underline;text-underline-offset:2px}
+  .tk-sug{display:flex;gap:8px;flex-wrap:wrap;padding:0 22px 16px}
+  .tk-ask{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:14px 16px;border-top:1px solid var(--line);background:var(--white)}
+  .tk-ask .btn{width:48px;padding:0;justify-content:center}
+
+  @media (max-width:760px){
+    .tk-chatgrid{grid-template-columns:minmax(0,1fr)}
+    .tk-chat-h{padding:14px 16px}
+    .tk-msgs{padding:16px;min-height:300px;max-height:none}
+    :global(.tk-msg){max-width:92%;font-size:14.5px}
+    .tk-sug{padding:0 16px 14px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .tk-sug::-webkit-scrollbar{display:none}
+    :global(.tk-sug .tk-chip){flex:none;white-space:nowrap}
+  }
+</style>
+
+<script>
+  interface Unit { type: string; area: number; pricePerM2: number; }
+  interface ProgressItem { label: string; percent: number; }
+  interface FaqItem { q: string; a: string; }
+  interface ProjectQA {
+    slug: string;
+    name: string;
+    khuName: string;
+    district: string;
+    province: string;
+    developer: string;
+    types: string[];
+    statusLabel: string;
+    priceFrom: number;
+    pricePerM2: number | null;
+    units: Unit[];
+    handover: string;
+    area: string;
+    density: string;
+    legal: string;
+    score: number | null;
+    gates: { phapLy: number; haTang: number; dongTien: number };
+    serviceFee: number | null;
+    commuteMinutes: number | null;
+    sampleUnitPrice: number | null;
+    rentPerMonth: number | null;
+    pros: string[];
+    cons: string[];
+    progress: ProgressItem[];
+    progressNote: string;
+    verdictQuote: string;
+    verdictConclusion: string;
+    verdictUpdated: string;
+    infraNames: string[];
+    compareNames: { slug: string; name: string }[];
+    faq: FaqItem[];
+    relatedArticles: { slug: string; title: string; lede: string }[];
+    updated: string;
+    coverImg: string;
+    sample: boolean;
+  }
+
+  interface ChatMsg {
+    role: 'me' | 'ai';
+    html: string;
+    source?: string;
+    link?: { label: string; href: string };
+  }
+
+  const raw = document.getElementById('qa-data')?.textContent;
+  const parsed: { projects: ProjectQA[]; aiWorkerUrl: string; zaloHref: string } = raw
+    ? JSON.parse(raw)
+    : { projects: [], aiWorkerUrl: '', zaloHref: '#lien-he' };
+
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]!));
+  const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+  const fmtVN = (n: number, dec = 1) => n.toFixed(dec).replace('.', ',');
+
+  const msgsEl = document.getElementById('qa-msgs')!;
+  const sugEl = document.getElementById('qa-sug')!;
+  const selEl = document.getElementById('qa-proj-sel') as HTMLSelectElement;
+  const formEl = document.getElementById('qa-form') as HTMLFormElement;
+  const inputEl = document.getElementById('c-ask') as HTMLInputElement;
+  const sendBtn = document.getElementById('qa-send') as HTMLButtonElement;
+
+  const params = new URLSearchParams(location.search);
+  let active = parsed.projects.find((p) => p.slug === params.get('du-an')) ?? parsed.projects[0];
+  let history: ChatMsg[] = [];
+  let busy = false;
+
+  const buildSeedMessages = (p: ProjectQA): ChatMsg[] => {
+    const unit2pn = p.units.find((u) => /2pn/i.test(u.type)) ?? p.units[0];
+    const totalTy = unit2pn ? (unit2pn.area * unit2pn.pricePerM2) / 1000 : p.sampleUnitPrice ?? p.priceFrom;
+    const down30 = totalTy * 0.3;
+    const loan70 = totalTy * 0.7;
+    const estMonth = (loan70 * 1000 * 0.0091) ; // ước tính nhanh trả đều ~9.5-10% 25 năm
+
+    const list: ChatMsg[] = [];
+
+    if (unit2pn) {
+      list.push({ role: 'me', html: esc(`Căn ${unit2pn.type} khoảng ${unit2pn.area} m² giá bao nhiêu, trả trước bao nhiêu?`) });
+      list.push({
+        role: 'ai',
+        html: `Căn ${esc(unit2pn.type)} khoảng ${unit2pn.area} m² đang chào <b>${fmtVN(totalTy, 2)} tỷ</b>, tương đương <b>${fmtVN(unit2pn.pricePerM2)} tr/m²</b>. Trả trước 30% là <b>${fmtVN(down30, 2)} tỷ</b>, phần còn lại vay ngân hàng trả ước tính khoảng <b>${fmtVN(estMonth, 1)} tr/tháng</b> theo giả định cơ bản.`,
+        source: `Hồ sơ dự án ${p.name} · Bảng giá & Dòng tiền · cập nhật ${p.updated}${p.sample ? ' (số liệu mẫu)' : ''}`,
+      });
+    } else {
+      list.push({ role: 'me', html: esc(`Giá bán ${p.name} hiện khoảng bao nhiêu?`) });
+      list.push({
+        role: 'ai',
+        html: `Hồ sơ dự án ghi mức giá khởi điểm từ <b>${fmtVN(p.priceFrom)} tỷ</b>${p.pricePerM2 != null ? `, đơn giá trung bình khoảng <b>${fmtVN(p.pricePerM2)} tr/m²</b>` : ''}.`,
+        source: `Hồ sơ dự án ${p.name} · cập nhật ${p.updated}${p.sample ? ' (số liệu mẫu)' : ''}`,
+      });
+    }
+
+    list.push({ role: 'me', html: 'Có nên mua giai đoạn này không?' });
+    list.push({
+      role: 'ai',
+      html: p.verdictQuote
+        ? `Nhận định của anh Thông (${esc(p.verdictConclusion)}): ${esc(p.verdictQuote)}`
+        : `${esc(p.name)} hiện đang ở trạng thái <b>${esc(p.statusLabel)}</b>, điểm 3 cửa thẩm định đạt Pháp lý ${p.gates.phapLy}/5 · Hạ tầng ${p.gates.haTang}/5 · Dòng tiền ${p.gates.dongTien}/5.`,
+      source: `Nhận định nhanh của chuyên gia · cập nhật ${p.verdictUpdated || p.updated}`,
+    });
+
+    if (p.serviceFee != null) {
+      const areaRef = unit2pn?.area ?? 75;
+      const monthFee = (p.serviceFee * areaRef) / 1000000;
+      list.push({ role: 'me', html: 'Phí quản lý bao nhiêu?' });
+      list.push({
+        role: 'ai',
+        html: `Hồ sơ dự án ghi phí dịch vụ <b>${p.serviceFee.toLocaleString('vi-VN')} đ/m²/tháng</b>, với căn khoảng ${areaRef} m² tương đương <b>${fmtVN(monthFee, 2)} tr/tháng</b>.`,
+        source: `Hồ sơ dự án ${p.name} · Chi phí vận hành`,
+      });
+    }
+
+    return list;
+  };
+
+  /**
+   * Trả lời cục bộ (Demo mode) dựa trên đúng dữ liệu trong src/content/du-an/
+   * khi chưa gắn biến PUBLIC_AI_WORKER_URL.
+   */
+  const answerLocally = (p: ProjectQA, question: string): ChatMsg => {
+    const q = norm(question);
+
+    // 1. Check FAQ match first
+    const faqHit = p.faq.find((f) => {
+      const fq = norm(f.q);
+      return q.includes('co nen mua') && fq.includes('co nen mua')
+        || q.includes('dau tu') && fq.includes('dau tu')
+        || q.includes('phap ly') && fq.includes('phap ly');
+    });
+
+    if (q.includes('tien do') || q.includes('xay dung') || q.includes('ban giao') || q.includes('khi nao')) {
+      const progTxt = p.progress.length
+        ? p.progress.map((i) => `${esc(i.label)}: <b>${i.percent}%</b>`).join(' · ')
+        : '';
+      return {
+        role: 'ai',
+        html: `Thời điểm bàn giao dự kiến: <b>${esc(p.handover)}</b>.${progTxt ? `<br/>Tiến độ ghi nhận: ${progTxt}.` : ''}${p.progressNote ? `<br/>Ghi chú thực địa: ${esc(p.progressNote)}` : ''}`,
+        source: `Hồ sơ dự án ${p.name} · Tiến độ thi công · cập nhật ${p.updated}${p.sample ? ' (số liệu mẫu)' : ''}`,
+      };
+    }
+
+    if (q.includes('phap ly') || q.includes('so hong') || q.includes('giay phep') || q.includes('hdmb')) {
+      const faqAns = faqHit ? `<br/>Lưu ý thêm: ${esc(faqHit.a)}` : '';
+      return {
+        role: 'ai',
+        html: `Pháp lý hiện tại của ${esc(p.name)}: <b>${esc(p.legal)}</b> (điểm cửa Pháp lý: <b>${p.gates.phapLy}/5</b>).${faqAns}`,
+        source: `Hồ sơ dự án ${p.name} · Pháp lý · cập nhật ${p.updated}${p.sample ? ' (số liệu mẫu)' : ''}`,
+      };
+    }
+
+    if (q.includes('so voi') || q.includes('so sanh') || q.includes('khac gi')) {
+      const cmp = p.compareNames[0];
+      if (cmp) {
+        return {
+          role: 'ai',
+          html: `Anh chị có thể đặt <b>${esc(p.name)}</b> cạnh <b>${esc(cmp.name)}</b> để xem bảng so sánh từng tiêu chí giá, phí, pháp lý, hạ tầng và tỷ suất cho thuê.`,
+          source: `Dữ liệu đối chiếu trên mrthongtin.com`,
+          link: { label: `Mở công cụ So sánh ${p.name} vs ${cmp.name}`, href: `/kho-cong-cu/so-sanh-hai-du-an/?a=${encodeURIComponent(p.slug)}&b=${encodeURIComponent(cmp.slug)}` },
+        };
+      }
+      return {
+        role: 'ai',
+        html: `Anh chị chọn dự án thứ hai ngay trong công cụ <b>So sánh hai dự án</b> để đặt cạnh ${esc(p.name)}.`,
+        source: `Công cụ mrthongtin.com`,
+        link: { label: 'Mở công cụ So sánh hai dự án', href: `/kho-cong-cu/so-sanh-hai-du-an/?a=${encodeURIComponent(p.slug)}` },
+      };
+    }
+
+    if (q.includes('thue') || q.includes('dong tien') || q.includes('loi suat')) {
+      if (p.rentPerMonth != null) {
+        const basisTy = p.sampleUnitPrice ?? p.priceFrom;
+        const yld = basisTy > 0 ? ((p.rentPerMonth * 12) / (basisTy * 1000)) * 100 : null;
+        return {
+          role: 'ai',
+          html: `Giá thuê tham khảo trên hồ sơ: <b>${fmtVN(p.rentPerMonth, 0)} tr/tháng</b>${yld != null ? `, tương đương tỷ suất gộp khoảng <b>${fmtVN(yld)}%/năm</b> (tính trên giá căn tham khảo ${fmtVN(basisTy)} tỷ)` : ''}. Điểm cửa Dòng tiền: <b>${p.gates.dongTien}/5</b>.`,
+          source: `Hồ sơ dự án ${p.name} · Dòng tiền cho thuê · cập nhật ${p.updated}${p.sample ? ' (số liệu mẫu)' : ''}`,
+          link: { label: 'Mở máy tính Tính dòng tiền', href: '/kho-cong-cu/tinh-dong-tien/' },
+        };
+      }
+      return {
+        role: 'ai',
+        html: `Hiện hồ sơ ${esc(p.name)} chưa có dữ liệu giá thuê thực tế (hoặc dự án chưa bàn giao). Anh chị có thể thử công cụ Gợi ý giá cho thuê hoặc nhắn Zalo để em cập nhật sát nhất.`,
+        source: `Hồ sơ dự án ${p.name} · cập nhật ${p.updated}`,
+        link: { label: 'Gợi ý giá cho thuê', href: `/kho-cong-cu/goi-y-gia-cho-thue/?du-an=${encodeURIComponent(p.slug)}` },
+      };
+    }
+
+    if (q.includes('gia') || q.includes('bao nhieu tien') || q.includes('loai can') || q.includes('2pn') || q.includes('3pn') || q.includes('1pn')) {
+      const unitTxt = p.units.length
+        ? p.units.map((u) => `<b>${esc(u.type)}</b> (${u.area} m²): ${fmtVN(u.pricePerM2)} tr/m² (~${fmtVN((u.area * u.pricePerM2) / 1000, 2)} tỷ)`).join('<br/>')
+        : `Giá khởi điểm từ <b>${fmtVN(p.priceFrom)} tỷ</b>${p.pricePerM2 != null ? ` (${fmtVN(p.pricePerM2)} tr/m²)` : ''}.`;
+      return {
+        role: 'ai',
+        html: `Mặt bằng giá trong hồ sơ ${esc(p.name)}:<br/>${unitTxt}`,
+        source: `Hồ sơ dự án ${p.name} · Bảng giá · cập nhật ${p.updated}${p.sample ? ' (số liệu mẫu)' : ''}`,
+      };
+    }
+
+    if (q.includes('phi') || q.includes('dich vu') || q.includes('quan ly')) {
+      return {
+        role: 'ai',
+        html: p.serviceFee != null
+          ? `Phí dịch vụ ghi trong hồ sơ: <b>${p.serviceFee.toLocaleString('vi-VN')} đ/m²/tháng</b>.`
+          : `Hồ sơ ${esc(p.name)} chưa có mức phí dịch vụ chính thức. Anh chị nên hỏi lại chủ đầu tư bằng văn bản trước khi ký.`,
+        source: `Hồ sơ dự án ${p.name} · cập nhật ${p.updated}`,
+      };
+    }
+
+    if (q.includes('ha tang') || q.includes('di chuyen') || q.includes('pho co') || q.includes('vi tri') || q.includes('cau') || q.includes('duong')) {
+      return {
+        role: 'ai',
+        html: `${esc(p.name)} thuộc <b>${esc(p.district)}, ${esc(p.province)}</b> (${esc(p.khuName)}).${p.commuteMinutes != null ? ` Thời gian di chuyển tới phố cổ giờ cao điểm ước tính <b>${p.commuteMinutes} phút</b>.` : ''}${p.infraNames.length ? `<br/>Đầu hạ tầng hưởng lợi: <b>${esc(p.infraNames.join(', '))}</b>.` : ''} Điểm cửa Hạ tầng: <b>${p.gates.haTang}/5</b>.`,
+        source: `Hồ sơ dự án ${p.name} · Vị trí & Hạ tầng · cập nhật ${p.updated}`,
+      };
+    }
+
+    if (q.includes('uu diem') || q.includes('nhuoc diem') || q.includes('diem tru') || q.includes('co nen') || q.includes('nhan dinh')) {
+      const pros = p.pros.length ? `<br/><b>Ưu điểm:</b> ${p.pros.map(esc).join('; ')}.` : '';
+      const cons = p.cons.length ? `<br/><b>Điểm cần lưu ý:</b> ${p.cons.map(esc).join('; ')}.` : '';
+      return {
+        role: 'ai',
+        html: `${p.verdictQuote ? `Nhận định nhanh (${esc(p.verdictConclusion)}): ${esc(p.verdictQuote)}` : ''}${pros}${cons}`,
+        source: `Hồ sơ dự án ${p.name} · Thẩm định thực địa · cập nhật ${p.updated}`,
+      };
+    }
+
+    if (faqHit) {
+      return {
+        role: 'ai',
+        html: esc(faqHit.a),
+        source: `FAQ Hồ sơ dự án ${p.name} · cập nhật ${p.updated}`,
+      };
+    }
+
+    // Fallback when data isn't in static profile
+    return {
+      role: 'ai',
+      html: `Hiện hồ sơ <b>${esc(p.name)}</b> trên web chưa có chi tiết cụ thể cho câu hỏi này${parsed.aiWorkerUrl ? '' : ' (đang chạy chế độ Demo từ dữ liệu tĩnh)'}. Anh chị nhắn thẳng cho anh Thông qua Zalo để nhận thông tin cập nhật mới nhất nhé.`,
+      source: `Chưa có trong hồ sơ ${p.name}`,
+      link: { label: 'Nhắn Zalo hỏi thẳng anh Thông', href: parsed.zaloHref },
+    };
+  };
+
+  /**
+   * Gọi Cloudflare Worker endpoint khi biến PUBLIC_AI_WORKER_URL đã được gắn.
+   * Contract: POST ${aiWorkerUrl}/api/ask-project
+   * Body: { projectSlug, projectName, question, history }
+   * Response JSON: { answer: string, source?: string, updated?: string }
+   */
+  const askAssistant = async (p: ProjectQA, question: string): Promise<ChatMsg> => {
+    if (!parsed.aiWorkerUrl) {
+      await new Promise((r) => setTimeout(r, 380));
+      return answerLocally(p, question);
+    }
+
+    try {
+      const res = await fetch(`${parsed.aiWorkerUrl}/api/ask-project`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          projectSlug: p.slug,
+          projectName: p.name,
+          question,
+          history: history.slice(-6).map((m) => ({ role: m.role, text: m.html.replace(/<[^>]+>/g, '') })),
+        }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = (await res.json()) as { answer?: string; source?: string; updated?: string };
+      if (!data.answer) throw new Error('Empty answer');
+      return {
+        role: 'ai',
+        html: esc(data.answer).replace(/\n/g, '<br/>'),
+        source: [data.source || `Hồ sơ dự án ${p.name}`, data.updated ? `cập nhật ${data.updated}` : ''].filter(Boolean).join(' · '),
+      };
+    } catch {
+      const fallback = answerLocally(p, question);
+      return {
+        ...fallback,
+        source: `${fallback.source ?? p.name} · tạm dùng dữ liệu hồ sơ cục bộ`,
+      };
+    }
+  };
+
+  const renderMessages = () => {
+    msgsEl.innerHTML = history
+      .map((m) => {
+        if (m.role === 'me') return `<div class="tk-msg me">${m.html}</div>`;
+        return `<div class="tk-msg ai">${m.html}${m.link ? `<br/><a class="tk-msg-link" href="${esc(m.link.href)}"${m.link.href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${esc(m.link.label)} →</a>` : ''}${m.source ? `<span class="tk-src">Nguồn: ${esc(m.source)}</span>` : ''}</div>`;
+      })
+      .join('');
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+  };
+
+  const renderSuggestions = (p: ProjectQA) => {
+    const cmp = p.compareNames[0];
+    const items = [
+      'Tiến độ xây dựng tới đâu?',
+      'Pháp lý đã có gì?',
+      cmp ? `So với ${cmp.name} thì sao?` : 'Ưu điểm và điểm cần lưu ý?',
+      'Cho thuê được bao nhiêu?',
+    ];
+    sugEl.innerHTML = items
+      .map((txt) => `<button type="button" class="tk-chip" data-sug="${esc(txt)}" aria-pressed="false">${esc(txt)}</button>`)
+      .join('');
+    sugEl.querySelectorAll<HTMLButtonElement>('[data-sug]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        void submitQuestion(btn.dataset.sug!);
+      });
+    });
+  };
+
+  const syncSidebar = (p: ProjectQA) => {
+    document.getElementById('qa-proj-name')!.textContent = p.name;
+    document.getElementById('qa-proj-loc')!.textContent = `${p.district}, ${p.khuName}`;
+    (document.getElementById('qa-proj-link') as HTMLAnchorElement).href = `/tra-cuu-du-an/${p.slug}/`;
+    const sibSs = document.getElementById('sib-ss') as HTMLAnchorElement | null;
+    if (sibSs) sibSs.href = `/kho-cong-cu/so-sanh-hai-du-an/?a=${encodeURIComponent(p.slug)}`;
+    const sibBg = document.getElementById('sib-bg') as HTMLAnchorElement | null;
+    if (sibBg) sibBg.href = `/kho-cong-cu/tom-tat-bang-gia/?du-an=${encodeURIComponent(p.slug)}`;
+
+    document.getElementById('qa-chat-sub')!.textContent = `Đang đọc hồ sơ ${p.name} · cập nhật ${p.updated}`;
+    selEl.value = p.slug;
+
+    const u = new URL(location.href);
+    u.searchParams.set('du-an', p.slug);
+    window.history.replaceState(null, '', u.pathname + '?' + u.searchParams.toString());
+  };
+
+  const resetChat = (p: ProjectQA) => {
+    active = p;
+    syncSidebar(p);
+    history = buildSeedMessages(p);
+    renderMessages();
+    renderSuggestions(p);
+  };
+
+  const submitQuestion = async (rawQ: string) => {
+    const q = rawQ.trim();
+    if (!q || !active || busy) return;
+    busy = true;
+    inputEl.value = '';
+    sendBtn.disabled = true;
+
+    history.push({ role: 'me', html: esc(q) });
+    renderMessages();
+
+    const typingDiv = document.createElement('div');
+    typingDiv.className = 'tk-msg ai typing';
+    typingDiv.textContent = parsed.aiWorkerUrl ? 'Đang tra cứu hồ sơ bằng AI...' : 'Đang đối chiếu hồ sơ dự án...';
+    msgsEl.appendChild(typingDiv);
+    msgsEl.scrollTop = msgsEl.scrollHeight;
+
+    const reply = await askAssistant(active, q);
+    typingDiv.remove();
+    history.push(reply);
+    renderMessages();
+
+    busy = false;
+    sendBtn.disabled = false;
+    inputEl.focus();
+  };
+
+  selEl?.addEventListener('change', () => {
+    const found = parsed.projects.find((p) => p.slug === selEl.value);
+    if (found) resetChat(found);
+  });
+
+  formEl.addEventListener('submit', (e) => {
+    e.preventDefault();
+    void submitQuestion(inputEl.value);
+  });
+
+  document.getElementById('qa-clear')?.addEventListener('click', () => {
+    if (active) resetChat(active);
+  });
+
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', location.href); }
+    })
+  );
+
+  if (active) resetChat(active);
+</script>
