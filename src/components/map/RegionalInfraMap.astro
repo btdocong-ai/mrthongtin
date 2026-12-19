@@ -20,6 +20,10 @@ export interface MapProject {
   sample?: boolean;
   detailUrl?: string;
   zaloPrompt?: string;
+  overlayImage?: {
+    imageUrl: string;
+    coordinates: [[number, number], [number, number], [number, number], [number, number]];
+  };
   masterplan?: {
     imageUrl: string;
     coordinates: [[number, number], [number, number], [number, number], [number, number]];
@@ -113,6 +117,31 @@ const payload = JSON.stringify({
   <div class="rmap-shell" data-rmap-shell>
     <div class="rmap-canvas" id={mapId} data-rmap-canvas aria-label={`Bản đồ vệ tinh và hạ tầng ${data.regionName}`}></div>
 
+    {/* Cụm điều khiển góc trên trái: Nút chuyển Vệ tinh / Bản đồ mặc định + Thanh trượt Độ đậm mặt bằng */}
+    <div class="rmap-tl">
+      <div class="rmap-basemap-switch" role="group" aria-label="Chọn chế độ nền bản đồ" data-rmap-basemap>
+        <button type="button" class="rmap-bm-btn active" data-bm="satellite" aria-pressed="true">Vệ tinh</button>
+        <button type="button" class="rmap-bm-btn" data-bm="streets" aria-pressed="false">Bản đồ mặc định</button>
+      </div>
+
+      <div class="rmap-opacity-card">
+        <div class="rmap-opacity-head">
+          <label for={`${mapId}-op`}>Độ đậm mặt bằng</label>
+          <span data-rmap-op-val>65%</span>
+        </div>
+        <input
+          id={`${mapId}-op`}
+          type="range"
+          min="0"
+          max="100"
+          value="65"
+          step="5"
+          class="rmap-slider"
+          data-rmap-opacity
+        />
+      </div>
+    </div>
+
     {/* Dòng trạng thái & nút tiện ích góc trên phải */}
     <div class="rmap-tr">
       <div class="rmap-status" data-rmap-status>
@@ -129,24 +158,6 @@ const payload = JSON.stringify({
           <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
         </button>
       </div>
-    </div>
-
-    {/* Thanh trượt độ đậm mặt bằng góc trên trái */}
-    <div class="rmap-opacity-card">
-      <div class="rmap-opacity-head">
-        <label for={`${mapId}-op`}>Độ đậm mặt bằng</label>
-        <span data-rmap-op-val>75%</span>
-      </div>
-      <input
-        id={`${mapId}-op`}
-        type="range"
-        min="0"
-        max="100"
-        value="75"
-        step="5"
-        class="rmap-slider"
-        data-rmap-opacity
-      />
     </div>
 
     {/* Hộp bật/tắt Lớp Hạ tầng góc dưới trái */}
@@ -171,14 +182,14 @@ const payload = JSON.stringify({
 
     {/* Ghi nguồn bắt buộc góc dưới phải */}
     <div class="rmap-attr">
-      Bản đồ vệ tinh: ảnh © Esri, Maxar, Earthstar Geographics · dữ liệu © OpenStreetMap, OpenFreeMap
+      Bản đồ vệ tinh: ảnh © Esri, Maxar, Earthstar Geographics · dữ liệu © OpenStreetMap, CARTO
     </div>
   </div>
 
   {/* Ghi chú dữ liệu tham chiếu */}
   <div class="rmap-meta-note">
     <span class="rmap-sample-pill">{data.sampleNote ?? 'Số liệu tham chiếu'}</span>
-    <span>Kéo thanh trượt để điều chỉnh độ mờ ranh giới / ảnh mặt bằng dự án. Bấm ghim để xem nhanh hoặc chọn mục bên dưới để phóng tới vị trí.</span>
+    <span>Chuyển nhanh giữa Vệ tinh &amp; Bản đồ mặc định ở góc trái; kéo thanh trượt để chỉnh độ đậm vùng mặt bằng dự án. Bấm ghim hoặc mục bên dưới để xem chi tiết.</span>
   </div>
 
   {/* Chuyển tab gọn trên Mobile (390px) */}
@@ -344,7 +355,7 @@ const payload = JSON.stringify({
 
   /* Map container */
   .rmap-shell{
-    position:relative;width:100%;height:580px;border-radius:var(--r-bento);
+    position:relative;width:100%;height:600px;border-radius:var(--r-bento);
     overflow:hidden;border:1px solid var(--line-2);box-shadow:var(--shadow-pop);
     background:#0F172A;
   }
@@ -353,6 +364,52 @@ const payload = JSON.stringify({
   }
   .rmap-shell:fullscreen{height:100dvh;width:100vw;border-radius:0;border:0}
   .rmap-canvas{position:absolute;inset:0;width:100%;height:100%}
+
+  /* Top-left cluster: Basemap switcher + Opacity slider */
+  .rmap-tl{
+    position:absolute;top:14px;left:14px;z-index:10;
+    display:flex;flex-direction:column;align-items:flex-start;gap:8px;
+    max-width:calc(100% - 140px);
+  }
+  .rmap-basemap-switch{
+    display:inline-flex;align-items:center;gap:4px;padding:4px;border-radius:999px;
+    background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
+    border:1px solid rgba(15,23,42,.14);box-shadow:0 6px 20px rgba(15,23,42,.16);
+  }
+  .rmap-bm-btn{
+    min-height:34px;padding:0 13px;border-radius:999px;border:0;background:transparent;
+    font:700 12.5px/1 var(--f-head);color:var(--ink-2);cursor:pointer;
+    transition:all .15s ease;white-space:nowrap;
+  }
+  .rmap-bm-btn:hover{color:var(--navy)}
+  .rmap-bm-btn.active{background:#0F172A;color:#fff;box-shadow:0 2px 6px rgba(15,23,42,.24)}
+
+  .rmap-opacity-card{
+    width:228px;padding:10px 14px;border-radius:16px;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border:1px solid rgba(15,23,42,.12);box-shadow:0 6px 20px rgba(15,23,42,.14);
+  }
+  .rmap-opacity-head{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-bottom:8px;font:600 12.5px/1.2 var(--f-head);color:var(--navy);
+  }
+  .rmap-opacity-head span{
+    color:var(--gold-ink);font-variant-numeric:tabular-nums;font-weight:700;
+    background:var(--gold-tint);padding:2px 7px;border-radius:6px;
+  }
+  .rmap-slider{
+    width:100%;height:6px;appearance:none;-webkit-appearance:none;
+    border-radius:999px;background:#CBD5E1;outline:none;cursor:pointer;
+  }
+  .rmap-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
+    background:var(--gold);border:2.5px solid #0F172A;cursor:pointer;
+    box-shadow:0 2px 6px rgba(15,23,42,.25);
+  }
+  .rmap-slider::-moz-range-thumb{
+    width:18px;height:18px;border-radius:50%;background:var(--gold);
+    border:2.5px solid #0F172A;cursor:pointer;
+  }
 
   /* Top-right status + buttons */
   .rmap-tr{
@@ -382,40 +439,11 @@ const payload = JSON.stringify({
   }
   .rmap-tool-btn:hover{background:var(--gold-tint);color:var(--navy)}
 
-  /* Top-left opacity slider */
-  .rmap-opacity-card{
-    position:absolute;top:14px;left:14px;z-index:10;
-    width:224px;padding:11px 14px;border-radius:16px;
-    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
-    border:1px solid rgba(15,23,42,.12);box-shadow:0 6px 20px rgba(15,23,42,.14);
-  }
-  .rmap-opacity-head{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-    margin-bottom:8px;font:600 12.5px/1.2 var(--f-head);color:var(--navy);
-  }
-  .rmap-opacity-head span{
-    color:var(--gold-ink);font-variant-numeric:tabular-nums;font-weight:700;
-    background:var(--gold-tint);padding:2px 7px;border-radius:6px;
-  }
-  .rmap-slider{
-    width:100%;height:6px;appearance:none;-webkit-appearance:none;
-    border-radius:999px;background:#E2E8F0;outline:none;cursor:pointer;
-  }
-  .rmap-slider::-webkit-slider-thumb{
-    -webkit-appearance:none;width:18px;height:18px;border-radius:50%;
-    background:var(--gold);border:2.5px solid #0F172A;cursor:pointer;
-    box-shadow:0 2px 6px rgba(15,23,42,.25);
-  }
-  .rmap-slider::-moz-range-thumb{
-    width:18px;height:18px;border-radius:50%;background:var(--gold);
-    border:2.5px solid #0F172A;cursor:pointer;
-  }
-
   /* Bottom-left layer toggles */
   .rmap-layers{
     position:absolute;left:14px;bottom:34px;z-index:10;
     display:flex;flex-direction:column;gap:6px;padding:10px 13px;border-radius:16px;
-    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
     border:1px solid rgba(15,23,42,.12);box-shadow:0 6px 20px rgba(15,23,42,.14);
   }
   .rmap-layers-title{
@@ -427,16 +455,16 @@ const payload = JSON.stringify({
     font:600 13px/1.2 var(--f-head);color:var(--navy);user-select:none;
   }
   .rmap-chk input{accent-color:#0F172A;width:15px;height:15px;margin:0;cursor:pointer}
-  .sw{display:inline-block;width:16px;height:4px;border-radius:999px;flex:none}
+  .sw{display:inline-block;width:18px;height:4px;border-radius:999px;flex:none}
   .sw-bridge{background:#F59E0B}
   .sw-ring{background:#38BDF8}
-  .sw-metro{background:#A855F7;height:0;border-top:3px dashed #A855F7;border-radius:0}
+  .sw-metro{background:transparent;height:0;border-top:3.5px dashed #A855F7;border-radius:0}
 
   /* Attribution */
   .rmap-attr{
     position:absolute;right:10px;bottom:8px;z-index:10;
     max-width:calc(100% - 20px);padding:3px 9px;border-radius:999px;
-    background:rgba(15,23,42,.74);color:#E2E8F0;
+    background:rgba(15,23,42,.76);color:#E2E8F0;
     font:500 10.5px/1.3 var(--f-body);backdrop-filter:blur(6px);
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
@@ -444,7 +472,7 @@ const payload = JSON.stringify({
   /* Custom Project Pill Marker */
   .rmap-pin{
     display:inline-flex;align-items:center;gap:6px;
-    padding:5px 10px 5px 8px;border-radius:999px;border:1.5px solid rgba(255,255,255,.9);
+    padding:5px 10px 5px 8px;border-radius:999px;border:1.5px solid rgba(255,255,255,.95);
     background:#0F172A;color:#fff;font:600 12px/1.15 var(--f-head);
     box-shadow:0 6px 18px rgba(15,23,42,.38);cursor:pointer;
     white-space:nowrap;transition:transform .16s ease,box-shadow .16s ease;
@@ -471,10 +499,10 @@ const payload = JSON.stringify({
   }
   .maplibregl-popup-close-button{
     right:8px!important;top:6px!important;width:28px;height:28px;border-radius:999px;
-    font-size:18px;color:#fff!important;background:rgba(255,255,255,.12)!important;
+    font-size:18px;color:#fff!important;background:rgba(255,255,255,.14)!important;
     display:grid;place-items:center;padding:0!important;
   }
-  .maplibregl-popup-close-button:hover{background:rgba(255,255,255,.24)!important}
+  .maplibregl-popup-close-button:hover{background:rgba(255,255,255,.26)!important}
   .rmap-pop-hd{background:#0F172A;color:#fff;padding:13px 38px 12px 14px}
   .rmap-pop-hd h4{margin:0;font:700 15px/1.3 var(--f-head);color:#fff}
   .rmap-pop-hd p{margin:4px 0 0;font:500 12px/1.3 var(--f-body);color:#CBD5E1}
@@ -602,15 +630,18 @@ const payload = JSON.stringify({
     .rmap-filters{width:100%;justify-content:space-between}
     .rmap-fpill{flex:1;padding:0 8px;font-size:13px}
 
-    .rmap-shell{height:470px;border-radius:18px}
-    .rmap-opacity-card{width:172px;padding:8px 10px;top:10px;left:10px;border-radius:13px}
-    .rmap-opacity-head{font-size:11.5px;margin-bottom:6px}
+    .rmap-shell{height:500px;border-radius:18px}
+    .rmap-tl{top:10px;left:10px;gap:6px;max-width:calc(100% - 110px)}
+    .rmap-basemap-switch{padding:3px}
+    .rmap-bm-btn{min-height:30px;padding:0 9px;font-size:11px}
+    .rmap-opacity-card{width:168px;padding:7px 10px;border-radius:13px}
+    .rmap-opacity-head{font-size:11px;margin-bottom:5px}
     .rmap-tr{top:10px;right:10px;gap:6px}
-    .rmap-status{font-size:11px;padding:5px 9px}
+    .rmap-status{font-size:10.5px;padding:5px 8px}
     .rmap-tool-btn{width:34px;height:34px;font-size:18px}
-    .rmap-layers{left:10px;bottom:30px;padding:7px 10px;gap:5px;border-radius:13px}
+    .rmap-layers{left:10px;bottom:32px;padding:7px 10px;gap:5px;border-radius:13px}
     .rmap-chk{font-size:11.5px}
-    .rmap-attr{font-size:9.5px;left:10px;right:10px;bottom:6px;text-align:center}
+    .rmap-attr{font-size:9px;left:10px;right:10px;bottom:6px;text-align:center}
 
     .rmap-pin{padding:4px 8px 4px 6px;font-size:11px;gap:4px}
     .rmap-pin-price{padding-left:5px}
@@ -653,6 +684,10 @@ const payload = JSON.stringify({
     sample?: boolean;
     detailUrl?: string;
     zaloPrompt?: string;
+    overlayImage?: {
+      imageUrl: string;
+      coordinates: [[number, number], [number, number], [number, number], [number, number]];
+    };
     masterplan?: {
       imageUrl: string;
       coordinates: [[number, number], [number, number], [number, number], [number, number]];
@@ -705,6 +740,15 @@ const payload = JSON.stringify({
     return 'bridges';
   }
 
+  function midpointOfLine(coords: Array<[number, number]>): [number, number] | null {
+    if (!coords.length) return null;
+    if (coords.length === 1) return coords[0];
+    if (coords.length === 2) {
+      return [(coords[0][0] + coords[1][0]) / 2, (coords[0][1] + coords[1][1]) / 2];
+    }
+    return coords[Math.floor(coords.length / 2)];
+  }
+
   function initRegionalMap(root: HTMLElement) {
     if (root.dataset.rmapInit === '1') return;
     root.dataset.rmapInit = '1';
@@ -721,13 +765,6 @@ const payload = JSON.stringify({
     const mobCountEl = root.querySelector<HTMLElement>('[data-mob-pcount]');
     const projSubEl = root.querySelector<HTMLElement>('[data-proj-subtitle]');
 
-    const viName: maplibregl.ExpressionSpecification = [
-      'coalesce',
-      ['get', 'name:vi'],
-      ['get', 'name:latin'],
-      ['get', 'name'],
-    ];
-
     const map = new maplibregl.Map({
       container: canvas,
       center: cfg.center,
@@ -739,120 +776,103 @@ const payload = JSON.stringify({
         version: 8,
         glyphs: 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf',
         sources: {
+          // Mode 1: Satellite (Esri World Imagery) + crisp road/place labels overlay (CARTO)
           esriSatellite: {
             type: 'raster',
             tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
             tileSize: 256,
             maxzoom: 19,
           },
-          openfreemap: {
-            type: 'vector',
-            url: 'https://tiles.openfreemap.org/planet',
+          satLabels: {
+            type: 'raster',
+            tiles: [
+              'https://a.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png',
+              'https://b.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png',
+              'https://c.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png',
+            ],
+            tileSize: 256,
+            maxzoom: 19,
+          },
+          // Mode 2: Default light road map (CARTO Voyager @2x)
+          cartoStreets: {
+            type: 'raster',
+            tiles: [
+              'https://a.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
+              'https://b.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
+              'https://c.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}@2x.png',
+            ],
+            tileSize: 256,
+            maxzoom: 19,
           },
         },
         layers: [
           {
-            id: 'esri-world-imagery',
+            id: 'base-satellite',
             type: 'raster',
             source: 'esriSatellite',
-            paint: { 'raster-fade-duration': 180 },
-          },
-          // Translucent road network overlay from OpenFreeMap / OSM
-          {
-            id: 'ofm-roads-minor',
-            type: 'line',
-            source: 'openfreemap',
-            'source-layer': 'transportation',
-            minzoom: 12,
-            filter: ['in', 'class', 'secondary', 'tertiary'],
-            paint: {
-              'line-color': 'rgba(255,255,255,0.28)',
-              'line-width': ['interpolate', ['linear'], ['zoom'], 12, 0.8, 16, 2.2],
-            },
+            layout: { visibility: 'visible' },
+            paint: { 'raster-fade-duration': 150 },
           },
           {
-            id: 'ofm-roads-major',
-            type: 'line',
-            source: 'openfreemap',
-            'source-layer': 'transportation',
-            filter: ['in', 'class', 'motorway', 'trunk', 'primary'],
-            paint: {
-              'line-color': 'rgba(255,255,255,0.48)',
-              'line-width': ['interpolate', ['linear'], ['zoom'], 10, 0.8, 15, 2.8],
-            },
+            id: 'base-sat-labels',
+            type: 'raster',
+            source: 'satLabels',
+            layout: { visibility: 'visible' },
+            paint: { 'raster-opacity': 0.92, 'raster-fade-duration': 120 },
           },
-          // Vietnamese road names
           {
-            id: 'ofm-road-labels',
-            type: 'symbol',
-            source: 'openfreemap',
-            'source-layer': 'transportation_name',
-            minzoom: 12.2,
-            layout: {
-              'symbol-placement': 'line',
-              'text-field': viName,
-              'text-font': ['Noto Sans Regular'],
-              'text-size': ['interpolate', ['linear'], ['zoom'], 12, 10, 16, 12.5],
-              'text-max-angle': 30,
-            },
-            paint: {
-              'text-color': '#F8FAFC',
-              'text-halo-color': 'rgba(15,23,42,0.88)',
-              'text-halo-width': 1.4,
-            },
-          },
-          // Vietnamese place labels (district, ward, neighborhood)
-          {
-            id: 'ofm-place-labels',
-            type: 'symbol',
-            source: 'openfreemap',
-            'source-layer': 'place',
-            filter: ['in', 'class', 'city', 'town', 'suburb', 'quarter', 'neighbourhood', 'village'],
-            layout: {
-              'text-field': viName,
-              'text-font': ['Noto Sans Bold'],
-              'text-size': [
-                'match', ['get', 'class'],
-                'city', 15,
-                'town', 13,
-                'suburb', 12,
-                10.5,
-              ],
-              'text-max-width': 8,
-            },
-            paint: {
-              'text-color': '#FFFFFF',
-              'text-halo-color': 'rgba(15,23,42,0.92)',
-              'text-halo-width': 1.8,
-            },
-          },
-          // Water labels (Sông Hồng, etc.)
-          {
-            id: 'ofm-water-labels',
-            type: 'symbol',
-            source: 'openfreemap',
-            'source-layer': 'water_name',
-            layout: {
-              'text-field': viName,
-              'text-font': ['Noto Sans Regular'],
-              'text-size': 11,
-            },
-            paint: {
-              'text-color': '#BAE6FD',
-              'text-halo-color': 'rgba(15,23,42,0.8)',
-              'text-halo-width': 1.3,
-            },
+            id: 'base-streets',
+            type: 'raster',
+            source: 'cartoStreets',
+            layout: { visibility: 'none' },
+            paint: { 'raster-fade-duration': 150 },
           },
         ],
       },
     });
 
+    // Non-fatal error logging for tile hiccups
+    map.on('error', (e) => {
+      if (e?.error) console.warn('[RegionalInfraMap]', e.error.message || e.error);
+    });
+
     const markers = new Map<string, { marker: maplibregl.Marker; el: HTMLButtonElement; project: MapProject }>();
-    const masterplanLayerIds: string[] = [];
+    const overlayLayerIds: string[] = [];
+    const layerGroups: Record<'bridges' | 'rings' | 'metro', string[]> = {
+      bridges: [],
+      rings: [],
+      metro: [],
+    };
+    const casingLayerIds: string[] = [];
     let currentPopup: maplibregl.Popup | null = null;
-    let activeTypeFilter = 'all';
-    let highlightedInfraId: string | null = null;
+    let currentBasemap: 'satellite' | 'streets' = 'satellite';
     const layerState = { bridges: true, rings: true, metro: true };
+
+    function setBasemap(mode: 'satellite' | 'streets') {
+      currentBasemap = mode;
+      const isSat = mode === 'satellite';
+      if (map.getLayer('base-satellite')) {
+        map.setLayoutProperty('base-satellite', 'visibility', isSat ? 'visible' : 'none');
+      }
+      if (map.getLayer('base-sat-labels')) {
+        map.setLayoutProperty('base-sat-labels', 'visibility', isSat ? 'visible' : 'none');
+      }
+      if (map.getLayer('base-streets')) {
+        map.setLayoutProperty('base-streets', 'visibility', isSat ? 'none' : 'visible');
+      }
+
+      // Adjust casing contrast so routes stay super vivid on both light & dark basemaps
+      const casingColor = isSat ? 'rgba(15,23,42,0.88)' : 'rgba(255,255,255,0.95)';
+      casingLayerIds.forEach((id) => {
+        if (map.getLayer(id)) map.setPaintProperty(id, 'line-color', casingColor);
+      });
+
+      root.querySelectorAll<HTMLButtonElement>('[data-rmap-basemap] [data-bm]').forEach((b) => {
+        const active = b.dataset.bm === mode;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+    }
 
     function buildPopupHtml(p: MapProject) {
       const extAttrs = cfg.isZaloExternal ? ' target="_blank" rel="noopener"' : '';
@@ -900,13 +920,16 @@ const payload = JSON.stringify({
       const ratio = Math.max(0, Math.min(1, valPct / 100));
       if (opacityVal) opacityVal.textContent = `${valPct}%`;
 
+      // 1) Directly drive fill-opacity & line-opacity of project boundary polygons
       if (map.getLayer('proj-poly-fill')) {
-        map.setPaintProperty('proj-poly-fill', 'fill-opacity', 0.24 * ratio);
+        map.setPaintProperty('proj-poly-fill', 'fill-opacity', Number((0.52 * ratio).toFixed(3)));
       }
       if (map.getLayer('proj-poly-line')) {
-        map.setPaintProperty('proj-poly-line', 'line-opacity', 0.85 * Math.max(0.15, ratio));
+        map.setPaintProperty('proj-poly-line', 'line-opacity', Number(Math.max(0.12, 0.95 * ratio).toFixed(3)));
       }
-      masterplanLayerIds.forEach((id) => {
+
+      // 2) Directly drive raster-opacity of project masterplan / overlayImage layers
+      overlayLayerIds.forEach((id) => {
         if (map.getLayer(id)) {
           map.setPaintProperty(id, 'raster-opacity', ratio);
         }
@@ -914,38 +937,32 @@ const payload = JSON.stringify({
     }
 
     function syncInfraVisibility() {
-      const vis = (ok: boolean) => (ok ? 'visible' : 'none');
-      ['infra-bridges-casing', 'infra-bridges-line', 'infra-bridges-pt', 'infra-bridges-label'].forEach((id) => {
-        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis(layerState.bridges));
-      });
-      ['infra-rings-casing', 'infra-rings-line', 'infra-rings-label'].forEach((id) => {
-        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis(layerState.rings));
-      });
-      ['infra-metro-casing', 'infra-metro-line', 'infra-metro-label'].forEach((id) => {
-        if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis(layerState.metro));
+      (['bridges', 'rings', 'metro'] as const).forEach((key) => {
+        const vis = layerState[key] ? 'visible' : 'none';
+        layerGroups[key].forEach((id) => {
+          if (map.getLayer(id)) map.setLayoutProperty(id, 'visibility', vis);
+        });
       });
     }
 
     function highlightInfra(id: string | null) {
-      highlightedInfraId = id;
-      const filterExpr: maplibregl.FilterSpecification = id
+      const f: maplibregl.FilterSpecification = id
         ? ['==', ['get', 'id'], id]
         : ['==', ['get', 'id'], '__none__'];
-      if (map.getLayer('infra-highlight-line')) {
-        map.setFilter('infra-highlight-line', filterExpr);
-      }
-      if (map.getLayer('infra-highlight-pt')) {
-        map.setFilter('infra-highlight-pt', filterExpr);
-      }
+      if (map.getLayer('infra-highlight-line')) map.setFilter('infra-highlight-line', f);
+      if (map.getLayer('infra-highlight-pt')) map.setFilter('infra-highlight-pt', f);
     }
 
     function applyTypeFilter(typeVal: string) {
-      activeTypeFilter = typeVal;
       let count = 0;
+      const allowedIds: string[] = [];
 
       cfg.projects.forEach((p) => {
         const show = matchesType(p, typeVal);
-        if (show) count++;
+        if (show) {
+          count++;
+          allowedIds.push(p.id);
+        }
         const m = markers.get(p.id);
         if (m) m.el.style.display = show ? 'inline-flex' : 'none';
         const card = root.querySelector<HTMLElement>(`[data-proj-card="${p.id}"]`);
@@ -956,20 +973,36 @@ const payload = JSON.stringify({
       if (mobCountEl) mobCountEl.textContent = String(count);
       if (projSubEl) projSubEl.textContent = `${count} dự án khớp bộ lọc`;
 
-      // Filter polygons too
       if (map.getLayer('proj-poly-fill')) {
-        const allowedIds = cfg.projects.filter((p) => matchesType(p, typeVal)).map((p) => p.id);
         const f: maplibregl.FilterSpecification = ['in', ['get', 'id'], ['literal', allowedIds]];
         map.setFilter('proj-poly-fill', f);
         map.setFilter('proj-poly-line', f);
       }
-      if (currentPopup && !cfg.projects.some((p) => matchesType(p, typeVal))) {
-        currentPopup.remove();
-      }
+      if (currentPopup && count === 0) currentPopup.remove();
+    }
+
+    function showInfraPopup(h: MapInfra, lngLat: maplibregl.LngLatLike) {
+      currentPopup?.remove();
+      currentPopup = new maplibregl.Popup({ offset: 12, maxWidth: '280px' })
+        .setLngLat(lngLat)
+        .setHTML(`
+          <div class="rmap-pop">
+            <div class="rmap-pop-hd">
+              <h4>${esc(h.name)}</h4>
+              <p>${esc(h.categoryLabel)} · ${esc(h.statusLabel)}</p>
+            </div>
+            <div class="rmap-pop-bd">
+              <p class="rmap-pop-st"><strong>Tiến độ:</strong> ${esc(h.timeline)}</p>
+              <p class="rmap-pop-st">${esc(h.impact)}</p>
+              ${h.sample ? '<span class="rmap-pop-ref">Số liệu tham chiếu</span>' : ''}
+            </div>
+          </div>
+        `)
+        .addTo(map);
     }
 
     map.on('load', () => {
-      // 1) Project polygon boundaries (fallback & base layer)
+      // 1) Project Polygon boundary layers (ALWAYS ON TOP of both basemaps)
       const polyFeatures = cfg.projects
         .filter((p) => p.polygon && p.polygon.length >= 4)
         .map((p) => ({
@@ -988,8 +1021,8 @@ const payload = JSON.stringify({
         type: 'fill',
         source: 'proj-polys',
         paint: {
-          'fill-color': ['case', ['get', 'featured'], '#C89B2B', '#0F172A'],
-          'fill-opacity': 0.18,
+          'fill-color': ['case', ['get', 'featured'], '#C89B2B', '#0EA5E9'],
+          'fill-opacity': 0.34,
         },
       });
       map.addLayer({
@@ -997,249 +1030,253 @@ const payload = JSON.stringify({
         type: 'line',
         source: 'proj-polys',
         paint: {
-          'line-color': ['case', ['get', 'featured'], '#E0B442', '#F8FAFC'],
-          'line-width': 2.2,
-          'line-dasharray': [2, 1.5],
-          'line-opacity': 0.85,
+          'line-color': ['case', ['get', 'featured'], '#FDE047', '#38BDF8'],
+          'line-width': 2.5,
+          'line-opacity': 0.9,
         },
       });
 
-      // 2) Optional masterplan raster overlays (from img.mrthongtin.com)
+      // 2) Optional raster overlay images (supports both overlayImage and masterplan fields)
       cfg.projects.forEach((p) => {
-        if (!p.masterplan?.imageUrl || !p.masterplan?.coordinates) return;
-        const srcId = `mp-src-${p.id}`;
-        const lyrId = `mp-lyr-${p.id}`;
+        const img = p.overlayImage ?? p.masterplan;
+        if (!img?.imageUrl || !img?.coordinates) return;
+        const srcId = `ov-src-${p.id}`;
+        const lyrId = `ov-lyr-${p.id}`;
         map.addSource(srcId, {
           type: 'image',
-          url: p.masterplan.imageUrl,
-          coordinates: p.masterplan.coordinates,
+          url: img.imageUrl,
+          coordinates: img.coordinates,
         });
         map.addLayer({
           id: lyrId,
           type: 'raster',
           source: srcId,
-          paint: { 'raster-opacity': 0.75, 'raster-fade-duration': 0 },
+          paint: { 'raster-opacity': 0.65, 'raster-fade-duration': 0 },
         });
-        masterplanLayerIds.push(lyrId);
+        overlayLayerIds.push(lyrId);
       });
 
-      // 3) Infrastructure GeoJSON source
-      const infraFeatures = cfg.infrastructure.map((h) => ({
-        type: 'Feature' as const,
-        properties: {
-          id: h.id,
-          name: h.name,
-          category: h.category,
-          group: infraGroupKey(h.category),
-          status: h.status,
-          statusLabel: h.statusLabel,
-        },
-        geometry: {
-          type: h.geometryType,
-          coordinates: h.coordinates,
-        } as GeoJSON.Geometry,
-      }));
+      // 3) Infrastructure GeoJSON sources (Lines + Bridge Points + Metro Stations)
+      const infraLineFeatures = cfg.infrastructure
+        .filter((h) => h.geometryType === 'LineString')
+        .map((h) => ({
+          type: 'Feature' as const,
+          properties: {
+            id: h.id,
+            name: h.name,
+            category: h.category,
+            group: infraGroupKey(h.category),
+            isActive: h.status === 'da-van-hanh',
+            status: h.status,
+          },
+          geometry: {
+            type: 'LineString' as const,
+            coordinates: h.coordinates as Array<[number, number]>,
+          },
+        }));
 
-      map.addSource('infra-data', {
+      const bridgePointFeatures: Array<GeoJSON.Feature<GeoJSON.Point>> = [];
+      const metroStationFeatures: Array<GeoJSON.Feature<GeoJSON.Point>> = [];
+
+      cfg.infrastructure.forEach((h) => {
+        const grp = infraGroupKey(h.category);
+        if (h.geometryType === 'Point') {
+          bridgePointFeatures.push({
+            type: 'Feature',
+            properties: { id: h.id, name: h.name, group: grp },
+            geometry: { type: 'Point', coordinates: h.coordinates as [number, number] },
+          });
+        } else if (h.geometryType === 'LineString') {
+          const pts = h.coordinates as Array<[number, number]>;
+          if (grp === 'bridges') {
+            const mid = midpointOfLine(pts);
+            if (mid) {
+              bridgePointFeatures.push({
+                type: 'Feature',
+                properties: { id: h.id, name: h.name, group: 'bridges' },
+                geometry: { type: 'Point', coordinates: mid },
+              });
+            }
+          } else if (grp === 'metro') {
+            pts.forEach((pt) => {
+              metroStationFeatures.push({
+                type: 'Feature',
+                properties: { id: h.id, name: h.name, group: 'metro' },
+                geometry: { type: 'Point', coordinates: pt },
+              });
+            });
+          }
+        }
+      });
+
+      map.addSource('infra-lines', {
         type: 'geojson',
-        data: { type: 'FeatureCollection', features: infraFeatures },
+        data: { type: 'FeatureCollection', features: infraLineFeatures },
+      });
+      map.addSource('infra-bridge-pts', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: bridgePointFeatures },
+      });
+      map.addSource('infra-metro-stations', {
+        type: 'geojson',
+        data: { type: 'FeatureCollection', features: metroStationFeatures },
       });
 
-      // Highlight glow layer underneath/over active infra
+      // Highlight glow layers (when user clicks an infra card or route)
       map.addLayer({
         id: 'infra-highlight-line',
         type: 'line',
-        source: 'infra-data',
+        source: 'infra-lines',
         filter: ['==', ['get', 'id'], '__none__'],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: {
-          'line-color': '#FDE047',
-          'line-width': 13,
-          'line-opacity': 0.65,
-          'line-blur': 3,
-        },
+        paint: { 'line-color': '#FDE047', 'line-width': 13, 'line-opacity': 0.72, 'line-blur': 2.5 },
       });
       map.addLayer({
         id: 'infra-highlight-pt',
         type: 'circle',
-        source: 'infra-data',
+        source: 'infra-bridge-pts',
         filter: ['==', ['get', 'id'], '__none__'],
-        paint: {
-          'circle-radius': 20,
-          'circle-color': '#FDE047',
-          'circle-opacity': 0.35,
-          'circle-stroke-width': 3,
-          'circle-stroke-color': '#FDE047',
-        },
+        paint: { 'circle-radius': 18, 'circle-color': '#FDE047', 'circle-opacity': 0.35, 'circle-stroke-width': 3, 'circle-stroke-color': '#FDE047' },
       });
 
-      // Ring roads (Vành đai)
+      // --- A) Đường Vành đai (#38BDF8): casing 7px + solid/dashed 4px ---
+      const ringCasing = 'infra-rings-casing';
+      const ringSolid = 'infra-rings-solid';
+      const ringDashed = 'infra-rings-dashed';
       map.addLayer({
-        id: 'infra-rings-casing',
+        id: ringCasing,
         type: 'line',
-        source: 'infra-data',
-        filter: ['all', ['==', ['get', 'group'], 'rings'], ['==', ['geometry-type'], 'LineString']],
+        source: 'infra-lines',
+        filter: ['==', ['get', 'group'], 'rings'],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': 'rgba(15,23,42,0.75)', 'line-width': 7 },
+        paint: { 'line-color': 'rgba(15,23,42,0.88)', 'line-width': 7 },
       });
       map.addLayer({
-        id: 'infra-rings-line',
+        id: ringSolid,
         type: 'line',
-        source: 'infra-data',
-        filter: ['all', ['==', ['get', 'group'], 'rings'], ['==', ['geometry-type'], 'LineString']],
+        source: 'infra-lines',
+        filter: ['all', ['==', ['get', 'group'], 'rings'], ['==', ['get', 'isActive'], true]],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: {
-          'line-color': '#38BDF8',
-          'line-width': 4,
-          'line-dasharray': ['case', ['==', ['get', 'status'], 'da-van-hanh'], ['literal', [1]], ['literal', [2.4, 1.6]]],
-        },
+        paint: { 'line-color': '#38BDF8', 'line-width': 4 },
       });
       map.addLayer({
-        id: 'infra-rings-label',
-        type: 'symbol',
-        source: 'infra-data',
-        filter: ['all', ['==', ['get', 'group'], 'rings'], ['==', ['geometry-type'], 'LineString']],
-        layout: {
-          'symbol-placement': 'line-center',
-          'text-field': ['get', 'name'],
-          'text-font': ['Noto Sans Bold'],
-          'text-size': 11,
-          'text-max-angle': 45,
-        },
-        paint: {
-          'text-color': '#E0F2FE',
-          'text-halo-color': 'rgba(15,23,42,0.92)',
-          'text-halo-width': 1.8,
-        },
+        id: ringDashed,
+        type: 'line',
+        source: 'infra-lines',
+        filter: ['all', ['==', ['get', 'group'], 'rings'], ['==', ['get', 'isActive'], false]],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#38BDF8', 'line-width': 4, 'line-dasharray': [2, 1.5] },
       });
+      casingLayerIds.push(ringCasing);
+      layerGroups.rings.push(ringCasing, ringSolid, ringDashed);
 
-      // Bridges & Major corridors (Cầu & Nút giao / Trục lớn)
+      // --- B) Cầu & Nút giao (#F59E0B): casing 7px + solid/dashed 4px + circle points ---
+      const brCasing = 'infra-bridges-casing';
+      const brSolid = 'infra-bridges-solid';
+      const brDashed = 'infra-bridges-dashed';
+      const brPts = 'infra-bridges-pts';
       map.addLayer({
-        id: 'infra-bridges-casing',
+        id: brCasing,
         type: 'line',
-        source: 'infra-data',
-        filter: ['all', ['==', ['get', 'group'], 'bridges'], ['==', ['geometry-type'], 'LineString']],
+        source: 'infra-lines',
+        filter: ['==', ['get', 'group'], 'bridges'],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': 'rgba(15,23,42,0.8)', 'line-width': 7.5 },
+        paint: { 'line-color': 'rgba(15,23,42,0.88)', 'line-width': 7 },
       });
       map.addLayer({
-        id: 'infra-bridges-line',
+        id: brSolid,
         type: 'line',
-        source: 'infra-data',
-        filter: ['all', ['==', ['get', 'group'], 'bridges'], ['==', ['geometry-type'], 'LineString']],
+        source: 'infra-lines',
+        filter: ['all', ['==', ['get', 'group'], 'bridges'], ['==', ['get', 'isActive'], true]],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: {
-          'line-color': ['case', ['==', ['get', 'status'], 'da-van-hanh'], '#FBBF24', '#F59E0B'],
-          'line-width': 4.5,
-          'line-dasharray': ['case', ['==', ['get', 'status'], 'da-van-hanh'], ['literal', [1]], ['literal', [2.2, 1.4]]],
-        },
+        paint: { 'line-color': '#F59E0B', 'line-width': 4 },
       });
       map.addLayer({
-        id: 'infra-bridges-pt',
+        id: brDashed,
+        type: 'line',
+        source: 'infra-lines',
+        filter: ['all', ['==', ['get', 'group'], 'bridges'], ['==', ['get', 'isActive'], false]],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#F59E0B', 'line-width': 4, 'line-dasharray': [2, 1.5] },
+      });
+      map.addLayer({
+        id: brPts,
         type: 'circle',
-        source: 'infra-data',
-        filter: ['all', ['==', ['get', 'group'], 'bridges'], ['==', ['geometry-type'], 'Point']],
+        source: 'infra-bridge-pts',
         paint: {
-          'circle-radius': 8,
+          'circle-radius': 6.5,
           'circle-color': '#F59E0B',
           'circle-stroke-width': 2.5,
           'circle-stroke-color': '#FFFFFF',
         },
       });
-      map.addLayer({
-        id: 'infra-bridges-label',
-        type: 'symbol',
-        source: 'infra-data',
-        filter: ['==', ['get', 'group'], 'bridges'],
-        layout: {
-          'symbol-placement': ['case', ['==', ['geometry-type'], 'Point'], 'point', 'line-center'],
-          'text-field': ['get', 'name'],
-          'text-font': ['Noto Sans Bold'],
-          'text-size': 11,
-          'text-offset': [0, -1.2],
-          'text-max-width': 12,
-        },
-        paint: {
-          'text-color': '#FEF3C7',
-          'text-halo-color': 'rgba(15,23,42,0.92)',
-          'text-halo-width': 1.8,
-        },
-      });
+      casingLayerIds.push(brCasing);
+      layerGroups.bridges.push(brCasing, brSolid, brDashed, brPts);
 
-      // Metro lines
+      // --- C) Tuyến Metro (#A855F7): casing 7px + dashed/solid 4px + white station dots w/ purple border ---
+      const mtCasing = 'infra-metro-casing';
+      const mtSolid = 'infra-metro-solid';
+      const mtDashed = 'infra-metro-dashed';
+      const mtStations = 'infra-metro-stations-layer';
       map.addLayer({
-        id: 'infra-metro-casing',
+        id: mtCasing,
         type: 'line',
-        source: 'infra-data',
-        filter: ['all', ['==', ['get', 'group'], 'metro'], ['==', ['geometry-type'], 'LineString']],
+        source: 'infra-lines',
+        filter: ['==', ['get', 'group'], 'metro'],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': 'rgba(15,23,42,0.75)', 'line-width': 6.5 },
+        paint: { 'line-color': 'rgba(15,23,42,0.88)', 'line-width': 7 },
       });
       map.addLayer({
-        id: 'infra-metro-line',
+        id: mtSolid,
         type: 'line',
-        source: 'infra-data',
-        filter: ['all', ['==', ['get', 'group'], 'metro'], ['==', ['geometry-type'], 'LineString']],
+        source: 'infra-lines',
+        filter: ['all', ['==', ['get', 'group'], 'metro'], ['==', ['get', 'isActive'], true]],
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: {
-          'line-color': '#C084FC',
-          'line-width': 3.8,
-          'line-dasharray': ['case', ['==', ['get', 'status'], 'da-van-hanh'], ['literal', [1]], ['literal', [1.8, 1.5]]],
-        },
+        paint: { 'line-color': '#A855F7', 'line-width': 4 },
       });
       map.addLayer({
-        id: 'infra-metro-label',
-        type: 'symbol',
-        source: 'infra-data',
-        filter: ['all', ['==', ['get', 'group'], 'metro'], ['==', ['geometry-type'], 'LineString']],
-        layout: {
-          'symbol-placement': 'line-center',
-          'text-field': ['get', 'name'],
-          'text-font': ['Noto Sans Bold'],
-          'text-size': 11,
-        },
+        id: mtDashed,
+        type: 'line',
+        source: 'infra-lines',
+        filter: ['all', ['==', ['get', 'group'], 'metro'], ['==', ['get', 'isActive'], false]],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#A855F7', 'line-width': 4, 'line-dasharray': [2, 1.5] },
+      });
+      map.addLayer({
+        id: mtStations,
+        type: 'circle',
+        source: 'infra-metro-stations',
         paint: {
-          'text-color': '#F3E8FF',
-          'text-halo-color': 'rgba(15,23,42,0.92)',
-          'text-halo-width': 1.8,
+          'circle-radius': 5,
+          'circle-color': '#FFFFFF',
+          'circle-stroke-width': 2.5,
+          'circle-stroke-color': '#A855F7',
         },
       });
+      casingLayerIds.push(mtCasing);
+      layerGroups.metro.push(mtCasing, mtSolid, mtDashed, mtStations);
 
-      // Click infra directly on map -> highlight & popup
-      ['infra-bridges-line', 'infra-bridges-pt', 'infra-rings-line', 'infra-metro-line'].forEach((lyr) => {
+      // Click handlers on all interactive infra layers
+      const clickableLayers = [ringSolid, ringDashed, brSolid, brDashed, brPts, mtSolid, mtDashed, mtStations];
+      clickableLayers.forEach((lyr) => {
         map.on('click', lyr, (e) => {
           const fid = e.features?.[0]?.properties?.id as string | undefined;
           const h = cfg.infrastructure.find((x) => x.id === fid);
           if (!h) return;
           highlightInfra(h.id);
-          currentPopup?.remove();
-          currentPopup = new maplibregl.Popup({ offset: 12, maxWidth: '280px' })
-            .setLngLat(e.lngLat)
-            .setHTML(`
-              <div class="rmap-pop">
-                <div class="rmap-pop-hd">
-                  <h4>${esc(h.name)}</h4>
-                  <p>${esc(h.categoryLabel)} · ${esc(h.statusLabel)}</p>
-                </div>
-                <div class="rmap-pop-bd">
-                  <p class="rmap-pop-st"><strong>Tiến độ:</strong> ${esc(h.timeline)}</p>
-                  <p class="rmap-pop-st">${esc(h.impact)}</p>
-                  ${h.sample ? '<span class="rmap-pop-ref">Số liệu tham chiếu</span>' : ''}
-                </div>
-              </div>
-            `)
-            .addTo(map);
+          showInfraPopup(h, e.lngLat);
         });
         map.on('mouseenter', lyr, () => { map.getCanvas().style.cursor = 'pointer'; });
         map.on('mouseleave', lyr, () => { map.getCanvas().style.cursor = ''; });
       });
 
-      // Apply initial opacity (75%)
-      applyOpacity(Number(opacityInput?.value ?? 75));
+      // Apply initial opacity (65%), basemap casing, and checkbox visibility
+      applyOpacity(Number(opacityInput?.value ?? 65));
+      setBasemap(currentBasemap);
       syncInfraVisibility();
     });
 
-    // Add Pill Markers for all projects
+    // Add Pill Markers for all projects (HTML markers always sit above all WebGL layers)
     cfg.projects.forEach((p) => {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1257,7 +1294,15 @@ const payload = JSON.stringify({
       markers.set(p.id, { marker, el: btn, project: p });
     });
 
-    // Opacity slider
+    // Basemap switcher buttons ("Vệ tinh" / "Bản đồ mặc định")
+    root.querySelectorAll<HTMLButtonElement>('[data-rmap-basemap] [data-bm]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.bm === 'streets' ? 'streets' : 'satellite';
+        setBasemap(mode);
+      });
+    });
+
+    // Opacity slider (0% - 100%, default 65%)
     opacityInput?.addEventListener('input', () => {
       applyOpacity(Number(opacityInput.value));
     });
@@ -1347,24 +1392,8 @@ const payload = JSON.stringify({
         highlightInfra(h.id);
         shell.scrollIntoView({ behavior: 'smooth', block: 'center' });
         setTimeout(() => {
-          map.flyTo({ center: h.focusCoords, zoom: h.focusZoom ?? 12.4, speed: 1.15, essential: true });
-          currentPopup?.remove();
-          currentPopup = new maplibregl.Popup({ offset: 12, maxWidth: '280px' })
-            .setLngLat(h.focusCoords)
-            .setHTML(`
-              <div class="rmap-pop">
-                <div class="rmap-pop-hd">
-                  <h4>${esc(h.name)}</h4>
-                  <p>${esc(h.categoryLabel)} · ${esc(h.statusLabel)}</p>
-                </div>
-                <div class="rmap-pop-bd">
-                  <p class="rmap-pop-st"><strong>Tiến độ:</strong> ${esc(h.timeline)}</p>
-                  <p class="rmap-pop-st">${esc(h.impact)}</p>
-                  ${h.sample ? '<span class="rmap-pop-ref">Số liệu tham chiếu</span>' : ''}
-                </div>
-              </div>
-            `)
-            .addTo(map);
+          map.flyTo({ center: h.focusCoords, zoom: h.focusZoom ?? 12.6, speed: 1.15, essential: true });
+          showInfraPopup(h, h.focusCoords);
         }, 260);
       });
     });
@@ -1394,10 +1423,6 @@ const payload = JSON.stringify({
       }
       map.resize();
     });
-
-    // Keep track of unused activeTypeFilter warning suppression
-    void activeTypeFilter;
-    void highlightedInfraId;
   }
 
   document.querySelectorAll<HTMLElement>('[data-rmap-root]').forEach(initRegionalMap);

@@ -5,7 +5,7 @@
   "updatedAt": "19/12/2026",
   "sampleNote": "Số liệu tham chiếu",
   "center": [105.825, 21.116],
-  "zoom": 11.2,
+  "zoom": 11.6,
   "minZoom": 9.5,
   "maxZoom": 18,
   "projects": [
@@ -131,6 +131,25 @@
       ]
     },
     {
+      "id": "cau-thang-long",
+      "name": "Cầu Thăng Long",
+      "category": "cau",
+      "categoryLabel": "Cầu",
+      "status": "da-van-hanh",
+      "statusLabel": "Đã vận hành",
+      "timeline": "Đã sửa chữa & khai thác đồng bộ trục Bắc Thăng Long – Nội Bài",
+      "impact": "Kết nối trực tiếp phía Tây Bắc (Bắc Từ Liêm – Vành đai 3) sang Khu công nghiệp Bắc Thăng Long và Mê Linh.",
+      "sample": true,
+      "focusCoords": [105.785, 21.100],
+      "focusZoom": 13.0,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.783, 21.088],
+        [105.785, 21.100],
+        [105.787, 21.112]
+      ]
+    },
+    {
       "id": "truc-nhat-tan-noi-bai",
       "name": "Trục Nhật Tân – Nội Bài (Đường Võ Nguyên Giáp)",
       "category": "truc-lon",
@@ -140,13 +159,14 @@
       "timeline": "Đã khai thác đồng bộ 6–8 làn xe",
       "impact": "Xương sống đối ngoại kết nối sân bay quốc tế Nội Bài với trung tâm Hà Nội, quy tụ loạt siêu dự án Khu Bắc.",
       "sample": true,
-      "focusCoords": [105.812, 21.148],
+      "focusCoords": [105.815, 21.148],
       "focusZoom": 11.8,
       "geometryType": "LineString",
       "coordinates": [
         [105.822, 21.105],
-        [105.816, 21.132],
-        [105.811, 21.168],
+        [105.819, 21.124],
+        [105.815, 21.148],
+        [105.811, 21.176],
         [105.805, 21.213]
       ]
     },
@@ -160,14 +180,15 @@
       "timeline": "Đang hoàn thiện các đoạn quy hoạch nối QL3 – Bắc Thăng Long",
       "impact": "Tạo vòng liên thông nội vùng Đông Anh – Gia Lâm – Bắc Từ Liêm, phục vụ vận hành khu triển lãm và đô thị mới.",
       "sample": true,
-      "focusCoords": [105.845, 21.112],
+      "focusCoords": [105.854, 21.115],
       "focusZoom": 11.8,
       "geometryType": "LineString",
       "coordinates": [
         [105.788, 21.104],
         [105.819, 21.111],
         [105.854, 21.115],
-        [105.892, 21.096]
+        [105.878, 21.105],
+        [105.896, 21.092]
       ]
     },
     {
@@ -180,7 +201,7 @@
       "timeline": "Mục tiêu hoàn thành đường song hành 2025–2027 (tham chiếu)",
       "impact": "Kết nối Đan Phượng qua cầu Hồng Hà sang Mê Linh – Sóc Sơn, mở chu kỳ hạ tầng mới cho đất dự án Khu Bắc.",
       "sample": true,
-      "focusCoords": [105.748, 21.168],
+      "focusCoords": [105.764, 21.186],
       "focusZoom": 11.3,
       "geometryType": "LineString",
       "coordinates": [
@@ -201,15 +222,36 @@
       "timeline": "Quy hoạch dài hạn mạng lưới đường sắt đô thị Hà Nội",
       "impact": "Liên kết chuỗi đô thị Mê Linh – Đông Anh sang Long Biên và Hoàng Mai, mang tính kỳ vọng dài hạn.",
       "sample": true,
-      "focusCoords": [105.838, 21.132],
+      "focusCoords": [105.815, 21.135],
       "focusZoom": 11.5,
       "geometryType": "LineString",
       "coordinates": [
-        [105.758, 21.166],
-        [105.808, 21.142],
+        [105.748, 21.168],
+        [105.782, 21.152],
+        [105.815, 21.135],
         [105.845, 21.116],
         [105.876, 21.084],
-        [105.898, 21.045]
+        [105.898, 21.048]
+      ]
+    },
+    {
+      "id": "metro-so-2-noi-bai",
+      "name": "Tuyến Metro số 2 (đoạn kéo dài lên Nội Bài)",
+      "category": "metro",
+      "categoryLabel": "Metro",
+      "status": "quy-hoach",
+      "statusLabel": "Quy hoạch",
+      "timeline": "Quy hoạch dài hạn kết nối trung tâm Tây Hồ – sân bay Nội Bài",
+      "impact": "Chạy dọc trục Nhật Tân – Nội Bài qua Thành phố Thông minh Bắc Hà Nội, củng cố sức hút thương mại – dịch vụ Khu Bắc.",
+      "sample": true,
+      "focusCoords": [105.815, 21.148],
+      "focusZoom": 11.6,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.820, 21.072],
+        [105.819, 21.105],
+        [105.815, 21.148],
+        [105.805, 21.213]
       ]
     }
   ]

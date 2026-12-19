@@ -4,8 +4,8 @@
   "subtitle": "Nam Từ Liêm – Hà Đông – Hoài Đức",
   "updatedAt": "19/12/2026",
   "sampleNote": "Số liệu tham chiếu",
-  "center": [105.744, 21.001],
-  "zoom": 11.7,
+  "center": [105.745, 21.005],
+  "zoom": 12,
   "minZoom": 9.5,
   "maxZoom": 18,
   "projects": [
@@ -30,11 +30,11 @@
       "detailUrl": "/tra-cuu-du-an/sola-park-smart-city/",
       "zaloPrompt": "Chào Mr.Thông tin, em muốn hỏi bảng giá và dòng tiền Vinhomes Smart City.",
       "polygon": [
-        [105.734, 21.012],
-        [105.754, 21.011],
+        [105.734, 21.0065],
+        [105.754, 21.006],
         [105.755, 20.994],
         [105.733, 20.995],
-        [105.734, 21.012]
+        [105.734, 21.0065]
       ]
     },
     {
@@ -123,21 +123,57 @@
     {
       "id": "dai-lo-thang-long",
       "name": "Đại lộ Thăng Long",
+      "category": "cau",
+      "categoryLabel": "Cầu & Nút giao",
+      "status": "da-van-hanh",
+      "statusLabel": "Đã vận hành",
+      "timeline": "Đã khai thác đồng bộ trục cao tốc & đường gom",
+      "impact": "Xương sống kết nối Trung tâm Hội nghị Quốc gia – Nam Từ Liêm – Hoài Đức – Hòa Lạc.",
+      "sample": true,
+      "focusCoords": [105.740, 21.007],
+      "focusZoom": 12.2,
+      "geometryType": "LineString",
+      "coordinates": [
+        [105.788, 21.006],
+        [105.764, 21.0065],
+        [105.740, 21.007],
+        [105.716, 21.008],
+        [105.695, 21.009]
+      ]
+    },
+    {
+      "id": "nut-giao-vd35-dltl",
+      "name": "Nút giao khác mức Vành đai 3.5 – Đại lộ Thăng Long",
+      "category": "cau",
+      "categoryLabel": "Cầu & Nút giao",
+      "status": "dang-thi-cong",
+      "statusLabel": "Đang thi công",
+      "timeline": "Đang thi công hầm chui & nhánh kết nối (tham chiếu)",
+      "impact": "Gỡ điểm nghẽn lớn nhất giữa Hoài Đức – Smart City – An Lạc – Geleximco, tăng tốc kết nối Bắc – Nam Khu Tây.",
+      "sample": true,
+      "focusCoords": [105.7295, 21.0068],
+      "focusZoom": 13.5,
+      "geometryType": "Point",
+      "coordinates": [105.7295, 21.0068]
+    },
+    {
+      "id": "truc-le-trong-tan-ha-dong",
+      "name": "Trục Lê Trọng Tấn – Hà Đông",
       "category": "truc-lon",
       "categoryLabel": "Đường trục / Tiện ích lớn",
       "status": "da-van-hanh",
       "statusLabel": "Đã vận hành",
-      "timeline": "Đã khai thác đồng bộ trục cao tốc & đường gom",
-      "impact": "Xương sống kết nối trung tâm Hội nghị Quốc gia – Nam Từ Liêm – Hoài Đức – Hòa Lạc.",
+      "timeline": "Đã khai thác đồng bộ trục rộng ~42 m",
+      "impact": "Kết nối chuỗi đô thị Geleximco – Dương Nội – Smart City – AEON Mall Hà Đông, tạo mặt bằng giá tham chiếu rõ rệt.",
       "sample": true,
-      "focusCoords": [105.736, 21.006],
-      "focusZoom": 12.2,
+      "focusCoords": [105.740, 20.988],
+      "focusZoom": 12.6,
       "geometryType": "LineString",
       "coordinates": [
-        [105.792, 21.006],
-        [105.758, 21.006],
-        [105.724, 21.006],
-        [105.688, 21.004]
+        [105.755, 20.958],
+        [105.748, 20.974],
+        [105.740, 20.988],
+        [105.7295, 21.0068]
       ]
     },
     {
@@ -150,15 +186,17 @@
       "timeline": "Nút giao khác mức Đại lộ Thăng Long đang triển khai (tham chiếu)",
       "impact": "Liên kết chuỗi đô thị Dương Nội – Geleximco – Smart City – An Lạc – Bắc Từ Liêm, giảm tải mạnh cho Vành đai 3.",
       "sample": true,
-      "focusCoords": [105.727, 21.009],
-      "focusZoom": 12.1,
+      "focusCoords": [105.7295, 21.0068],
+      "focusZoom": 12.2,
       "geometryType": "LineString",
       "coordinates": [
         [105.753, 20.954],
-        [105.741, 20.980],
-        [105.729, 21.005],
+        [105.746, 20.973],
+        [105.739, 20.990],
+        [105.7295, 21.0068],
         [105.722, 21.028],
-        [105.725, 21.064]
+        [105.725, 21.055],
+        [105.731, 21.080]
       ]
     },
     {
@@ -171,14 +209,16 @@
       "timeline": "Đường song hành mục tiêu hoàn thiện 2025–2027 (tham chiếu)",
       "impact": "Mở rộng dư địa đô thị về phía Tây Hoài Đức – Đan Phượng và kết nối liên tỉnh sang Hưng Yên, Bắc Ninh.",
       "sample": true,
-      "focusCoords": [105.688, 21.008],
-      "focusZoom": 11.4,
+      "focusCoords": [105.693, 20.986],
+      "focusZoom": 11.5,
       "geometryType": "LineString",
       "coordinates": [
-        [105.712, 20.930],
-        [105.696, 20.972],
+        [105.716, 20.928],
+        [105.702, 20.958],
+        [105.693, 20.986],
         [105.686, 21.012],
-        [105.698, 21.064]
+        [105.691, 21.042],
+        [105.698, 21.068]
       ]
     },
     {
@@ -191,15 +231,16 @@
       "timeline": "Chuẩn bị đầu tư theo quy hoạch đường sắt đô thị Hà Nội",
       "impact": "Chạy dọc Đại lộ Thăng Long qua khu vực Vinhomes Smart City, là cú hích dài hạn cho giá trị căn hộ dọc tuyến.",
       "sample": true,
-      "focusCoords": [105.752, 21.010],
+      "focusCoords": [105.743, 21.0075],
       "focusZoom": 12.1,
       "geometryType": "LineString",
       "coordinates": [
         [105.816, 21.041],
         [105.792, 21.011],
-        [105.754, 21.008],
-        [105.720, 21.008],
-        [105.682, 21.005]
+        [105.768, 21.0075],
+        [105.743, 21.0075],
+        [105.718, 21.0085],
+        [105.688, 21.0065]
       ]
     },
     {
