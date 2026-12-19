@@ -450,7 +450,7 @@ const askItems = [
     const maxRow = d.rows.reduce((a, b) => (a.maxTy >= b.maxTy ? a : b));
     const discMin = minRow.minTy * (1 - d.earlyDiscountPct / 100);
 
-    document.getElementById('bg-kpi-count')!.textContent = `${d.totalUnits} căn`;
+    document.getElementById('bg-kpi-count')!.textContent = d.totalUnits > 0 ? `${d.totalUnits} căn` : 'Chưa đếm được';
     document.getElementById('bg-kpi-types')!.textContent = `${d.rows.length} loại căn`;
     document.getElementById('bg-kpi-min')!.textContent = `${fmtVN(minRow.minTy)} tỷ`;
     document.getElementById('bg-kpi-min-sub')!.textContent = `${minRow.label} ${minRow.areaText}`;
@@ -561,7 +561,9 @@ const askItems = [
     fileStatusEl.textContent = 'Đang đọc';
     fileMetaEl.textContent = `${fmtBytes(file.size)} · đang xử lý...`;
 
+    let aiFailNote = '';
     if (parsed.aiWorkerUrl) {
+      fileMetaEl.textContent = `${fmtBytes(file.size)} · AI đang đọc bảng giá, thường mất 30–60 giây...`;
       try {
         const fd = new FormData();
         fd.append('file', file);
@@ -570,7 +572,14 @@ const askItems = [
           method: 'POST',
           body: fd,
         });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        if (!res.ok) {
+          aiFailNote = res.status === 422 ? 'AI không thấy bảng giá trong tệp này'
+            : res.status === 413 ? 'tệp quá 10 MB'
+            : res.status === 415 ? 'định dạng tệp chưa hỗ trợ'
+            : res.status === 429 ? 'đang quá nhiều lượt, thử lại sau 1 phút'
+            : 'AI tạm bận';
+          throw new Error(`HTTP ${res.status}`);
+        }
         const data = (await res.json()) as Partial<SummaryData>;
         if (Array.isArray(data.rows) && data.rows.length > 0) {
           currentSummary = {
@@ -585,8 +594,10 @@ const askItems = [
           render();
           return;
         }
+        aiFailNote = aiFailNote || 'AI chưa đọc ra loại căn nào';
       } catch {
         // Rơi về Demo mượt nếu worker chưa sẵn sàng hoặc lỗi mạng
+        aiFailNote = aiFailNote || 'chưa kết nối được máy chủ AI';
       }
     } else {
       await new Promise((r) => setTimeout(r, 420));
@@ -597,7 +608,7 @@ const askItems = [
     currentSummary.sourceLabel = 'Demo (tệp trên máy)';
     fileStatusEl.className = 'tk-st ok';
     fileStatusEl.textContent = 'Demo';
-    fileMetaEl.textContent = `${fmtBytes(file.size)} · hiển thị bản tóm tắt mẫu (chưa gắn AI máy chủ)`;
+    fileMetaEl.textContent = `${fmtBytes(file.size)} · ${aiFailNote ? `${aiFailNote}, đang hiện bản tóm tắt mẫu` : 'hiển thị bản tóm tắt mẫu (chưa gắn AI máy chủ)'}`;
     render();
   };
 

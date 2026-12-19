@@ -1,0 +1,22 @@
+# Máy chủ AI cho 2 công cụ: Trợ lý hỏi đáp dự án, Tóm tắt bảng giá chủ đầu tư.
+# Không thuộc web Astro. Triển khai: cd tools/ai ; npx -y wrangler@4 deploy
+# Khoá Gemini cất bằng: npx -y wrangler@4 secret put GEMINI_API_KEY (không bao giờ ghi vào file)
+name = "mrthongtin-ai"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "ai.mrthongtin.com", custom_domain = true }]
+
+# Chặn dùng ké: mỗi IP tối đa 12 lượt / 60 giây
+[[ratelimits]]
+name = "RL"
+namespace_id = "2401"
+simple = { limit = 12, period = 60 }
+
+[vars]
+SITE = "https://mrthongtin.com"
+# Bí danh luôn trỏ bản Flash mới nhất của Google
+GEMINI_MODEL = "gemini-flash-latest"
+ALLOWED_ORIGINS = "https://mrthongtin.com,https://www.mrthongtin.com,http://localhost:4321"

@@ -28,3 +28,4 @@ _handoff/
 
 # Wrangler (công cụ đăng ảnh)
 tools/dang-anh/.wrangler/
+tools/ai/.wrangler/
