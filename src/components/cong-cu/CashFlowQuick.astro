@@ -1,67 +1,183 @@
 ---
-/** Ô tính nhanh dòng tiền (trang chủ): 3 thanh trượt, kết quả 2 mức vay, dẫn sang công cụ đầy đủ. */
-import Icon from '@/components/chung/Icon.astro';
+/**
+ * Tính nhanh dòng tiền mỗi tháng (trang chủ, mục #tinh-nhanh). Bố cục Bento 1 thẻ:
+ * - Desktop (≥1024px): trái 7 cột = 3 thanh trượt + ô Lãi suất/Kỳ hạn + 4 nút lãi nhanh + ghi chú;
+ *   phải 5 cột = thẻ KPI dòng tiền, 3 thanh so sánh vay 40/50/60%, kết luận, nút Mở công cụ đầy đủ.
+ * - Mobile (<1024px): thẻ KPI lên đầu, ẩn mốc min/max, thanh so sánh và kết luận để gọn ~1 màn hình.
+ * Công thức: Vay = Giá × tỷ lệ vay; Thuê ròng = Thuê × 0,75; Trả NH = PMT(lãi tháng, số tháng, tiền vay);
+ * Dòng tiền ròng = Thuê ròng − Trả NH. Công cụ đầy đủ (/kho-cong-cu/tinh-dong-tien/) tính chi tiết hơn.
+ */
 import { settings } from '@/lib/site';
 import { routes } from '@/lib/routes';
+
 const c = settings.cashflow;
-const base = { lai: c.laiNhanh, soNam: c.soNam, thangTrong: c.thangTrong, chiPhiVanHanh: c.chiPhiVanHanh, tangGiaThue: c.tangGiaThue };
+const uid = `cfq-${Math.random().toString(36).slice(2, 7)}`;
+const LAI_NHANH = [6.5, 8.5, 10.5, 12];
+const vn = (x: number) => x.toLocaleString('vi-VN');
+const sliders = [
+  { k: 'gia', label: 'Giá căn', min: 1, max: 15, step: 0.1, value: c.giaCan, lo: '1 tỷ', hi: '15 tỷ' },
+  { k: 'vay', label: 'Vay ngân hàng', min: 0, max: 80, step: 5, value: 65, lo: '0%', hi: '80%' },
+  { k: 'thue', label: 'Tiền thuê mỗi tháng', min: 0, max: 60, step: 0.5, value: 28, lo: '0 tr', hi: '60 tr' },
+];
 ---
-<div class="bento cf" data-cfq data-base={JSON.stringify(base)}>
-  <div class="l">
-    <span class="eyebrow">Tính nhanh trong 10 giây</span>
-    <h3>Căn của anh chị, dòng tiền mỗi tháng là bao nhiêu?</h3>
-    <p>Lãi cố định {c.laiNhanh.toLocaleString('vi-VN')}%, vay {c.soNam} năm, trả đều hằng tháng, đã trừ thuế và 1 tháng trống.</p>
-    <div class="sl"><div class="top"><label for="q-gia">Giá căn</label><b data-v="gia"></b></div><input id="q-gia" type="range" min="1" max="15" step="0.1" value={c.giaCan} data-q="gia" /></div>
-    <div class="sl"><div class="top"><label for="q-vay">Vay ngân hàng</label><b data-v="vay"></b></div><input id="q-vay" type="range" min="0" max="80" step="5" value="65" data-q="vay" /></div>
-    <div class="sl"><div class="top"><label for="q-thue">Tiền thuê mỗi tháng</label><b data-v="thue"></b></div><input id="q-thue" type="range" min="0" max="60" step="0.5" value="28" data-q="thue" /></div>
+<div class="cfq rounded-3xl bg-white border border-slate-200/80 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12" data-cfq data-full-base={routes.tinhDongTien()}>
+  {/* ===== Cột nhập ===== */}
+  <div class="lg:col-span-7 order-2 lg:order-1 p-3 lg:p-7 space-y-2.5 lg:space-y-5">
+    {sliders.map((s) => (
+      <div class="cfq-sl">
+        <div class="flex items-baseline justify-between gap-3">
+          <label for={`${uid}-${s.k}`} class="text-[13px] lg:text-sm font-semibold text-slate-600">{s.label}</label>
+          <b class="cfq-num text-[15px] lg:text-base font-extrabold text-[#0F172A]" data-v={s.k}></b>
+        </div>
+        <input id={`${uid}-${s.k}`} type="range" min={s.min} max={s.max} step={s.step} value={s.value} data-q={s.k} />
+        <div class="hidden lg:flex justify-between text-xs text-slate-400"><span>{s.lo}</span><span>{s.hi}</span></div>
+      </div>
+    ))}
+
+    <div class="grid grid-cols-2 gap-2">
+      <div class="flex flex-col gap-1">
+        <label for={`${uid}-lai`} class="text-[13px] lg:text-sm font-semibold text-slate-600">Lãi suất (%/năm)</label>
+        <input id={`${uid}-lai`} class="cfq-in" type="number" inputmode="decimal" min="0" max="25" step="0.1" value={c.laiNhanh} data-q="lai" />
+      </div>
+      <div class="flex flex-col gap-1">
+        <label for={`${uid}-nam`} class="text-[13px] lg:text-sm font-semibold text-slate-600">Kỳ hạn (năm)</label>
+        <input id={`${uid}-nam`} class="cfq-in" type="number" inputmode="numeric" min="1" max="40" step="1" value={c.soNam} data-q="nam" />
+      </div>
+    </div>
+
+    <div class="grid grid-cols-4 gap-2" role="group" aria-label="Chọn nhanh lãi suất">
+      {LAI_NHANH.map((l) => (
+        <button type="button" class="cfq-chip" data-lai={l} aria-pressed={l === c.laiNhanh ? 'true' : 'false'}>{vn(l)}%</button>
+      ))}
+    </div>
+
+    <p class="text-[11px] tracking-tight lg:tracking-normal lg:text-xs leading-snug text-slate-500" data-note>*Thuê ròng ~75% giá thuê (đã trừ thuế, phí &amp; 1 tháng trống).<span class="hidden lg:inline"> Trả ngân hàng tính đều hằng tháng (gốc + lãi). Kết quả để tham khảo.</span></p>
   </div>
-  <div class="r" aria-live="polite">
-    <div class="row-kv"><span>Trả ngân hàng mỗi tháng</span><b data-v="tra"></b></div>
-    <div class="row-kv"><span>Tiền thuê ròng mỗi tháng</span><b data-v="rong"></b></div>
-    <div class="row-kv big" data-v="box"><span>Dòng tiền ròng</span><b data-v="cf"></b></div>
-    <div class="cmp" data-v="cmp"></div>
-    <p class="read" data-v="read"></p>
-    <a class="btn btn-navy btn-block" href={routes.tinhDongTien()} data-full>Mở công cụ đầy đủ <Icon name="arrow" /></a>
-    <p class="assume">Số tính bằng công thức thật. Kết quả để tham khảo.</p>
+
+  {/* ===== Cột kết quả ===== */}
+  <div class="lg:col-span-5 order-1 lg:order-2 bg-slate-50/80 lg:border-l border-slate-200/80 p-3 lg:p-7 space-y-2.5 lg:space-y-4" aria-live="polite">
+    <div class="rounded-2xl border p-3 lg:p-5 transition-colors" data-v="box">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[13px] lg:text-sm font-semibold text-slate-600">Dòng tiền ròng/tháng</span>
+        <span class="rounded-full px-2.5 py-0.5 text-xs font-bold text-white" data-v="badge"></span>
+      </div>
+      <b class="cfq-num block mt-1 text-[30px] lg:text-[38px] leading-tight font-extrabold tracking-tight" data-v="cf"></b>
+      <div class="grid grid-cols-2 gap-2 mt-2 lg:mt-3 pt-2 lg:pt-3 border-t border-black/5">
+        <div><span class="block text-xs text-slate-500">Thuê ròng*</span><b class="cfq-num text-sm lg:text-base font-bold text-[#0F172A]" data-v="rong"></b></div>
+        <div><span class="block text-xs text-slate-500">Trả ngân hàng</span><b class="cfq-num text-sm lg:text-base font-bold text-[#0F172A]" data-v="tra"></b></div>
+      </div>
+    </div>
+
+    <div class="hidden lg:block space-y-2" data-v="cmp" aria-label="So sánh nhanh theo tỷ lệ vay"></div>
+
+    <div class="hidden lg:block rounded-2xl border border-[#C89B2B]/30 bg-[#FBF6E9] px-4 py-3 text-sm leading-relaxed text-[#0F172A]">
+      <b class="block text-xs font-bold uppercase tracking-wider text-[#8A6818]">Kết luận nhanh</b>
+      <span data-v="read"></span>
+    </div>
+
+    <a class="cfq-full flex items-center justify-center gap-2 h-11 rounded-xl bg-[#0F172A] text-white text-[15px] font-semibold no-underline" href={routes.tinhDongTien()} data-full>Mở công cụ đầy đủ →</a>
   </div>
 </div>
 
+<style>
+  .cfq{font-family:var(--f-body);color:#0F172A}
+  .cfq-num{font-family:'Plus Jakarta Sans',var(--f-head);font-variant-numeric:tabular-nums}
+  .cfq :focus-visible{outline:2px solid #C89B2B;outline-offset:2px}
+  /* Thanh trượt: dải vàng chạy theo con trượt (--p), vùng bấm cao 28px */
+  .cfq-sl input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:2px 0 0;background:transparent;cursor:pointer}
+  .cfq-sl input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(to right,#C89B2B var(--p,50%),#E2E8F0 var(--p,50%))}
+  .cfq-sl input[type=range]::-moz-range-track{height:6px;border-radius:999px;background:#E2E8F0}
+  .cfq-sl input[type=range]::-moz-range-progress{height:6px;border-radius:999px;background:#C89B2B}
+  .cfq-sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:#fff;border:3px solid #C89B2B;box-shadow:0 2px 6px rgba(15,23,42,.18)}
+  .cfq-sl input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #C89B2B;box-shadow:0 2px 6px rgba(15,23,42,.18)}
+  .cfq-in{height:44px;width:100%;padding:0 12px;border-radius:12px;border:1px solid #E2E8F0;background:#fff;color:#0F172A;font:700 16px/1 'Plus Jakarta Sans',var(--f-head);font-variant-numeric:tabular-nums}
+  .cfq-in:focus{outline:none;border-color:#C89B2B;box-shadow:0 0 0 3px rgba(200,155,43,.18)}
+  .cfq-in:invalid{border-color:#F43F5E}
+  .cfq-chip{height:44px;border-radius:12px;border:1px solid #E2E8F0;background:#fff;color:#8A6818;font:700 14px/1 'Plus Jakarta Sans',var(--f-head);cursor:pointer;transition:background .15s,color .15s}
+  .cfq-chip:hover{background:#FBF6E9}
+  .cfq-chip[aria-pressed="true"]{background:#0F172A;border-color:#0F172A;color:#fff}
+  .cfq-full:hover{background:#1E293B}
+  @media (prefers-reduced-motion:reduce){.cfq *{transition:none!important}}
+</style>
+
 <script>
-  import { quick, fmtTr, fmtNum } from '@/lib/cashflow';
+  import { fmtTr, fmtNum } from '@/lib/cashflow';
+
+  // Trả đều hằng tháng (PMT). von: triệu đồng; laiNam: %/năm; soNam: năm.
+  const pmt = (von: number, laiNam: number, soNam: number) => {
+    const r = laiNam / 100 / 12, n = Math.max(1, Math.round(soNam * 12));
+    return r === 0 ? von / n : (von * r) / (1 - Math.pow(1 + r, -n));
+  };
+  const THUE_RONG = 0.75;
+  const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
+  // Lớp màu thẻ KPI (viết đủ để Tailwind tạo class)
+  const POS = ['bg-emerald-50/90', 'border-emerald-200'], NEG = ['bg-rose-50/90', 'border-rose-200'];
+  const POS_TXT = 'text-emerald-700', NEG_TXT = 'text-rose-700', POS_BADGE = 'bg-emerald-600', NEG_BADGE = 'bg-rose-600';
+
   document.querySelectorAll<HTMLElement>('[data-cfq]').forEach((root) => {
-    const b = JSON.parse(root.dataset.base!);
     const v = (k: string) => root.querySelector<HTMLElement>(`[data-v="${k}"]`)!;
-    const inp = (k: string) => root.querySelector<HTMLInputElement>(`[data-q="${k}"]`)!;
+    const q = (k: string) => root.querySelector<HTMLInputElement>(`[data-q="${k}"]`)!;
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-lai]')];
+    const full = root.querySelector<HTMLAnchorElement>('[data-full]')!;
     let tracked = false;
+
+    const tinh = (gia: number, vay: number, thue: number, lai: number, nam: number) => {
+      const tra = pmt(gia * 1000 * (vay / 100), lai, nam);
+      const rong = thue * THUE_RONG;
+      return { tra, rong, cf: rong - tra };
+    };
+
     const run = () => {
-      const gia = Number(inp('gia').value), vay = Number(inp('vay').value), thue = Number(inp('thue').value);
-      const base = { thangTrong: b.thangTrong, chiPhiVanHanh: b.chiPhiVanHanh, tangGiaThue: b.tangGiaThue, tinhThue: true };
-      const r = quick(gia, vay, b.lai, b.soNam, thue, base);
-      const r50 = quick(gia, Math.min(vay, 50), b.lai, b.soNam, thue, base);
-      root.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((el) => el.style.setProperty('--p', `${((Number(el.value) - Number(el.min)) / (Number(el.max) - Number(el.min))) * 100}%`));
+      const gia = Number(q('gia').value), vay = Number(q('vay').value), thue = Number(q('thue').value);
+      // Ô nhập: để trống / ngoài khoảng thì tính theo giá trị gần nhất hợp lệ
+      const lai = clamp(Number(q('lai').value) || 0, 0, 25);
+      const nam = clamp(Number(q('nam').value) || 1, 1, 40);
+      root.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((el) =>
+        el.style.setProperty('--p', `${((Number(el.value) - Number(el.min)) / (Number(el.max) - Number(el.min))) * 100}%`));
+      chips.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.lai) === lai)));
+
+      const r = tinh(gia, vay, thue, lai, nam);
+      const duong = r.cf >= 0;
       v('gia').textContent = `${fmtNum(gia)} tỷ`;
       v('vay').textContent = `${vay}% · ${fmtNum((gia * vay) / 100, 2)} tỷ`;
       v('thue').textContent = `${fmtNum(thue)} tr`;
-      v('tra').textContent = fmtTr(r.thang1.tra);
-      v('rong').textContent = fmtTr(r.thang1.thueRong);
-      const cf = r.thang1.dongTien;
-      v('cf').textContent = `${fmtTr(cf, true)}/tháng`;
-      v('cf').className = cf >= 0 ? 'pos' : 'neg';
-      v('box').classList.toggle('neg-box', cf < 0);
-      v('box').classList.toggle('pos-box', cf >= 0);
-      const mx = Math.max(Math.abs(cf), Math.abs(r50.thang1.dongTien), 1);
-      v('cmp').innerHTML = [[`Vay ${vay}%`, cf, ''], ['Vay 50%', r50.thang1.dongTien, 'g']]
-        .map(([l, x, g]) => `<div class="bar"><span>${l}</span><i class="${g}" style="width:${Math.max(4, (Math.abs(x as number) / mx) * 100)}%"></i><em class="${(x as number) >= 0 ? 'pos' : 'neg'}">${fmtTr(x as number, true)}</em></div>`).join('');
-      v('read').textContent = cf >= 0
-        ? `Tiền thuê đủ trả ngân hàng. ${r.namDuong === 1 ? 'Dòng tiền dương ngay năm đầu.' : ''} Vẫn nên giữ quỹ dự phòng 12 tháng trả nợ.`
-        : `Anh chị phải bù ${fmtTr(-cf)} mỗi tháng. ${vay > 50 ? `Giảm vay xuống 50% thì còn ${fmtTr(r50.thang1.dongTien, true)}.` : ''} ${r.namDuong ? `Dòng tiền dương từ năm ${r.namDuong}.` : ''}`;
-      const full = root.querySelector<HTMLAnchorElement>('[data-full]')!;
-      full.href = `/kho-cong-cu/tinh-dong-tien/?gia=${gia}&tyLeVay=${vay}&tienThue=${thue}&cachTra=nien-kim&laiUuDai=${b.lai}&laiThaNoi=${b.lai}&thangUuDai=0`;
+      v('tra').textContent = fmtTr(r.tra);
+      v('rong').textContent = fmtTr(r.rong);
+      v('cf').textContent = fmtTr(r.cf, true);
+      v('cf').classList.remove(POS_TXT, NEG_TXT);
+      v('cf').classList.add(duong ? POS_TXT : NEG_TXT);
+      v('box').classList.remove(...POS, ...NEG);
+      v('box').classList.add(...(duong ? POS : NEG));
+      const badge = v('badge');
+      badge.textContent = duong ? 'Dương' : 'Âm';
+      badge.classList.remove(POS_BADGE, NEG_BADGE);
+      badge.classList.add(duong ? POS_BADGE : NEG_BADGE);
+
+      // So sánh nhanh vay 40% / 50% / 60% (desktop)
+      const muc = [40, 50, 60].map((m) => ({ m, cf: tinh(gia, m, thue, lai, nam).cf }));
+      const mx = Math.max(...muc.map((x) => Math.abs(x.cf)), 1);
+      v('cmp').innerHTML = muc.map((x) => `<div class="flex items-center gap-3 text-sm">
+          <span class="w-16 flex-none font-semibold text-slate-600">Vay ${x.m}%</span>
+          <span class="relative h-2.5 flex-1 rounded-full bg-[#E2E8F0] overflow-hidden"><i class="absolute inset-y-0 left-0 rounded-full ${x.cf >= 0 ? 'bg-[#10B981]' : 'bg-rose-500'}" style="width:${Math.max(4, (Math.abs(x.cf) / mx) * 100)}%"></i></span>
+          <b class="cfq-num w-24 flex-none text-right ${x.cf >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${fmtTr(x.cf, true)}</b></div>`).join('');
+
+      // Kết luận ngắn (desktop)
+      const duMuc = muc.find((x) => x.cf >= 0 && x.m < vay);
+      v('read').textContent = duong
+        ? `Tiền thuê đủ trả ngân hàng, dư ${fmtTr(r.cf)} mỗi tháng. Vẫn nên giữ quỹ dự phòng 12 tháng trả nợ.`
+        : `Anh chị phải bù ${fmtTr(-r.cf)} mỗi tháng. ${duMuc ? `Giảm vay xuống ${duMuc.m}% thì dòng tiền dương.` : 'Cần giá thuê cao hơn hoặc vay ít hơn 40% để dòng tiền dương.'}`;
+
+      // Giữ nguyên đường dẫn công cụ đầy đủ, mang theo số vừa nhập
+      full.href = `${root.dataset.fullBase}?gia=${gia}&tyLeVay=${vay}&tienThue=${thue}&cachTra=nien-kim&laiUuDai=${lai}&laiThaNoi=${lai}&thangUuDai=0&soNam=${nam}`;
     };
-    root.querySelectorAll('input').forEach((el) => el.addEventListener('input', () => {
-      run();
-      if (!tracked) { tracked = true; (window as any).mrtTrack?.('cashflow_interact', { field: 'quick', page_path: location.pathname }); }
-    }));
+
+    const track = () => {
+      if (tracked) return;
+      tracked = true;
+      (window as any).mrtTrack?.('cashflow_interact', { field: 'quick', page_path: location.pathname });
+    };
+    root.querySelectorAll('input').forEach((el) => el.addEventListener('input', () => { run(); track(); }));
+    chips.forEach((b) => b.addEventListener('click', () => { q('lai').value = b.dataset.lai!; run(); track(); }));
     run();
   });
 </script>
