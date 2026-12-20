@@ -25,7 +25,6 @@ const extraPostCount = Math.max(0, posts.length - 3);
 
   {/* Hero + Hàng 5 thẻ chuyên đề (Desktop: 4 sáng + 1 tối · Mobile: 5 hàng trắng ngang gọn giống ảnh) */}
   <section class="hero gn-hero"><div class="wrap">
-    <span class="kicker"><i></i>Góc nhìn Mr.Thông tin · {posts.length} bài</span>
     <h1>Nói thẳng về thị trường, <em>bằng số liệu</em></h1>
 
     <div class="gn-topics" data-topics>
@@ -59,7 +58,7 @@ const extraPostCount = Math.max(0, posts.length - 3);
   {/* Nổi bật: Đọc trước bốn bài này */}
   {lead && (
     <section class="sec gn-sec"><div class="wrap">
-      <div class="sec-hl"><div><span class="eyebrow">Nổi bật</span><h2 style="margin-top:10px">Đọc trước bốn bài này</h2></div></div>
+      <div class="sec-hl"><div><h2>Đọc trước bốn bài này</h2></div></div>
       <div class="gn-feat">
         <a class="bento gn-lead" href={routes.baiViet(lead.data.slug)}>
           <div class="ph">
@@ -126,23 +125,6 @@ const extraPostCount = Math.max(0, posts.length - 3);
     </div>
 
     <p class="empty" data-aempty>Chưa có bài cho bộ lọc này. Anh chị gửi câu hỏi ở dưới, tôi viết thành bài.</p>
-  </div></section>
-
-  {/* Dải Hỏi đáp tối (Desktop: 1 hàng ngang có input · Mobile: thẻ gọn + 1 nút vàng "Gửi câu hỏi", bấm vào mở form) */}
-  <section class="sec gn-sec" id="hoi-dap"><div class="wrap">
-    <div class="gn-ask-band" data-ask-band>
-      <div class="gn-ask-l">
-        <span class="eyebrow" style="color:#E0B442">Hỏi đáp</span>
-        <h2>Hỏi tôi một câu, nhận câu trả lời bằng một bài viết</h2>
-      </div>
-      <button type="button" class="btn btn-gold gn-ask-open" data-ask-open>Gửi câu hỏi</button>
-      <form class="gn-ask-form" data-inline-lead data-key={accessKey} data-subject="Câu hỏi cho Góc nhìn Mr.Thông tin">
-        <input class="gn-ask-inp" type="text" name="cau_hoi" required placeholder="Câu hỏi của anh chị" aria-label="Câu hỏi của anh chị" />
-        <input class="gn-ask-inp gn-ask-tel" type="tel" name="sdt" required placeholder="SĐT hoặc Zalo" aria-label="SĐT hoặc Zalo" />
-        <button class="btn btn-gold gn-ask-btn" type="submit">Gửi câu hỏi</button>
-      </form>
-      <p class="gn-ask-msg" hidden data-inline-msg>Đã nhận câu hỏi! Tôi sẽ phản hồi sớm. <a href={links.zalo} data-zalo {...ext}>Hoặc nhắn Zalo trực tiếp →</a></p>
-    </div>
   </div></section>
 </BaseLayout>
 

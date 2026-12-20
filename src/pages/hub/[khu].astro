@@ -1,16 +1,13 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
-import Icon from '@/components/chung/Icon.astro';
-import ProjectCard from '@/components/du-an/ProjectCard.astro';
-import { settings, links } from '@/lib/site';
 import RegionalInfraMap, { type RegionalMapData } from '@/components/map/RegionalInfraMap.astro';
 import mapDongData from '@/data/maps/khu-dong.json';
 import mapNamData from '@/data/maps/khu-nam.json';
 import mapTayData from '@/data/maps/khu-tay.json';
 import mapBacData from '@/data/maps/khu-bac.json';
 import { routes, type KhuSlug } from '@/lib/routes';
-import { getKhuList, getDuAnList, getHaTangList, getGocNhinList, getChuyenDeList, resolveMany } from '@/lib/data';
+import { getKhuList, getHaTangList, getGocNhinList, getChuyenDeList, resolveMany } from '@/lib/data';
 import { HA_TANG_STATUS, TAM_TIEN_LABEL, isMien } from '@/lib/labels';
 import { seoProps } from '@/lib/seo';
 
@@ -22,11 +19,8 @@ const { k } = Astro.props;
 const d = k.data;
 const slug = d.slug as KhuSlug;
 const allKhu = await getKhuList();
-const projects = (await getDuAnList()).filter((p) => p.data.khu.id === slug);
 const infra = (await getHaTangList()).filter((h) => h.data.khu.id === slug);
 const tiers = await Promise.all(d.capitalTiers.map(async (t) => ({ ...t, list: await resolveMany(t.projects) })));
-const types = ['Chung cư', 'Liền kề', 'Biệt thự', 'Shophouse', 'Thấp tầng'] as const;
-const counts = Object.fromEntries(types.map((t) => [t, projects.filter((p) => p.data.types.includes(t as never)).length]));
 const cds = await getChuyenDeList();
 const posts = await getGocNhinList();
 const local = posts.filter((p) => p.data.khu.some((x) => x.id === slug));
@@ -49,9 +43,6 @@ function findMapInfraId(slugStr: string): string | undefined {
   const match = mapData.infrastructure.find((x) => x.id.startsWith(slugStr) || slugStr.startsWith(x.id));
   return match?.id;
 }
-
-const accessKey = settings.forms.web3formsAccessKey;
-const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 
 const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và dự án đáng chú ý`, description: d.lede, seo: d.seo });
 ---
@@ -125,7 +116,6 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
 
   <section class="sec"><div class="wrap">
     <div class="hub-cap-head">
-      <span class="hub-eyebrow-bar">Theo số vốn</span>
       <h2>Với số vốn của anh chị, {d.name} có gì?</h2>
     </div>
     <div class="hub-cap3">
@@ -160,33 +150,9 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
     </div>
   </div></section>
 
-  <section class="sec" id="du-an"><div class="wrap">
-    <div class="hub-sec-hd">
-      <div class="hub-sec-title">
-        <span class="hub-eyebrow-bar">Dự án</span>
-        <h2>Dự án tôi đang theo dõi</h2>
-      </div>
-      <a class="hub-sec-link" href={routes.traCuu({ khu: slug })}>Tra cứu toàn bộ →</a>
-    </div>
-    <div class="pills hub-pills" data-hub-filter role="group" aria-label="Lọc theo loại hình">
-      <button class="pill" type="button" aria-pressed="true" data-f="all">Tất cả <span class="c">{projects.length}</span></button>
-      {types.filter((t) => counts[t] > 0).map((t) => <button class="pill" type="button" aria-pressed="false" data-f={t}>{t} <span class="c">{counts[t]}</span></button>)}
-    </div>
-    <div class="hub-pgrid" data-hub-grid>
-      {projects.slice(0, 6).map((p) => <ProjectCard p={p} />)}
-    </div>
-    {projects.length > 6 && (
-      <div class="hub-more-wrap">
-        <a class="hub-more-pill" href={routes.traCuu({ khu: slug })}>Xem thêm dự án →</a>
-      </div>
-    )}
-    {projects.length === 0 && <p class="empty show">Chưa có dự án ở khu này. Thêm trong mục Dự án của trang quản trị.</p>}
-  </div></section>
-
   <section class="sec"><div class="wrap">
     <div class="hub-sec-hd">
       <div class="hub-sec-title">
-        <span class="hub-eyebrow-bar">Ma trận bài viết</span>
         <h2>Đọc theo câu hỏi của anh chị</h2>
       </div>
       <a class="hub-sec-link" href={routes.gocNhin()}>Góc nhìn Mr.Thông tin →</a>
@@ -210,21 +176,6 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
           </a>
         );
       })}
-    </div>
-  </div></section>
-
-  <section class="sec"><div class="wrap">
-    <div class="hub-survey-band">
-      <div class="l">
-        <span class="eyebrow" style="color:#E0B442">Khảo sát thực địa</span>
-        <h2>Đi xem {d.name} cùng tôi một buổi sáng</h2>
-        <p>Sáng thứ Bảy hoặc Chủ nhật · Có bảng so sánh in sẵn · Miễn phí</p>
-      </div>
-      <form class="hub-survey-form" data-hub-lead data-key={accessKey} data-subject={`Đặt lịch khảo sát ${d.name}`}>
-        <input class="hub-survey-inp" type="tel" name="sdt" required placeholder="SĐT hoặc Zalo của anh chị" aria-label="SĐT hoặc Zalo của anh chị" />
-        <button class="btn btn-gold hub-survey-btn" type="submit">Đặt lịch khảo sát</button>
-      </form>
-      <p class="hub-survey-msg" hidden data-hub-lead-msg>Đã nhận số! Tôi sẽ liên hệ sớm. <a href={links.zalo} data-zalo {...ext}>Hoặc nhắn Zalo trực tiếp →</a></p>
     </div>
   </div></section>
 </BaseLayout>
@@ -300,13 +251,6 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
   /* Theo số vốn (iOS Bento 3-column cards) */
   .hub-cap-head{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
   .hub-cap-head h2{margin:0;font:700 24px/1.25 var(--f-head);color:#0F172A}
-  .hub-eyebrow-bar{
-    display:inline-flex;align-items:center;gap:8px;
-    font:700 11px/1 var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:#8A6818;
-  }
-  .hub-eyebrow-bar::before{
-    content:"";display:inline-block;width:18px;height:2px;border-radius:999px;background:#C89B2B;flex:none;
-  }
 
   .hub-cap3{
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
@@ -371,21 +315,6 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
   }
   .hub-sec-link:hover{border-color:#C89B2B;background:#FBF6E9}
 
-  .hub-pills{margin-bottom:16px;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
-  .hub-pills::-webkit-scrollbar{display:none}
-
-  .hub-pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-  .hub-pgrid :global(.pcard.hide){display:none!important}
-  .hub-more-wrap{display:flex;justify-content:center;margin-top:18px}
-  .hub-more-pill{
-    display:inline-flex;align-items:center;justify-content:center;
-    height:38px;padding:0 18px;border-radius:999px;
-    border:1px solid #CBD5E1;background:#FFFFFF;
-    font:600 12.5px/1 var(--f-head);color:#0F172A;text-decoration:none;
-    transition:border-color .15s ease,background .15s ease;
-  }
-  .hub-more-pill:hover{border-color:#C89B2B;background:#FBF6E9}
-
   /* Ma trận bài viết (4-col desktop, 2-col tablet, iOS hairline list mobile) */
   .hub-spokes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .hub-spoke-card{
@@ -417,26 +346,7 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
   }
   .hub-spoke-card:hover .hub-spoke-go{color:#C89B2B}
 
-  /* Bottom dark survey CTA band (compact single-row per PDF p.9) */
-  .hub-survey-band{
-    background:#0F172A;color:#CBD5E1;border-radius:20px;
-    padding:26px 32px;display:grid;grid-template-columns:1.25fr 1fr;gap:24px;align-items:center;
-  }
-  .hub-survey-band h2{color:#fff;font-size:21px;line-height:1.3;margin-top:8px}
-  .hub-survey-band p{font-size:13.5px;color:#94A3B8;margin-top:6px}
-  .hub-survey-form{display:flex;align-items:center;gap:10px;width:100%}
-  .hub-survey-inp{
-    flex:1;min-width:0;height:46px;padding:0 16px;border-radius:12px;border:0;
-    background:#FFFFFF;color:#0F172A;font:500 14px/1 var(--f-body);outline:none;
-  }
-  .hub-survey-inp::placeholder{color:#64748B}
-  .hub-survey-btn{height:46px;padding:0 20px;font-size:14px;white-space:nowrap;flex:none}
-  .hub-survey-msg{grid-column:1/-1;margin:0;font:500 13.5px/1.4 var(--f-body);color:#E0B442}
-  .hub-survey-msg a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
-  .sp-mob-ico{display:none}
-
   @media (max-width:1023px){
-    .hub-pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
     .hub-spokes{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
 
@@ -489,15 +399,6 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
     .hub-spoke-chev{
       display:inline-flex;flex:0 0 auto;color:#94A3B8;font:500 20px/1 var(--f-head);
     }
-
-    .hub-survey-band{grid-template-columns:minmax(0,1fr);padding:22px 18px;gap:14px;border-radius:18px}
-    .hub-survey-band h2{font-size:18px}
-    .hub-survey-form{flex-direction:column;align-items:stretch}
-    .hub-survey-btn{width:100%}
-  }
-
-  @media (max-width:639px){
-    .hub-pgrid{grid-template-columns:minmax(0,1fr);gap:10px}
   }
 </style>
 
@@ -509,40 +410,6 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
       if (!id) return;
       const mapInfraBtn = document.querySelector<HTMLButtonElement>(`[data-fly-infra="${id}"]`);
       mapInfraBtn?.click();
-    });
-  });
-
-  document.querySelectorAll<HTMLElement>('[data-hub-filter]').forEach((bar) => {
-    const grid = bar.parentElement!.querySelector<HTMLElement>('[data-hub-grid]')!;
-    bar.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
-      bar.querySelectorAll('[data-f]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      grid.querySelectorAll<HTMLElement>('.pcard').forEach((c) => c.classList.toggle('hide', b.dataset.f !== 'all' && !(c.dataset.loai ?? '').split('|').includes(b.dataset.f!)));
-    }));
-  });
-
-  // Compact inline survey form (Web3Forms)
-  document.querySelectorAll<HTMLFormElement>('[data-hub-lead]').forEach((form) => {
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
-      const msg = form.parentElement?.querySelector<HTMLElement>('[data-hub-lead-msg]');
-      const key = form.dataset.key || '';
-      const fd = new FormData(form);
-      fd.append('access_key', key);
-      fd.append('subject', form.dataset.subject || 'Đặt lịch khảo sát');
-      btn.disabled = true;
-      try {
-        if (key) await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
-        form.reset();
-        if (msg) msg.hidden = false;
-      } catch {
-        if (msg) {
-          msg.textContent = 'Không gửi được. Anh chị vui lòng nhắn Zalo giúp tôi.';
-          msg.hidden = false;
-        }
-      } finally {
-        btn.disabled = false;
-      }
     });
   });
 </script>

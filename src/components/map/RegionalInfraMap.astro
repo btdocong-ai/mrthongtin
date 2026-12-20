@@ -299,16 +299,6 @@ const payload = JSON.stringify({
     </div>
   </div>
 
-  {/* Ghi chú dữ liệu tham chiếu */}
-  <div class="rmap-meta-note">
-    <span class="rmap-sample-pill">{data.sampleNote ?? 'Số liệu tham chiếu'}</span>
-    <span>
-      {hasOverlayImages
-        ? 'Chuyển nhanh giữa Vệ tinh & Bản đồ mặc định ở góc trái; kéo thanh trượt để chỉnh độ đậm ảnh mặt bằng. Bấm ghim hoặc mục bên dưới để xem chi tiết.'
-        : 'Chuyển nhanh giữa Vệ tinh & Bản đồ mặc định ở góc trái. Bấm ghim dự án hoặc chọn mục hạ tầng bên dưới để phóng tới vị trí.'}
-    </span>
-  </div>
-
   {/* Chuyển tab gọn trên Mobile (390px) */}
   <div class="rmap-mob-tabs" role="tablist" aria-label="Chuyển danh sách dự án và hạ tầng">
     <button type="button" role="tab" aria-selected="true" class="rmap-mtab active" data-mob-tab="projects">
@@ -437,7 +427,6 @@ const payload = JSON.stringify({
   <section class="rmap-section" data-mob-panel="infra" aria-labelledby={`${mapId}-infra-h`}>
     <div class="rmap-sec-head rmap-infra-head">
       <div class="rmap-infra-title-wrap">
-        <span class="rmap-eyebrow-bar">Khối 2 · Động lực kết nối</span>
         <h3 id={`${mapId}-infra-h`}>Hạ tầng nổi bật tại {data.regionName}</h3>
         <p class="rmap-sec-sub rmap-infra-sub">
           {data.infrastructure.length} công trình · Bấm vào thẻ để phóng tới trên bản đồ (số liệu mang tính tham chiếu)
@@ -736,17 +725,6 @@ const payload = JSON.stringify({
   }
   .rmap-pop-link:hover{background:var(--bg)}
 
-  /* Meta note below map */
-  .rmap-meta-note{
-    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
-    font:500 13px/1.45 var(--f-body);color:var(--muted);
-  }
-  .rmap-sample-pill{
-    display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;
-    background:var(--gold-tint);border:1px solid var(--gold-ring);
-    color:var(--gold-ink);font:700 11.5px/1 var(--f-head);flex:none;
-  }
-
   /* Mobile section switcher (hidden desktop) */
   .rmap-mob-tabs{display:none}
 
@@ -883,13 +861,6 @@ const payload = JSON.stringify({
   /* Infrastructure cards (Khối 2 - iOS Bento compact) */
   .rmap-infra-head{flex-direction:column;align-items:stretch;gap:10px}
   .rmap-infra-title-wrap{display:flex;flex-direction:column;gap:4px}
-  .rmap-eyebrow-bar{
-    display:inline-flex;align-items:center;gap:8px;
-    font:700 11px/1 var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:#8A6818;
-  }
-  .rmap-eyebrow-bar::before{
-    content:"";display:inline-block;width:18px;height:2px;border-radius:999px;background:#C89B2B;flex:none;
-  }
   .rmap-infra-sub{margin:0;font:500 13px/1.4 var(--f-body);color:#64748B}
   .rmap-chip-dot{display:inline-block;width:7px;height:7px;border-radius:999px;margin-right:6px;flex:none}
   .dot-bridge{background:#F59E0B}

@@ -47,7 +47,6 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     <div class="wrap">
       <div class:list={['bento cd-head', { 'cd-head-dark': isDocBao }]}>
         <div class="cd-head-copy">
-          <span class="kicker"><i></i>Chuyên mục Góc nhìn · {posts.length} bài viết</span>
           <h1>{topic.title}</h1>
           <p class="lede">{topic.desc}</p>
           {isDocBao && (
@@ -64,7 +63,6 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
       <div class="sec-hl">
         <div>
           <span class="eyebrow">Bài viết trong chuyên mục</span>
-          <h2 style="margin-top:8px">{posts.length} bài phân tích</h2>
         </div>
         <a class="btn btn-line btn-sm" href={routes.gocNhin()}>Xem tất cả ({allPosts.length})</a>
       </div>
@@ -86,8 +84,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     <div class="wrap">
       <div class="sec-hl">
         <div>
-          <span class="eyebrow">Chuyên mục khác</span>
-          <h2 style="margin-top:8px">Khám phá các mục trong Góc nhìn</h2>
+          <h2>Khám phá các mục trong Góc nhìn</h2>
         </div>
       </div>
       <div class="cd-folders">
@@ -108,17 +105,6 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
             </a>
           );
         })}
-      </div>
-
-      <div class="band cd-cta" style="margin-top:28px">
-        <div>
-          <span class="eyebrow" style="color:var(--champagne)">Hỏi đáp số liệu</span>
-          <h2>Cần phân tích riêng trường hợp của anh chị?</h2>
-          <p>Nhắn trực tiếp Zalo để tôi kiểm tra pháp lý, dòng tiền và hạ tầng thực tế theo nhu cầu.</p>
-        </div>
-        <div class="acts">
-          <a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Hỏi qua Zalo</a>
-        </div>
       </div>
     </div>
   </section>

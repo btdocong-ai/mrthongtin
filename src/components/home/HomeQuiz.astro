@@ -119,11 +119,9 @@ const c = settings.cashflow;
         <div class="cf"><span>Vay 65%</span><b class="${cls(p.cf65)}">${fmtTr(p.cf65, true)}</b><span>Vay 50%</span><b class="${cls(p.cf50)}">${fmtTr(p.cf50, true)}</b></div></a>`).join('');
       const t = top[0];
       if (t) {
-        const bars = top.map((p) => `<li><span class="n">${esc(p.name)}</span><span class="tr"><i style="width:${p.nam65 ? Math.min(100, (p.nam65 / 25) * 100) : 100}%"></i></span><b>${p.nam65 ? `Năm ${p.nam65}` : 'Chưa'}</b></li>`).join('');
         $('[data-more]').innerHTML = `<div class="pa-sub"><span>Nên vay bao nhiêu? Ví dụ căn ${fmtNum(t.gia)} tỷ</span></div>
           <div class="pa-vcs"><div class="pa-vc${t.cf65 >= 0 ? ' on' : ''}"><div class="t"><b>Vay 65%</b></div><dl><div><dt>Vốn tự có</dt><dd>${fmtTyFromTr(t.von65)}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(t.tra65)}/tháng</dd></div><div><dt>Dòng tiền dương</dt><dd class="${t.nam65 === 1 ? 'pos' : 'neg'}">${t.nam65 === 1 ? 'ngay năm đầu' : t.nam65 ? `từ năm thứ ${t.nam65}` : 'chưa dương'}</dd></div></dl></div>
-          <div class="pa-vc${t.cf65 < 0 ? ' on' : ''}"><div class="t"><b>Vay 50%</b>${t.cf65 < 0 ? '<span class="tg">Tôi gợi ý</span>' : ''}</div><dl><div><dt>Vốn tự có</dt><dd>${fmtTyFromTr(t.von50)}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(t.tra50)}/tháng</dd></div><div><dt>Dòng tiền dương</dt><dd class="${t.nam50 === 1 ? 'pos' : 'neg'}">${t.nam50 === 1 ? 'ngay năm đầu' : t.nam50 ? `từ năm thứ ${t.nam50}` : 'chưa dương'}</dd></div></dl></div></div>
-          <div class="pa-sub"><span>Bao lâu thì dòng tiền dương khi vay 65%</span><small>trên 25 năm vay</small></div><ul class="pa-bars">${bars}</ul>`;
+          <div class="pa-vc${t.cf65 < 0 ? ' on' : ''}"><div class="t"><b>Vay 50%</b>${t.cf65 < 0 ? '<span class="tg">Tôi gợi ý</span>' : ''}</div><dl><div><dt>Vốn tự có</dt><dd>${fmtTyFromTr(t.von50)}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(t.tra50)}/tháng</dd></div><div><dt>Dòng tiền dương</dt><dd class="${t.nam50 === 1 ? 'pos' : 'neg'}">${t.nam50 === 1 ? 'ngay năm đầu' : t.nam50 ? `từ năm thứ ${t.nam50}` : 'chưa dương'}</dd></div></dl></div></div>`;
         const negAll = top.every((p) => p.cf65 < 0);
         const best = [...top].sort((a, b) => b.cf50 - a.cf50)[0];
         $('[data-say]').textContent = Object.keys(ans).length === 0

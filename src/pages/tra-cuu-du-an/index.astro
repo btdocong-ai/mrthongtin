@@ -16,7 +16,6 @@ type P = (typeof projects)[number];
 const cnt = (f: (p: P) => boolean) => projects.filter(f).length;
 const giaOf = (p: P) => (p.data.priceFrom == null ? 'cap-nhat' : tamTienOf(p.data.priceFrom));
 const bpt = (await getBaiPhanTichList()).slice(0, 3);
-const daCham = projects.filter((p) => p.data.gates).length;
 const loaiOpts = LOAI_HINH.filter((t) => has((p) => p.data.types.includes(t))).map((t) => [t, t, cnt((p) => p.data.types.includes(t))] as [string, string, number]);
 const giaOpts = ([...TAM_TIEN.map((t) => [t, TAM_TIEN_LABEL[t]]), ['cap-nhat', 'Đang cập nhật']] as [string, string][]).map(([v, l]) => [v, l, cnt((p) => giaOf(p) === v)] as [string, string, number]).filter((o) => o[2] > 0);
 const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s) => [s, STATUS_LABEL[s], cnt((p) => p.data.status === s)] as [string, string, number]);
@@ -27,17 +26,8 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
 
     {/* 1. Unified iOS Bento Header + Search + Filter Block */}
     <section class="tc-bento" aria-label="Tìm kiếm và lọc dự án">
-      <div class="tc-bento-top">
-        <span class="tc-brand"><i aria-hidden="true"></i>MRTHONGTIN.COM</span>
-        <span class="tc-ref-pill">Tham chiếu · T12/2026</span>
-      </div>
-
       <div class="tc-bento-hd">
         <h1>Tra cứu dự án</h1>
-        <div class="tc-metrics">
-          <span class="tc-metric"><b>{projects.length}</b> dự án</span>
-          <span class="tc-metric tc-metric-desk"><b>{daCham}</b> chấm 3 cửa</span>
-        </div>
       </div>
 
       {/* Search bar with clear button */}
@@ -134,7 +124,7 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
 
     <section class="sec">
       <div class="sec-hl">
-        <div><span class="eyebrow">Bài phân tích dự án</span><h2 style="margin-top:10px">Điểm trừ, so sánh, bảng giá thực tế</h2></div>
+        <div><h2>Điểm trừ, so sánh, bảng giá thực tế</h2></div>
         <a class="btn btn-line" href={routes.baiPhanTichList()}>Xem tất cả bài <Icon name="arrow" /></a>
       </div>
       <div class="alist">{bpt.map((a) => <ArticleCard a={a} />)}</div>
@@ -305,27 +295,9 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
     box-shadow:0 2px 10px -2px rgba(15,23,42,.05);
     overflow:hidden;min-width:0;display:flex;flex-direction:column;gap:12px;
   }
-  .tc-bento-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-  .tc-brand{
-    display:inline-flex;align-items:center;gap:8px;min-width:0;
-    font:700 11px/1 var(--f-head);letter-spacing:.08em;color:#8A6818;white-space:nowrap;
-  }
-  .tc-brand i{display:inline-block;width:18px;height:2px;border-radius:999px;background:#C89B2B;flex:none}
-  .tc-ref-pill{
-    flex:0 0 auto;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
-    background:#FBF6E9;border:1px solid rgba(200,155,43,.28);
-    font:600 10.5px/1 var(--f-head);color:#8A6818;white-space:nowrap;
-  }
 
   .tc-bento-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0}
   .tc-bento-hd h1{margin:0;font:700 26px/1.2 var(--f-head);color:#0F172A}
-  .tc-metrics{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
-  .tc-metric{
-    display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;
-    background:#F8FAFC;border:1px solid #E2E8F0;
-    font:500 12px/1 var(--f-head);color:#475569;white-space:nowrap;
-  }
-  .tc-metric b{color:#0F172A;font-weight:700}
 
   /* Search input */
   .tc-search-wrap{
@@ -410,7 +382,7 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
   @media (max-width:639px){
     .tc-bento{padding:14px;border-radius:16px;gap:10px;margin:10px 0 14px}
     .tc-bento-hd h1{font-size:21px}
-    .tc-metric-desk,.tc-bento-foot{display:none}
+    .tc-bento-foot{display:none}
     .tc-mob-ctrl{display:flex;align-items:center;gap:8px;min-width:0}
     .tc-filter-toggle{
       display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;
