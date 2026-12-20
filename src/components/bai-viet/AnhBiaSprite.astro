@@ -1,0 +1,10 @@
+---
+/**
+ * Nhúng 3 ảnh bìa theo nhãn (So sánh, Điểm trừ, Bảng giá) đúng 1 lần cho cả trang.
+ * Mọi <AnhBia /> trên cùng trang gọi lại bằng <use>. Đặt 1 lần ở trang, không đặt trong khối bị ẩn.
+ */
+import { NHAN, SYMBOLS } from '@/lib/anh-bia';
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  {NHAN.map((n) => <symbol id={`ptt-ab-${n}`} viewBox="0 0 400 240" set:html={SYMBOLS[n]} />)}
+</svg>

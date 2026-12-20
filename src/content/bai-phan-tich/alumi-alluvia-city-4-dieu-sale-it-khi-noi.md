@@ -5,6 +5,7 @@ lede: Tôi đi xem tận nơi hai lần. Đây là bốn điểm trừ anh chị
 duAn: alumi-alluvia-city
 topic: Điểm trừ
 kind: diem-tru
+soDiem: 4
 date: 2026-12-14
 readingTime: 8
 visited: True

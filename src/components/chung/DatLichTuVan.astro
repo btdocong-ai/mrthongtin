@@ -1,0 +1,251 @@
+---
+/**
+ * Khối "Đặt lịch tư vấn 1-1" (gói thiết kế dat-lich-tu-van, đặc tả 20/12/2026; bản mẫu mau-chay-thu/index.html là chuẩn).
+ * Từ 768px: thẻ lớn có form (Họ tên, SĐT/Zalo, Thời gian tiện gọi, băn khoăn) gửi qua Web3Forms.
+ * Dưới 768px: không form, nút "Đặt lịch tư vấn 1-1" mở thẳng Zalo.
+ * Link Zalo, ảnh đại diện, chữ ký, chức danh, key Web3Forms đều lấy từ src/data/settings.json (Pages CMS), không viết cứng.
+ * Gửi kèm `context` = câu trả lời 3 câu hỏi trang chủ (sessionStorage mrt-answers), như LeadForm.
+ */
+import Signature from '@/components/chung/Signature.astro';
+import { settings, links } from '@/lib/site';
+import { routes } from '@/lib/routes';
+
+interface Props { id?: string }
+const { id = 'tu-van' } = Astro.props;
+const a = settings.author;
+const key = settings.forms.web3formsAccessKey;
+const zaloExt = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+const HUA = [
+  'Tôi đọc trước câu trả lời 3 câu của anh chị, không hỏi lại từ đầu',
+  'Bảng dòng tiền 25 năm cho 2–3 dự án hợp tầm tiền',
+  'Nói thẳng điểm trừ, không ép xuống cọc',
+];
+const BUOI = ['Sáng', 'Chiều', 'Tối', 'Cuối tuần'];
+const BUOI_MAC_DINH = 'Tối';
+const QUA = 'Tặng bảng kiểm 12 điểm trước khi đặt cọc';
+---
+<section class="dlt" id={id} aria-labelledby={`${id}-title`}>
+  {/* ===== Bản web (≥ 768px) ===== */}
+  <div class="dlt-web">
+    <div class="dlt-card">
+      <div class="dlt-top">
+        <div class="dlt-head">
+          <div class="dlt-head-l">
+            <span class="dlt-tag">Tư vấn 1-1</span>
+            <h2 id={`${id}-title`}>Đặt lịch nói chuyện với tôi!</h2>
+          </div>
+          <div class="dlt-advisor">
+            {a.avatar && <img class="dlt-avatar" src={a.avatar} alt={`Ảnh ${a.fullName}`} width="68" height="68" loading="lazy" decoding="async" />}
+            <div class="dlt-advisor-txt">
+              <Signature />
+              <span class="dlt-role">{a.title}</span>
+            </div>
+          </div>
+        </div>
+        <ul class="dlt-promises">
+          {HUA.map((t) => (
+            <li><span class="dlt-check"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span class="t">{t}</span></li>
+          ))}
+        </ul>
+      </div>
+
+      <form class="dlt-form" data-dlt-form data-key={key} action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value={key} />
+        <input type="hidden" name="subject" value="Đặt lịch tư vấn 1-1" />
+        <input type="hidden" name="from_name" value="mrthongtin.com" />
+        <input type="hidden" name="thoi_gian" value={BUOI_MAC_DINH} data-dlt-thoi-gian />
+        <input type="hidden" name="context" value="" data-dlt-context />
+        <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="dlt-body">
+          <div class="dlt-row">
+            <label class="dlt-field dlt-f-name"><span>Họ tên <span class="dlt-req">*</span></span>
+              <input class="dlt-in" name="ho_ten" type="text" required autocomplete="name" placeholder="Nguyễn Văn A" /></label>
+            <label class="dlt-field dlt-f-phone"><span>SĐT hoặc Zalo <span class="dlt-req">*</span></span>
+              <input class="dlt-in" name="sdt" type="tel" required inputmode="tel" autocomplete="tel" placeholder="09xx xxx xxx" /></label>
+            <div class="dlt-field dlt-f-time" role="group" aria-labelledby={`${id}-time`}>
+              <span id={`${id}-time`}>Thời gian tiện gọi</span>
+              <div class="dlt-slots">
+                {BUOI.map((b) => <button type="button" class="dlt-slot" aria-pressed={b === BUOI_MAC_DINH ? 'true' : 'false'} data-slot={b}>{b}</button>)}
+              </div>
+            </div>
+          </div>
+          <div class="dlt-row">
+            <label class="dlt-field dlt-f-note"><span>Anh chị đang băn khoăn điều gì?</span>
+              <input class="dlt-in" name="ban_khoan" type="text" placeholder="Ví dụ: Có 2 tỷ, nên mua Vinhomes Ocean Park hay chờ?" /></label>
+            <div class="dlt-actions">
+              <button type="submit" class="dlt-btn-main">Đặt lịch tư vấn 1-1<span class="dlt-arrow"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span></button>
+              <a class="dlt-btn-zalo" href={links.zalo} data-zalo {...zaloExt}><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z" /></svg>Hoặc nhắn thẳng qua Zalo</a>
+            </div>
+          </div>
+          <div class="dlt-foot">
+            <span class="dlt-gift"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C89B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" /></svg>{QUA}</span>
+            <p>Tôi gọi lại trong giờ làm việc. Không chia sẻ số của anh chị cho bên thứ ba. <a href={routes.baoMat()}>Chính sách bảo mật</a></p>
+          </div>
+        </div>
+        {/* Kết quả gửi: dùng lại câu chữ của LeadForm */}
+        <div class="dlt-ok" role="status" hidden data-dlt-ok>Tôi đã nhận thông tin, tôi sẽ liên hệ anh chị sớm.</div>
+        <div class="dlt-fallback" role="alert" hidden data-dlt-fallback>
+          <span>Chưa gửi được lúc này. Anh chị nhắn tôi qua Zalo giúp tôi nhé.</span>
+          <a class="dlt-btn-zalo" href={links.zalo} data-zalo {...zaloExt}>Mở Zalo</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  {/* ===== Bản mobile (< 768px): không form, nút chính mở Zalo ===== */}
+  <div class="dlt-mob">
+    <div class="dlt-m-head">
+      <span class="dlt-tag">Tư vấn 1-1</span>
+      <h2>Đặt lịch nói chuyện với tôi!</h2>
+    </div>
+    <div class="dlt-m-card">
+      <div class="dlt-m-advisor">
+        {a.avatar && <img class="dlt-avatar" src={a.avatar} alt={`Ảnh ${a.fullName}`} width="58" height="58" loading="lazy" decoding="async" />}
+        <div class="dlt-m-advisor-txt">
+          <Signature />
+          <span class="dlt-role">{a.title}</span>
+        </div>
+      </div>
+      <ul class="dlt-m-list">
+        {HUA.map((t) => (
+          <li><span class="dlt-check"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span><span class="t">{t}</span></li>
+        ))}
+      </ul>
+      <div class="dlt-gift"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C89B2B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13M19 12v9H5v-9M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5" /></svg>{QUA}</div>
+      <a class="dlt-btn-main" href={links.zalo} data-zalo {...zaloExt} aria-label="Đặt lịch tư vấn 1-1, mở Zalo để nhắn tôi">Đặt lịch tư vấn 1-1<span class="dlt-zalo-pill"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z" /></svg>Zalo</span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dlt{--navy:#0F172A;--gold:#C89B2B;--slate:#475569;--bg:#F8FAFC;--line:#E2E8F0;--ivory:#FAF6EC;--ivory-line:#E8DDC4;--red:#B4472B;
+    --gift-bg:#FBF4E4;--gift-text:#5C460C;--ph:#94A3B8;--dlt-head:'Plus Jakarta Sans',sans-serif;
+    color:var(--navy);font-family:var(--f-body);scroll-margin-top:calc(var(--hdr, 58px) + 12px)}
+  .dlt *{box-sizing:border-box}
+  /* Đặt lại kiểu mặc định với độ ưu tiên 0 (như bản mẫu), để class của từng nút/ô thắng */
+  :global(:where(.dlt) :where(button,input)){font:inherit;color:inherit}
+  :global(:where(.dlt) :where(a)){color:#0F172A}
+  .dlt :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .dlt-tag{align-self:flex-start;display:flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+  .dlt-check{flex:none;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+  .dlt-gift{display:flex;align-items:center;gap:8px;background:var(--gift-bg);color:var(--gift-text);font-weight:500}
+  .dlt-gift svg{flex:none}
+  .dlt-avatar{border-radius:50%;object-fit:cover;object-position:center 20%;border:2px solid var(--gold);padding:2px;background:#fff;flex:none}
+  .dlt-role{font-size:13px;color:var(--slate)}
+  /* Chữ ký: ảnh trong CMS (sig-img) hoặc font Caveat (sig), cao như ảnh chữ ký bản mẫu */
+  .dlt :global(.sig){font-size:32px;line-height:1;align-self:flex-start}
+  .dlt :global(.sig-img){height:32px;width:auto;align-self:flex-start}
+  /* Nút chính: nền trắng ngà, chữ xanh than */
+  .dlt-btn-main{display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--ivory-line);background:var(--ivory);box-shadow:0 4px 12px rgba(15,23,42,.06);color:var(--navy);font-family:var(--dlt-head);font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .dlt-btn-main:disabled{opacity:.6;cursor:progress}
+  .dlt-arrow{width:28px;height:28px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+  .dlt-zalo-pill{display:flex;align-items:center;gap:5px;height:30px;padding:0 10px 0 8px;border-radius:999px;background:var(--gold);color:#fff;font-family:var(--f-body);font-size:12px;font-weight:700}
+  .dlt-in{height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:14.5px;color:var(--navy);width:100%}
+  .dlt-in::placeholder{color:var(--ph)}
+  .dlt-in:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,155,43,.16)}
+  .dlt-req{color:var(--red)}
+
+  /* ===== Bản web (≥ 768px) ===== */
+  .dlt-mob{display:none}
+  .dlt-web{max-width:1120px;margin:0 auto;padding:56px 24px}
+  .dlt-card{background:#fff;border:1px solid var(--line);border-radius:28px;box-shadow:0 16px 40px rgba(15,23,42,.07);overflow:hidden}
+  .dlt-top{padding:36px 40px 32px;display:flex;flex-direction:column;gap:26px}
+  .dlt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+  .dlt-head-l{flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:12px}
+  .dlt-head h2{margin:0;font-family:var(--dlt-head);font-weight:800;font-size:38px;line-height:1.15;letter-spacing:-.025em;color:var(--navy)}
+  .dlt-advisor{display:flex;align-items:center;gap:16px;padding:12px 22px 12px 12px;border-radius:22px;background:var(--bg);border:1px solid var(--line)}
+  .dlt-advisor .dlt-avatar{width:68px;height:68px}
+  .dlt-advisor-txt{display:flex;flex-direction:column;gap:2px}
+  .dlt-promises{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:14px}
+  .dlt-promises li{flex:1 1 280px;min-width:0;display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,23,42,.04)}
+  .dlt-promises .dlt-check{width:30px;height:30px}
+  .dlt-promises .t{font-size:14.5px;line-height:1.5;padding-top:4px}
+  .dlt-form{border-top:1px solid var(--line);background:#FBFCFE;padding:20px 40px 18px}
+  .dlt-body{display:flex;flex-direction:column;gap:12px}
+  .dlt-row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+  .dlt-field{min-width:0;display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600}
+  .dlt-field .dlt-in{font-weight:400}
+  .dlt-f-name,.dlt-f-phone{flex:1 1 190px}
+  .dlt-f-time{flex:1 1 290px}
+  .dlt-f-note{flex:1 1 360px}
+  .dlt-slots{height:44px;padding:4px;border-radius:12px;border:1px solid var(--line);background:#fff;display:flex;gap:3px}
+  .dlt-slot{position:relative;flex:1 1 auto;border:0;border-radius:9px;background:transparent;color:var(--slate);font-size:13.5px;font-weight:600;cursor:pointer;padding:0 8px;white-space:nowrap}
+  .dlt-slot::after{content:"";position:absolute;inset:-5px 0} /* vùng bấm cao 44px, giữ nguyên hình dạng */
+  .dlt-slot[aria-pressed="true"]{background:var(--navy);color:#fff}
+  .dlt-actions{flex:0 1 auto;display:flex;flex-wrap:wrap;gap:8px}
+  .dlt-actions .dlt-btn-main{height:44px;border-radius:12px;font-size:15px;padding:0 8px 0 18px;gap:10px}
+  .dlt-btn-zalo{height:44px;padding:0 16px;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--navy);text-decoration:none;font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+  .dlt-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+  .dlt-foot .dlt-gift{padding:6px 12px;border-radius:999px;font-size:13px}
+  .dlt-foot p{margin:0;font-size:12.5px;line-height:1.5;color:var(--slate)}
+  .dlt-foot p a{font-weight:600}
+  .dlt-ok{display:flex;align-items:center;min-height:44px;padding:12px 14px;border-radius:12px;background:var(--pos-bg, #ECFDF3);color:var(--pos, #15803D);font-weight:600;font-size:14.5px}
+  .dlt-fallback{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:14px;color:var(--slate)}
+  .dlt-ok[hidden],.dlt-fallback[hidden],.dlt-body[hidden]{display:none}
+
+  /* ===== Bản mobile (< 768px) ===== */
+  @media (max-width:767px){
+    .dlt-web{display:none}
+    .dlt-mob{display:flex;flex-direction:column;gap:16px;padding:28px 16px 32px}
+    .dlt-m-head{display:flex;flex-direction:column;gap:10px;padding:0 4px}
+    .dlt-m-head .dlt-tag{height:28px;padding:0 11px;font-size:11px}
+    .dlt-m-head h2{margin:0;font-family:var(--dlt-head);font-weight:800;font-size:27px;line-height:1.2;letter-spacing:-.02em;color:var(--navy)}
+    .dlt-m-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 8px 24px rgba(15,23,42,.06);padding:14px;display:flex;flex-direction:column;gap:14px}
+    .dlt-m-advisor{display:flex;align-items:center;gap:12px}
+    .dlt-m-advisor .dlt-avatar{width:58px;height:58px}
+    .dlt-mob :global(.sig){font-size:30px}
+    .dlt-mob :global(.sig-img){height:30px}
+    .dlt-m-advisor-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+    .dlt-m-list{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid #F1F5F9;display:flex;flex-direction:column;gap:10px}
+    .dlt-m-list li{display:flex;align-items:flex-start;gap:10px}
+    .dlt-m-list .dlt-check{width:22px;height:22px;margin-top:1px}
+    .dlt-m-list .t{font-size:14px;line-height:1.5}
+    .dlt-m-card .dlt-gift{gap:10px;padding:10px 12px;border-radius:12px;font-size:13.5px}
+    .dlt-m-card .dlt-btn-main{height:54px;border-radius:16px;font-size:16px}
+  }
+  @media (prefers-reduced-motion:reduce){.dlt *{transition:none!important;animation:none!important}}
+</style>
+
+<script>
+  // Form đặt lịch (bản web): chọn nhiều buổi, kiểm tra 2 ô bắt buộc, gửi qua Web3Forms (chỗ nhận khách sẵn có của web).
+  // Gửi lỗi hoặc chưa có key: hiện nút mở Zalo để khách không bị kẹt. Sự kiện đo lường giống LeadForm.
+  document.querySelectorAll<HTMLFormElement>('form[data-dlt-form]').forEach((form) => {
+    const slots = [...form.querySelectorAll<HTMLButtonElement>('.dlt-slot')];
+    const thoiGian = form.querySelector<HTMLInputElement>('[data-dlt-thoi-gian]')!;
+    const body = form.querySelector<HTMLElement>('.dlt-body')!;
+    const ok = form.querySelector<HTMLElement>('[data-dlt-ok]')!;
+    const fallback = form.querySelector<HTMLElement>('[data-dlt-fallback]')!;
+    const sync = () => { thoiGian.value = slots.filter((b) => b.getAttribute('aria-pressed') === 'true').map((b) => b.dataset.slot).join(', '); };
+    slots.forEach((b) => b.addEventListener('click', () => {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      sync();
+    }));
+    sync();
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.reportValidity()) return;
+      fallback.hidden = true;
+      sync();
+      const ctx = form.querySelector<HTMLInputElement>('[data-dlt-context]');
+      if (ctx) ctx.value = sessionStorage.getItem('mrt-answers') ?? '';
+      const track = (n: string, p: object) => (window as any).mrtTrack?.(n, { form_name: 'dat-lich-tu-van', page_path: location.pathname, ...p });
+      track('form_submit_click', {});
+      if (!form.dataset.key) { fallback.hidden = false; track('form_submit_fallback', { reason: 'no_key' }); return; }
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]');
+      if (btn) btn.disabled = true;
+      try {
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.message);
+        body.hidden = true;
+        ok.hidden = false;
+        track('generate_lead', { method: 'web3forms' });
+      } catch {
+        fallback.hidden = false;
+        track('form_submit_fallback', { reason: 'error' });
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    });
+  });
+</script>

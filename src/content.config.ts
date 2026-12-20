@@ -127,7 +127,7 @@ const articleBase = z.object({
   slug: z.string(),
   title: z.string(),
   lede: z.string(),
-  kind: z.enum(['bai-tru-cot', 'case-study', 'phan-tich', 'phuong-phap', 'so-sanh', 'diem-tru']).default('phan-tich'),
+  kind: z.enum(['bai-tru-cot', 'case-study', 'phan-tich', 'phuong-phap', 'so-sanh', 'diem-tru', 'bang-gia']).default('phan-tich'),
   date: date,
   updated: date.optional(),
   readingTime: z.number().default(5),
@@ -170,6 +170,8 @@ const baiPhanTich = defineCollection({
   schema: articleBase.extend({
     duAn: reference('du-an'),
     topic: str,
+    /** Bài Điểm trừ: số điểm trừ, hiện trong vòng tròn của ảnh bìa nhãn Điểm trừ */
+    soDiem: z.number().int().min(1).max(99).optional(),
     series: z.object({ name: z.string(), order: z.number(), total: z.number() }).optional(),
     visited: z.boolean().default(false),
     verdict: verdict.optional(),

@@ -411,6 +411,7 @@ content:
             - { value: phuong-phap, label: Phương pháp }
             - { value: so-sanh, label: So sánh }
             - { value: diem-tru, label: Điểm trừ }
+            - { value: bang-gia, label: Bảng giá }
       - { name: featured, label: Nổi bật, type: boolean, default: false }
       - { name: verdict, label: Nhận định nhanh đầu bài (không bắt buộc), component: verdict }
       - name: mucDich
@@ -466,6 +467,7 @@ content:
       - { name: lede, label: Sapo, type: text, required: true }
       - { name: duAn, component: du-an-ref, required: true }
       - { name: topic, label: Chủ đề (ví dụ Điểm trừ, So sánh), type: string }
+      - { name: soDiem, label: Số điểm trừ (chỉ bài Điểm trừ, hiện trong ảnh bìa), type: number, options: { min: 1, max: 99 } }
       - name: kind
         label: Loại bài
         type: select
@@ -477,6 +479,7 @@ content:
             - { value: phuong-phap, label: Phương pháp }
             - { value: so-sanh, label: So sánh }
             - { value: diem-tru, label: Điểm trừ }
+            - { value: bang-gia, label: Bảng giá }
       - { name: date, label: Ngày đăng, type: date, required: true, options: { format: yyyy-MM-dd } }
       - { name: updated, label: Ngày cập nhật, type: date, options: { format: yyyy-MM-dd } }
       - { name: readingTime, label: Thời gian đọc (phút), type: number }

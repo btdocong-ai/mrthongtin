@@ -6,6 +6,9 @@ import ExpertVerdict from '@/components/chung/ExpertVerdict.astro';
 import Avatar from '@/components/chung/Avatar.astro';
 import SampleBadge from '@/components/chung/SampleBadge.astro';
 import ReadingPath from '@/components/bai-viet/ReadingPath.astro';
+import AnhBia from '@/components/bai-viet/AnhBia.astro';
+import AnhBiaSprite from '@/components/bai-viet/AnhBiaSprite.astro';
+import { nhanOf, anhBiaOg } from '@/lib/anh-bia';
 import { routes, type KhuSlug } from '@/lib/routes';
 import { settings, links } from '@/lib/site';
 import { getBaiPhanTichList, getKhu, readingPathFor, projectCashflow, type BaiPhanTich } from '@/lib/data';
@@ -38,9 +41,12 @@ const cf = projectCashflow(p, 70);
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 const fmtD = (x: Date) => x.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const url = routes.baiPhanTich(d.slug);
-const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imageAlt: d.coverAlt, seo: d.seo });
+// Bài có nhãn: ảnh bìa và ảnh chia sẻ mạng xã hội theo nhãn (gói khoi-bai-viet)
+const nhan = nhanOf(d.kind);
+const ogNhan = nhan ? anhBiaOg(nhan, d.soDiem) : undefined;
+const seo = seoProps({ title: d.title, description: d.lede, image: ogNhan ?? d.cover, imageAlt: nhan ? d.title : d.coverAlt, seo: d.seo });
 ---
-<BaseLayout {...seo} type="article" publishedTime={d.date} modifiedTime={d.updated} jsonLd={[articleLd({ title: d.title, description: seo.description, url, image: d.seo.ogImage || d.cover, date: d.date, updated: d.updated })]}>
+<BaseLayout {...seo} type="article" publishedTime={d.date} modifiedTime={d.updated} jsonLd={[articleLd({ title: d.title, description: seo.description, url, image: d.seo.ogImage || ogNhan || d.cover, date: d.date, updated: d.updated })]}>
   <div class="readbar" aria-hidden="true" data-readbar></div>
   <div class="bg wrap page">
     <Breadcrumb sep="›" items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Tra cứu dự án', href: routes.traCuu() }, { label: 'Bài phân tích dự án', href: routes.baiPhanTichList() }, { label: p.data.name, href: routes.duAn(p.data.slug) }, { label: d.title }]} />
@@ -64,7 +70,8 @@ const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imag
         <div class="byline"><Avatar size={44} class="slot av" label="Ảnh" /><div><b>{settings.author.fullName}</b><br /><span>{fmtD(d.date)} · {d.readingTime} phút đọc{d.visited && ' · đã đi xem tận nơi'}</span></div></div>
         <div class="tldr" id="tom-tat"><span class="eyebrow">Tóm tắt 30 giây</span>{d.summary.length ? <ul style="margin:8px 0 0;padding-left:20px">{d.summary.map((s) => <li>{s}</li>)}</ul> : <p>{d.lede}</p>}</div>
         {d.verdict && <div style="margin-top:20px"><ExpertVerdict quote={d.verdict.quote} conclusion={d.verdict.conclusion} updated={d.verdict.updated} /></div>}
-        {d.cover && <figure style="margin:24px 0 0"><img src={d.cover} alt={d.coverAlt || d.title} loading="eager" fetchpriority="high" decoding="async" style="width:100%;border-radius:16px" />{d.coverLabel && <figcaption class="note">{d.coverLabel}</figcaption>}</figure>}
+        {nhan && <figure class="ab-fig" style="margin:24px 0 0"><AnhBiaSprite /><div class="ab-box"><AnhBia nhan={nhan} soDiem={d.soDiem} /></div></figure>}
+        {!nhan && d.cover && <figure style="margin:24px 0 0"><img src={d.cover} alt={d.coverAlt || d.title} loading="eager" fetchpriority="high" decoding="async" style="width:100%;border-radius:16px" />{d.coverLabel && <figcaption class="note">{d.coverLabel}</figcaption>}</figure>}
         <div class="prose"><Content /></div>
         {d.takeaways.length > 0 && <div class="takeaway"><h4>Điều cần nhớ</h4><ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul></div>}
         <div id="nhan-dinh" style="margin-top:32px">
@@ -99,6 +106,10 @@ const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imag
     </div>
   </div>
 </BaseLayout>
+
+<style>
+  .ab-box{position:relative;overflow:hidden;border-radius:16px;aspect-ratio:16/7;background:#0F172A}
+</style>
 
 <script>
   import '@/lib/reading.ts';

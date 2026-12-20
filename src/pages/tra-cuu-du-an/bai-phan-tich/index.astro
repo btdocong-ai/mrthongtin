@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import ArticleCard from '@/components/bai-viet/ArticleCard.astro';
+import AnhBiaSprite from '@/components/bai-viet/AnhBiaSprite.astro';
 import { routes } from '@/lib/routes';
 import { getBaiPhanTichList, getDuAnList } from '@/lib/data';
 
@@ -15,6 +16,7 @@ const projects = (await getDuAnList()).filter((p) => list.some((a) => a.data.duA
     <h1>Điều sale ít nói, <em>tôi nói thẳng</em></h1>
     <p class="lede">Mỗi bài là một câu hỏi của người sắp xuống tiền: có nên mua, điểm trừ ở đâu, vay 70% thì trả bao nhiêu.</p>
   </div></section>
+  <AnhBiaSprite />
   <section class="sec"><div class="wrap">
     <div class="pills" role="group" aria-label="Lọc theo dự án" style="margin-bottom:20px" data-bpt-filter>
       <button class="pill" type="button" aria-pressed="true" data-f="all">Tất cả <span class="c">{list.length}</span></button>

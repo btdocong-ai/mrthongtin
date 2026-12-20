@@ -1,0 +1,210 @@
+---
+/**
+ * Khối "Phân tích thực tế": bài phân tích dự án gắn nhãn Điểm trừ / So sánh / Bảng giá.
+ * Theo gói thiết kế khoi-bai-viet (DAC-TA.md 20/12/2026), bản mẫu mau-chay-thu/index.html là chuẩn giao diện.
+ * Từ 768px: bài nổi bật bên trái, 3 bài phụ bên phải. Dưới 768px: chip lọc + thẻ cuộn ngang.
+ * Dữ liệu: collection bai-phan-tich (kind = diem-tru | so-sanh | bang-gia). Ảnh bìa theo nhãn, xem lib/anh-bia.ts.
+ * Đặt khối ngoài .wrap của trang (khối tự canh lề theo .wrap). `sprite={false}` nếu trang đã có <AnhBiaSprite />.
+ */
+import { getEntry } from 'astro:content';
+import AnhBia from '@/components/bai-viet/AnhBia.astro';
+import AnhBiaSprite from '@/components/bai-viet/AnhBiaSprite.astro';
+import { routes } from '@/lib/routes';
+import { NHAN, NHAN_INFO, nhanOf, type Nhan } from '@/lib/anh-bia';
+import type { BaiPhanTich } from '@/lib/data';
+
+interface Props { posts: BaiPhanTich[]; sprite?: boolean }
+const { posts, sprite = true } = Astro.props;
+
+const tenDuAn = async (id: string) => (await getEntry('du-an', id))?.data.name ?? '';
+const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+
+// Bài đã sắp mới nhất trước; chỉ lấy bài có 1 trong 3 nhãn
+const items = (
+  await Promise.all(
+    posts.map(async (a) => {
+      const nhan = nhanOf(a.data.kind);
+      if (!nhan) return null;
+      const ids = a.data.relatedProjects.length ? a.data.relatedProjects.map((r) => r.id) : [a.data.duAn.id];
+      const duAn = [...new Set((await Promise.all(ids.map(tenDuAn))).filter(Boolean))].join(' · ');
+      return {
+        nhan: nhan as Nhan,
+        ten: NHAN_INFO[nhan].ten,
+        mau: NHAN_INFO[nhan].mau,
+        title: a.data.title,
+        duAn,
+        doc: `${a.data.readingTime} phút`,
+        ngay: fmt(a.data.date),
+        soDiem: a.data.soDiem,
+        href: routes.baiPhanTich(a.data.slug),
+      };
+    }),
+  )
+).filter((x): x is NonNullable<typeof x> => x !== null);
+
+const tabs = [
+  { id: 'all', ten: 'Tất cả', cham: '#C89B2B' },
+  ...NHAN.map((n) => ({ id: n as string, ten: NHAN_INFO[n].ten, cham: NHAN_INFO[n].cham })),
+];
+const views = tabs.map((t) => ({ ...t, list: t.id === 'all' ? items : items.filter((i) => i.nhan === t.id) }));
+const tatCa = routes.baiPhanTichList();
+---
+{items.length > 0 && (
+  <section class="ptt" aria-labelledby="ptt-title" data-ptt>
+    {sprite && <AnhBiaSprite />}
+    <div class="ptt-head">
+      <h2 id="ptt-title" class="ptt-title">Phân tích thực tế</h2>
+      <a class="ptt-all-web" href={tatCa}>Xem tất cả bài<i><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></i></a>
+      <a class="ptt-all-mobile" href={tatCa}>Tất cả<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></a>
+    </div>
+
+    <div class="ptt-tabs" role="group" aria-label="Lọc theo loại bài">
+      {views.map((v) => (
+        <button type="button" class="ptt-tab" data-ptt-tab={v.id} aria-pressed={v.id === 'all' ? 'true' : 'false'} disabled={v.list.length === 0}>
+          <span class="ptt-dot" style={`background:${v.cham}`}></span>{v.ten}<span class="ptt-n">{v.list.length}</span>
+        </button>
+      ))}
+    </div>
+
+    {views.filter((v) => v.list.length > 0 || v.id === 'all').map((v) => {
+      const [f, ...rest] = v.list;
+      return (
+        <div data-ptt-view={v.id} hidden={v.id !== 'all'}>
+          <div class="ptt-grid">
+            <a class="ptt-card ptt-feat" href={f.href}>
+              <div class="ptt-cover">
+                <AnhBia nhan={f.nhan} soDiem={f.soDiem} />
+                <span class="ptt-label" style={`background:${f.mau}`}>{f.ten}</span>
+                <span class="ptt-pin">Bài nổi bật</span>
+              </div>
+              <div class="ptt-feat-body">
+                <span class="ptt-feat-proj">{f.duAn}</span>
+                <h3>{f.title}</h3>
+                <div class="ptt-feat-foot">
+                  <span class="ptt-meta"><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{f.doc}</span>{f.ngay}</span>
+                  <span class="ptt-read">Đọc bài<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+                </div>
+              </div>
+            </a>
+            {rest.length > 0 && (
+              <div class="ptt-side">
+                {rest.slice(0, 3).map((p) => (
+                  <a class="ptt-card ptt-row" href={p.href}>
+                    <div class="ptt-cover"><AnhBia nhan={p.nhan} soDiem={p.soDiem} /></div>
+                    <div class="ptt-row-body">
+                      <span class="ptt-label" style={`background:${p.mau}`}>{p.ten}</span>
+                      <h3>{p.title}</h3>
+                      <span class="ptt-meta"><span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{p.doc}</span>{p.ngay}</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+          <div class="ptt-rail">
+            {v.list.map((p) => (
+              <a class:list={['ptt-card', 'ptt-mcard', { only: v.list.length === 1 }]} href={p.href}>
+                <div class="ptt-cover">
+                  <AnhBia nhan={p.nhan} soDiem={p.soDiem} />
+                  <span class="ptt-label" style={`background:${p.mau}`}>{p.ten}</span>
+                </div>
+                <div class="ptt-mbody">
+                  <h3>{p.title}</h3>
+                  <div class="ptt-mfoot">
+                    <span class="ptt-meta"><span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{p.doc}</span>{p.ngay}</span>
+                    <span class="ptt-go"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      );
+    })}
+  </section>
+)}
+
+<style>
+  .ptt{--navy:#0F172A;--gold:#C89B2B;--slate:#475569;--muted:#64748B;--line:#E2E8F0;--ptt-head:'Plus Jakarta Sans',sans-serif;
+    max-width:calc(var(--container) + 48px);margin:0 auto;padding:56px 24px;display:flex;flex-direction:column;gap:28px;
+    color:var(--navy);font-family:var(--f-body)}
+  .ptt *{box-sizing:border-box}
+  .ptt :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .ptt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+  .ptt-title{margin:0;font-family:var(--ptt-head);font-weight:800;font-size:40px;line-height:1.12;letter-spacing:-.025em;color:var(--navy)}
+  .ptt-all-web{display:flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.06);color:var(--navy);text-decoration:none;font-weight:600;font-size:15px}
+  .ptt-all-web i{width:34px;height:34px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+  .ptt-all-mobile{display:none;align-items:center;gap:6px;height:44px;padding:0 14px 0 18px;border-radius:999px;background:var(--gold);box-shadow:0 8px 20px rgba(200,155,43,.35);font-size:15px;font-weight:700;color:#fff;text-decoration:none;flex:none}
+
+  .ptt-tabs{align-self:flex-start;display:flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  .ptt-tab{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--slate);font:600 14px/1 var(--f-body);cursor:pointer}
+  .ptt-tab::after{content:"";position:absolute;inset:-2px} /* vùng bấm đủ 44px, giữ nguyên hình dạng */
+  .ptt-dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .ptt-n{min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#F1F5F9;font-size:12px;display:flex;align-items:center;justify-content:center}
+  .ptt-tab[aria-pressed="true"]{background:var(--navy);color:#fff}
+  .ptt-tab[aria-pressed="true"] .ptt-n{background:rgba(255,255,255,.16);color:#fff}
+  .ptt-tab:disabled{opacity:.45;cursor:not-allowed}
+
+  .ptt-label{display:inline-block;color:#fff;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .ptt-cover{position:relative;overflow:hidden;background:var(--navy)}
+  .ptt-meta{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
+  .ptt-meta span{display:flex;align-items:center;gap:5px}
+  .ptt-card{display:block;background:#fff;border:1px solid var(--line);color:var(--navy);text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .ptt-card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(15,23,42,.12)}
+  @media (prefers-reduced-motion:reduce){.ptt-card{transition:none}.ptt-card:hover{transform:none}}
+
+  /* Bản web */
+  .ptt-grid{display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
+  .ptt-feat{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;border-radius:28px;box-shadow:0 12px 32px rgba(15,23,42,.08);padding:10px}
+  .ptt-feat .ptt-cover{height:320px;border-radius:20px}
+  .ptt-feat .ptt-label{position:absolute;left:16px;top:16px;padding:7px 12px;border-radius:10px;font-size:12px}
+  .ptt-pin{position:absolute;right:16px;top:16px;padding:7px 12px;border-radius:10px;background:rgba(248,250,252,.92);font-size:13px;font-weight:600;color:var(--navy)}
+  .ptt-feat-body{padding:20px 14px 14px;display:flex;flex-direction:column;gap:12px}
+  .ptt-feat-proj{font-size:13px;font-weight:600;color:var(--slate)}
+  .ptt-feat h3{margin:0;font-family:var(--ptt-head);font-weight:800;font-size:28px;line-height:1.25;letter-spacing:-.02em;color:var(--navy)}
+  .ptt-feat-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+  .ptt-feat .ptt-meta{font-size:14px;gap:14px}
+  .ptt-read{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:14px;background:var(--gold);color:#fff;font-weight:600;font-size:15px}
+  .ptt-side{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px}
+  .ptt-row{flex:1 1 0;display:flex;gap:16px;align-items:stretch;border-radius:22px;box-shadow:0 8px 24px rgba(15,23,42,.06);padding:10px}
+  .ptt-row .ptt-cover{width:136px;min-height:108px;flex:none;border-radius:16px}
+  .ptt-row-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding-right:8px}
+  .ptt-row .ptt-label{align-self:flex-start;padding:4px 9px;border-radius:8px;font-size:11px}
+  .ptt-row h3{margin:0;font-family:var(--ptt-head);font-weight:700;font-size:17px;line-height:1.35;color:var(--navy)}
+  .ptt-rail{display:none}
+
+  /* Bản mobile */
+  @media (max-width:767px){
+    .ptt{padding:28px 0;gap:18px}
+    .ptt-head{padding:0 16px;flex-wrap:nowrap;gap:12px}
+    .ptt-title{font-size:26px;line-height:1.2;letter-spacing:-.02em}
+    .ptt-all-web,.ptt-grid{display:none}
+    .ptt-all-mobile{display:flex}
+    .ptt-tabs{align-self:stretch;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:0 16px;border:0;border-radius:0;background:none;box-shadow:none}
+    .ptt-tabs::-webkit-scrollbar,.ptt-rail::-webkit-scrollbar{display:none}
+    .ptt-tab{flex:none;gap:7px;padding:0 14px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px rgba(15,23,42,.05)}
+    .ptt-tab[aria-pressed="true"]{border-color:var(--navy)}
+    .ptt-n{min-width:0;height:auto;padding:0;background:none!important;opacity:.75}
+    .ptt-rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:4px 16px 14px}
+    .ptt-mcard{flex:none;width:300px;display:flex;flex-direction:column;border-radius:24px;box-shadow:0 10px 26px rgba(15,23,42,.08);padding:8px;scroll-snap-align:start;scroll-margin-left:16px}
+    .ptt-mcard.only{width:calc(100vw - 32px)}
+    .ptt-mcard .ptt-cover{height:176px;border-radius:18px}
+    .ptt-mcard .ptt-label{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:9px;font-size:11px}
+    .ptt-mbody{padding:14px 8px 8px;display:flex;flex-direction:column;gap:10px}
+    .ptt-mcard h3{margin:0;font-family:var(--ptt-head);font-weight:700;font-size:18px;line-height:1.32;min-height:48px;color:var(--navy)}
+    .ptt-mfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .ptt-go{width:36px;height:36px;flex:none;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+  }
+</style>
+
+<script>
+  // Thanh lọc: đổi nhóm bài đang hiện, không tải lại trang
+  document.querySelectorAll<HTMLElement>('[data-ptt]').forEach((root) => {
+    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-ptt-tab]');
+    const views = root.querySelectorAll<HTMLElement>('[data-ptt-view]');
+    tabs.forEach((b) => b.addEventListener('click', () => {
+      tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      views.forEach((v) => { v.hidden = v.dataset.pttView !== b.dataset.pttTab; });
+    }));
+  });
+</script>

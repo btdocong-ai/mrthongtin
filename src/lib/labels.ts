@@ -35,6 +35,7 @@ export const KIND_LABEL = {
   'phuong-phap': 'Phương pháp',
   'so-sanh': 'So sánh',
   'diem-tru': 'Điểm trừ',
+  'bang-gia': 'Bảng giá',
 } as const;
 
 export const LOAI_HINH = ['Chung cư', 'Thấp tầng', 'Liền kề', 'Biệt thự', 'Shophouse'] as const;
