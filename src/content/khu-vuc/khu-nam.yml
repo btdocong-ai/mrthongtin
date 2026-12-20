@@ -3,23 +3,24 @@ name: Khu Nam
 districts: Hoàng Mai, Thanh Trì, Thường Tín
 order: 3
 updatedLabel: cập nhật quý 4/2026
-titleLead: "Khu Nam: Giá còn mềm,"
-titleEm: hạ tầng đang mở
-titleTail: từng đoạn
+titleLead: "Khu Nam: Nền giá cũ còn mềm,"
+titleEm: hạ tầng đang gỡ nút thắt
+titleTail: ""
 lede: Hoàng Mai, Thanh Trì và Thường Tín. Khu dân cư hiện hữu đông, căn hộ cho thuê nhanh, đất xa hơn chờ đường mới.
 stats:
-  - label: Giá căn hộ trung bình
-    value: 58 tr/m²
-    note: +8% trong 12 tháng
-  - label: Tuyến đường lớn đang làm
-    value: 2 tuyến
-    note: Vành đai 3,5 và cầu Ngọc Hồi
+  - label: Giá căn hộ phổ biến
+    value: 55–72 tr/m²
+    note: Hoàng Mai (12/2026) · Dự án mới 83–95+
+  - label: Trục hạ tầng đang làm
+    value: 4 tuyến
+    note: Tam Trinh, QL1A, cầu Ngọc Hồi, VĐ 3.5
   - label: Dự án đang theo dõi
     value: 1 dự án
     note: Hoàng Mai
   - label: Tỷ suất cho thuê
-    value: 4,6%/năm
-    note: Căn hộ 2 phòng ngủ
+    value: 2,4–2,8%/năm
+    note: Trung bình HN (Q3–Q4/2026)
+statsNote: Số liệu thị trường tổng hợp đến T12/2026
 mapStyle: khu-nam
 capitalTiers:
   - tamTien: duoi-4

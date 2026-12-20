@@ -3,23 +3,24 @@ name: Khu Đông
 districts: Gia Lâm, Long Biên, Văn Giang, Văn Lâm
 order: 1
 updatedLabel: cập nhật quý 4/2026
-titleLead: "Khu Đông: Hạ tầng đi trước,"
-titleEm: giá đi sau
-titleTail: khoảng hai quý
+titleLead: "Khu Đông: Hạ tầng tăng tốc,"
+titleEm: giá chọn lọc
+titleTail: theo vị trí
 lede: Gia Lâm, Long Biên và Văn Giang của Hưng Yên. Tôi theo dõi từng cây cầu, từng nút giao, và giá căn hộ theo quý.
 stats:
   - label: Giá căn hộ trung bình
-    value: 62 tr/m²
-    note: +11% trong 12 tháng
+    value: ~60 tr/m²
+    note: Thứ cấp HN Q3/2026 · -8% YoY
   - label: Cầu sông Hồng đang làm
-    value: 3 cầu
-    note: Trần Hưng Đạo, Tứ Liên, Ngọc Hồi
+    value: 7 cầu
+    note: "Cả TP đang làm (Khu Đông: THĐ, Tứ Liên, Ngọc Hồi, Mễ Sở)"
   - label: Dự án đang theo dõi
     value: 4 dự án
     note: Hưng Yên, Hà Nội, Bắc Ninh
   - label: Tỷ suất cho thuê
-    value: 4,1%/năm
-    note: Căn hộ 2 phòng ngủ
+    value: 2,4–2,8%/năm
+    note: Trung bình HN (Q3–Q4/2026)
+statsNote: Số liệu thị trường tổng hợp đến T12/2026
 mapStyle: khu-dong
 capitalTiers:
   - tamTien: duoi-4

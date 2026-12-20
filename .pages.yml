@@ -308,6 +308,7 @@ content:
           - { name: label, label: Nhãn, type: string, required: true }
           - { name: value, label: Giá trị, type: string, required: true }
           - { name: note, label: Ghi chú, type: string }
+      - { name: statsNote, label: 'Chú thích dưới 4 chỉ số (ví dụ: Số liệu thị trường tổng hợp đến T12/2026)', type: string }
       - name: mapStyle
         label: Kiểu sơ đồ
         type: select

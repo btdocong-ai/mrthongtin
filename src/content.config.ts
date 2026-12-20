@@ -40,6 +40,8 @@ const khuVuc = defineCollection({
     titleTail: str,
     lede: z.string(),
     stats: z.array(z.object({ label: z.string(), value: z.string(), note: str })).default([]),
+    /** Chú thích nguồn/mốc số liệu dưới 4 chỉ số (vd: Số liệu thị trường tổng hợp đến T12/2026) */
+    statsNote: str,
     /** Sơ đồ minh hoạ hạ tầng (khu-dong: có sông chéo; khu-nam: sông dọc) */
     mapStyle: z.enum(['khu-dong', 'khu-nam']).default('khu-dong'),
     capitalTiers: z

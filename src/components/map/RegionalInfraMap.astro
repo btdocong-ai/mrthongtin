@@ -37,9 +37,13 @@ export interface MapInfra {
   name: string;
   category: 'cau' | 'vanh-dai' | 'metro' | 'truc-lon';
   categoryLabel: string;
-  status: 'da-van-hanh' | 'dang-thi-cong' | 'quy-hoach';
-  statusLabel: 'Đã vận hành' | 'Đang thi công' | 'Quy hoạch';
+  status: 'da-van-hanh' | 'dang-thi-cong' | 'moi-khoi-cong' | 'quy-hoach';
+  statusLabel: 'Đã vận hành' | 'Đang thi công' | 'Mới khởi công' | 'Quy hoạch';
   timeline: string;
+  /** % tiến độ đã công bố (vẽ thanh); null = chưa công bố % tổng thể (thanh nét đứt) */
+  progress?: number | null;
+  /** Chữ hiện cạnh thanh tiến độ, ghi rõ nguồn số (vd: 54,2% giá trị xây lắp (11/2026)) */
+  progressLabel?: string;
   impact: string;
   sample?: boolean;
   focusCoords: [number, number];
@@ -60,15 +64,19 @@ export interface RegionalMapData {
   maxZoom?: number;
   projects: MapProject[];
   infrastructure: MapInfra[];
+  /** Mốc số liệu tiến độ hạ tầng, hiện ở chân mục Hạ tầng nổi bật (vd: T12/2026) */
+  progressAsOf?: string;
 }
 
 interface Props {
   data: RegionalMapData;
   mode?: 'standalone' | 'hub';
   showCtaBand?: boolean;
+  /** id thẻ hạ tầng → neo trang (slug công trình trong CMS), để link /hub/khu/#slug cuộn tới đúng thẻ */
+  cardIds?: Record<string, string>;
 }
 
-const { data, mode = 'standalone', showCtaBand = true } = Astro.props;
+const { data, mode = 'standalone', showCtaBand = true, cardIds = {} } = Astro.props;
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 const mapId = `rmap-${data.region}`;
 
@@ -460,6 +468,7 @@ const payload = JSON.stringify({
           <button
             type="button"
             class="rmap-icard"
+            id={cardIds[h.id]}
             data-fly-infra={h.id}
             data-infra-group={filterKey}
           >
@@ -472,7 +481,15 @@ const payload = JSON.stringify({
               <Icon name="clock" size={13} />
               <span>{timeline}</span>
             </p>
-            <p class="rmap-iimpact">{h.impact}</p>
+            {(h.progress != null || h.progressLabel) && (
+              <div class:list={['rmap-iprog', { 'is-na': h.progress == null, 'is-done': h.progress != null && h.progress >= 100 }]}>
+                <span class="rmap-iprog-track" role="img" aria-label={h.progress != null ? `Tiến độ ${h.progress}%` : 'Chưa công bố phần trăm tiến độ'}>
+                  {h.progress != null && <i style={`width:${Math.min(100, Math.max(0, h.progress))}%`}></i>}
+                </span>
+                {h.progressLabel && <span class="rmap-iprog-lb">{h.progressLabel}</span>}
+              </div>
+            )}
+            <p class="rmap-iimpact" title={h.impact}>{h.impact}</p>
             <div class="rmap-icard-foot">
               <span class="rmap-igo">Xem trên bản đồ →</span>
             </div>
@@ -480,6 +497,7 @@ const payload = JSON.stringify({
         );
       })}
     </div>
+    {data.progressAsOf && <p class="rmap-infra-asof">Số liệu tổng hợp đến {data.progressAsOf}</p>}
   </section>
 
   {showCtaBand && (
@@ -896,6 +914,7 @@ const payload = JSON.stringify({
   .st-da-van-hanh{background:#ECFDF5;color:#047857}
   .st-dang-thi-cong{background:#FBF6E9;color:#8A6818}
   .st-quy-hoach{background:#F1F5F9;color:#475569}
+  .st-moi-khoi-cong{background:#FBF6E9;color:#8A6818}
 
   .rmap-icard h4{
     margin:10px 0 0;font:700 15px/1.35 var(--f-head);color:#0F172A;
@@ -904,11 +923,28 @@ const payload = JSON.stringify({
     display:flex;align-items:center;gap:5px;margin:6px 0 0;width:100%;min-width:0;
     font:500 12px/1.35 var(--f-body);color:#8A6818;
   }
-  .rmap-itime svg{flex:none;color:#C89B2B}
-  .rmap-itime span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rmap-itime{align-items:flex-start}
+  .rmap-itime svg{flex:none;color:#C89B2B;margin-top:1px}
+  /* Dòng tiến độ mang số liệu (vốn, % GPMB, mốc quý): cho 2 dòng thay vì cắt 1 dòng */
+  .rmap-itime span{min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* Thanh tiến độ (thay "Đồng hồ hạ tầng" cũ): có % thì vẽ đúng %, chưa công bố % thì thanh nét đứt xám */
+  .rmap-iprog{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;width:100%;margin:9px 0 0}
+  .rmap-iprog-track{position:relative;flex:1 1 90px;min-width:90px;height:6px;border-radius:999px;background:#F1F5F9;overflow:hidden}
+  .rmap-iprog-track i{position:absolute;top:0;bottom:0;left:0;border-radius:999px;background:#C89B2B}
+  .rmap-iprog.is-done .rmap-iprog-track i{background:#10B981}
+  .rmap-iprog.is-na .rmap-iprog-track{height:8px;background:repeating-linear-gradient(90deg,#CBD5E1 0 6px,transparent 6px 11px);opacity:.9}
+  .rmap-iprog-lb{flex:0 1 auto;min-width:0;font:600 11.5px/1.35 var(--f-head);color:#0F172A;font-variant-numeric:tabular-nums}
+  .rmap-iprog.is-na .rmap-iprog-lb{font-weight:500;color:#64748B}
+  .rmap-icard{scroll-margin-top:calc(var(--hdr, 58px) + 16px)}
+  .rmap-infra-asof{margin:14px 0 0;font:500 12px/1.45 var(--f-body);color:#64748B}
+  @media (max-width:760px){
+    /* Thẻ hẹp: cho dòng tiến độ và mô tả dài hơn để không mất số liệu */
+    .rmap-itime span{-webkit-line-clamp:3}
+    .rmap-icard .rmap-iimpact{-webkit-line-clamp:5}
+  }
   .rmap-iimpact{
     margin:6px 0 12px;font:400 12px/1.55 var(--f-body);color:#475569;
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
   }
   .rmap-icard-foot{
     margin-top:auto;padding-top:12px;border-top:1px solid #F1F5F9;
@@ -1013,7 +1049,7 @@ const payload = JSON.stringify({
     name: string;
     category: 'cau' | 'vanh-dai' | 'metro' | 'truc-lon';
     categoryLabel: string;
-    status: 'da-van-hanh' | 'dang-thi-cong' | 'quy-hoach';
+    status: 'da-van-hanh' | 'dang-thi-cong' | 'moi-khoi-cong' | 'quy-hoach';
     statusLabel: string;
     timeline: string;
     impact: string;
