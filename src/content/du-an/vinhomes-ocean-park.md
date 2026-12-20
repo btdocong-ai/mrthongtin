@@ -57,7 +57,7 @@ compare:
   - alumi-alluvia-city
   - ecopark
 gallery:
-  - image: Https://img.mrthongtin.com/du-an/vinhomes-ocean-park.webp
+  - image: https://img.mrthongtin.com/du-an/vinhomes-ocean-park.webp
     label: Phối cảnh tổng
   - image: ""
     label: Căn mẫu

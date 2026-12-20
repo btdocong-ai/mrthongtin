@@ -68,7 +68,7 @@ faq:
   - q: Pháp lý đã đủ chưa?
     a: Đã có giấy phép xây dựng. Hợp đồng mua bán cần đọc kỹ điều khoản phạt chậm bàn giao.
 gallery:
-  - image: Https://img.mrthongtin.com/du-an/alumi-alluvia-city.webp
+  - image: https://img.mrthongtin.com/du-an/alumi-alluvia-city.webp
     label: Phối cảnh tổng
   - image: ""
     label: Căn mẫu
