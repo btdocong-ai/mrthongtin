@@ -3,13 +3,18 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
 import { getCollection } from 'astro:content';
-import { routes } from '@/lib/routes';
+import { routes, type KhuSlug } from '@/lib/routes';
+import { isMien } from '@/lib/labels';
 import { links } from '@/lib/site';
 import extraData from '@/data/cong-cu-gia.json';
 import './_tk.css';
 
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
-const khuList = (await getCollection('khu-vuc')).sort((a, b) => a.data.order - b.data.order);
+// Chỉ 4 khu Hà Nội có chuỗi giá theo quý (3 Hub miền không có, trước đây bị lấy nhầm số Khu Đông)
+const khuList = (await getCollection('khu-vuc'))
+  .filter((k) => !isMien(k.data.slug) && k.data.slug in extraData.quarterlyHistory.areas)
+  .sort((a, b) => a.data.order - b.data.order);
+const duAnList = await getCollection('du-an');
 
 const qh = extraData.quarterlyHistory;
 const areaMap = qh.areas as Record<
@@ -17,22 +22,71 @@ const areaMap = qh.areas as Record<
   { 'can-ho': number[]; 'lien-ke': number[]; 'biet-thu': number[]; insight: string }
 >;
 
-// Read area names/labels from src/content/khu-vuc and attach quarterlyPrices metadata
+/** "Q1/26" (Hub) → "Q1/2026" (công cụ) */
+const toLongQ = (q: string) => q.replace(/^Q(\d)\/(\d{2})$/, 'Q$1/20$2');
+
+/**
+ * Căn hộ: Hub là nguồn chuẩn (quarterlyPrices trong src/content/khu-vuc, sửa trong CMS).
+ * Quý nào Hub có thì dùng đúng số của Hub; các quý cũ hơn giữ hình dạng chuỗi mẫu
+ * nhưng nhân theo tỉ lệ để nối liền với quý đầu tiên của Hub (không bị gãy bậc).
+ */
+function syncCanHo(base: number[], hub: { quarter: string; price: number }[]) {
+  const out = [...base];
+  const idxs = hub.map((h) => ({ i: qh.quarters.indexOf(toLongQ(h.quarter)), price: h.price })).filter((x) => x.i >= 0);
+  if (!idxs.length) return out;
+  const first = idxs.reduce((a, b) => (b.i < a.i ? b : a));
+  const ratio = base[first.i] ? first.price / base[first.i] : 1;
+  for (let i = 0; i < first.i; i++) out[i] = Math.round(base[i] * ratio * 10) / 10;
+  for (const x of idxs) out[x.i] = x.price;
+  return out;
+}
+
+/** Giá chào dự án mới trong kho: chỉ dự án thuần một loại hình để giá/m² không lẫn */
+const LOAI_MATCH: Record<'can-ho' | 'lien-ke' | 'biet-thu', { label: string; ok: (t: string[]) => boolean }> = {
+  // Chung cư có shophouse chân đế vẫn tính là căn hộ
+  'can-ho': { label: 'Chung cư', ok: (t) => t.includes('Chung cư') && t.every((x) => x === 'Chung cư' || x === 'Shophouse') },
+  'lien-ke': { label: 'Liền kề', ok: (t) => t.includes('Liền kề') && !t.includes('Chung cư') && !t.includes('Biệt thự') },
+  'biet-thu': { label: 'Biệt thự', ok: (t) => t.includes('Biệt thự') && !t.includes('Chung cư') && !t.includes('Liền kề') },
+};
+function projectStats(khu: string) {
+  const res: Record<string, unknown> = {};
+  for (const [key, m] of Object.entries(LOAI_MATCH)) {
+    const list = duAnList
+      .filter((p) => (typeof p.data.khu === 'string' ? p.data.khu : p.data.khu.id) === khu && p.data.pricePerM2 && m.ok(p.data.types))
+      .map((p) => ({ name: p.data.name, href: routes.duAn(p.data.slug), m2: p.data.pricePerM2 as number }))
+      .sort((a, b) => a.m2 - b.m2);
+    const vals = list.map((x) => x.m2);
+    const n = vals.length;
+    res[key] = n
+      ? {
+          n,
+          median: n % 2 ? vals[(n - 1) / 2] : Math.round(((vals[n / 2 - 1] + vals[n / 2]) / 2) * 10) / 10,
+          min: vals[0],
+          max: vals[n - 1],
+          list,
+          traCuu: routes.traCuu({ khu: khu as KhuSlug, loai: m.label }),
+        }
+      : null;
+  }
+  return res;
+}
+
 const areasPayload = khuList.map((k) => {
   const slug = k.data.slug;
-  const supp = areaMap[slug] ?? areaMap['khu-dong'];
+  const supp = areaMap[slug];
   const shortName = k.data.name.replace(/^Khu\s+/i, '');
   return {
     slug,
     name: k.data.name,
     shortName,
-    contentQuarterCount: k.data.quarterlyPrices.length,
     series: {
-      'can-ho': supp['can-ho'],
+      'can-ho': syncCanHo(supp['can-ho'], k.data.quarterlyPrices),
       'lien-ke': supp['lien-ke'],
       'biet-thu': supp['biet-thu'],
     },
     insight: supp.insight,
+    hubHref: routes.hub(slug as KhuSlug),
+    projects: projectStats(slug),
   };
 });
 
@@ -202,6 +256,20 @@ const clientPayload = {
         </div>
       </div>
 
+      <!-- Giá chào dự án mới: tính trực tiếp từ kho Tra cứu dự án -->
+      <div class="bento tk-card ls-proj">
+        <div class="tk-ch">
+          <div>
+            <h3 id="ls-pj-h">Giá chào dự án mới trong kho</h3>
+            <p id="ls-pj-sub">Lấy từ Tra cứu dự án, tự cập nhật khi kho dự án đổi.</p>
+          </div>
+          <a class="ls-pj-all" id="ls-pj-all" href={routes.traCuu()}>Xem trong Tra cứu →</a>
+        </div>
+        <div class="ls-pj-kpis" id="ls-pj-kpis"></div>
+        <ul class="ls-pj-list" id="ls-pj-list"></ul>
+        <small class="hint" id="ls-pj-note"></small>
+      </div>
+
       <div class="bento expert-read">
         <span class="ico gold"><Icon name="sparkle" /></span>
         <div>
@@ -217,7 +285,7 @@ const clientPayload = {
         </a>
       </div>
 
-      <p class="disclaim">Giá trung bình từ giao dịch và giá chào bán thứ cấp, làm tròn. Hiện dùng bộ số liệu mẫu 20 quý, tham chiếu mặt bằng khu vực.</p>
+      <p class="disclaim">Giá trung bình từ giao dịch và giá chào bán thứ cấp, làm tròn. Căn hộ: các quý có trên Hub khu vực dùng đúng số của Hub, các quý cũ hơn là số liệu mẫu tham chiếu. Liền kề, biệt thự và đường cả Hà Nội là số liệu mẫu. Giá chào dự án mới là giá sơ cấp trong kho Tra cứu dự án, thường cao hơn giá thứ cấp.</p>
     </div>
 
     <section class="sec tk-more">
@@ -247,12 +315,22 @@ const clientPayload = {
 
 <script>
   type LoaiKey = 'can-ho' | 'lien-ke' | 'biet-thu';
+  type ProjStat = {
+    n: number;
+    median: number;
+    min: number;
+    max: number;
+    list: { name: string; href: string; m2: number }[];
+    traCuu: string;
+  } | null;
   type AreaData = {
     slug: string;
     name: string;
     shortName: string;
     series: Record<LoaiKey, number[]>;
     insight: string;
+    hubHref: string;
+    projects: Record<LoaiKey, ProjStat>;
   };
   type Payload = {
     quarters: string[];
@@ -470,7 +548,33 @@ const clientPayload = {
       .join('');
 
     document.getElementById('ls-insight')!.textContent = area.insight;
-    (document.getElementById('ls-sib-hub') as HTMLAnchorElement).href = `/hub/${area.slug}/`;
+    (document.getElementById('ls-sib-hub') as HTMLAnchorElement).href = area.hubHref;
+
+    // Giá chào dự án mới (kho Tra cứu dự án)
+    const ps = area.projects[curLoai];
+    const loaiTxt = LOAI_LABEL[curLoai].toLowerCase();
+    document.getElementById('ls-pj-h')!.textContent = `Giá chào dự án ${loaiTxt} mới, ${area.name}`;
+    const allA = document.getElementById('ls-pj-all') as HTMLAnchorElement;
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    if (ps) {
+      allA.hidden = false;
+      allA.href = ps.traCuu;
+      const gapPct = ((ps.median - latestArea) / latestArea) * 100;
+      document.getElementById('ls-pj-kpis')!.innerHTML = [
+        `<div><span>Trung vị giá chào</span><b>${fmtN(ps.median)} tr/m²</b><small>${fmtPct(gapPct)} so với giá TB ${qLabelLong(latestQ)}</small></div>`,
+        `<div><span>Khoảng giá</span><b>${fmtN(ps.min)}–${fmtN(ps.max)}</b><small>tr/m², thấp nhất đến cao nhất</small></div>`,
+        `<div><span>Số dự án</span><b>${ps.n} dự án</b><small>${curLoai === 'can-ho' ? 'chung cư, kể cả có shophouse chân đế' : `chỉ tính dự án thuần ${loaiTxt}`}</small></div>`,
+      ].join('');
+      document.getElementById('ls-pj-list')!.innerHTML = ps.list
+        .map((p) => `<li><a href="${esc(p.href)}">${esc(p.name)}</a><b class="num">${fmtN(p.m2)} tr/m²</b></li>`)
+        .join('');
+      document.getElementById('ls-pj-note')!.textContent = 'Giá chào sơ cấp của chủ đầu tư, chưa trừ chiết khấu. Dùng để so với giá thứ cấp ở biểu đồ phía trên.';
+    } else {
+      allA.hidden = true;
+      document.getElementById('ls-pj-kpis')!.innerHTML = '';
+      document.getElementById('ls-pj-list')!.innerHTML = '';
+      document.getElementById('ls-pj-note')!.textContent = `Kho dự án chưa có dự án thuần ${loaiTxt} có giá/m² ở ${area.name}.`;
+    }
 
     if (syncUrl) {
       const u = new URL(location.href);
@@ -502,3 +606,27 @@ const clientPayload = {
 
   render(false);
 </script>
+
+<style is:global>
+  /* Giá chào dự án mới (nội dung sinh bằng JS nên để global, giới hạn trong .ls-proj) */
+  .ls-proj .tk-ch{align-items:flex-start}
+  .ls-pj-all{flex:none;font:600 14px/1.3 var(--f-head);color:var(--navy);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
+  .ls-pj-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+  .ls-pj-kpis:empty{display:none}
+  .ls-pj-kpis>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+  .ls-pj-kpis span{font-size:13px;color:var(--muted)}
+  .ls-pj-kpis b{font:700 20px/1.25 var(--f-head);color:var(--navy);font-variant-numeric:tabular-nums}
+  .ls-pj-kpis small{font-size:12.5px;color:var(--ink-2)}
+  .ls-pj-list{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
+  .ls-pj-list:empty{display:none}
+  .ls-pj-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px;min-width:0}
+  .ls-pj-list a{color:var(--navy);text-decoration:none;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  .ls-pj-list a:hover{text-decoration:underline}
+  .ls-pj-list b{flex:none;font-weight:600;color:var(--ink-2)}
+  .ls-proj .hint{display:block;margin-top:12px;color:var(--muted);font-size:13px}
+  @media (max-width:760px){
+    .ls-proj .tk-ch{flex-direction:column;gap:4px}
+    .ls-pj-kpis{grid-template-columns:minmax(0,1fr)}
+    .ls-pj-list{grid-template-columns:minmax(0,1fr)}
+  }
+</style>

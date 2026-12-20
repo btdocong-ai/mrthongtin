@@ -36,11 +36,12 @@ export const routes = {
   chuyenDe: (slug: string) => `/goc-nhin/chuyen-de/${slug}/`,
   baiViet: (slug: string, anchor?: string) => `/goc-nhin/${slug}/` + (anchor ? `#${anchor}` : ''),
   hub: (khu: KhuSlug, moc?: string) => `/hub/${khu}/` + (moc ? `#${moc}` : ''),
-  traCuu: (q?: { khu?: KhuSlug; tamTien?: string; mucDich?: MucDich; tinh?: string; chuDauTu?: string }) => {
+  traCuu: (q?: { khu?: KhuSlug; tamTien?: string; mucDich?: MucDich; tinh?: string; chuDauTu?: string; loai?: string }) => {
     const p = new URLSearchParams();
     if (q?.khu) p.set('khu', q.khu);
     if (q?.tinh) p.set('tinh', q.tinh);
     if (q?.chuDauTu) p.set('chu-dau-tu', q.chuDauTu);
+    if (q?.loai) p.set('loai', q.loai);
     if (q?.tamTien) p.set('tam-tien', q.tamTien);
     if (q?.mucDich) p.set('muc-dich', q.mucDich);
     const s = p.toString();
