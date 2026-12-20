@@ -4,23 +4,105 @@ import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import CashFlowWidget from '@/components/cong-cu/CashFlowWidget.astro';
 import Icon from '@/components/chung/Icon.astro';
 import { routes } from '@/lib/routes';
+
+/** Bảng tra nhanh (file "bang-tra-nhanh-va-helper-text-tool-dong-tien-v3", anh gửi 21/12/2026).
+ *  open: id các mục nâng cao trong CashFlowWidget (data-grp) sẽ mở khi bấm "Mở các mục này". */
+const GRP: Record<string, string> = {
+  htls: 'Dự án đang xây, HTLS',
+  exit: 'Bán chốt lời và so với gửi tiết kiệm',
+  opex: 'Chi phí vận hành thực tế',
+  capex: 'Vốn ban đầu và nội thất',
+  prepay: 'Trả bớt gốc trước hạn',
+};
+const guide = [
+  { who: 'Mua chung cư thứ cấp cho thuê ngay', open: ['opex', 'capex'], keep: 'Dự án đang xây, HTLS (bỏ qua)' },
+  { who: 'Mua dự án sơ cấp có HTLS 0%', open: ['htls', 'capex'], keep: 'Trả bớt gốc trước hạn' },
+  { who: 'Nhà đầu tư đánh sóng 3–5 năm', open: ['exit', 'htls'], keep: 'Làm mới định kỳ trong mục Vốn', note: 'Mở mục Dự án đang xây, HTLS nếu là hàng sơ cấp.' },
+  { who: 'Người có thu nhập thưởng cuối năm cao', open: ['prepay', 'opex'], keep: 'Dự án đang xây, HTLS' },
+];
 ---
 <BaseLayout title="Tính dòng tiền khi vay mua nhà" description="Tính dòng tiền khi vay mua nhà cho thuê: mua cho thuê ngay, dự án đang xây HTLS 0%, đầu tư 5 năm chốt lời. Có sốc lãi suất, chi phí vận hành thực tế, so với gửi tiết kiệm.">
   <div class="wrap">
     <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Tính dòng tiền' }]} />
     <div class="tool-head">
-      <div><h1>Tính dòng tiền <span class="v">Bản 3.0</span></h1><p class="cf-lede">Chọn kịch bản mua và loại hình, tôi nạp sẵn thông số thị trường. Xem dòng tiền cả kỳ vay, lúc bán chốt lời và cách đưa dòng tiền âm về 0.</p></div>
+      <div><div class="cf-title"><h1>Tính dòng tiền <span class="v">Bản 3.0</span></h1><button type="button" class="cf-help" data-help aria-expanded="false" aria-controls="cf-guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6" /><path d="M12 17.2h.01" /></svg><span>Hướng dẫn</span></button></div><p class="cf-lede">Chọn kịch bản mua và loại hình, tôi nạp sẵn thông số thị trường. Xem dòng tiền cả kỳ vay, lúc bán chốt lời và cách đưa dòng tiền âm về 0.</p></div>
       <div class="out-acts hide-m">{/* Ẩn nút Chép đường dẫn trên điện thoại (anh chốt 21/12/2026) */}
         <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
       </div>
     </div>
+
+    <section class="cf-guide" id="cf-guide" aria-labelledby="cf-guide-t" hidden>
+      <div class="cf-guide-head">
+        <span class="cf-guide-t"><b id="cf-guide-t">Hướng dẫn nhanh: anh chị nên mở mục nào?</b><small>Chọn đúng nhóm của mình, các mục còn lại giữ mặc định cho nhanh</small></span>
+        <button type="button" class="cf-guide-x" data-help-close aria-label="Đóng hướng dẫn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+      </div>
+      <div class="cf-guide-body">
+        <div class="cf-guide-grid">
+          {guide.map((g) => (
+            <div class="cf-guide-c">
+              <h3>{g.who}</h3>
+              <div class="cf-guide-row"><span class="k">Cần mở</span><div class="chips">{g.open.map((id) => <span class="chip">{GRP[id]}</span>)}</div></div>
+              <div class="cf-guide-row"><span class="k">Giữ mặc định</span><span class="v">{g.keep}</span></div>
+              {g.note && <p class="cf-guide-note">{g.note}</p>}
+              <button type="button" class="cf-guide-go" data-open={g.open.join(' ')}>Mở các mục này <Icon name="arrow" size={16} /></button>
+            </div>
+          ))}
+        </div>
+        <div class="cf-guide-foot"><p>Chưa chắc thì cứ giữ mặc định, tôi đã nạp sẵn theo thị trường.</p><a class="cf-guide-dl" href={routes.huongDanTinhDongTien()} download data-guide-dl><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>Tải hướng dẫn đầy đủ (.docx)</a></div>
+      </div>
+    </section>
+
     <CashFlowWidget />
   </div>
 </BaseLayout>
 
 <style>
   .tool-head .cf-lede{font-size:15px;line-height:1.6}
-  @media (max-width:760px){ .tool-head .cf-lede{font-size:14px} }
+  .cf-title{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px}
+  .cf-help{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--navy);font:700 15px/1 var(--f-head);letter-spacing:0;cursor:pointer}
+  .cf-help svg{color:var(--gold-ink);flex:none}
+  .cf-help:hover span,.cf-help[aria-expanded="true"] span{text-decoration:underline;text-underline-offset:3px}
+  .cf-help:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .cf-guide{margin:-8px 0 24px;border:1px solid rgba(200,155,43,.45);border-radius:16px;background:var(--gold-tint)}
+  .cf-guide[hidden]{display:none}
+  .cf-guide-head{display:flex;align-items:flex-start;gap:14px;padding:16px 18px 10px}
+  .cf-guide-x{flex:none;width:44px;height:44px;margin:-6px -8px 0 0;border:0;border-radius:50%;background:transparent;color:var(--navy);display:grid;place-items:center;cursor:pointer}
+  .cf-guide-x:hover{background:#fff}
+  .cf-guide-x:focus-visible{outline:2px solid var(--gold);outline-offset:2px}  .cf-guide-t{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+  .cf-guide-t b{font:700 16px/1.35 var(--f-head);color:var(--navy)}
+  .cf-guide-t small{font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+  .cf-guide-body{padding:4px 18px 18px}
+  .cf-guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .cf-guide-c{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .cf-guide-c h3{font:700 15px/1.35 var(--f-head);color:var(--navy);margin:0}
+  .cf-guide-row{display:flex;flex-direction:column;gap:5px}
+  .cf-guide-row .k{font:700 11px/1.2 var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
+  .cf-guide-row .v{font-size:13.5px;line-height:1.45;color:var(--muted)}
+  .cf-guide-row .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .cf-guide-row .chip{font-size:12.5px;line-height:1.3;font-weight:600;color:var(--navy);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+  .cf-guide-note{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+  .cf-guide-go{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--navy);background:#fff;color:var(--navy);font:700 14px/1.2 var(--f-head);cursor:pointer}
+  .cf-guide-go :global(svg){width:16px;height:16px;flex:none}
+  .cf-guide-go:hover{background:var(--navy);color:#fff}
+  .cf-guide-go:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .cf-guide-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-top:14px}
+  .cf-guide-foot p{margin:0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+  .cf-guide-dl{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--gold);color:#fff;font:700 14px/1.2 var(--f-head);text-decoration:none}
+  .cf-guide-dl:hover{background:var(--champagne);color:#fff}
+  .cf-guide-dl:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  @media (max-width:1023px){ .cf-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  @media (max-width:760px){
+    .tool-head .cf-lede{font-size:14px}
+    .cf-guide{margin:-6px 0 18px}
+    .cf-guide-head{padding:14px 12px 8px 14px}
+    .cf-help{font-size:14px}
+    .cf-guide-dl{width:100%;justify-content:center}
+    .cf-guide-t b{font-size:15px}
+    .cf-guide-t small{font-size:12.5px}
+    .cf-guide-body{padding:2px 12px 14px}
+    .cf-guide-grid{grid-template-columns:minmax(0,1fr)}
+  }
+
 </style>
 
 <script>
@@ -28,5 +110,32 @@ import { routes } from '@/lib/routes';
   document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
     b.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; } catch { prompt('Chép đường dẫn này:', location.href); }
+    }));
+
+  // Nút "Hướng dẫn" cạnh tiêu đề: bấm mở/đóng bảng hướng dẫn
+  const help = document.querySelector<HTMLButtonElement>('[data-help]');
+  const panel = document.getElementById('cf-guide');
+  const setGuide = (open: boolean) => {
+    if (!help || !panel) return;
+    panel.hidden = !open;
+    help.setAttribute('aria-expanded', String(open));
+    if (open) { panel.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' }); (window as any).mrtTrack?.('cashflow_interact', { field: 'guide_toggle', page_path: location.pathname }); }
+  };
+  help?.addEventListener('click', () => setGuide(panel!.hidden));
+  document.querySelector('[data-guide-dl]')?.addEventListener('click', () => (window as any).mrtTrack?.('cashflow_interact', { field: 'guide_download', page_path: location.pathname }));
+  document.querySelector('[data-help-close]')?.addEventListener('click', () => { setGuide(false); help?.focus(); });
+  // Hướng dẫn nhanh: mở đúng các mục nâng cao theo nhóm khách, đóng các mục khác, cuộn tới mục đầu
+  const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLButtonElement>('[data-open]').forEach((b) =>
+    b.addEventListener('click', () => {
+      const ids = b.dataset.open!.split(' ');
+      const all = [...document.querySelectorAll<HTMLDetailsElement>('[data-grp]')];
+      all.forEach((d) => (d.open = ids.includes(d.dataset.grp!)));
+      const first = all.find((d) => d.dataset.grp === ids[0]);
+      if (!first) return;
+      first.scrollIntoView({ behavior: calm() ? 'auto' : 'smooth', block: 'start' });
+      all.filter((d) => d.open).forEach((d) => { d.classList.remove('cf3-flash'); void d.offsetWidth; d.classList.add('cf3-flash'); });
+      first.querySelector('summary')?.focus({ preventScroll: true });
+      (window as any).mrtTrack?.('cashflow_interact', { field: 'guide_open', value: b.dataset.open, page_path: location.pathname });
     }));
 </script>
