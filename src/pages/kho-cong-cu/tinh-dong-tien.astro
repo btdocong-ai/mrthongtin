@@ -9,14 +9,19 @@ import { routes } from '@/lib/routes';
   <div class="wrap">
     <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Tính dòng tiền' }]} />
     <div class="tool-head">
-      <div><h1>Tính dòng tiền <span class="v">Bản 3.0</span></h1><p>Chọn kịch bản mua và loại hình, tôi nạp sẵn thông số thị trường. Xem dòng tiền cả kỳ vay, vách đá hết ưu đãi, lúc bán chốt lời và cách đưa dòng tiền âm về 0.</p></div>
-      <div class="out-acts">
+      <div><h1>Tính dòng tiền <span class="v">Bản 3.0</span></h1><p class="cf-lede">Chọn kịch bản mua và loại hình, tôi nạp sẵn thông số thị trường. Xem dòng tiền cả kỳ vay, lúc bán chốt lời và cách đưa dòng tiền âm về 0.</p></div>
+      <div class="out-acts hide-m">{/* Ẩn nút Chép đường dẫn trên điện thoại (anh chốt 21/12/2026) */}
         <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
       </div>
     </div>
     <CashFlowWidget />
   </div>
 </BaseLayout>
+
+<style>
+  .tool-head .cf-lede{font-size:15px;line-height:1.6}
+  @media (max-width:760px){ .tool-head .cf-lede{font-size:14px} }
+</style>
 
 <script>
   document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));

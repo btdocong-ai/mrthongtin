@@ -15,7 +15,7 @@ Nguồn thiết kế: `_handoff/` (gitignored, chỉ có trên máy anh). Đối
 
 ## Đã chốt với anh (ghi đè handoff nếu khác)
 - Astro thay Next.js. Tên miền `.com`.
-- **Chữ trên nút vàng = xanh than `#0F172A`** (AA 6,95:1).
+- **Chữ trên nút vàng = trắng `#FFFFFF`** (anh chốt 21/12/2026, thay quy định chữ xanh than cũ; `.btn-gold` trong `site.css`, hover nền champagne vẫn chữ trắng).
 - Menu 5 tab (sửa trong `navigation.json`): Trang chủ · Góc nhìn Mr.Thông tin · Hub khu vực ▾ · Tra cứu dự án · Kho công cụ. Tab sáng tự tính theo URL (`lib/nav.ts`). Điện thoại: thanh tab dưới + menu 3 gạch + tìm kiếm toàn màn hình (Ctrl K).
 - Tên mục: "Góc nhìn Mr.Thông tin". Chuyên đề (collection `chuyen-de`): Quy hoạch & Chu kỳ, Bài toán Dòng tiền, Thẩm định Thực địa, Góc khuất & Kinh nghiệm.
 - Route chuẩn theo bản giao diện. Đường dẫn ngắn: `/hub-khu-*`, `/tinh-dong-tien` (redirect config), `/du-an/{slug}`, `/so-sanh/{slug}` (trang redirect noindex).
