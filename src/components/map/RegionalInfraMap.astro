@@ -79,13 +79,6 @@ const regionTabs: Array<{ slug: KhuSlug; name: string; href: string }> = [
   { slug: 'khu-bac', name: 'Khu Bắc', href: mode === 'hub' ? routes.hub('khu-bac') : '/kho-cong-cu/ban-do-ha-tang-khu-bac/' },
 ];
 
-const infraGroups: Array<{ key: MapInfra['category']; label: string; badgeCls: string }> = [
-  { key: 'cau', label: 'Cầu', badgeCls: 'cat-cau' },
-  { key: 'vanh-dai', label: 'Vành đai', badgeCls: 'cat-vanh-dai' },
-  { key: 'metro', label: 'Metro', badgeCls: 'cat-metro' },
-  { key: 'truc-lon', label: 'Đường trục / Tiện ích lớn', badgeCls: 'cat-truc-lon' },
-];
-
 const hasOverlayImages = data.projects.some(
   (p) => Boolean(p.overlayImage?.imageUrl && p.overlayImage?.coordinates)
 );

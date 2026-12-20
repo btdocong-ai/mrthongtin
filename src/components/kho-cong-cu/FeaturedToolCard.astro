@@ -1,0 +1,85 @@
+---
+import { routes } from '@/lib/routes';
+
+interface FeaturedExample {
+  gia_can: string;
+  vay: string;
+  tra_thang_dau: string;
+  dong_tien_thang: string;
+  tong_phai_tra: string;
+  tien_goc: string;
+  tien_lai_25_nam: string;
+  ghi_chu: string;
+}
+
+interface Props {
+  name: string;
+  example: FeaturedExample;
+  buttons: [string, string];
+  id?: string;
+}
+
+const { name, example, buttons, id } = Astro.props;
+---
+
+<section class="kcc-feat" id={id} aria-label="Công cụ dùng nhiều nhất" data-kcc-feat>
+  <div class="kcc-feat-top">
+    <span class="kcc-badge kcc-b-hot" style="font-size:12px;padding:5px 10px">Dùng nhiều nhất</span>
+    <span>Miễn phí</span>
+  </div>
+
+  <div class="kcc-feat-row">
+    <div class="kcc-donut">
+      <svg
+        role="img"
+        aria-label={`Tổng phải trả ${example.tong_phai_tra}: gốc ${example.tien_goc}, lãi ${example.tien_lai_25_nam}`}
+        viewBox="0 0 100 100"
+      >
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#C89B2B" stroke-width="11" />
+        <circle
+          cx="50"
+          cy="50"
+          r="40"
+          fill="none"
+          stroke="#0F172A"
+          stroke-width="11"
+          stroke-dasharray="114.9 251.3"
+          transform="rotate(-90 50 50)"
+        />
+      </svg>
+      <div>
+        <b>{example.tong_phai_tra}</b>
+        <span>tổng phải trả</span>
+      </div>
+    </div>
+
+    <div class="kcc-feat-info">
+      <h2>{name}</h2>
+      <div class="kcc-legend">
+        <span><i class="kcc-dot" style="background:#0F172A"></i>Gốc {example.tien_goc}</span>
+        <span><i class="kcc-dot" style="background:#C89B2B"></i>Lãi 25 năm {example.tien_lai_25_nam}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="kcc-stats">
+    <div class="kcc-stat"><small>Giá căn</small><b>{example.gia_can}</b></div>
+    <div class="kcc-stat"><small>Vay</small><b>{example.vay}</b></div>
+    <div class="kcc-stat"><small>Trả tháng đầu</small><b>{example.tra_thang_dau}</b></div>
+    <div class="kcc-stat kcc-neg"><small>Dòng tiền / tháng</small><b>{example.dong_tien_thang}</b></div>
+  </div>
+
+  <div class="kcc-feat-btns">
+    <a href={routes.tinhDongTien()} class="kcc-btn-gold">
+      {buttons[0]}
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    </a>
+    <a href={routes.tinhDongTien({ cachTra: 'nien-kim' })} class="kcc-btn-line">
+      {buttons[1]}
+    </a>
+  </div>
+
+  <p class="kcc-feat-note">Ví dụ: {example.ghi_chu}</p>
+</section>

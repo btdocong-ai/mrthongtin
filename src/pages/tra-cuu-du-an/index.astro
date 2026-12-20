@@ -3,50 +3,19 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
 import ProjectCard from '@/components/du-an/ProjectCard.astro';
-import SampleBadge from '@/components/chung/SampleBadge.astro';
 import { routes } from '@/lib/routes';
-import { links } from '@/lib/site';
 import ArticleCard from '@/components/bai-viet/ArticleCard.astro';
 import { getDuAnList, getKhuList, getBaiPhanTichList } from '@/lib/data';
-import { getTimelineBySlug } from '@/lib/timeline-data';
 import { TAM_TIEN, TAM_TIEN_LABEL, STATUS_LABEL, LOAI_HINH, TINH_TRANG, tamTienOf } from '@/lib/labels';
 
 const projects = await getDuAnList();
 const khu = await getKhuList();
-// Tỉnh và chủ đầu tư: nhiều dự án xếp trước, 'Đang cập nhật' xuống cuối
-const byCount = (vals: string[]) => [...new Set(vals)].sort((a, b) => (a === 'Đang cập nhật' ? 1 : b === 'Đang cập nhật' ? -1 : vals.filter((x) => x === b).length - vals.filter((x) => x === a).length || a.localeCompare(b, 'vi')));
-const provinces = byCount(projects.map((p) => p.data.province));
-const devs = byCount(projects.map((p) => p.data.developer));
-const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 // Chỉ hiện lựa chọn có dự án
 const has = (f: (p: (typeof projects)[number]) => boolean) => projects.some(f);
 type P = (typeof projects)[number];
 const cnt = (f: (p: P) => boolean) => projects.filter(f).length;
 const giaOf = (p: P) => (p.data.priceFrom == null ? 'cap-nhat' : tamTienOf(p.data.priceFrom));
-const verifCount = {
-  canXacMinh: cnt((p) => getTimelineBySlug(p.data.slug)?.needsFieldVerification !== false),
-  daDoiChieu: cnt((p) => getTimelineBySlug(p.data.slug)?.needsFieldVerification === false),
-  lechCsv: cnt((p) => Boolean(getTimelineBySlug(p.data.slug)?.csvStatusConflict)),
-};
-const groups: { key: string; label: string; opts: [string, string, number][] }[] = [
-  { key: 'khu', label: 'Khu vực', opts: khu.map((k) => [k.data.slug, k.data.name, cnt((p) => p.data.khu.id === k.data.slug)]) },
-  { key: 'tinh', label: 'Tỉnh thành', opts: provinces.map((v) => [v, v, cnt((p) => p.data.province === v)]) },
-  { key: 'cdt', label: 'Chủ đầu tư', opts: devs.map((v) => [v, v, cnt((p) => p.data.developer === v)]) },
-  { key: 'loai', label: 'Loại hình', opts: LOAI_HINH.filter((t) => has((p) => p.data.types.includes(t))).map((t) => [t, t, cnt((p) => p.data.types.includes(t))]) },
-  { key: 'gia', label: 'Khoảng giá', opts: ([...TAM_TIEN.map((t) => [t, TAM_TIEN_LABEL[t]]), ['cap-nhat', 'Đang cập nhật']] as [string, string][]).map(([v, l]) => [v, l, cnt((p) => giaOf(p) === v)] as [string, string, number]).filter((o) => o[2] > 0) },
-  { key: 'tt', label: 'Tình trạng', opts: TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s) => [s, STATUS_LABEL[s], cnt((p) => p.data.status === s)]) },
-  {
-    key: 'verif',
-    label: 'Xác minh',
-    opts: ([
-      ['can-xac-minh', 'Cần xác minh thực địa', verifCount.canXacMinh],
-      ['da-doi-chieu', 'Đã đối chiếu nguồn', verifCount.daDoiChieu],
-      ['lech-trang-thai', 'Cảnh báo lệch CSV', verifCount.lechCsv],
-    ] as [string, string, number][]).filter((o) => o[2] > 0),
-  },
-];
 const bpt = (await getBaiPhanTichList()).slice(0, 3);
-const anySample = projects.some((p) => p.data.sample);
 const daCham = projects.filter((p) => p.data.gates).length;
 const loaiOpts = LOAI_HINH.filter((t) => has((p) => p.data.types.includes(t))).map((t) => [t, t, cnt((p) => p.data.types.includes(t))] as [string, string, number]);
 const giaOpts = ([...TAM_TIEN.map((t) => [t, TAM_TIEN_LABEL[t]]), ['cap-nhat', 'Đang cập nhật']] as [string, string][]).map(([v, l]) => [v, l, cnt((p) => giaOf(p) === v)] as [string, string, number]).filter((o) => o[2] > 0);

@@ -1,0 +1,106 @@
+{
+  "badges": { "hot": "Dùng nhiều", "new": "Mới", "soon": "Sắp có" },
+  "featured": {
+    "name": "Tính dòng tiền khi vay mua nhà",
+    "example": {
+      "gia_can": "5,2 tỷ",
+      "vay": "60%",
+      "tra_thang_dau": "27,3 tr",
+      "dong_tien_thang": "−13,8 tr",
+      "tong_phai_tra": "6,82 tỷ",
+      "tien_goc": "3,12 tỷ",
+      "tien_lai_25_nam": "3,7 tỷ",
+      "ghi_chu": "Căn 5,2 tỷ, vay 60%, ưu đãi 6,5% 24 tháng rồi thả nổi 10%."
+    },
+    "buttons": ["Mở công cụ", "So gốc đều, trả đều"]
+  },
+  "groups": [
+    {
+      "id": "fin",
+      "short": "Tài chính, dòng tiền",
+      "name": "Tài chính và dòng tiền",
+      "desc": "Vay, trả, cho thuê, tiền mặt cần có.",
+      "tint": "#FBF3DE",
+      "ink": "#8A6A14",
+      "tools": [
+        ["Tính dòng tiền khi vay mua nhà", "hot"],
+        ["So sánh trả gốc đều và trả đều", ""],
+        ["So sánh thanh toán sớm vs Vay 0%", "new"],
+        ["Nên thuê nhà hay vay mua nhà?", "new"],
+        ["Đảo nợ & trả nợ trước hạn", "new"],
+        ["Dự toán Chi phí nuôi nhà", "new"],
+        ["Khả năng vay theo thu nhập", "soon"],
+        ["Chi phí mua nhà ngoài giá bán", "soon"]
+      ]
+    },
+    {
+      "id": "map",
+      "short": "Bản đồ, định giá",
+      "name": "Bản đồ và định giá",
+      "desc": "Hạ tầng, giá theo khu, lịch sử giá.",
+      "tint": "#DDF3EF",
+      "ink": "#0F766E",
+      "tools": [
+        ["Bản đồ hạ tầng Khu Đông", "new"],
+        ["Bản đồ hạ tầng Khu Nam", "new"],
+        ["Bản đồ hạ tầng Khu Tây", "new"],
+        ["Bản đồ hạ tầng Khu Bắc", "new"],
+        ["Định giá căn hộ theo khu", ""],
+        ["Lịch sử giá theo quý", ""]
+      ]
+    },
+    {
+      "id": "legal",
+      "short": "Pháp lý, hồ sơ",
+      "name": "Pháp lý và hồ sơ",
+      "desc": "Đọc giấy tờ trước khi xuống tiền.",
+      "tint": "#E4E9FF",
+      "ink": "#3730A3",
+      "tools": [
+        ["Bảng kiểm trước khi đặt cọc", ""],
+        ["Đọc nhanh hợp đồng mua bán", ""],
+        ["Thuế và phí khi mua bán", ""],
+        ["Checklist Nghiệm thu nhận bàn giao nhà", "new"]
+      ]
+    },
+    {
+      "id": "fs",
+      "short": "Phong thủy, xây dựng",
+      "name": "Phong thủy và xây dựng",
+      "desc": "Tham khảo, không thay thế chuyên gia.",
+      "tint": "#FCE9E2",
+      "ink": "#9A3412",
+      "tools": [
+        ["Hướng nhà theo tuổi", ""],
+        ["Năm đẹp làm nhà", ""],
+        ["Dự toán sửa nhà", ""]
+      ]
+    },
+    {
+      "id": "ai",
+      "short": "Trực quan và AI",
+      "name": "Trực quan và AI",
+      "desc": "Hỏi đáp, so sánh, tóm tắt.",
+      "tint": "#EEE9FE",
+      "ink": "#6D28D9",
+      "tools": [
+        ["Trợ lý hỏi đáp dự án", ""],
+        ["So sánh hai dự án", ""],
+        ["Tóm tắt bảng giá chủ đầu tư", ""]
+      ]
+    },
+    {
+      "id": "broker",
+      "short": "Môi giới, chủ nhà",
+      "name": "Môi giới và chủ nhà",
+      "desc": "Cho thuê, định giá thuê, mẫu giấy tờ.",
+      "tint": "#E2E8F0",
+      "ink": "#0F172A",
+      "tools": [
+        ["Lợi suất cho thuê", ""],
+        ["Gợi ý giá cho thuê", ""],
+        ["Mẫu hợp đồng thuê nhà", ""]
+      ]
+    }
+  ]
+}
