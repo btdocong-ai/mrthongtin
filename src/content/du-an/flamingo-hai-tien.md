@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Flamingo Hải Tiến, Hoằng Hóa, Thanh Hóa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí mặt biển Hải Tiến gần Hà Nội (~2,5–3 giờ lái xe), hưởng lợi hạ tầng ven biển Thanh Hóa"
+  - "Thương hiệu Flamingo có kinh nghiệm tạo điểm đến nghỉ dưỡng – giải trí cho khách miền Bắc"
+  - "Tổ hợp Ibiza Party Resort và phố thương mại tạo khác biệt so với lưu trú truyền thống tại Hải Tiến"
+cons:
+  - "Tiến độ kéo dài: đến tháng 10/2026 báo chí vẫn ghi nhận dự án tiếp tục lùi tiến độ và chờ hoàn tất GPMB"
+  - "Từng phát sinh văn bản trao đổi với Sở Công Thương Thanh Hóa (7–8/2026) liên quan hồ sơ pháp lý và vận hành"
+  - "Tính mùa vụ du lịch biển miền Bắc mạnh (4–5 tháng hè), dòng tiền quanh năm và thanh khoản thứ cấp thấp"
 ---
 
 Flamingo Hải Tiến là dự án thấp tầng của Flamingo Holdings tại Hoằng Hóa, Thanh Hóa. Địa chỉ: Bãi biển Linh Trường, Xã Hoằng Trường, Huyện Hoằng Hóa, Tỉnh Thanh Hóa. Dự án có tổng diện tích 18,75 ha.

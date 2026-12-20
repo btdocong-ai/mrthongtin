@@ -27,6 +27,16 @@ gallery:
     alt: Phối cảnh dự án Eurowindow Twin Parks
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Pháp lý minh bạch, đã có sổ hồng sở hữu lâu dài (ghi nhận 08/2025) – ưu thế lớn về tính an toàn tài sản"
+  - "Có nhà để xe nổi 3 tầng riêng, giải quyết triệt để chỗ đỗ ô tô mà không tốn diện tích tầng 1 làm gara"
+  - "Vị trí trung tâm Trâu Quỳ (Gia Lâm), sát công viên, hồ điều hòa, bệnh viện và hơn 33 tiện ích nội khu"
+  - "Quy mô vừa phải (371 căn), kiến trúc tân cổ điển đồng bộ tạo cộng đồng cư dân chọn lọc"
+cons:
+  - "Bàn giao xây thô bên trong, người mua cần chuẩn bị thêm vốn và thời gian hoàn thiện nội thất"
+  - "Cạnh tranh trực tiếp về sức hút thương mại và nguồn cung thấp tầng với Vinhomes Ocean Park 1 kế cận"
+  - "Giá bán đã phản ánh kỳ vọng hạ tầng Gia Lâm nên dư địa tăng giá đột biến ngắn hạn không còn lớn"
+  - "Các căn diện tích nhỏ (65 m²) hạn chế sân vườn; hiệu quả shophouse phụ thuộc mật độ lấp đầy dân cư nội khu"
 ---
 
 Eurowindow Twin Parks là dự án thấp tầng của Eurowindow Holding, địa chỉ Đường Thành Trung, thị trấn Trâu Qùy, Gia Lâm, Hà Nội. Dự án có tổng diện tích 95.860m2.

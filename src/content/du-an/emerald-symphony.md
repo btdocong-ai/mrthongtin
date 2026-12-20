@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Emerald Symphony, Thủy Nguyên, Hải Phòng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mật độ xây dựng cực thấp 25,8% trên 26 ha tại Thủy Nguyên, gần trung tâm hành chính mới Bắc Sông Cấm"
+  - "Chủ đầu tư DOJILand có tiềm lực tài chính mạnh và định vị thiết kế cao cấp"
+  - "Pháp lý sổ hồng lâu dài, lộ trình bàn giao 2026–2027"
+cons:
+  - "Nguồn cung thấp tầng tại Thủy Nguyên bùng nổ (Vinhomes Royal Island, Sol Garden) gây cạnh tranh cao"
+  - "Bàn giao thô không lắp sẵn thang máy nên tốn thêm chi phí hoàn thiện lớn"
+  - "Cần 2–4 năm để cộng đồng dân cư và tiện ích thương mại khu vực lấp đầy"
 ---
 
 Emerald Symphony là dự án thấp tầng tại Thủy Nguyên, Hải Phòng. Địa chỉ: Hoa Động, Thuỷ Nguyên, Hải Phòng. Dự án có tổng diện tích Hơn 26Ha.

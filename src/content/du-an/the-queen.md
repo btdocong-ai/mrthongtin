@@ -25,6 +25,15 @@ gallery:
     alt: Phối cảnh dự án The Queen
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí 360 Giải Phóng giao Định Công, kề Vành đai 2.5, sát cụm bệnh viện (Bạch Mai, Việt Pháp) và đại học lớn"
+  - "Có 5 tầng hầm đỗ xe giải quyết tốt nhu cầu nội đô cũ; 10 thang máy cho 28 căn/sàn"
+  - "Thiết kế mặt bằng cánh hoa sen tăng ánh sáng tự nhiên (căn 72,8–103,3 m²), pháp lý sổ hồng lâu dài"
+cons:
+  - "Mật độ căn/tầng cao (28 căn/sàn trên quỹ đất nhỏ 4.879 m²), áp lực sinh hoạt chung giờ cao điểm"
+  - "Mặt bằng giá 100–110 tr/m² tại trục Giải Phóng khá cao so với thu nhập ở thực phía Nam nội đô"
+  - "Trục Giải Phóng – Định Công thường xuyên ùn tắc, ồn và bụi từ đường sắt cùng giao thông liên tỉnh"
+  - "Uy tín bàn giao/quản trị của CĐT Tincom Group cần được kiểm chứng kỹ ở giai đoạn 2"
 ---
 
 The Queen là dự án căn hộ cao tầng, địa chỉ Thuộc khu hỗn hợp Imperial Plaza, 360 Giải Phóng, Phương Liệt, Hà Nội. Dự án có tổng diện tích ~3,6 ha, mật độ xây dựng ~34%.

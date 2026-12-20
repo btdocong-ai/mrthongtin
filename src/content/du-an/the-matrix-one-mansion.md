@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh dự án The Matrix One Mansion
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Độc bản chỉ 23 dinh thự compound an ninh 3 lớp, quản gia riêng và giao thông cơ giới đi lối hầm"
+  - "Hầm bộ hành 554 m nối thẳng công viên 14,4 ha (hồ 2,5 ha), sát Bộ Ngoại giao mới"
+  - "Hầm riêng sức chứa 3–6 ô tô, mặt ngoài ốp đá tự nhiên đẳng cấp"
+cons:
+  - "Mức giá đỉnh cao nhất khu Tây (85–180+ tỷ/căn, 350–550 tr/m² đất), thanh khoản thứ cấp rất chậm"
+  - "Bàn giao thô bên trong đòi hỏi thêm hàng chục tỷ đồng chi phí hoàn thiện nội thất"
+  - "Nằm sát giao lộ 3 trục lớn có lưu lượng phương tiện qua lại rất đông"
 ---
 
 The Matrix One Mansion là dự án thấp tầng của MIK Group, địa chỉ Đường Lê Quang Đạo, thuộc phường Từ Liêm, Hà Nội.

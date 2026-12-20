@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Eco Central Park (thấp tầng), TP Vinh, Nghệ An
 updated: 2026-12-20
 source: salepro
+pros:
+  - "KĐT sinh thái lớn nhất Nghệ An (~200 ha, 50 ha xanh & mặt nước, Hồ Thiên Nga 10 ha)"
+  - "Pháp lý sổ hồng lâu dài, đã bàn giao thực tế >1.500 căn (T3/2026), trường liên cấp FPT Vinh đã tuyển sinh"
+  - "Thương hiệu Ecopark bảo chứng cảnh quan, chất lượng sống và khả năng giữ giá tài sản"
+cons:
+  - "Cách trung tâm cũ TP. Vinh ~7 km, khu vực xung quanh còn thưa nên cần thêm thời gian lấp đầy hoàn chỉnh"
+  - "Tổng giá biệt thự đảo/thấp tầng khá cao so với sức mua đại chúng tại Nghệ An, lại giao thô tốn phí hoàn thiện"
+  - "Nguồn cung nội khu lớn (>3.100 sản phẩm tổng thể) gây cạnh tranh thứ cấp giữa các phân khu"
 ---
 
 Eco Central Park (thấp tầng) là dự án thấp tầng của Ecopark tại TP Vinh, Nghệ An. Địa chỉ: Đường Nguyễn Sỹ Sách, phường Hưng Phúc, TP Vinh, tỉnh Nghệ An.. Dự án có mật độ xây dựng 30,69%.

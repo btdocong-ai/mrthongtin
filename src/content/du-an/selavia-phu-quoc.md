@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Selavia Phú Quốc, Phú Quốc, An Giang
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Khu phức hợp ven biển Vịnh Đầm (Phú Quốc) do TTC Phú Quốc triển khai"
+  - "Phân khu căn hộ nghỉ dưỡng Selavia Aura công bố T7/2026 giá mềm từ ~1,7 tỷ bàn giao full nội thất"
+  - "Đón đầu hạ tầng du lịch phát triển tại Nam đảo Phú Quốc"
+cons:
+  - "Thông tin pháp lý, tiến độ và mặt bằng giá phân khu thấp tầng/biệt thự công khai còn hạn chế"
+  - "Xa trung tâm Dương Đông hơn nên sức hút lưu trú cần thêm thời gian chứng minh"
+  - "Áp lực cạnh tranh lớn từ hàng loạt dự án nghỉ dưỡng Nam đảo"
 ---
 
 Selavia Phú Quốc là dự án căn hộ cao tầng tại Phú Quốc, An Giang. Địa chỉ: KĐT Selavia Phú Quốc, Nguyễn Văn Cừ, Tổ 11, Suối Lớn, Dương Tơ, Phú Quốc, Kiên Giang. Dự án có quy mô 290 ha, tổng diện tích 290ha, mật độ xây dựng 23.5%.

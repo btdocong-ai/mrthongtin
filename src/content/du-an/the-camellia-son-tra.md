@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án The Camellia Sơn Trà, Sơn Trà, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí góc Lê Văn Lương – Lê Đức Thọ (Sơn Trà), cách biển Mân Thái ~200 m, sát bán đảo Sơn Trà"
+  - "1 tháp 25 tầng (478 căn) do Thành Lâm / MB Land phát triển, sổ hồng lâu dài"
+  - "Đơn giá mềm 55–90 tr/m² (Studio 1,8–1,95 tỷ) so với căn hộ ven biển Đà Nẵng"
+cons:
+  - "2 tầng hầm chỉ có 155 slot đỗ xe cho 478 căn hộ (tỷ lệ thấp, nguy cơ thiếu chỗ đậu ô tô)"
+  - "Quy mô 1 tòa tháp lẻ nên ít tiện ích cộng đồng so với các đại đô thị"
+  - "Thông tin tiến độ xây dựng và hồ sơ pháp lý mở bán cần xác minh trực tiếp"
 ---
 
 The Camellia Sơn Trà là dự án căn hộ cao tầng tại Sơn Trà, Đà Nẵng. Địa chỉ: Giao lộ Lê Văn Lương – Lê Đức Thọ, phường Sơn Trà, Đà Nẵng. Dự án có tổng diện tích 4.229,9, mật độ xây dựng 48,2%.

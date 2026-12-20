@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Noble Palace Long Biên
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Sát Vinhomes Riverside, thừa hưởng môi trường sinh thái và cộng đồng thượng lưu hiện hữu"
+  - "Nhà đã hoàn thiện bàn giao ngay (nhiều tin rao ghi nhận đã có sổ đỏ)"
+  - "Quỹ căn giới hạn (172 căn) có tầng hầm và bể bơi riêng từng căn"
+cons:
+  - "Giá rất cao (306,7–472,4 tr/m², căn 150 m² từ 45–64 tỷ, căn góc >100 tỷ) nên thanh khoản chậm"
+  - "Chênh lệch giữa giá chuyển nhượng thứ cấp (~300–350 tr/m²) và giá CĐT (~400–430 tr/m²) khá lớn"
+  - "Chi phí hoàn thiện nội thất và vận hành bảo trì hàng tháng đắt đỏ"
 ---
 
 Noble Palace Long Biên là dự án thấp tầng của Sunshine Group, địa chỉ Phố Đào Thế Tuấn, Việt Hưng, Long Biên, Hà Nội. Dự án có quy mô 42.970 m2, tổng diện tích 42.970 m2.

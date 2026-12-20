@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án TMDV Smart City
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Thừa hưởng lượng cư dân khổng lồ đã về ở thực trong ~49–58 tòa căn hộ Vinhomes Smart City"
+  - "Dòng tiền cho thuê hiện hữu minh bạch (shop mặt sảnh/trục chính thuê 40–133 triệu/tháng tùy diện tích 43–109 m²)"
+  - "Đa dạng tầm vốn từ 6,5–12 tỷ (shop chân đế) đến 25–40 tỷ (shophouse 5 tầng), đón 3 tuyến Metro 5–6–7"
+cons:
+  - "Rủi ro pháp lý đất TMDV 50 năm: khấu hao giá trị theo thời hạn đất, hạn chế vay thế chấp và kén khách tích sản"
+  - "Đơn giá chào rất cao (160–305 tr/m²) đẩy lợi suất thuê gộp chỉ quanh 4–5%/năm trước thuế và chi phí trống khách"
+  - "Cạnh tranh nội khu gay gắt giữa hàng trăm shop chân đế và Vincom Mega Mall; vị trí khuất sảnh khó kinh doanh"
 ---
 
 TMDV Smart City là dự án khu thương mại, shophouse của Vinhomes, địa chỉ Vinhomes Smart City - Tây Mỗ - Nam Từ Liêm.

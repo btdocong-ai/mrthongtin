@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Imperia Sky Park
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Có nhà để xe nổi 7 tầng riêng giúp giải quyết tốt nhu cầu ~1 chỗ đỗ ô tô/căn"
+  - "Hưởng lợi hạ tầng Đại lộ Thăng Long, Vành đai 3.5–4 và quy hoạch Metro số 5"
+  - "Hệ tiện ích hiện đại (Skypool, sân pickleball) phát triển theo dòng I Series của MIK Group"
+cons:
+  - "Mật độ cao (~3.000 căn trên hơn 4 ha), cạnh tranh trực diện với Smart City và Metropoli5"
+  - "Không có tầng hầm (nhà xe nổi chiếm mỹ quan và bất tiện di chuyển khi mưa bão)"
+  - "Chưa công khai bảng giá chính thức và mốc bàn giao cụ thể tính đến 12/2026"
 ---
 
 Imperia Sky Park là dự án căn hộ cao tầng của MIK Group, địa chỉ Mặt đường Đại lộ Thăng Long, An Khánh, TP.Hà Nội. Dự án có quy mô 4 ha, tổng diện tích 04 Ha.

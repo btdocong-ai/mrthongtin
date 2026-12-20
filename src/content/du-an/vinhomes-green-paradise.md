@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Green Paradise, Cần Giờ, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Siêu đô thị lấn biển Vinhomes Cần Giờ, định hướng pháp lý nhà ở sở hữu lâu dài (theo công bố thị trường)"
+  - "Hệ sinh thái nghỉ dưỡng – giải trí biển tầm vóc ngay sát TP.HCM"
+  - "Đa dạng sản phẩm từ nhà phố (9,3–17 tỷ), song lập (18–36 tỷ) đến đơn lập (28–70+ tỷ)"
+cons:
+  - "Đơn giá cao (110–187 tr/m²) so với mặt bằng đất Cần Giờ hiện hữu"
+  - "Tiến độ hạ tầng kết nối cầu Cần Giờ/đường sắt là biến số thời gian quyết định thanh khoản"
+  - "Giá niêm yết thường chưa gồm VAT 8% và KPBT 2%, dễ đội thêm ~10% tổng vốn thực chi"
 ---
 
 Vinhomes Green Paradise là dự án thấp tầng của Vinhomes tại Cần Giờ, TP.HCM. Địa chỉ: Xã Long Hoà, Thị trấn Cần Thạnh, Huyện Cần Giờ, TP. Hồ Chí Minh.

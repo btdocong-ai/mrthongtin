@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh dự án The Cityon
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mức giá dự kiến dễ tiếp cận (5x tr/m², Studio ~1,9 tỷ, 2PN ~3,3 tỷ)"
+  - "Hưởng lợi trục Vành đai 3.5 và tiện ích đồng bộ cùng tổ hợp The Parkland (MIK Group)"
+  - "Tiến độ thanh toán tuân thủ Luật KDBĐS 2023 (đặt cọc ≤5%, trước bàn giao ≤70%)"
+cons:
+  - "Chưa công bố bảng giá và chính sách bán hàng chính thức riêng của phân khu tính đến 12/2026"
+  - "Quy mô phân khu A tới 2.119 căn nằm giữa khu vực nguồn cung căn hộ cực dày tại khu Đông"
+  - "Thời điểm bàn giao xa (dự kiến Q2/2028) tiềm ẩn rủi ro lãi suất sau thời gian ân hạn"
 ---
 
 The Cityon là dự án căn hộ cao tầng của MIK Group, địa chỉ Vinhomes Ocean Park 3, Văn Lâm, Hưng Yên.

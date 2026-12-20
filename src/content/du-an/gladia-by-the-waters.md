@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Gladia by The Waters, Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Liên doanh uy tín Keppel & Khang Điền, khu compound 3 mặt sông 11,8 ha (226 căn) tại TP. Thủ Đức"
+  - "Đã hoàn thiện sẵn sàng bàn giao và sẵn sàng sổ hồng"
+  - "Chính sách ưu đãi mạnh: CK/cashback tới 10%, HTLS 0% 24 tháng, cam kết thuê 80 triệu/tháng"
+cons:
+  - "Giá rất cao (221–287 tr/m², nhà phố 23–35 tỷ, song lập 35–55 tỷ, đơn lập 47–85 tỷ)"
+  - "Đã xuất hiện tin rao cắt lỗ thứ cấp ~2,3 tỷ so với HĐMB trên căn nhà phố 102 m²"
+  - "Cạnh tranh trực diện phân khúc siêu sang khu Đông với The Global City"
 ---
 
 Gladia by The Waters là dự án thấp tầng của Khang Điền & Keppel tại Thủ Đức, TP.HCM. Địa chỉ: Võ Chí Công, Phường Bình Trưng, TP.Hồ Chí Minh. Dự án có quy mô 11,8 ha, tổng diện tích 11,8 ha, mật độ xây dựng ≈23,3%.

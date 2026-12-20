@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Pearl Rivera
 updated: 2026-12-20
 source: salepro
+pros:
+  - "KĐT sinh thái ven Đầm Vân Trì và kênh Thủy Ngọc (857 lô) với cảnh quan mặt nước thoáng"
+  - "Tổng giá đầu vào mềm hơn Đông Anh (liền kề 12,2–18,2 tỷ, đơn lập 25–32,6 tỷ)"
+  - "Quy hoạch đồng bộ trường học, quảng trường; chính sách HTLS 0% trong 24 tháng"
+cons:
+  - "Vị trí Mê Linh cách xa lõi Hà Nội, tiện ích ngoại khu hiện hữu còn thiếu"
+  - "Khó khai thác kinh doanh shophouse hiệu quả trong 3–5 năm đầu do mật độ dân cư mỏng"
+  - "Thanh khoản BĐS vùng ven Mê Linh nhạy cảm với biến động chu kỳ tín dụng"
 ---
 
 Pearl Rivera là dự án thấp tầng, địa chỉ Xã Tiền Phong, huyện Mê Linh, Hà Nội. Dự án có tổng diện tích Hơn 40ha, mật độ xây dựng 21%.

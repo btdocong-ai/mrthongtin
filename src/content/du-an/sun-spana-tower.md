@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sun Spana Tower, Cẩm Lệ, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí chân cầu Hòa Xuân (02 Nguyễn Phước Lan), kề Euro Village 2 và tầm nhìn sông Cẩm Lệ"
+  - "CĐT Sun Group, 2 tòa 22 tầng, 50 shophouse khối đế và 52 căn penthouse"
+  - "Thanh khoản mở bán tốt (giỏ hàng Studio/2PN/3PN từ CĐT đã hết)"
+cons:
+  - "Mật độ căn/sàn khá dày (tòa S1 32 căn/tầng, S2 28 căn/tầng)"
+  - "Giá nhỉnh hơn Cora Tower 200–500 triệu/căn cùng diện tích (1PN+ 3,5–3,9 tỷ)"
+  - "Chịu cạnh tranh trực tiếp từ loạt nguồn cung căn hộ mới cùng cụm Hòa Xuân"
 ---
 
 Sun Spana Tower là dự án căn hộ cao tầng của Sun Group tại Cẩm Lệ, Đà Nẵng. Địa chỉ: Nguyễn Phước Lan, Hoà Xuân, Cẩm Lệ, Đà Nẵng. Dự án có quy mô 02 tòa tháp cao, 22 tầng nổi và 02 tầng hầm.

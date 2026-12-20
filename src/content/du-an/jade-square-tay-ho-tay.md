@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh dự án Jade Square – Tây Hồ Tây
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Kết nối trục Phạm Văn Đồng, gần Ngoại Giao Đoàn và Starlake Tây Hồ Tây"
+  - "Tổng thầu Coteccons bảo chứng thi công, dự kiến nhận nhà năm 2027"
+  - "Diện tích rộng rãi 67,8–129,5 m²; giá thứ cấp 77–90 tr/m² mềm hơn khu Ciputra"
+cons:
+  - "Xuất hiện nhiều tin rao cắt lỗ 0,3–2 tỷ trước kỳ bàn giao cuối 2026 do áp lực dòng tiền"
+  - "Uy tín chủ đầu tư Vimefulland khiến một bộ phận thị trường thận trọng"
+  - "Có lẫn 385 căn officetel sở hữu 50 năm, cần kiểm tra kỹ mã căn khi mua"
 ---
 
 Jade Square – Tây Hồ Tây là dự án căn hộ cao tầng, địa chỉ Đ. Nguyễn Đình Tứ, P. Đông Ngạc, Hà Nội. Dự án có quy mô 03 tòa, tổng diện tích 6.6 ha, mật độ xây dựng 34.21%.

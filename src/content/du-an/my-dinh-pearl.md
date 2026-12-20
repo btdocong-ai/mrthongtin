@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Mỹ Đình Pearl
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí góc ngã tư Châu Văn Liêm – Đại lộ Thăng Long đối diện công viên Mễ Trì, gần Bộ Ngoại giao mới"
+  - "Đã bàn giao có sổ hồng, chất lượng quản lý vận hành tốt"
+  - "Tệp chuyên gia nước ngoài (Hàn/Nhật) thuê ổn định quanh năm"
+cons:
+  - "Tổng giá chuyển nhượng hiện rất cao (9,1–32,6 tỷ với các căn lớn/góc/penthouse), kéo giảm tỷ suất cho thuê mới"
+  - "Cạnh tranh trực tiếp với các dự án mới hơn như The Matrix One và Vinhomes West Point"
+  - "Tiếng ồn và khói bụi lớn tại nút giao Đại lộ Thăng Long vào giờ cao điểm"
 ---
 
 Mỹ Đình Pearl là dự án căn hộ cao tầng, địa chỉ Số 01, Châu Văn Liêm, Từ Liêm, Hà Nội. Dự án có tổng diện tích 38.099 m², mật độ xây dựng 24.06%.

@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án The Global City, Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đa dạng phân khu cao tầng Masteri (Grand View bàn giao Q1/2027, Lumière Midtown, Park Place, Cosmo Central, CT2)"
+  - "Thừa hưởng hệ sinh thái TTTM 123.000 m², trường quốc tế và kênh đào nhạc nước"
+  - "Dòng Studio CT2 giá từ ~2,83 tỷ dễ tiếp cận hơn các phân khu thấp tầng"
+cons:
+  - "Chênh lệch giá giữa thanh toán sớm và gói vay rất lớn (Cosmo Central chênh >1,3 tỷ)"
+  - "Nguồn cung căn hộ quy hoạch khổng lồ (~40 block) gây cạnh tranh nội bộ gay gắt"
+  - "Grand View và Cosmo Central có đơn giá cao (110–152+ tr/m² chưa VAT)"
 ---
 
 The Global City là dự án căn hộ cao tầng của Masterise Homes tại Thủ Đức, TP.HCM. Địa chỉ: Đường Đỗ Xuân Hợp, phường Bình Trưng, TP. Hồ Chí Minh.

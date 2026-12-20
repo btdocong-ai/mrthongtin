@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Masteri Grand Coast
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mật độ xây dựng thấp (15,8%) trên quỹ đất 7,25 ha, tích hợp 4 công viên liên hoàn và hơn 180 tiện ích"
+  - "Cận kề biển sóng Wonder Wave Park, vận hành theo tiêu chuẩn Masterise Homes"
+  - "Chiều cao 27 tầng giúp giảm áp lực mật độ thang máy và lưu lượng cư dân so với tháp 35–40 tầng"
+cons:
+  - "Chưa công bố rộng rãi bảng giá chính thức và mốc bàn giao cụ thể tính đến 12/2026"
+  - "Quy mô 7 tòa tiếp tục bổ sung nguồn cung lớn vào OCP2, làm dàn trải dư địa tăng giá thứ cấp"
+  - "Hiệu quả ở thực phụ thuộc tiến độ hoàn thiện hạ tầng cầu nối về nội thành Hà Nội"
 ---
 
 Masteri Grand Coast là dự án căn hộ cao tầng của Masterise Homes, địa chỉ Vinhomes Ocean Park 2, Văn Giang, Hưng Yên. Dự án có quy mô 72.498 m2, tổng diện tích 72.498 m2.

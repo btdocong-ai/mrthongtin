@@ -33,10 +33,6 @@ serviceFee: 17000
 commuteMinutes: 25
 sampleUnitPrice: 4.9
 rentPerMonth: 25
-pros:
-  - Gần metro Nhổn – Ga Hà Nội, khách thuê văn phòng.
-cons:
-  - Mật độ cao, ít cây xanh.
 progress:
   - label: Phần thân
     percent: 80
@@ -51,6 +47,14 @@ compare:
   - the-manor-central-park
 updated: 2026-12-20
 sample: true
+pros:
+  - "Nằm trong đại đô thị Vinhomes Smart City vận hành sôi động (công viên, Vincom, Vinschool, Vinmec)"
+  - "Tệp khách mua ở thực và thuê dồi dào, kết nối thuận tiện trục Đại lộ Thăng Long"
+  - "Đơn giá ~70 tr/m² mềm hơn đáng kể so với khu Mỹ Đình – Cầu Giấy"
+cons:
+  - "Dòng tiền âm nếu dùng đòn bẩy (căn 2PN ~4,9 tỷ vay 65% âm ~6,9 triệu/tháng, dự kiến dương từ năm thứ 12)"
+  - "Nguồn cung căn hộ đại đô thị quá lớn khiến cạnh tranh gay gắt và biên tăng giá ngắn hạn chậm"
+  - "Áp lực quá tải thang máy, chỗ đỗ ô tô và ùn tắc cửa ngõ giờ cao điểm"
 ---
 
 Sola Park Smart City ở Nam Từ Liêm, gần trục metro.

@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Qtopia, Phước Hải, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Phát triển bởi Phát Đạt (qua công ty con Serenity), mặt tiền Võ Thị Sáu gần biển Phước Hải"
+  - "Giá đầu vào dễ tiếp cận (Studio/căn hộ từ 1,2–2 tỷ, 40–60 tr/m²)"
+  - "Bàn giao full nội thất, hợp tác quản lý vận hành CBRE/Wyndham"
+cons:
+  - "Quy mô lớn dễ phát sinh cạnh tranh chuyển nhượng và cho thuê nội bộ"
+  - "Dòng tiền nghỉ dưỡng phụ thuộc mùa vụ lễ và cuối tuần, khó duy trì công suất cao 60–70% quanh năm"
+  - "Pháp lý căn hộ biển và tư cách pháp nhân ký HĐMB cần đối chiếu kỹ hồ sơ gốc"
 ---
 
 Qtopia là dự án căn hộ cao tầng của Phát Đạt Group tại Phước Hải, TP.HCM. Địa chỉ: Mặt tiền đường Võ Thị Sáu (Tỉnh lộ 44A), xã Phước Hải, Thành phố Hồ Chí Minh. Dự án có quy mô 7,3ha, tổng diện tích 9 tháp, 20 tầng, mật độ xây dựng ≈25%.

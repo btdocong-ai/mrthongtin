@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Masteri Centre Point, Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí đẹp nhất cụm Masterise trong Vinhomes Grand Park (sát Vincom và công viên 36 ha)"
+  - "Đã bàn giao với tiện ích nội khu chuẩn compound cao cấp và chất lượng hoàn thiện tốt"
+  - "Thanh khoản cho thuê ổn định từ tệp gia đình trẻ khu Đông TP.HCM"
+cons:
+  - "Phí quản lý cao (nội khu 18.500 đ/m² chưa VAT + ngoại khu 8.000 đ/m²)"
+  - "Cạnh tranh trực tiếp với Lumière Boulevard và các phân khu The Beverly/Opus One"
+  - "Khó bứt phá giá ngắn hạn do lượng căn hộ chuyển nhượng thứ cấp dồi dào"
 ---
 
 Masteri Centre Point là dự án căn hộ cao tầng của Masterise Homes tại Thủ Đức, TP.HCM. Địa chỉ: Vinhomes Grand Park, Số 6 đường D1, Đại đô thị Grand Park, P. Long Bình, TP. HCM.

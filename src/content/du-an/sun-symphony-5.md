@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sun Symphony 5, Sơn Trà, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí bờ Đông sông Hàn (Lê Văn Duyệt, Sơn Trà), CĐT Sun Group tổng vốn >3.716 tỷ"
+  - "Giá khởi điểm dễ tiếp cận hơn The Symphony cũ (Studio từ 1,85–2,5 tỷ)"
+  - "Chính sách giãn tiến độ 45–50 tháng hoặc HTLS 0% trong 30 tháng"
+cons:
+  - "Pháp lý loại hình condotel/căn hộ dịch vụ (cần xác nhận rõ thời hạn sở hữu trên HĐMB)"
+  - "Nguồn cung căn hộ ven sông khu Sơn Trà rất dày (Symphony, Peninsula)"
+  - "Lợi suất cho thuê thực tế dễ thấp hơn mức kỳ vọng môi giới 12–20 triệu/tháng"
 ---
 
 Sun Symphony 5 là dự án căn hộ cao tầng của Sun Group tại Sơn Trà, Đà Nẵng. Địa chỉ: Trần Hưng Đạo & Lê Văn Duyệt, P.Nại Hiên Đông, Q.Sơn Trà, TP.Đà Nẵng. Dự án có quy mô 11.377 m2, tổng diện tích 11.377 m2, mật độ xây dựng 37.88.

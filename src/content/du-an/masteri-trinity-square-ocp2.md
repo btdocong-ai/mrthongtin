@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Masteri Trinity Square (OCP2)
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Giá thứ cấp T12/2026 cạnh tranh (51,6–65,3 tr/m², 2PN 2,86–3,98 tỷ), mềm hơn dòng Lumière cùng khu"
+  - "Cận mốc bàn giao đầu 2027 giúp giảm rủi ro tiến độ xây dựng"
+  - "Thừa hưởng hệ tiện ích OCP2 và tiêu chuẩn quản lý vận hành Masterise Homes"
+cons:
+  - "Thị trường T12/2026 đã ghi nhận nhiều tin hạ giá bán gấp trước bàn giao do áp lực nhà đầu tư dùng đòn bẩy"
+  - "Lợi suất cho thuê giai đoạn đầu thấp vì nguồn cung căn hộ bàn giao đồng loạt"
+  - "Khoảng cách xa trung tâm Hà Nội làm tăng thời gian và chi phí di chuyển hàng ngày"
 ---
 
 Masteri Trinity Square (OCP2) là dự án căn hộ cao tầng của Masterise Homes, địa chỉ Văn Giang, Hưng Yên.

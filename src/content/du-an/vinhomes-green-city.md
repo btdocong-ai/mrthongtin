@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Green City, Đức Hòa, Tây Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị Vinhomes tại Hậu Nghĩa (cửa ngõ Tây Bắc TP.HCM / Long An – Tây Ninh)"
+  - "Giá thấp tầng rất cạnh tranh so với TP.HCM (liền kề 60 m² từ 3,8 tỷ, 75 m² từ 4,3 tỷ)"
+  - "Chính sách hỗ trợ lãi suất và quà tặng giáo dục Vinschool hấp dẫn"
+cons:
+  - "Xa trung tâm TP.HCM, thời gian di chuyển thực tế phụ thuộc tiến độ mở rộng QL22 và Vành đai"
+  - "Sức mua và tốc độ lấp đầy cư dân ở thực tại Hậu Nghĩa cần nhiều năm"
+  - "Áp lực thanh khoản cao nếu mua với mục tiêu lướt sóng ngắn hạn"
 ---
 
 Vinhomes Green City là dự án thấp tầng của Vinhomes tại Đức Hòa, Tây Ninh. Địa chỉ: Đường Quốc Lộ N2, Hậu Nghĩa, Long An (cũ).

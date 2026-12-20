@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án The Global City (thấp tầng), Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị 117 ha An Phú (Masterise Homes), nhà phố SOHO đã bàn giao và vận hành kênh đào nhạc nước 2 km"
+  - "Bán đảo SOLA 3 mặt giáp sông, mật độ thấp 25,12%, sắp bàn giao cuối 2026"
+  - "Tiềm năng định vị trung tâm mới khu Đông TP.HCM"
+cons:
+  - "Tổng giá rất lớn (SOHO 36–70 tỷ, đơn giá đất 412–592 tr/m²; SOLA 45–180 tỷ)"
+  - "Tỷ suất dòng tiền cho thuê thương mại SOHO chưa tương xứng giá vốn nếu tự khai thác"
+  - "Chọn phương án vay 70% làm giá gốc bị đội thêm 9,4%"
 ---
 
 The Global City (thấp tầng) là dự án thấp tầng của Masterise Homes tại Thủ Đức, TP.HCM. Địa chỉ: Đường Đỗ Xuân Hợp, phường Bình Trưng, TP. Hồ Chí Minh.

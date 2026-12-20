@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Masteri Grand Avenue
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Thương hiệu Masterise Homes bảo chứng chất lượng hoàn thiện và quản lý vận hành"
+  - "Nằm trong đại đô thị Vinhomes Global Gate 385 ha hưởng trọn hệ sinh thái triển lãm quốc gia"
+  - "Căn hộ nhỏ gọn 27–74 m² (Studio 2,8–3,2 tỷ), vay 80% HTLS 0% tới 3/2028, chiết khấu sớm 16%"
+cons:
+  - "Cạnh tranh nội khu gay gắt với Imperia Signature và Lumière Essence Peak cùng đại đô thị"
+  - "Đơn giá 97–103 tr/m² tại Đông Anh đã ở vùng cao, biên tăng giá ngắn hạn hẹp"
+  - "Thiết kế căn 2–3PN khá nén; rủi ro áp lực lãi vay sau mốc 3/2028"
 ---
 
 Masteri Grand Avenue là dự án căn hộ cao tầng của Masterise Homes, địa chỉ Vinhomes Global Gate, Cổ Loa, Đông Anh, Hà Nội. Dự án có quy mô 1.640 căn hộ, tổng diện tích 9.760 m2, mật độ xây dựng 2 tòa căn hộ The Sunrise (S1) và The Sunset (S2).

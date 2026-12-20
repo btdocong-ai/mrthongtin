@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Charmora City (thấp tầng), Nha Trang, Khánh Hòa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quy hoạch 3 đảo ven sông Quán Trường & sông Tắc độc đáo, mật độ XD chỉ 26,7%, hơn 60 ha mặt nước và 47 ha cây xanh"
+  - "Tiện ích tầm vóc (Clubhouse Onsen 3.000 m², quảng trường 5,2 ha, chợ đêm VUI Fest) gắn quy hoạch trung tâm hành chính mới Khánh Hòa"
+  - "Quỹ thấp tầng ven sông hiếm tại lõi Nam Nha Trang do Sun Group phát triển, diện tích sàn rộng 263–359 m²"
+cons:
+  - "Tổng vốn rất cao (liền kề 15,2–18,8 tỷ, song lập 20,9–23,3 tỷ T12/2026), kén khách ở thực và thanh khoản chậm"
+  - "Tỷ suất cho thuê ngắn hạn thấp so với vốn đầu tư, phải nắm giữ trung – dài hạn"
+  - "Đại đô thị hơn 227 ha còn đang hoàn thiện hạ tầng từng đảo, cần nhiều năm để đồng bộ dân cư"
 ---
 
 Charmora City (thấp tầng) là dự án thấp tầng của Sun Group tại Nha Trang, Khánh Hòa. Địa chỉ: Phường Nam Nha Trang, TP. Nha Trang, tỉnh Khánh Hòa. Dự án có tổng diện tích 227 ha, mật độ xây dựng 26,7%.

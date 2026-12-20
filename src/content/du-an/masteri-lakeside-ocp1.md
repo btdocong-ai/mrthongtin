@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Masteri Lakeside (OCP1)
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Nằm trong OCP1 đã hoàn thiện hạ tầng, dân cư đông đúc nên dễ ở thực và cho thuê ngay"
+  - "Layout thiết kế tối ưu (căn 2 ban công dài) và tiêu chuẩn bàn giao cao cấp"
+  - "Thanh khoản tốt ở dòng Studio/1PN+/2PN nhờ nhu cầu thực từ khu Đông và đại học VinUni"
+cons:
+  - "Giá đã neo cao (~68–86 tr/m², 2PN 4,2–5,3 tỷ), cao hơn hẳn các tòa Sapphire/Ruby cũ cùng khu"
+  - "Cạnh tranh trực tiếp với Masteri Waterfront và Lumière Orient Pearl ngay trong OCP1"
+  - "Áp lực ùn tắc cầu Vĩnh Tuy giờ cao điểm và phí quản lý vận hành cao"
 ---
 
 Masteri Lakeside (OCP1) là dự án căn hộ cao tầng của Masterise Homes, địa chỉ Khu đô thị Vinhomes Ocean Park 1, Gia Lâm, Hà Nội. Dự án có tổng diện tích 1,79ha, mật độ xây dựng 32%.

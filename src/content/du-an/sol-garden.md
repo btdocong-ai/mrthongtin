@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sol Garden, Thủy Nguyên, Hải Phòng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Liên danh Nam Long – VSIP uy tín cao, pháp lý sổ hồng lâu dài minh bạch"
+  - "Mật độ xây dựng thấp 30% (369 căn Valora) kèm hồ điều hòa 6 ha"
+  - "Giá cạnh tranh tại Thủy Nguyên (liền kề 5,7–6 tỷ, biệt thự ~9 tỷ), hưởng cầu thuê chuyên gia VSIP"
+cons:
+  - "Gắn liền khu công nghiệp VSIP nên hình ảnh ít thiên về nghỉ dưỡng hay hạng sang"
+  - "Nhịp thương mại phát triển chậm hơn khu trung tâm hành chính Bắc Sông Cấm"
+  - "Cạnh tranh trực tiếp với Vinhomes Royal Island và Emerald Symphony"
 ---
 
 Sol Garden là dự án thấp tầng tại Thủy Nguyên, Hải Phòng. Địa chỉ: KĐT - công nghiệp - dịch vụ VSIP Hải Phòng, phường Thủy Nguyên, thành phố Hải Phòng. Dự án có quy mô 369 Căn, tổng diện tích 9.95ha.

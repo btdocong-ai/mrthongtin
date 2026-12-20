@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sun Solar Residence, Hải Châu, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí lõi trung tâm số 9 Lê Duẩn (Hải Châu), sát cầu Sông Hàn và điểm bắn pháo hoa DIFF"
+  - "CĐT Sun Group, 20 tầng nổi – 3 tầng hầm – 4 tầng văn phòng"
+  - "Giá trị vị trí lõi khan hiếm, biên độ khai thác cho thuê chuyên gia và lưu trú tốt"
+cons:
+  - "Đơn giá rất cao (97–152,5 tr/m², 2PN 5,3–7,9 tỷ), kén khách mua ở thực"
+  - "Quỹ đất trung tâm nhỏ, không có công viên nội khu quy mô lớn"
+  - "Đã xuất hiện tin rao cắt lỗ thứ cấp ngắn hạn do áp lực đòn bẩy ở mức giá đỉnh"
 ---
 
 Sun Solar Residence là dự án căn hộ cao tầng của Sun Group tại Hải Châu, Đà Nẵng. Địa chỉ: Số 9 đường Lê Duẩn, P.Hải Châu, Q.Hải Châu, TP.Đà Nẵng. Dự án có tổng diện tích 3842 m2.

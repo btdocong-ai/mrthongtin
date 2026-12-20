@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Lumière Hanoi Seasons Garden
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quỹ đất vàng hiếm hoi 8,28 ha ngay mặt đường Nguyễn Trãi (khu Cao–Xà–Lá cũ), kết nối thẳng Metro Cát Linh – Hà Đông"
+  - "Mật độ xây dựng hợp lý 28,8%, nổi bật với bể bơi bốn mùa 4.000 m² và Clubhouse"
+  - "Phát triển bởi thương hiệu hạng sang Masterise Homes"
+cons:
+  - "Quy mô cực lớn (10 tòa 35–46 tầng) gây áp lực giao thông nặng nề lên trục Nguyễn Trãi vốn thường xuyên kẹt xe"
+  - "Chưa công bố bảng giá chính thức và mốc bàn giao (mặt bằng giá dự kiến rất cao)"
+  - "Cần theo dõi chặt tiến độ hoàn thiện pháp lý chuyển đổi đất công nghiệp cũ"
 ---
 
 Lumière Hanoi Seasons Garden là dự án căn hộ cao tầng của Masterise Homes, địa chỉ Đường Nguyễn Trãi, Thanh Xuân, Hà Nội. Dự án có tổng diện tích 82.820 m2.

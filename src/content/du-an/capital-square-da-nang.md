@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Capital Square, Sơn Trà, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí ven sông Hàn (Sơn Trà), nằm giữa cầu Sông Hàn và cầu Rồng cực kỳ đắc địa"
+  - "Pháp lý minh bạch (đã có loạt văn bản đủ điều kiện bán 2.767 căn), sổ hồng lâu dài"
+  - "Quy mô 14 tòa đồng bộ tạo quần thể căn hộ cao cấp quy mô lớn trung tâm Đà Nẵng"
+cons:
+  - "Đơn giá rất cao tại Đà Nẵng (75–105 tr/m², căn 70 m² ~5,6–6,3 tỷ)"
+  - "Nguồn cung lớn 3.391 căn tạo áp lực cạnh tranh chuyển nhượng và cho thuê ven sông Hàn"
+  - "Mật độ cư dân cao và dễ ùn tắc quanh nút cầu Sông Hàn vào mùa lễ hội"
 ---
 
 Capital Square là dự án căn hộ cao tầng của BRG Group tại Sơn Trà, Đà Nẵng. Địa chỉ: Đường Trần Hưng Đạo & Ngô Quyền, Phường An Hải Bắc, Quận Sơn Trà, TP Đà Nẵng. Dự án có quy mô 14 tòa căn hộ cao từ 24 – 29 tầng, tổng diện tích 61.368m2, mật độ xây dựng 49%.

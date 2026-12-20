@@ -327,12 +327,6 @@ const initPayload = {
                 <td class:list={{ 'is-hl': idx === 0 }}>{proj.threeDoors}</td>
               ))}
             </tr>
-            <tr>
-              <td>Ưu và nhược điểm</td>
-              {initialCompare.map((proj, idx) => (
-                <td class:list={['is-proscons', { 'is-hl': idx === 0 }]}>{proj.prosCons || '—'}</td>
-              ))}
-            </tr>
           </tbody>
         </table>
       </div>
@@ -411,14 +405,6 @@ const initPayload = {
               ))}
             </div>
           </div>
-          <div class="pm-cm-row">
-            <div class="pm-cm-label">Ưu và nhược điểm</div>
-            <div class:list={['pm-cm-vals', colCountClass]}>
-              {initialCompare.map((proj, idx) => (
-                <div class:list={['pm-cm-val-cell', 'is-proscons', { 'is-hl': idx === 0 }]}>{proj.prosCons || '—'}</div>
-              ))}
-            </div>
-          </div>
         </div>
       </div>
 
@@ -490,18 +476,11 @@ const initPayload = {
           </div>
         </div>
         {d.pros.length > 0 ? (
-          <>
-            <ul class="pm-bullet-list">
-              {d.pros.map((item) => (
-                <li><span class="pm-dot is-emerald"></span><span>{item}</span></li>
-              ))}
-            </ul>
-            {m.prosConsParsed.pro && (
-              <div class="pm-pc-summary is-pro">
-                <b>Tóm tắt đối chiếu:</b> {m.prosConsParsed.pro}
-              </div>
-            )}
-          </>
+          <ul class="pm-bullet-list">
+            {d.pros.map((item) => (
+              <li><span class="pm-dot is-emerald"></span><span>{item}</span></li>
+            ))}
+          </ul>
         ) : m.prosConsParsed.pro ? (
           <p class="pm-body-text pm-pc-text">{m.prosConsParsed.pro}</p>
         ) : (
@@ -522,18 +501,11 @@ const initPayload = {
           </div>
         </div>
         {d.cons.length > 0 ? (
-          <>
-            <ul class="pm-bullet-list">
-              {d.cons.map((item) => (
-                <li><span class="pm-dot is-rose"></span><span>{item}</span></li>
-              ))}
-            </ul>
-            {m.prosConsParsed.con && (
-              <div class="pm-pc-summary is-con">
-                <b>Tóm tắt đối chiếu:</b> {m.prosConsParsed.con}
-              </div>
-            )}
-          </>
+          <ul class="pm-bullet-list">
+            {d.cons.map((item) => (
+              <li><span class="pm-dot is-rose"></span><span>{item}</span></li>
+            ))}
+          </ul>
         ) : m.prosConsParsed.con ? (
           <p class="pm-body-text pm-pc-text">{m.prosConsParsed.con}</p>
         ) : (
@@ -997,7 +969,6 @@ const initPayload = {
         { label: 'Phí dịch vụ/m²/tháng', key: 'serviceFee' },
         { label: 'Đến phố cổ giờ cao điểm', key: 'oldQuarter' },
         { label: 'Ba cửa (pháp lý · hạ tầng · dòng tiền)', key: 'threeDoors' },
-        { label: 'Ưu và nhược điểm', key: 'prosCons', isProsCons: true },
       ];
 
       // Desktop 4-col table

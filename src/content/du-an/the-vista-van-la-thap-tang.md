@@ -26,6 +26,16 @@ gallery:
     alt: Phối cảnh dự án The Vista Van La (thấp tầng)
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quỹ thấp tầng hữu hạn (215 căn Oasis Villas) tại lõi Hà Đông hiện hữu có hạ tầng hoàn chỉnh"
+  - "Đa dạng công năng: liền kề/shophouse 4 tầng (64,9–258,4 m², MT 5–7 m) và biệt thự 3 tầng có sân vườn"
+  - "Kết nối trực tiếp trục Quang Trung – Nguyễn Trãi, gần tuyến BRT và KĐT Văn Phú, ParkCity"
+  - "Chính sách thanh toán giãn (15% đến nhận nhà đợt 1) giảm áp lực vốn ban đầu"
+cons:
+  - "Đơn giá 250–300 tr/m² (biệt thự 40–70 tỷ/căn) rất cao tại Hà Đông, biên tăng giá ngắn hạn hẹp"
+  - "Tỷ suất cho thuê thấp tầng nội khu chỉ quanh 2–3%/năm, áp lực lớn nếu dùng đòn bẩy vay"
+  - "Trục Quang Trung – Nguyễn Trãi quá tải nghiêm trọng giờ cao điểm"
+  - "Mốc bàn giao giữa các kênh môi giới chưa đồng nhất (Q4/2026–Q4/2027), cần đối chiếu HĐMB"
 ---
 
 The Vista Van La (thấp tầng) là dự án thấp tầng, địa chỉ Đường Quang Trung, Phường Kiến Hưng, Hà Nội.

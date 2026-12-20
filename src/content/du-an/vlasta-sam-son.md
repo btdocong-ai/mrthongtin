@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vlasta Sầm Sơn, Sầm Sơn, Thanh Hóa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "CĐT Văn Phú – Invest, quy mô 28,4 ha sở hữu gần 1 km bãi biển riêng Nam Sầm Sơn"
+  - "100% sản phẩm thấp tầng có sổ đỏ lâu dài, tiện ích cơ bản đã hình thành"
+  - "Giá thứ cấp biệt thự 8–12 tỷ (~40–55 tr/m²) khá mềm trong phân khúc biệt thự biển miền Bắc"
+cons:
+  - "Du lịch biển Sầm Sơn có tính mùa vụ rõ rệt (chủ yếu 4–5 tháng hè)"
+  - "Nhiều tin rao bán gấp rẻ hơn giá CĐT ~1,2 tỷ, thanh khoản thứ cấp chậm"
+  - "Vị trí Quảng Hùng cách trung tâm Sầm Sơn cũ nên lượng khách ngoài mùa thấp"
 ---
 
 Vlasta Sầm Sơn là dự án thấp tầng tại Sầm Sơn, Thanh Hóa. Địa chỉ: Phường Nam Sầm Sơn, tỉnh Thanh Hóa. Dự án có quy mô 595 căn, tổng diện tích 28.4 ha, mật độ xây dựng 31.29%.

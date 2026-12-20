@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Ion City, Bắc Giang, Bắc Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quy mô đại đô thị 90 ha (~3.300 lô) sát KCN Song Khê – Nội Hoàng (Bắc Giang)"
+  - "Được Vietcombank giải ngân tín dụng 1.800 tỷ làm hạ tầng, đã động thổ ngày 28/01/2026"
+  - "Đa dạng sản phẩm từ liền kề 90–100 m², shophouse đến nhà ở xã hội"
+cons:
+  - "Hồ sơ ghi thời hạn dự án ≤50 năm nên cần đối chiếu kỹ GCN từng lô đất ở lâu dài vs đất TMDV"
+  - "Mới động thổ đầu 2026, cần nhiều năm để hoàn thiện hạ tầng và lấp đầy cư dân"
+  - "Vị trí sát khu công nghiệp dễ chịu tiếng ồn và bụi từ lưu lượng xe tải lớn"
 ---
 
 Ion City là dự án thấp tầng của TUTA tại Bắc Giang, Bắc Ninh. Địa chỉ: Đường Võ Văn Kiệt, phường Tiền Phong, tỉnh Bắc Ninh.

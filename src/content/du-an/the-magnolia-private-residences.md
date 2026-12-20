@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án The Magnolia Private Residences
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí đắc địa tại phường Bồ Đề (Long Biên), chỉ 1 tháp căn hộ 33 tầng giới hạn"
+  - "Thiết kế bởi Benoy & Studio HBA, tiêu chuẩn bàn giao cao cấp (kính double Low-E, VRV/VRF, 5 tầng podium)"
+  - "Diện tích căn hộ rộng (72–418 m²) hướng tới nhu cầu ở thực cao cấp"
+cons:
+  - "Chỉ có 2 tầng hầm phục vụ chung 1 tháp văn phòng + 1 tháp căn hộ 33 tầng + 5 tầng podium, nguy cơ thiếu chỗ đỗ ô tô"
+  - "Chưa công khai rộng rãi bảng giá chính thức, tiến độ và hồ sơ đủ điều kiện bán hàng"
+  - "Mật độ xây dựng 37,62% khiến mảng xanh mặt đất nội khu hạn chế"
 ---
 
 The Magnolia Private Residences là dự án căn hộ cao tầng của MIK Group, địa chỉ Nằm trong khu đô thị Khai Sơn City, Đường Nguyễn Gia Bồng, phường Bồ Đề, Quận Long Biên, Hà Nội.. Dự án có tổng diện tích 22.900 m2.

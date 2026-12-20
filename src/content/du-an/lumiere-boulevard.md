@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Lumière Boulevard, Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Phát triển bởi Masterise Homes trong Vinhomes Grand Park (TP. Thủ Đức), mật độ XD thấp 28%, 24 khu vườn treo"
+  - "Đã bàn giao và vận hành, hưởng trọn hệ sinh thái Vincom Mega Mall và công viên 36 ha"
+  - "Cộng đồng cư dân đông đúc, dễ khai thác cho thuê"
+cons:
+  - "Phí quản lý cao (nội khu 18.500 đ + ngoại khu 8.000 đ/m²/tháng)"
+  - "Nguồn cung căn hộ toàn đại đô thị rất lớn gây cạnh tranh giá bán và cho thuê khốc liệt"
+  - "Xa trung tâm Quận 1, phụ thuộc tuyến Nguyễn Xiển và tiến độ Vành đai 3"
 ---
 
 Lumière Boulevard là dự án căn hộ cao tầng của Masterise Homes tại Thủ Đức, TP.HCM. Địa chỉ: Số 8 đường D1 Đại đô thị Vinhomes Grand Park, P. Long Bình, TP. Thủ Đức, TP. HCM.

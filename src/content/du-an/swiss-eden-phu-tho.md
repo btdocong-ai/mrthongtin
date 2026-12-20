@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Swiss Eden, Thanh Thủy, Phú Thọ
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Tổng vốn đầu vào vừa phải (~3,6–3,7 tỷ/lô 90 m²), đường nội khu rộng 12 m"
+  - "Tin rao ghi nhận sổ đỏ lâu dài từng lô tại vùng khoáng nóng Thanh Thủy (Phú Thọ)"
+  - "Loại hình đất nền giúp linh hoạt thời điểm và vốn xây dựng"
+cons:
+  - "Đơn giá ~40–41 tr/m² quá cao so với mặt bằng đất nền Phú Thọ – Hòa Bình (15–20 tr/m²)"
+  - "Chưa có đơn vị vận hành du lịch đồng bộ đi kèm nên khó tự tạo dòng tiền"
+  - "Thanh khoản đất nền tỉnh lẻ nhạy cảm mạnh theo chu kỳ tín dụng"
 ---
 
 Swiss Eden là dự án thấp tầng tại Thanh Thủy, Phú Thọ. Địa chỉ: Khu 1, xã Thanh Thủy, tỉnh Phú Thọ. Dự án có quy mô 15 ha, tổng diện tích 15 ha, mật độ xây dựng 20%.

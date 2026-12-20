@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Noble Palace Hạ Long, Hạ Long, Quảng Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quỹ đất rộng 101 ha bám mặt đường bao biển mới ven vịnh Cửa Lục, đón cầu Cửa Lục 3"
+  - "Giá khởi điểm công bố ~35 tr/m² đất mềm hơn đáng kể so với khu vực Bãi Cháy"
+  - "Định hướng pháp lý sổ đỏ lâu dài"
+cons:
+  - "Cơ cấu sản phẩm lệch nặng sang shophouse (1.675/1.819 căn = 94%), rủi ro bỏ trống thương mại cao"
+  - "Nằm xen kẽ các KĐT chậm lấp đầy (FLC Tropical, Hà Khánh C)"
+  - "Kém sôi động du lịch hơn Bãi Cháy; cần soát GCN gốc giữa đất ở lâu dài và đất TMDV"
 ---
 
 Noble Palace Hạ Long là dự án thấp tầng của Sunshine Group tại Hạ Long, Quảng Ninh. Địa chỉ: Phường Cao Xanh, Thành phố Hạ Long, Quảng Ninh.

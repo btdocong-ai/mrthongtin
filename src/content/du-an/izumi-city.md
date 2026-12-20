@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Izumi City, Biên Hòa, Đồng Nai
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị tích hợp 170 ha của Nam Long & Hankyu Hanshin (Đồng Nai), sở hữu 5,5 km mặt tiền sông"
+  - "Pháp lý ổn định lâu dài cho người Việt, dành 21 ha mảng xanh và 7 ha giáo dục"
+  - "Hưởng lợi hạ tầng Vành đai 3, sân bay quốc tế Long Thành và cao tốc TP.HCM – Long Thành – Dầu Giây"
+cons:
+  - "Quy mô rất lớn (~13.500 sản phẩm), tiến độ lấp đầy dân cư và bàn giao kéo dài (2027+)"
+  - "Tổng giá thấp tầng cao (nhà phố 8,4–15 tỷ, biệt thự 15–30 tỷ) so với mặt bằng Đồng Nai"
+  - "Thanh khoản thứ cấp phụ thuộc mạnh vào tiến độ hoàn thiện hạ tầng kết nối vùng"
 ---
 
 Izumi City là dự án thấp tầng tại Biên Hòa, Đồng Nai. Địa chỉ: Đường Hương Lộ 2, Long Hưng, Đồng Nai. Dự án có quy mô ~170 ha, tổng diện tích ~170 ha.

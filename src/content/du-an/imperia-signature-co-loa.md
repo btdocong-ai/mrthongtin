@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Imperia Signature (Cổ Loa)
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Hưởng hệ sinh thái đại đô thị Vinhomes Global Gate 385 ha, đón sóng hạ tầng cầu Tứ Liên"
+  - "3 tầng hầm, 8–9 thang máy/tòa (18–20 căn/sàn); cơ cấu căn 32–89 m² dễ cho thuê"
+  - "Chính sách vay 70% hỗ trợ lãi suất 0% tới Q1/2028 giúp giãn dòng tiền"
+cons:
+  - "Nguồn cung lớn (~4.000–4.500 căn) dễ cạnh tranh chuyển nhượng và cho thuê khi bàn giao"
+  - "Đơn giá ~97–115 tr/m² đã định giá trước kỳ vọng hạ tầng, thị trường đã xuất hiện tin cắt lỗ"
+  - "Cách xa nội đô cũ, chiều cao 45 tầng mật độ cư dân lớn"
 ---
 
 Imperia Signature (Cổ Loa) là dự án căn hộ cao tầng của MIK Group, địa chỉ Vinhomes Global Gate, Đông Hội, Đông Anh, Hanoi, Vietnam.

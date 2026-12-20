@@ -26,6 +26,13 @@ gallery:
     alt: Phối cảnh dự án Viha Flora
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quỹ căn giới hạn chỉ 190 căn, không gian yên tĩnh và giảm áp lực mật độ so với chung cư đại trà"
+  - "Thừa hưởng mảng xanh, tiện ích và hạ tầng đã vận hành của KĐT Hồng Hà Eco City (tòa CT14)"
+cons:
+  - "Rất thiếu thông tin công khai về bảng giá, cơ cấu diện tích, chính sách thanh toán và mốc bàn giao"
+  - "Chịu áp lực giao thông tại cửa ngõ Giải Phóng – Ngọc Hồi giờ cao điểm"
+  - "Độ nhận diện thương hiệu và thanh khoản giao dịch thứ cấp thấp"
 ---
 
 Viha Flora là dự án căn hộ cao tầng, địa chỉ KĐT Hồng Hà Eco City, Tứ Hiệp, Thanh Trì, Hà Nội. Dự án có quy mô 1 tòa tháp cao 21 tầng, 1 tầng hầm, tổng diện tích 4,691 m2, mật độ xây dựng 21%.

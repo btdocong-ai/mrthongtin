@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Nghi Sơn Central Park, Nghi Sơn, Thanh Hóa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Chủ đầu tư Taseco Land uy tín, quy mô 14,9 ha gồm 569 lô (liền kề, biệt thự, shophouse)"
+  - "Pháp lý sở hữu lâu dài, hạ tầng đã sẵn sàng bàn giao từ cuối 2024"
+  - "Giá đất nền dễ tiếp cận (liền kề 2–4,5 tỷ, biệt thự 5–6,8 tỷ)"
+cons:
+  - "Vị trí khu công nghiệp/TĐC Hải Yến (Nghi Sơn), thanh khoản phụ thuộc nhịp độ KCN và chuyên gia"
+  - "Ít động lực tăng giá đột biến ngoài nhu cầu ở thực địa phương"
+  - "Tỷ lệ lấp đầy thương mại ở nhóm shophouse (4,8–7,5 tỷ) còn chậm"
 ---
 
 Nghi Sơn Central Park là dự án thấp tầng tại Nghi Sơn, Thanh Hóa. Địa chỉ: Phường Nguyên Bình, Thị xã Nghi Sơn, Tỉnh Thanh Hoá.

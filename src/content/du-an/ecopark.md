@@ -39,12 +39,6 @@ serviceFee: 13000
 commuteMinutes: 30
 sampleUnitPrice: 5.6
 rentPerMonth: 27
-pros:
-  - Hệ sinh thái đã vận hành, cây xanh nhiều.
-  - Pháp lý rõ theo từng phân khu.
-cons:
-  - Xa trung tâm, phụ thuộc cầu Thanh Trì giờ cao điểm.
-  - Giá thuê thấp hơn Gia Lâm.
 progress:
   - label: Phân khu đã bàn giao
     percent: 100
@@ -71,6 +65,16 @@ gallery:
     label: Tiện ích
 updated: 2026-12-20
 sample: true
+pros:
+  - "Không gian xanh và mặt nước dẫn đầu miền Bắc, quy hoạch bài bản lâu năm với chất lượng sống đã được kiểm chứng"
+  - "Hệ sinh thái tiện ích hoàn chỉnh: trường học quốc tế, bệnh viện, thương mại, an ninh 24/7"
+  - "Dải sản phẩm cực rộng từ căn hộ vừa túi tiền (Rừng Cọ/West Bay 45–65 tr/m²) đến tháp cao cấp (60–120 tr/m²) và biệt thự đảo"
+  - "Thanh khoản ổn định ở các phân khu đã về ở, nhu cầu thuê tốt nhờ chuyên gia và cư dân dịch chuyển về khu Đông"
+cons:
+  - "Cách lõi trung tâm Hà Nội 20–30 phút di chuyển (dễ kéo dài hơn khi ùn tắc cầu Thanh Trì/Vĩnh Tuy giờ cao điểm)"
+  - "Các phân khu mới đã thiết lập mặt bằng giá cao (70–120 tr/m²), thu hẹp tỷ suất cho thuê và biên tăng giá ngắn hạn"
+  - "Phí dịch vụ (~8.000–13.000 đ/m²/tháng) và chi phí đi lại hàng ngày tăng lên nếu làm việc trong nội thành"
+  - "Cạnh tranh nguồn cung tăng mạnh từ các đại đô thị kế cận (Alluvia City, Ocean Park 2–3, Sunshine Legend City)"
 ---
 
 Ecopark là khu đô thị lớn ở Văn Giang, đã vận hành nhiều năm với cư dân thật.

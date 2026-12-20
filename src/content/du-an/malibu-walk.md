@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Malibu Walk
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Số lượng hữu hạn (60 căn, 5 tầng) liền kề 6 tòa Masteri Waterfront có sẵn tệp cư dân đông đúc"
+  - "Nhận nhà khai thác kinh doanh ngay (giá thuê kỳ vọng 50–80 triệu/tháng)"
+  - "Thiết kế mặt kính châu Âu hiện đại, gần đại lộ 52 m và hồ Ngọc Trai 24,5 ha"
+cons:
+  - "Đơn giá rất cao (65–66 m² rao 14,4–19,1 tỷ, căn góc tới 28,9 tỷ) khiến lợi suất thuê thực tế khó vượt trội"
+  - "Cần kiểm tra kỹ pháp lý từng dãy (đất TMDV 50 năm hay sở hữu lâu dài) trước khi giao dịch"
+  - "Cạnh tranh trực tiếp với lượng lớn shophouse chân đế sẵn có trong OCP1"
 ---
 
 Malibu Walk là dự án khu thương mại, shophouse của Masterise Homes, địa chỉ Vinhomes Ocean Park 1. Dự án có mật độ xây dựng Căn thường khoảng 52%; căn góc khoảng 32 – 38%.

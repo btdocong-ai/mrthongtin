@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Rivea Hanoi
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quy mô gọn (618 căn) nhưng sở hữu tới 4 tầng hầm đỗ xe giải quyết triệt để chỗ đậu ô tô"
+  - "Thiết kế quốc tế bởi AEDAS và Belt Collins, nổi bật với 96 căn Duplex có bể bơi riêng view sông Hồng"
+  - "Cận kề Times City, kết nối nhanh về Hai Bà Trưng và Hoàn Kiếm"
+cons:
+  - "Thời điểm bàn giao rất xa (dự kiến Q1/2029), rủi ro tiến độ và biến động lãi suất kéo dài"
+  - "Đường Vĩnh Hưng hiện trạng hẹp và thường xuyên ùn tắc vào giờ cao điểm"
+  - "Biên độ giá chào quá rộng (76,1–136 tr/m², căn Duplex ngoại giao có mức chênh bất thường), cần kiểm tra kỹ giá gốc"
 ---
 
 Rivea Hanoi là dự án căn hộ cao tầng của Tân Á Đại Thành, địa chỉ Khu Đồng Quan, Phường Vĩnh Hưng, Hà Nội. Dự án có quy mô 29.853 m2, tổng diện tích 29.853 m2.

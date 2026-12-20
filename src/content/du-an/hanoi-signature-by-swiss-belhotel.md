@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Hanoi Signature by Swiss-Belhotel
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí kim cương số 6 Nguyễn Văn Huyên đối diện công viên Nghĩa Đô, sát khu Tây Hồ Tây"
+  - "Chất lượng kết cấu công trình và sảnh đá Marble/Onyx thuộc phân khúc siêu sang"
+  - "Định hướng quản lý vận hành quốc tế bởi Swiss-Belhotel International"
+cons:
+  - "Lịch sử triển khai kéo dài khoảng 15 năm gây tâm lý e ngại cho người mua"
+  - "Giá bán siêu sang kén khách và thanh khoản chuyển nhượng thứ cấp chậm"
+  - "Cần kiểm tra kỹ pháp lý sở hữu theo từng tầng/mã căn (lâu dài hay 50 năm)"
 ---
 
 Hanoi Signature by Swiss-Belhotel là dự án căn hộ cao tầng của Tân Hoàng Minh, địa chỉ 6 đường Nguyễn Văn Huyên, Nghĩa Đô, Hà Nội. Dự án có tổng diện tích 4701, mật độ xây dựng 49.3%.

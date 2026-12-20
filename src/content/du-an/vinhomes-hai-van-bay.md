@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Hải Vân Bay, Liên Chiểu, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị biển Làng Vân (Vinhomes) quy mô lớn với đa dạng phân khu (Bạch Vân, Đảo Ngọc, Vịnh Mây)"
+  - "Giá liền kề giãn xây dễ tiếp cận từ 5,84 tỷ (hoặc đất/TM Vịnh Mây 3,7–4 tỷ chưa xây)"
+  - "Thương hiệu Vinhomes cùng hệ sinh thái nghỉ dưỡng – giải trí tầm cỡ"
+cons:
+  - "Cách xa trung tâm Đà Nẵng (phải vượt đèo/hầm Hải Vân, địa thế biệt lập)"
+  - "Phân biệt pháp lý đất ở vs TMDV và giá chưa gồm xây dựng ở Vịnh Mây dễ gây nhầm tổng vốn"
+  - "Thời gian hình thành cộng đồng cư dân và khai thác dòng tiền cần tầm nhìn dài hạn"
 ---
 
 Vinhomes Hải Vân Bay là dự án thấp tầng của Vinhomes tại Liên Chiểu, Đà Nẵng. Địa chỉ: Vịnh Nam Chơn (Làng Vân), Phường Hòa Hiệp Bắc, Quận Liên Chiểu, TP. Đà Nẵng..

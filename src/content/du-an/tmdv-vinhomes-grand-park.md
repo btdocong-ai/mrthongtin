@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án TMDV Vinhomes Grand Park, Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mặt bằng thương mại/nhà phố TMDV nằm trong đại đô thị Vinhomes Grand Park đông cư dân thực"
+  - "Quy mô xây dựng lớn (thường 90 m² đất, 5–6 tầng) mặt đường lớn phù hợp F&B/văn phòng"
+  - "Từng có các gói cam kết thuê và ưu đãi hỗ trợ hoàn thiện từ CĐT"
+cons:
+  - "Tổng giá cao (17–21,5 tỷ+/căn), kén khách mua ở thực"
+  - "Pháp lý đất TMDV có thời hạn (thường 50 năm), hạn chế thanh khoản và định giá vay so với đất ở lâu dài"
+  - "Tỷ suất thuê thực tế dễ thấp hơn kỳ vọng sau khi hết gói hỗ trợ"
 ---
 
 TMDV Vinhomes Grand Park là dự án khu thương mại, shophouse của Vinhomes tại Thủ Đức, TP.HCM. Địa chỉ: Đường Nguyễn Xiển - Phước Thiện, phường Long Bình, TP. Hồ Chí Minh.

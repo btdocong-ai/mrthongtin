@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Masteri Era Landmark
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí lõi Vinhomes Ocean Park 3, hưởng trọn tiện ích công viên nước và kết nối đồng bộ OCP1–OCP2"
+  - "Bảo chứng thương hiệu phát triển và quản lý vận hành quốc tế từ Masterise Homes"
+  - "Định vị dòng Masteri dễ tiếp cận ngân sách hơn so với dòng Lumière"
+cons:
+  - "Thông tin chi tiết công khai về quy mô căn, bảng giá và tiến độ bàn giao còn rất hạn chế tính đến 12/2026"
+  - "Cạnh tranh nguồn cung khổng lồ với hàng chục tòa căn hộ khác đang mở bán tại OCP2–OCP3"
+  - "Cư dân OCP3 chưa lấp đầy nên khó kỳ vọng khai thác cho thuê hiệu quả trong ngắn hạn"
 ---
 
 Masteri Era Landmark là dự án căn hộ cao tầng của Masterise Homes, địa chỉ Ocean Park 3, Ocean City, Văn Giang, Hưng Yên. Dự án có quy mô 3 phân khu/ 10 toà/ 28 tầng, tổng diện tích 112.234 m2, mật độ xây dựng 12.7%.

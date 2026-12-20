@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sun Elite City, Hạ Long, Quảng Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Nằm ngay lõi du lịch sôi động nhất Bãi Cháy: kề Sun World, quảng trường Sun Carnival và Cảng tàu quốc tế"
+  - "Hệ sinh thái Sun Group kéo lưu lượng khách du lịch thực chất hàng năm"
+  - "Đa dạng lựa chọn giữa căn hộ (Sun Centro Town) và shophouse thương mại"
+cons:
+  - "Mặt bằng giá sơ cấp Sun Group neo cao, biên độ tăng giá ngắn hạn hẹp"
+  - "Không khí lễ hội mùa hè đông đúc và ồn ào, kém phù hợp nhu cầu ở thực yên tĩnh"
+  - "Cạnh tranh lưu trú gay gắt và cần soát kỹ thời hạn sở hữu từng tòa cụ thể"
 ---
 
 Sun Elite City là dự án căn hộ cao tầng của Sun Group tại Hạ Long, Quảng Ninh. Địa chỉ: Phường Bãi Cháy - Hạ Long - Tỉnh Quảng Ninh. Dự án có quy mô Đô thị nghỉ dưỡng, tổng diện tích 324 HA, mật độ xây dựng 40%.

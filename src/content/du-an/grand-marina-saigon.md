@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Grand Marina Saigon, Quận 1, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "BĐS hàng hiệu JW Marriott / Marriott đầu tiên tại Việt Nam trên quỹ đất vàng Ba Son (Quận 1) bên sông Sài Gòn"
+  - "Tòa Lake & Sea đã bàn giao, có căn đã cấp sổ hồng lâu dài (từ tầng 12+ theo quy định từng phần)"
+  - "Biểu tượng đẳng cấp hàng đầu, thanh khoản tập trung ở tệp khách hàng siêu giàu"
+cons:
+  - "Giá chuyển nhượng cực cao (354–553 tr/m², 1PN từ 16,5 tỷ, 2PN 33–44 tỷ, 3PN 50–64 tỷ)"
+  - "Phí quản lý rất đắt (~8–9 USD/m²/tháng), kéo giảm đáng kể lợi suất thuê ròng"
+  - "Thanh khoản chậm và biên thương lượng rộng ở các căn tầng thấp/view nội khu"
 ---
 
 Grand Marina Saigon là dự án căn hộ cao tầng của Masterise Homes tại Quận 1, TP.HCM. Địa chỉ: Số 2 Tôn Đức Thắng, phường Sài Gòn, TP.HCM. Dự án có quy mô Dự án phức hợp với 4 toà tháp bao gồm khu dân cư, văn phòng và thương mại, tổng diện tích 10ha, mật độ xây dựng 45,9%.

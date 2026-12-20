@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Celesta Gold, Nhà Bè, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí trục Nguyễn Hữu Thọ (Nam Sài Gòn), bảo chứng thương hiệu quốc tế Keppel Land"
+  - "Quy hoạch bài bản, pháp lý QH 1/500 và sổ hồng lâu dài cho người Việt"
+  - "Kết nối thuận tiện về Phú Mỹ Hưng và trung tâm Quận 1"
+cons:
+  - "Đơn giá dự kiến cao (~98 tr/m², 2PN 7,2–7,8 tỷ, 3PN ~10,7 tỷ) vượt mặt bằng chung Nhà Bè"
+  - "Trục Nguyễn Hữu Thọ – hầm chui/cầu Thủ Thiêm 4 vẫn còn điểm nghẽn giao thông giờ cao điểm"
+  - "Giai đoạn mới triển khai, cần kiểm tra hồ sơ đủ điều kiện mở bán thực tế"
 ---
 
 Celesta Gold là dự án căn hộ cao tầng của Địa ốc Nhà Bè tại Nhà Bè, TP.HCM. Địa chỉ: Mặt tiền đường Nguyễn Hữu Thọ, xã Nhà Bè, TP.HCM. Dự án có quy mô 1.28ha, tổng diện tích 12.815 m², mật độ xây dựng ≈26% - 35%.

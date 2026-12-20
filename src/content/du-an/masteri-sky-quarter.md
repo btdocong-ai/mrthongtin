@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Masteri Sky Quarter
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí lõi Vinhomes Wonder City Đan Phượng (giao Đại lộ Ban Mai – Thời Đại), đón cầu Thượng Cát và Tây Thăng Long"
+  - "Chiều cao vừa phải (16–22 tầng) giảm áp lực mật độ cư dân"
+  - "Mô hình MultiLex (64 căn) kết hợp linh hoạt giữa kinh doanh và ở"
+cons:
+  - "Pháp lý tách biệt: shop thương mại chỉ sở hữu 50 năm (trong khi căn hộ sở hữu lâu dài)"
+  - "Thiếu bảng giá chính thức và cơ cấu số căn chi tiết phân khu Sky Tower/Park Quarter"
+  - "Hạ tầng kết nối Đan Phượng vào lõi nội đô vẫn đang trong quá trình hoàn thiện dần"
 ---
 
 Masteri Sky Quarter là dự án căn hộ cao tầng của Masterise Homes, địa chỉ Ô Diên, Đan Phượng, Hà Nội. Dự án có quy mô 13 ha, tổng diện tích 13 Ha.

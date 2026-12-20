@@ -24,6 +24,13 @@ gallery:
     alt: Phối cảnh tổng thể dự án Prima Bay Hạ Long, Hạ Long, Quảng Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Tổng giá Studio dễ tiếp cận từ ~1,7 tỷ (30–42 m²), HTLS 0% trong 30 tháng"
+  - "Vị trí mặt đường Hoàng Quốc Việt Bán đảo 1, cạnh Halo Bay Show và tầm nhìn bến du thuyền"
+cons:
+  - "Mật độ căn hộ cực dày (2.953 căn trên 1,64 ha, riêng căn Studio chiếm tới 82%)"
+  - "Pháp lý condotel 50 năm, không hình thành đơn vị ở"
+  - "Cạnh tranh đè giá cho thuê gay gắt và thanh khoản chuyển nhượng thứ cấp yếu"
 ---
 
 Prima Bay Hạ Long là dự án căn hộ cao tầng của BIM Land tại Hạ Long, Quảng Ninh. Địa chỉ: Bán đảo 1, mặt đường Hoàng Quốc Việt, Bãi Cháy, Quảng Ninh. Dự án có quy mô 30 tầng nổi 2 tầng hầm, tổng diện tích 1,64 ha, mật độ xây dựng 65%.

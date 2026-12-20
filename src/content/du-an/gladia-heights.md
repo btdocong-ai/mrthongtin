@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Gladia Heights, Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Thừa hưởng hạ tầng và cảnh quan compound 3 mặt sông Gladia (Khang Điền & Keppel)"
+  - "Mở bán GĐ1 T8/2026 hấp thụ tốt (>90%/~500 căn tháp B2–B3), được phép bán cho người nước ngoài"
+  - "Đa dạng 1–4PN (53–144 m²), đơn giá 83–91 tr/m² (chưa VAT)"
+cons:
+  - "Giá mở bán cao (1PN từ 4,4 tỷ, 2PN 5,9–6,5 tỷ, 3PN 9,5–11,4 tỷ chưa VAT), cạnh tranh gay gắt khu Đông"
+  - "Giai đoạn mới, cần chờ bàn giao và đối chiếu kỹ bảng tính cộng VAT/KPBT thực tế"
+  - "Dự án mở rộng liền kề 18,2 ha (~3.500 căn) dự kiến ra hàng 2027 tạo áp lực nguồn cung"
 ---
 
 Gladia Heights là dự án căn hộ cao tầng của Khang Điền & Keppel tại Thủ Đức, TP.HCM. Địa chỉ: Võ Chí Công, Quận 2, TP.Hồ Chí Minh (Nay là Phường Bình Trưng). Dự án có quy mô 1,26ha, tổng diện tích 1,26ha, mật độ xây dựng 38,94%.

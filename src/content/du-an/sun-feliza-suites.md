@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Sun Feliza Suites
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí lõi ngã tư Xuân Thủy – Phạm Hùng, sát ga Metro Nhổn – Ga Hà Nội, công viên Cầu Giấy và cụm VP Duy Tân"
+  - "Dự án hiếm hoi mang thương hiệu Sun Group tại lõi quận Cầu Giấy"
+  - "Cơ cấu căn Studio/1PN+ rất dễ thu hút tệp khách thuê chuyên gia và nhân sự công nghệ"
+cons:
+  - "Mặt bằng giá cực đắt (rumor 130–179 tr/m² chưa VAT/KPBT, 2PN 9–15 tỷ), rủi ro mua vùng đỉnh ngắn hạn"
+  - "Nút giao Xuân Thủy – Phạm Hùng – Vành đai 3 thường xuyên kẹt xe, ồn và bụi nặng"
+  - "Lợi suất cho thuê thực tế thấp do tổng giá vốn đầu tư ban đầu quá cao"
 ---
 
 Sun Feliza Suites là dự án căn hộ cao tầng của Sun Group, địa chỉ A1-2 Khu đô thị mới Cầu Giấy, Hà Nội. Dự án có mật độ xây dựng 31.49%.

@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Eco Central Park (cao tầng), TP Vinh, Nghệ An
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Giá tiếp cận dễ hơn hẳn thấp tầng (tham khảo 32–41 tr/m², 30–108 m² từ Studio đến 3PN)"
+  - "Hưởng trọn 50 ha công viên mặt nước, Hồ Thiên Nga và trường FPT – hiếm có với chung cư tại TP. Vinh"
+  - "Đã bàn giao giai đoạn đầu và có thị trường cho thuê thực (1PN ~5,5 tr, 2PN ~9 tr, 3PN ~12 tr/tháng)"
+cons:
+  - "Nguồn cung chung cư cao cấp tại Vinh tăng mạnh khi Sun Glory Residence (~3.500 căn) ra mắt ở lõi trung tâm"
+  - "Tỷ suất cho thuê thấp nếu mua chuyển nhượng căn 2–3PN giá cao (5–6 tỷ)"
+  - "Xa khu hành chính – thương mại lõi đường Lê Nin/Lê Hồng Phong (~7 km)"
 ---
 
 Eco Central Park (cao tầng) là dự án căn hộ cao tầng của Ecopark tại TP Vinh, Nghệ An. Địa chỉ: Đường Nguyễn Sỹ Sách, phường Hưng Phúc, TP Vinh, tỉnh Nghệ An.. Dự án có tổng diện tích 183 Héc-ta., mật độ xây dựng 49.56%.

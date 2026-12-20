@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Noble Palace Tây Thăng Long
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Bám mặt tiền đại lộ Tây Thăng Long, hưởng lợi trực tiếp từ đại đô thị Vinhomes Wonder City Đan Phượng"
+  - "Định hướng pháp lý sở hữu lâu dài, hỗ trợ vay 70% lãi suất 0% trong 18 tháng (MB, BIDV, VCB, KienlongBank)"
+  - "Có chính sách chiết khấu riêng cho khách hàng thân thiết và hộ khẩu khu vực"
+cons:
+  - "Tiến độ thanh toán chuẩn bằng vốn tự có rất nhanh (70% trong 60 ngày) gây áp lực dòng tiền mạnh"
+  - "Chưa công khai bảng giá chi tiết từng căn rộng rãi trên thị trường"
+  - "Mật độ dân cư Đan Phượng chưa dày nên khó khai thác kinh doanh hiệu quả trong 1–3 năm đầu"
 ---
 
 Noble Palace Tây Thăng Long là dự án thấp tầng của Sunshine Group, địa chỉ Tân Lập, Đan Phượng, Hà Nội. Dự án có quy mô Liền Kề, Shophouse, tổng diện tích 77ha.

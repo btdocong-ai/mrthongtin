@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Lumière Ocean Crest
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí đẹp bậc nhất nhóm cao tầng tại OCP2, ôm trọn VinWonders Wave Park và bán đảo Ngọc Trai"
+  - "Mật độ xây dựng thấp (15,4% trên 4,44 ha), tiêu chuẩn bàn giao nâng cấp Lumière Plus cao hơn Lumière SpringBay"
+  - "Pháp lý sổ đỏ lâu dài kèm gói hỗ trợ vay 70% lãi suất 0% đến tháng 6/2028 giúp giãn dòng tiền"
+cons:
+  - "Mặt bằng giá cao (2,2–12,4 tỷ/căn), thuộc nhóm đắt nhất OCP2 khiến tỷ suất cho thuê khó hấp dẫn"
+  - "Thời gian bàn giao xa (dự kiến Q1/2028), chịu rủi ro chi phí vốn và lãi suất thả nổi sau tháng 6/2028"
+  - "Cạnh tranh nguồn cung cao cấp trực tiếp ngay nội khu (Lumière SpringBay, Masteri Grand Coast, Trinity Square)"
 ---
 
 Lumière Ocean Crest là dự án căn hộ cao tầng của Masterise Homes, địa chỉ Vinhomes Ocean Park 2, Văn Giang, Hưng Yên. Dự án có tổng diện tích 44.443 m2.

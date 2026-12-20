@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Sunshine River Park
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Nằm trong KĐT Ciputra, đón quy hoạch trục cảnh quan sông Hồng và công viên Phú Thượng"
+  - "3 tầng hầm, 16 thang máy, ứng dụng Smart Living 4.0; căn 63–93 m² và Dual Key"
+  - "Ưu đãi quà tặng 12 tr/m² kèm chiết khấu 4%"
+cons:
+  - "Mật độ căn trên sàn quá dày (40 căn/tầng, hệ số sử dụng đất 9,9 lần)"
+  - "Giá niêm yết neo rất cao 147,6–188,5 tr/m² (sau chiết khấu vẫn 119–156 tr/m²)"
+  - "Nằm ở góc Tây Bắc Ciputra nên kết nối về Hồ Tây xa hơn các tòa lõi"
 ---
 
 Sunshine River Park là dự án căn hộ cao tầng của Sunshine Group, địa chỉ Phường Phú Thượng, TP. Hà Nội. Dự án có quy mô 1.4ha, tổng diện tích 1,4ha.

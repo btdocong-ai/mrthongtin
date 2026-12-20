@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Heragon City, TP Thanh Hóa, Thanh Hóa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Một trong số ít dự án còn được phép bán đất nền phân lô (1.029 nền) tại đô thị lớn Thanh Hóa sau 2025"
+  - "Pháp lý giao đất 4 đợt minh bạch (đợt 4 ngày 12/02/2026), QH 1/500 đầy đủ, sổ đỏ lâu dài"
+  - "Mật độ xây dựng thấp (~28,3%), công viên trung tâm 3,25 ha; chiết khấu TTS 95% rất sâu (15–17,5%)"
+cons:
+  - "Cần đối chiếu kỹ mã căn thương mại với mã pháp lý và xác nhận điều kiện giao dịch từng lô cụ thể"
+  - "Từng phải nâng cao độ 12 nút giao lên 4,10 m nên cần lưu ý năng lực thoát nước mùa mưa lũ ven sông Mã"
+  - "Cạnh tranh trực tiếp với đại đô thị Eurowindow Light City (176 ha) ngay bờ Bắc sông Mã"
 ---
 
 Heragon City là dự án thấp tầng của Fortune & EITC tại TP Thanh Hóa, Thanh Hóa. Địa chỉ: Phường Nam Ngạn - Đông Thọ - Hàm Rồng, Thành Phố Thanh Hoá.

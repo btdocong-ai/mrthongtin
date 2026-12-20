@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án The Harbor Skyline – MIK Vũ Yên, Thủy Nguyên, Hải Phòng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Giá mở bán dễ tiếp cận (Studio 1,2–1,3 tỷ, 2PN từ 2,2 tỷ), pháp lý sở hữu lâu dài"
+  - "Thừa hưởng hệ sinh thái đại đô thị đảo Vũ Yên 877 ha và 19,6 ha công viên nội khu"
+  - "Phát triển bởi MIK Group có kinh nghiệm triển khai cao tầng quy mô lớn"
+cons:
+  - "Nguồn cung cực lớn (~15.796 căn) trên đảo gây áp lực lớn lên giá thuê, bán lại và hạ tầng cầu nối"
+  - "Thời điểm bàn giao kéo dài tới 2028–2029"
+  - "Di chuyển hàng ngày phụ thuộc hoàn toàn vào hệ thống cầu kết nối ra đất liền Hải Phòng"
 ---
 
 The Harbor Skyline – MIK Vũ Yên là dự án căn hộ cao tầng của MIK Group tại Thủy Nguyên, Hải Phòng. Địa chỉ: Đảo Vũ Yên, Huyện Thủy Nguyên, Thành phố Hải Phòng. Dự án có quy mô Giai đoạn 1 - 4 toà, tổng diện tích 47,3 ha.

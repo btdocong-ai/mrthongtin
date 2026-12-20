@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Masterise Homes Cổ Loa – Lumière Essence Peak
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Phân khu dòng Lumière cao cấp nhất tại Vinhomes Global Gate Cổ Loa"
+  - "Diện tích rộng rãi 40–112 m², có trục 3PN sở hữu thang máy riêng"
+  - "Tầm nhìn thoáng hướng đại lộ/công viên, uy tín thương hiệu Masterise Homes"
+cons:
+  - "Mặt bằng giá T10/2026 rất cao (~145–165 tr/m², Studio 6 tỷ, 3PN tới 18 tỷ)"
+  - "Rủi ro thanh khoản cao khi chênh lệch quá lớn so với Masteri/Imperia (~100 tr/m²) kế bên"
+  - "Lợi suất cho thuê thực tế thấp do giá vốn đầu tư quá cao"
 ---
 
 Masterise Homes Cổ Loa – Lumière Essence Peak là dự án căn hộ cao tầng của Masterise Homes, địa chỉ Đường Trường Sa, Xã Đông Hội, Huyện Đông Anh, TP. Hà Nội.

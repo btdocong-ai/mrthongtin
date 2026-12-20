@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án The Matrix One Premium
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí đắc địa Mễ Trì – Lê Quang Đạo đối diện công viên 14 ha và Bộ Ngoại giao mới"
+  - "Nhu cầu thuê của chuyên gia Hàn/Nhật ổn định (2PN 88 m² thuê ~19–23,5 triệu/tháng)"
+  - "Chất lượng xây dựng và pháp lý dòng The Matrix One đã được thị trường kiểm chứng"
+cons:
+  - "Giá mua đã rất cao (~90–105+ tr/m², 2PN ~8,5 tỷ) kéo lợi suất thuê gộp chỉ quanh 2,7–3,3%/năm"
+  - "Dữ liệu quy mô trên một số cổng tin còn gộp lẫn với GĐ1, cần kiểm tra đúng bảng hàng giai đoạn mới"
+  - "Cạnh tranh trực tiếp với GĐ1 đã có sổ, Vinhomes West Point và Green Bay kế cận"
 ---
 
 The Matrix One Premium là dự án căn hộ cao tầng của MIK Group, địa chỉ 8 Đ.Lê Quang Đạo, Mễ Trì, Nam Từ Liêm, Hà Nội, Vietnam.

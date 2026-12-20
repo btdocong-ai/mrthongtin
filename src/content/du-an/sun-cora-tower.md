@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sun Cora Tower, Cẩm Lệ, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Giao lộ Nguyễn Phước Lan – 29/3 lõi Sun Neo City (Hòa Xuân), CĐT Sun Group"
+  - "2 tòa 25 tầng, 62 shophouse khối đế, có hồ bơi trong nhà và spa"
+  - "Giá dễ tiếp cận hơn Spana (Studio ~2,82 tỷ, 1PN+ ~3,34 tỷ), chiết khấu 7% khi thanh toán sớm 95%"
+cons:
+  - "Tầm nhìn sông hạn chế hơn Spana Tower do nằm sâu trong lõi khu đô thị"
+  - "Mật độ 28 căn/tầng khá dày, giờ cao điểm dễ quá tải thang máy"
+  - "Nguồn cung căn hộ đồng loạt tại Nam Hòa Xuân làm chậm biên tăng giá ngắn hạn"
 ---
 
 Sun Cora Tower là dự án căn hộ cao tầng của Sun Group tại Cẩm Lệ, Đà Nẵng. Địa chỉ: Giao điểm Đường 29/3 & Đường Nguyễn Phước Lan, Hoà Xuân, Cẩm Lệ, Đà Nẵng.

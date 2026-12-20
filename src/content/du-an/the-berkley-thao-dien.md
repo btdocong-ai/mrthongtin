@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án The Berkley Thảo Điền, Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí đắt giá trong phức hợp Gateway Thảo Điền (TP. Thủ Đức), giới hạn chỉ 85 căn do SonKim Land phát triển"
+  - "Tòa nhà đã hoàn công (2023), thời gian nhận bàn giao nhanh (~6,5 tháng)"
+  - "Cộng đồng cư dân quốc tế cao cấp hiện hữu tại Thảo Điền"
+cons:
+  - "Rủi ro pháp lý trọng yếu: chỉ ký Hợp đồng thuê dài hạn đến 31/12/2075 (Draft LTLA 25/04/2026), KHÔNG cấp sổ hồng riêng ngay"
+  - "Đơn giá cao (khách VN từ 12,1 tỷ, 131–207 tr/m²; khách ngoại từ 16,47 tỷ)"
+  - "Kém linh hoạt khi vay thế chấp ngân hàng và thanh khoản chuyển nhượng thứ cấp"
 ---
 
 The Berkley Thảo Điền là dự án căn hộ cao tầng của SonKim Land tại Thủ Đức, TP.HCM. Địa chỉ: 177 Xa Lộ Hà Nội, P.Thảo Điền, Quận 2, TP.Thủ Đức, TP.HCM.

@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án M Riverside Đà Nẵng, Hải Châu, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "3 mặt tiền đường 2/9 – Bình Hiên – Đào Tấn bờ Tây sông Hàn, đối diện trực diện công viên APEC"
+  - "Quy mô gọn 1 tòa 25 tầng (312 căn Studio–2PN), CĐT Kyoritsu Maintenance Việt Nam (Nhật Bản)"
+  - "Mô hình Work-Live-Resort, chiết khấu thanh toán nhanh mạnh từ 14–26%"
+cons:
+  - "Pháp lý đất TMDV/căn hộ du lịch có thời hạn, cần kiểm tra hồ sơ gốc trước khi ký"
+  - "Quỹ đất hẹp (1.853 m²), mật độ xây dựng cao 57,29% ít mảng xanh nội khu"
+  - "Đơn giá cao (Studio từ 2,7 tỷ, 2PN ~7 tỷ), biên lợi nhuận cho thuê chịu áp lực cạnh tranh"
 ---
 
 M Riverside Đà Nẵng là dự án căn hộ cao tầng của NHS Group tại Hải Châu, Đà Nẵng. Địa chỉ: Số 6 đường 2/9, phường Hải Châu, TP. Đà Nẵng. Dự án có quy mô 312 căn, tổng diện tích 1.853,25 M2, mật độ xây dựng 57.29%.

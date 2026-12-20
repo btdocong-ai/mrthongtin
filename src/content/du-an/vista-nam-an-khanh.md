@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh dự án Vista Nam An Khánh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị sinh thái quy mô 234,4 ha với hồ cảnh quan 10,5 ha, công viên 16 ha và hạ tầng ngầm hóa"
+  - "Cửa ngõ Đại lộ Thăng Long – Vành đai 3.5 (Lê Trọng Tấn), đón đầu ga An Khánh tuyến Metro số 5"
+  - "Pháp lý 1/500 đầy đủ, sổ hồng lâu dài; đa dạng biệt thự ven hồ, liền kề và chung cư; HTLS 0% 24 tháng"
+cons:
+  - "Mặt bằng giá mới đẩy lên rất cao (thấp tầng 280–300 tr/m², ven hồ 400–500 tr/m², chung cư 80–100 tr/m²)"
+  - "Lịch sử phát triển kéo dài, nhiều khu vực cũ xung quanh còn thưa dân, cần thời gian dài để lấp đầy"
+  - "Cạnh tranh trực tiếp với lượng cung khổng lồ ngay cạnh (Smart City, Geleximco, Mailand Hanoi City)"
 ---
 
 Vista Nam An Khánh là dự án thấp tầng, địa chỉ Xã An Khánh, thành phố Hà Nội. Dự án có tổng diện tích 179.6 ha, mật độ xây dựng 30-40%.

@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Imperia Sensa Park, Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "CĐT MIK Group, mặt tiền Võ Chí Công (Phước Long, TP.HCM), 2 mặt giáp sông và gần quy hoạch Metro"
+  - "Quy mô vừa phải (922 căn hộ + 93 thấp tầng), đã khởi công ngày 06/08/2026"
+  - "Giá dự kiến ~88 tr/m² (Studio 3,1–3,4 tỷ, 2PN từ 6 tỷ chưa VAT)"
+cons:
+  - "Mới ở giai đoạn ký quỹ giữ chỗ (dự kiến ký HĐMB T3/2027, bàn giao Q4/2028), cần đọc kỹ điều khoản hoàn trả"
+  - "Trục Võ Chí Công có lưu lượng xe container đông đúc vào giờ cao điểm"
+  - "Đơn giá chưa VAT khá cao so với khu vực lân cận, chưa có lịch sử vận hành thực tế"
 ---
 
 Imperia Sensa Park là dự án căn hộ cao tầng của MIK Group tại Thủ Đức, TP.HCM. Địa chỉ: Đường Võ Chí Công, phường Phước Long, TP. Hồ Chí Minh. Dự án có mật độ xây dựng 28%.

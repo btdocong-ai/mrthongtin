@@ -24,6 +24,15 @@ gallery:
     alt: Phối cảnh dự án Vinhomes The Gallery
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quỹ đất kim cương hiếm hoi tại 148 Giảng Võ (Ba Đình), tiếp cận 3 trục lớn và gần ga Metro Kim Mã"
+  - "Giới hạn 199 căn shophouse thương mại 5 tầng kèm 4 tầng hầm (~1.500+ chỗ đỗ xe)"
+  - "Hưởng lưu lượng khách tự nhiên từ tổ hợp văn phòng, khách sạn và dân cư thu nhập cao Ba Đình – Đống Đa"
+  - "Thiết kế chuẩn thương mại PCCC đầy đủ, phù hợp flagship store, F&B cao cấp hoặc văn phòng đại diện"
+cons:
+  - "Không có chức năng nhà ở / pháp lý thương mại dịch vụ (cần kiểm tra thời hạn đất còn lại trên HĐMB)"
+  - "Đơn giá cực cao (~715–950 tr/m², 60–130 tỷ/căn) cộng thêm chi phí slot đỗ xe riêng (~800 triệu/slot)"
+  - "Áp lực dòng tiền rất lớn để đạt lợi suất 5–6%/năm trên tài sản ~80–100 tỷ; giao thông Giảng Võ đông đúc"
 ---
 
 Vinhomes The Gallery là dự án thấp tầng của Vinhomes, địa chỉ Số 148 Giảng Võ, Phường Kim Mã, Quận Ba Đình, TP Hà Nội..

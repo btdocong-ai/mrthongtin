@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Golden Avenue, Móng Cái, Quảng Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "KĐT bài bản đầu tiên quy mô 116 ha (mật độ 28%) tại cửa khẩu Móng Cái, sổ hồng lâu dài"
+  - "Hưởng lợi trực tiếp từ hoạt động giao thương biên mậu Việt – Trung"
+  - "Giá thứ cấp mềm 3,1–5,3 tỷ (liền kề 54–75 m²), một số căn vị trí đẹp cho thuê ~25 triệu/tháng"
+cons:
+  - "Thanh khoản thứ cấp yếu, cuối 2026 xuất hiện nhiều tin rao bán gấp/cắt lỗ"
+  - "Phụ thuộc lớn vào biến động chính sách biên mậu và kinh tế Trung Quốc"
+  - "Xa Hà Nội và Hạ Long, áp lực hấp thụ 2.322 căn tại thị trường Móng Cái kéo dài"
 ---
 
 Vinhomes Golden Avenue là dự án thấp tầng của Vinhomes tại Móng Cái, Quảng Ninh. Địa chỉ: Bắc Luân 2, phường Hải Hòa, TP.Móng Cái, tỉnh Quảng Ninh. Dự án có mật độ xây dựng 27.9 %.

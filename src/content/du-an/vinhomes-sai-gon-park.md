@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Sài Gòn Park, Hóc Môn, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quy mô khổng lồ 1.080 ha tại Hóc Môn/Tây Bắc TP.HCM, định hướng Đô thị Đại học Quốc tế (135.000 dân, 60.000 SV)"
+  - "Đón sóng hạ tầng QL22, Vành đai 3, cao tốc Mộc Bài và Metro số 2"
+  - "Bảo chứng năng lực phát triển đại đô thị từ Vinhomes"
+cons:
+  - "Đang ở giai đoạn triển khai hạ tầng/san lấp và hoàn thiện phân khu mẫu"
+  - "Thông tin bảng giá chính thức và pháp lý chi tiết từng phân khu công khai còn hạn chế"
+  - "Thời gian lấp đầy cộng đồng sinh viên và cư dân kéo dài rất lâu"
 ---
 
 Vinhomes Sài Gòn Park là dự án thấp tầng của Vinhomes tại Hóc Môn, TP.HCM. Địa chỉ: Xã Tân Thới Nhì và Xã Xuân Thới Sơn, Huyện Hóc Môn, TP. Hồ Chí Minh. Dự án có quy mô 1080 ha, mật độ xây dựng 31%.

@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sun Symphony Residence (thấp tầng), Sơn Trà, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Thấp tầng The Sonata mặt tiền Trần Hưng Đạo/bờ sông Hàn, view pháo hoa DIFF và bến du thuyền"
+  - "Pháp lý sổ hồng lâu dài, quỹ căn giới hạn (villa/townhouse 108–345 m²)"
+  - "Phù hợp khai thác F&B/khách sạn boutique cao cấp và tích sản lâu dài"
+cons:
+  - "Tổng giá rất lớn (liền kề/shophouse 19–45 tỷ, villa mặt sông 86–90 tỷ, 196–398 tr/m²)"
+  - "Thanh khoản thứ cấp chậm, kén tệp khách hàng siêu giàu"
+  - "Tỷ suất dòng tiền cho thuê so với tổng vốn bỏ ra không cao nếu tự vận hành"
 ---
 
 Sun Symphony Residence (thấp tầng) là dự án thấp tầng của Sun Group tại Sơn Trà, Đà Nẵng. Địa chỉ: Trần Hưng Đạo & Lê Văn Duyệt, P.Nại Hiên Đông, Q.Sơn Trà, TP.Đà Nẵng. Dự án có mật độ xây dựng 57%.

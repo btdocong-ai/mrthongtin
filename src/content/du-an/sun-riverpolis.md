@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sun Riverpolis, Ngũ Hành Sơn, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị 480–508 ha do Sun Group phát triển tại Nam Hòa Xuân với ~50 ha công viên và sông hồ"
+  - "Đã có kế hoạch trường liên cấp Edison dự kiến khai giảng năm 2028"
+  - "Đa dạng phân khúc từ căn hộ FourS (từ 1,77 tỷ) đến nhà phố, biệt thự ven sông"
+cons:
+  - "Quá trình lấp đầy dân cư và tiện ích khu Hòa Quý cần nhiều năm"
+  - "Nguồn cung quá lớn gây phân mảnh thanh khoản thứ cấp giữa các phân khu"
+  - "Nhiều gói chính sách bán hàng khác nhau giữa các tòa dễ gây nhiễu khi so sánh giá"
 ---
 
 Sun Riverpolis là dự án thấp tầng của Sun Group tại Ngũ Hành Sơn, Đà Nẵng. Địa chỉ: Phường Hòa Quý, quận Ngũ Hành Sơn, thành phố Đà Nẵng.

@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Iconia Lakeside
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Chiều cao trần thoáng 3,2 m, đa dạng từ 2PN (67,8–100 m²) đến Sky Villas (231–332 m²), có Sky Garden tầng 39 & 41"
+  - "Tích hợp trung tâm thương mại, văn phòng và trường mầm non ngay khối đế"
+  - "603 căn hộ đi kèm 7 thang máy và 3 tầng hầm đỗ xe"
+cons:
+  - "Giá công bố rất cao (~109–135 tr/m²) so với các chung cư đã có sổ khu Trung Văn – Mễ Trì"
+  - "Áp lực kẹt xe trục Tố Hữu và nguy cơ xung đột luồng giao thông giữa cư dân, văn phòng và TTTM"
+  - "Các căn Sky Villas bàn giao thô tốn chi phí hoàn thiện lớn và kén khách thanh khoản"
 ---
 
 Iconia Lakeside là dự án căn hộ cao tầng của MIPEC, địa chỉ 54 Tố Hữu, Quận Thanh Xuân, TP Hà Nội. Dự án có tổng diện tích 23.567m².

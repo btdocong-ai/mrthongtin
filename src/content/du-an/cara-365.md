@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Cara 365, Cam Ranh, Khánh Hòa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Cách sân bay quốc tế Cam Ranh chỉ ~5 phút, thuận lợi đón khách du lịch và lưu trú ngắn ngày"
+  - "Thừa hưởng đại đô thị 800 ha CaraWorld, công viên âm nhạc và công viên nước Cara Waterpark (dự kiến Q1/2027)"
+  - "Suất đầu tư dễ tiếp cận (39–50 tr/m², bàn giao full nội thất), vay 60% HTLS 24 tháng, ân hạn gốc 36 tháng"
+cons:
+  - "Pháp lý đất TMDV có thời hạn đến 09/09/2085 (condotel), không phải sổ hồng ở lâu dài"
+  - "Hợp đồng mẫu còn để trống số GCN cụ thể; thiếu xác nhận công khai GPXD/đủ ĐK bán cả 4 tòa tính đến 12/2026"
+  - "Cách bãi tắm Bãi Dài ~5 km (không sát biển trực tiếp), nguồn cung condotel Cam Ranh rất lớn"
 ---
 
 Cara 365 là dự án căn hộ cao tầng tại Cam Ranh, Khánh Hòa. Địa chỉ: Khu vực Bãi Dài, phường Cam Nghĩa, thành phố Cam Ranh, tỉnh Khánh Hoà. Dự án có quy mô 8 toà.

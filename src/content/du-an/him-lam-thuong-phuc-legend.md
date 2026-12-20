@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Him Lam Thượng Phúc Legend
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Bám 2 trục đại lộ Lý Tử Tấn – Nguyễn Vĩnh Tích tại trung tâm Thường Tín, tiện ích hiện hữu trong bán kính 3 km"
+  - "Quy mô gọn 155 căn (65–275 m²), linh hoạt kết hợp ở thực và kinh doanh thương mại"
+  - "Kỳ vọng hưởng lợi dài hạn từ quy hoạch đô thị thể thao và hạ tầng phía Nam Hà Nội"
+cons:
+  - "Quy mô nhỏ (3,8 ha) nên hệ tiện ích nội khu riêng khá hạn chế"
+  - "Bàn giao xây thô tốn thêm chi phí hoàn thiện và chưa công khai bảng giá chính thức"
+  - "Thanh khoản BĐS Thường Tín chậm, đòi hỏi tầm nhìn nắm giữ dài hạn 5–10 năm"
 ---
 
 Him Lam Thượng Phúc Legend là dự án thấp tầng của Him Lam, địa chỉ Khu đô thị số 5 thị trấn Thường Tín, xã Thường Tín, Hà Nội. Dự án có quy mô 155 căn Shophouse, mật độ xây dựng 35%.

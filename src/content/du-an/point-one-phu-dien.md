@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh dự án Point One Phú Diễn
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quy mô gọn 280 căn nhưng sở hữu 3 tầng hầm đỗ xe thoải mái"
+  - "Đơn giá mềm 65–75 tr/m² (2PN 4,7–7,1 tỷ, 3PN 5,45–5,85 tỷ) dễ tiếp cận ở thực"
+  - "Gần hồ An Bình, đón quy hoạch Hoàng Quốc Việt kéo dài/Metro số 8, thuận tiện về Mỹ Đình"
+cons:
+  - "Quỹ đất giao từ năm 2008 nên cần rà soát kỹ hồ sơ gia hạn và văn bản đủ điều kiện bán hàng"
+  - "Chủ đầu tư quy mô vừa, độ nhận diện thương hiệu không lớn"
+  - "Giao thông tuyến Phú Diễn – Hồ Tùng Mậu chật hẹp và hay ùn tắc giờ cao điểm"
 ---
 
 Point One Phú Diễn là dự án căn hộ cao tầng, địa chỉ Ngõ 196 đường Hồ Tùng Mậu, phường Phú Diễn, Hà Nội. Dự án có quy mô 3204 m2, tổng diện tích 3204 m2, mật độ xây dựng 49,90%.

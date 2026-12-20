@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Tara Maison
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Pháp lý minh bạch (TB 17801/SXD-QLN đủ điều kiện bán 294 căn ngày 17/08/2026, phong tỏa 5% chờ sổ)"
+  - "Quy mô gọn (14 căn/sàn, 3 tầng hầm, hồ bơi tầng 27), không gian riêng tư"
+  - "Vị trí lõi Mỹ Đình cách SVĐ ~1,5 km, dễ hút tệp khách thuê Hàn Quốc/Nhật Bản"
+cons:
+  - "Giá cao (95–108 tr/m² thông thủy, 2PN 7,15–8,4 tỷ) trong khi bàn giao khá xa (cuối 2028 – đầu 2029)"
+  - "Căn góc diện tích lớn bàn giao thô tốn thêm chi phí hoàn thiện; CĐT ACE Mỹ Đình ít tên tuổi"
+  - "Đường nhánh khu Mỹ Đình – Nhân Mỹ tương đối hẹp, đông đúc giờ tan tầm"
 ---
 
 Tara Maison là dự án căn hộ cao tầng, địa chỉ Đình Thôn, Mỹ Đình, phường Từ Liêm, Hà Nội. Dự án có quy mô 27 tầng, tổng diện tích 3.02 ha.

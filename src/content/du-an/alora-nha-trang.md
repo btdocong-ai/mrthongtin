@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Alora Nha Trang – Libera Nha Trang, Nha Trang, Khánh Hòa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Thuộc quần thể Libera Bãi Tiên (2 km đường biển), vận hành lyf by The Ascott cùng đối tác Masterise"
+  - "Giá Studio dễ tiếp cận từ 1,36 tỷ, lịch thanh toán nhẹ 10% tới khi nhận nhà"
+  - "Hưởng lợi khí hậu du lịch biển Nha Trang khai thác được quanh năm"
+cons:
+  - "Cách trung tâm Nha Trang cũ ~8–10 km, bất tiện hơn so với trục Trần Phú"
+  - "Cạnh tranh gay gắt với lượng lớn nguồn cung căn hộ nghỉ dưỡng tại Nha Trang"
+  - "Thời điểm bàn giao xa (dự kiến 03/2029), thiếu bảng giá 2–3PN và chi tiết pháp lý 50 năm"
 ---
 
 Alora Nha Trang – Libera Nha Trang là dự án căn hộ cao tầng của KDI Holdings tại Nha Trang, Khánh Hòa. Địa chỉ: Bãi tiên, đường Phạm Văn Đồng, P. Nha Trang, T. Khánh Hoà. Dự án có quy mô 1268 căn, tổng diện tích 8543 m2.

@@ -28,6 +28,14 @@ gallery:
     alt: Phối cảnh dự án Anlac Green Symphony
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quy hoạch đồng bộ, trục Đại lộ Ánh Trăng 58 m nối thẳng Vành đai 3.5 về Mỹ Đình"
+  - "Mật độ cây xanh và hồ cảnh quan tốt tại cửa ngõ phía Tây Hà Nội"
+  - "Hưởng lợi trực tiếp từ hạ tầng Vành đai 3.5 và tuyến Metro quy hoạch tương lai"
+cons:
+  - "Rủi ro pháp lý lớn: tính đến 04/2026 vẫn chưa cấp sổ đỏ từng căn (đang rà soát nghĩa vụ tài chính)"
+  - "Lô song lập nhỏ hơn KĐT cũ (130–180 m²) nhưng đơn giá đất đã rất cao (230–320 tr/m²)"
+  - "Một số phân khu nội bộ vẫn đang thi công gây tiếng ồn và bụi"
 ---
 
 Anlac Green Symphony là dự án thấp tầng, địa chỉ Xuân Đồng, Khu đô thị Vân Canh, Sơn Đồng, Hà Nội. Dự án có quy mô 1.059 căn biệt thự, 21 tòa cao tầng, tổng diện tích 75 ha, mật độ xây dựng 25,4%.

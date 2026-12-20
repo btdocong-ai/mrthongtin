@@ -27,6 +27,16 @@ gallery:
     alt: Phối cảnh dự án Elegant Park
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quỹ sản phẩm cực hiếm (chỉ 86 căn: 53 biệt thự, 33 liền kề trên ~7,8 ha) theo mô hình compound an ninh 24/7"
+  - "Vị trí đắc địa gần Aeon Mall Long Biên (~1 km), kết nối nhanh cầu Vĩnh Tuy, Trần Hưng Đạo và cao tốc HN–HP"
+  - "Pháp lý rõ ràng sổ đỏ lâu dài từng lô; phát triển bởi MIK Group có uy tín phân khúc cao cấp"
+  - "Không gian nội khu đồng bộ, phù hợp gia đình mua ở thực đề cao sự riêng tư"
+cons:
+  - "Số lượng căn ít và tổng giá trị mỗi căn rất lớn khiến thanh khoản thứ cấp chậm, khó bán nhanh khi cần tiền mặt"
+  - "Khu vực Thạch Bàn – Cổ Linh quanh Aeon Mall có mật độ giao thông tăng mạnh vào cuối tuần và giờ cao điểm"
+  - "Giá giao dịch thứ cấp không công khai rộng rãi, người mua dễ gặp rủi ro định giá cao hơn giá trị thực"
+  - "Ít tiện ích thương mại sầm uất nội khu so với các đại đô thị mở"
 ---
 
 Elegant Park là dự án thấp tầng của MIK Group, địa chỉ Phường Thạch Bàn, Quận Long Biên, TP. Hà Nội.

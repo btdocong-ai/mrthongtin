@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sun Symphony Residence, Sơn Trà, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Cao tầng The Symphony (S1–S3) tầm nhìn sông Hàn, biển Mỹ Khê và núi Sơn Trà"
+  - "Pháp lý sổ hồng lâu dài, vị trí kết nối nhanh cả trung tâm lẫn bãi biển"
+  - "Đã bàn giao vận hành, dễ khai thác lưu trú ngắn ngày/Airbnb hoặc cho chuyên gia thuê"
+cons:
+  - "Thứ cấp xuất hiện nhiều tin rao cắt lỗ 300 triệu – 1 tỷ do áp lực đòn bẩy tài chính"
+  - "Biên độ giá quá rộng (66–126 tr/m²) gây khó khăn khi định giá chuẩn"
+  - "Nguồn cung mới cạnh tranh (Symphony 5, Peninsula) gây áp lực lên giá thuê"
 ---
 
 Sun Symphony Residence là dự án căn hộ cao tầng của Sun Group tại Sơn Trà, Đà Nẵng. Địa chỉ: Trần Hưng Đạo & Lê Văn Duyệt, P.Nại Hiên Đông, Q.Sơn Trà, TP.Đà Nẵng. Dự án có mật độ xây dựng 57%.

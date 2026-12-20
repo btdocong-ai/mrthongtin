@@ -27,6 +27,13 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Royal Island, Thủy Nguyên, Hải Phòng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Siêu đô thị đảo 877 ha lớn nhất miền Bắc với tiện ích đẳng cấp đã vận hành (sân golf, học viện cưỡi ngựa, VinWonders)"
+  - "Đã bàn giao giai đoạn 1 từ năm 2024, kết nối nhanh qua cầu Hoàng Gia và sát Thủy Nguyên"
+cons:
+  - "Áp lực nguồn cung thứ cấp lớn (~8.300 căn thấp tầng và sắp thêm 15.796 căn cao tầng MIK), giá rao chênh rộng"
+  - "Tỷ lệ cư dân ở thực qua đêm trên đảo còn mỏng so với quy mô"
+  - "Di chuyển phụ thuộc cầu nối sang đất liền và chi phí quản lý vận hành cao"
 ---
 
 Vinhomes Royal Island là dự án thấp tầng của Vinhomes tại Thủy Nguyên, Hải Phòng. Địa chỉ: Thủy Nguyên, Hải An, Hải Phòng.

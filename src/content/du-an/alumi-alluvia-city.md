@@ -38,14 +38,6 @@ serviceFee: 18000
 commuteMinutes: 25
 sampleUnitPrice: 5.2
 rentPerMonth: 28
-pros:
-  - View sông, mật độ xây thấp hơn mặt bằng khu.
-  - Gần nút giao Vành đai 4 khi thông xe.
-  - Căn 2PN hướng Đông Nam đáng tiền nhất.
-cons:
-  - Giờ cao điểm qua cầu vẫn tắc, tính thêm 15 phút.
-  - Phí dịch vụ cao hơn 2 dự án cùng khu.
-  - Tiện ích trường học chưa xong trước bàn giao.
 progress:
   - label: Phần móng toà A1
     percent: 100
@@ -88,6 +80,15 @@ gallery:
     label: Ảnh thực địa
 updated: 2026-12-20
 sample: true
+pros:
+  - "Thừa hưởng cảnh quan, khoáng nóng và hạ tầng của đại đô thị Alluvia City (198,3 ha) với mật độ xây dựng khối đất 21%"
+  - "Thiết kế 7 tòa tháp cao 39 tầng, tầm nhìn thoáng hướng sông Hồng và không gian xanh toàn khu"
+  - "Kết hợp quỹ đất lớn của Xuân Cầu Holdings và kinh nghiệm phát triển căn hộ cao cấp của Sunshine Group"
+cons:
+  - "Thông tin công khai về mặt bằng, bảng giá chính thức, tiến độ xây dựng và điều kiện cấp sổ còn hạn chế tính đến 12/2026"
+  - "Áp lực nguồn cung cực lớn từ 7 tòa 39 tầng cộng hưởng gần 8.000 căn phân khu Alluvia Sunshine Marina kế cận"
+  - "Chiều cao 39 tầng dễ tạo áp lực thang máy, đỗ xe và giao thông nội khu nếu mật độ căn/sàn dày"
+  - "Không phù hợp lướt sóng ngắn hạn; phụ thuộc tốc độ lấp đầy cư dân và hạ tầng Văn Giang"
 ---
 
 Alumi Alluvia City nằm ở Văn Giang, Hưng Yên, cách cầu Trần Hưng Đạo tương lai khoảng 9 km. Dự án gồm căn hộ và liền kề, mật độ xây dựng 32%.

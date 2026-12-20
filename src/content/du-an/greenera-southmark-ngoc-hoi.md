@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Greenera Southmark Ngọc Hồi
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí 486 Ngọc Hồi ngay cửa ngõ phía Nam, kết nối trực tiếp QL1A, cao tốc Pháp Vân – Cầu Giẽ và Vành đai 3"
+  - "Đa dạng căn diện tích lớn (Dual Key, căn sân vườn 124–145 m²) đáp ứng gia đình đa thế hệ"
+  - "Tích hợp Smart Home và bàn giao hoàn thiện hiện đại"
+cons:
+  - "Giá chào ~8x tr/m² (6,9–15,2 tỷ/căn) rất cao so với mặt bằng chung khu vực Thanh Trì"
+  - "Trục đường Ngọc Hồi nhiều xe tải/xe khách, bụi ồn và nằm gần tuyến đường sắt Bắc – Nam"
+  - "Thông tin pháp lý và bảng giá có sự chênh lệch giữa các nguồn môi giới, cần xác minh hồ sơ gốc"
 ---
 
 Greenera Southmark Ngọc Hồi là dự án căn hộ cao tầng của Tân Hoàng Minh, địa chỉ 486 Ngọc Hồi, Thanh Trì, Hà Nội. Dự án có quy mô 830 căn hộ, tổng diện tích 24.282 m2, mật độ xây dựng 33.1%.

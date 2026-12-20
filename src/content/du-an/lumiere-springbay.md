@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Lumière Springbay
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Dòng Lumière chuẩn quốc tế đầu tiên mở bán tại OCP2 với tiêu chuẩn bàn giao và vận hành cao cấp"
+  - "Chính sách tài chính linh hoạt (vốn tự có 20%, vay 80% miễn lãi tới khi nhận nhà)"
+  - "Hưởng trọn hệ sinh thái biển sóng VinWonders Wave Park và bệnh viện Vinmec tại OCP2"
+cons:
+  - "Đơn giá cao (66,2–99,7 tr/m², 2PN từ 4,9 tỷ) so với mặt bằng thu nhập và giá thuê tại Nghĩa Trụ"
+  - "Chịu cạnh tranh trực tiếp từ các phân khu ra mắt sau nâng cấp hơn (Lumière Ocean Crest, Masteri Grand Coast)"
+  - "Rủi ro áp lực lãi suất thả nổi sau thời gian ân hạn nếu dùng đòn bẩy vay 80%"
 ---
 
 Lumière Springbay là dự án căn hộ cao tầng của Masterise Homes, địa chỉ Văn Giang, Hưng Yên. Dự án có quy mô 4 toà căn hộ 27 tầng, 02 tầng hầm thông nhau, mật độ xây dựng 20%.

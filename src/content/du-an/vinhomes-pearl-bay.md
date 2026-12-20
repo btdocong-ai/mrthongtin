@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Pearl Bay, Nha Trang, Khánh Hòa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí mũi Phú Quý số 9 Trần Phú (Nha Trang) sở hữu bãi tắm riêng dài hơn 1,1 km"
+  - "Quy mô 33,8 ha mật độ thấp (~870 căn thấp tầng + 28 Boutique Hotel, không có chung cư cao tầng)"
+  - "Pháp lý tích cực: đã có 47 sổ đỏ, bàn giao đợt đầu từ T7/2026"
+cons:
+  - "Tổng giá rất cao (liền kề 12–18,5 tỷ, shophouse 15–30+ tỷ, dinh thự 35–80+ tỷ)"
+  - "Phân khu shophouse, Shop Villa và Boutique Hotel có pháp lý đất TMDV 50 năm"
+  - "Phụ thuộc du lịch Nha Trang và tệp khách siêu giàu nên thanh khoản thứ cấp hẹp"
 ---
 
 Vinhomes Pearl Bay là dự án thấp tầng của Vinhomes tại Nha Trang, Khánh Hòa. Địa chỉ: Phường Vĩnh Nguyên và Vĩnh Trường, TP. Nha Trang, Tỉnh Khánh Hòa. Dự án có tổng diện tích 33,8 ha.

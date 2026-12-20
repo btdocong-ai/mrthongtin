@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Meyhomes Capital Phú Quốc, Phú Quốc, An Giang
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị chuẩn sống tại Nam Phú Quốc do Tân Á Đại Thành (MeyLand) phát triển"
+  - "Phân khu đầu đã bàn giao và ghi nhận cấp sổ hồng lâu dài theo kênh phân phối"
+  - "Đa dạng shophouse và mini hotel (6–17 tỷ, mini hotel ~28 tỷ)"
+cons:
+  - "Cần xác minh hồ sơ sổ đỏ từng phân khu mới (như The Infinity bàn giao dự kiến Q2/2029)"
+  - "Dòng tiền cho thuê shophouse phụ thuộc mạnh vào mùa vụ du lịch Phú Quốc"
+  - "Cạnh tranh nguồn cung nhà phố thương mại rất cao tại khu vực An Thới"
 ---
 
 Meyhomes Capital Phú Quốc là dự án căn hộ cao tầng của Meyland (Tân Á Đại Thành) tại Phú Quốc, An Giang. Địa chỉ: P. An Thới, TP. Phú Quốc, tỉnh An Giang. Dự án có tổng diện tích 17.409 m2.

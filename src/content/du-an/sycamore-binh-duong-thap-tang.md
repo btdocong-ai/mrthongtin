@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sycamore Bình Dương (thấp tầng), Bình Dương, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Phân khu The Orchard (Sycamore) do CapitaLand & UOA phát triển tại TP. mới Bình Dương, kế công viên 75 ha"
+  - "Đã bàn giao nhà, pháp lý sổ hồng rõ ràng, không gian sống compound chuẩn quốc tế"
+  - "Mặt bằng giá nhà phố 9–10,5 tỷ, song lập 13,4–16,5 tỷ"
+cons:
+  - "Ghi nhận nhiều tin rao cắt lỗ ~10% (900 triệu – 2 tỷ) trên thứ cấp do áp lực đòn bẩy"
+  - "Tổng giá 9–24,5 tỷ khá cao so với sức mua thực của thị trường Bình Dương"
+  - "Tỷ suất cho thuê cần kiểm chứng thực tế thay vì dựa vào tin rao đơn lẻ"
 ---
 
 Sycamore Bình Dương (thấp tầng) là dự án thấp tầng của CapitaLand tại Bình Dương, TP.HCM. Địa chỉ: Phường Bình Dương, Thành phố Hồ Chí Minh. Dự án có quy mô 94 căn, tổng diện tích ≈12.7 ha.

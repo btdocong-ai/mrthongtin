@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án The Senique Hà Nội (OCP1)
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Liên doanh chủ đầu tư ngoại uy tín hàng đầu (CapitaLand × Nomura)"
+  - "Nằm trong OCP1 đã hoàn thiện cộng đồng cư dân, trường học quốc tế và VinUni"
+  - "Thiết kế và định vị thu hút khách hàng nước ngoài cùng gia đình trung–thượng lưu"
+cons:
+  - "Thiếu dữ liệu bảng giá chi tiết công khai rộng rãi để đối chiếu đơn giá thực tế theo từng trục căn"
+  - "Cạnh tranh trực tiếp với Masteri Waterfront, Lakeside và Lumière Orient Pearl ngay trong OCP1"
+  - "Biên độ tăng giá ngắn hạn hạn chế do mặt bằng giá OCP1 đã ở vùng cao"
 ---
 
 The Senique Hà Nội (OCP1) là dự án căn hộ cao tầng của CapitaLand, địa chỉ Khu Đô Thị Vinhomes Ocean Park 1, Gia Lâm, Hà Nội. Dự án có quy mô Căn hộ cao cấp.

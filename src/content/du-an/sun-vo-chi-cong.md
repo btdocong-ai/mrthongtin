@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sun Võ Chí Công, Cẩm Lệ, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đất nền mặt tiền trục Võ Chí Công (rộng 33–48 m) và đường 7,5 m do Sun Group phát triển"
+  - "Hạ tầng hoàn thiện đồng bộ, pháp lý sổ hồng lâu dài từng nền"
+  - "Cách AEON Mall/SVĐ Hòa Xuân ~3 phút và khu công nghệ FPT City ~5 phút"
+cons:
+  - "Mặt bằng giá không còn rẻ (đường 7,5 m 4x–5x tr/m², mặt tiền trục chính 8x–9x tr/m²)"
+  - "Dòng tiền cho thuê bằng 0 nếu chưa bỏ thêm chi phí xây dựng công trình"
+  - "Thanh khoản đất nền phụ thuộc mạnh vào chu kỳ hạ tầng và tín dụng"
 ---
 
 Sun Võ Chí Công là dự án thấp tầng của Sun Group tại Cẩm Lệ, Đà Nẵng. Địa chỉ: Đường Võ Chí Công nối dài, Hòa Xuân, Đà Nẵng.

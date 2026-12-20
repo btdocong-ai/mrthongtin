@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Noble Crystal Tây Hồ
 updated: 2026-12-20
 source: salepro
+pros:
+  - "~91% quỹ căn là Duplex Sky Villa diện tích lớn (146–374 m²) tầm nhìn sông Hồng"
+  - "3 tầng hầm quy mô lớn (1.389 chỗ đỗ ô tô cho 955 căn), vận hành chuẩn WorldHotels trong Ciputra"
+  - "Chính sách chiết khấu mạnh tới 27,5%, ân hạn nợ gốc 48 tháng"
+cons:
+  - "Giá niêm yết neo rất cao 175–210+ tr/m² (căn lớn tới 92,5 tỷ), chênh lệch lớn so với giá sau chiết khấu"
+  - "Phí quản lý vận hành rất cao (~50.000 đ/m²/tháng)"
+  - "Cạnh tranh trực diện phân khúc siêu sang với Maison Privée và Starlake The Prime"
 ---
 
 Noble Crystal Tây Hồ là dự án căn hộ cao tầng của Sunshine Group, địa chỉ KĐT Nam Thăng Long (Ciputra) phường Phú Thượng, thành phố Hà Nội. Dự án có quy mô 34.263 m2, tổng diện tích 34.263 m2, mật độ xây dựng 25,7%.

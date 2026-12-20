@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sycamore Bình Dương – Orchard Collection, Bình Dương, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Phân khu trung tầng hiếm có (4 tòa 10 tầng, ~3,5 ha, 1.025 căn) của CapitaLand & UOA, thiết kế Aedas"
+  - "Pháp lý sổ hồng lâu dài, diện tích rộng 89–170 m² (2–4PN, duplex, penthouse)"
+  - "Lịch thanh toán giãn đặc biệt (chỉ 10% trong 2026–2027), chiết khấu lên tới 16%"
+cons:
+  - "Đơn giá khá cao (63–66 tr/m², 2PN 5,6–7,3 tỷ, 3PN ~9,7–10 tỷ), tổng giá lớn kén khách trẻ"
+  - "Thời điểm bàn giao xa (chậm nhất 31/03/2029), rủi ro chôn vốn dài hạn"
+  - "Dự án mới mở bán nên chưa có lịch sử vận hành thực tế"
 ---
 
 Sycamore Bình Dương – Orchard Collection là dự án căn hộ cao tầng của CapitaLand tại Bình Dương, TP.HCM. Địa chỉ: Phường Bình Dương, Thành phố Hồ Chí Minh.

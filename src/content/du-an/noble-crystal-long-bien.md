@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Noble Crystal Long Biên
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Định vị siêu sang giới hạn (403 căn Sky Villa/Duplex, 2 tòa 17 tầng mật độ thấp)"
+  - "Ưu đãi bán hàng mạnh (gói nội thất 500 triệu–1,2 tỷ, miễn 3 năm phí quản lý 5 sao, hỗ trợ thuê 2%/năm trong 12 tháng)"
+  - "Vị trí gần sân golf và trung tâm thương mại lớn tại Long Biên"
+cons:
+  - "Đơn giá 155–185 tr/m² cực cao đối với căn hộ tại Long Biên, tiệm cận mặt bằng lõi nội đô"
+  - "Mức hỗ trợ thuê 2%/năm rất thấp so với chi phí vốn bỏ ra"
+  - "Thanh khoản thứ cấp kén khách; cần kiểm tra kỹ điều kiện chuyển từ hợp đồng đảm bảo sang HĐMB chính thức"
 ---
 
 Noble Crystal Long Biên là dự án căn hộ cao tầng của Sunshine Group, địa chỉ Đường Nguyễn Lam, phường Phúc Đồng, quận Long Biên, Hà Nội.. Dự án có quy mô 2 toà - 413 căn hộ, tổng diện tích 28.060 m2.

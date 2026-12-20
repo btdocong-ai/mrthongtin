@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh dự án Maison Privée
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Liên danh CĐT quốc tế hàng đầu CapitaLand – Mitsubishi Estate – Nomura, thiết kế P&T và Steve Leung"
+  - "Giới hạn 490 căn siêu riêng tư tại lõi Ciputra, 68 tiện ích trên 6 tầng, garage siêu xe, chuẩn WELL"
+  - "Pháp lý sổ hồng lâu dài, định vị biểu tượng siêu sang khu Tây Hồ Tây"
+cons:
+  - "Tổng vốn rất lớn (căn nhỏ nhất ~98 m²), tệp khách hàng hẹp và thanh khoản thứ cấp chậm"
+  - "Mới khởi công Q3/2026, dự kiến bàn giao tận năm 2029"
+  - "Quỹ đất nhỏ (0,8 ha), cạnh tranh trực tiếp với Starlake The Prime và Noble Crystal"
 ---
 
 Maison Privée là dự án căn hộ cao tầng của CapitaLand, địa chỉ Khu đô thị Ciputra, phường Phú Thượng, Hà Nội.

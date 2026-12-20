@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Legacy Hinoiri
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quy mô gọn (350 căn), mật độ thang máy tốt (8 thang, ~44 căn/thang), 3 tầng nổi đỗ xe"
+  - "Tiêu chuẩn bàn giao cao cấp (điều hòa âm trần LG, bếp/rửa bát Hafele, điện Hager Đức)"
+  - "Hỗ trợ lãi suất 0% trong 24 tháng, vị trí gần Khu CNC Hòa Lạc"
+cons:
+  - "Đơn giá quá cao với vị trí Km29 Hòa Lạc (5x tr/m², 2PN 4,2–4,8 tỷ, 3PN tới 7,15 tỷ)"
+  - "Mật độ căn trên mỗi sàn dày (28–29 căn/sàn)"
+  - "Cần xác minh kỹ pháp lý thời hạn sở hữu đất và đối tượng được mua nhà tại Khu CNC Hòa Lạc"
 ---
 
 Legacy Hinoiri là dự án căn hộ cao tầng, địa chỉ Ô đất CT01, thuộc dự án Khu biệt thự ven suối Con Gái, Xã Hoà Lạc, Hà Nội.

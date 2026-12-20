@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Newtown Diamond, Ngũ Hành Sơn, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Ngã tư Trường Sa – Nam Kỳ Khởi Nghĩa, đối diện Sheraton, cạnh sân golf BRG Đà Nẵng"
+  - "3 tòa 36 tầng (1.733 căn), 6 tầng TTTM, sở hữu lâu dài cho người Việt"
+  - "Tiến độ tốt: đã cất nóc The Ruby T4/2026, bàn giao từ Q3/2026"
+cons:
+  - "Nguồn cung lớn 1.733 căn gây cạnh tranh gay gắt khi cho thuê và chuyển nhượng"
+  - "Cách xa trung tâm Hải Châu, phụ thuộc lớn vào lưu trú du lịch ven biển"
+  - "Giá bán 1PN từ 3,5 tỷ, 2PN 5,7–6,5 tỷ khá cao đối với người mua ở thực địa phương"
 ---
 
 Newtown Diamond là dự án căn hộ cao tầng của BRG Group tại Ngũ Hành Sơn, Đà Nẵng. Địa chỉ: Đường Trường Sa, P. Hòa Hải, Q. Ngũ Hành Sơn, TP. Đà Nẵng. Dự án có quy mô 1,47 ha, mật độ xây dựng 60%.

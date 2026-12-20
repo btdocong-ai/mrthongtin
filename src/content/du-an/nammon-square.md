@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Nammon Square
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Chủ đầu tư HDMon Holdings có kinh nghiệm triển khai thực tế (Mon City, The Zei)"
+  - "Giáp QL1A và cao tốc Pháp Vân – Cầu Giẽ, cận kề trung tâm hành chính Thường Tín"
+  - "Thiết kế shophouse/liền kề 5 tầng 2 mặt thoáng (100–175 m², mặt tiền 5–7 m) tối ưu khai thác"
+cons:
+  - "Dữ liệu công khai trên web chưa nhất quán về diện tích (10 ha vs 15 ha) và chưa có bảng giá chi tiết"
+  - "Mật độ xây dựng trên lô đất rất cao (80–90%), hạn chế không gian sân vườn"
+  - "Thanh khoản thấp tầng tại Thường Tín yếu hơn đáng kể so với khu vực nội đô và vành đai 3.5"
 ---
 
 Nammon Square là dự án thấp tầng, địa chỉ QL1A, xã Hồng Vân, TP. Hà Nội. Dự án có quy mô 196 căn thấp tầng, tổng diện tích 19 ha, mật độ xây dựng 85%.

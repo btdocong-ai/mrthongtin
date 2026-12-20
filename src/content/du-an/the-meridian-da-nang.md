@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án The Meridian Đà Nẵng, Hải Châu, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí ven sông Hàn (Hòa Cường Nam, Đà Nẵng) do Landcom phát triển"
+  - "Định vị cao cấp, mở bán có HTLS 0% trong 18 tháng và chiết khấu tới 10%"
+  - "Đơn giá ~70–74 tr/m² cạnh tranh hơn một số dự án Sun Group/Masterise lân cận"
+cons:
+  - "Thương hiệu CĐT Landcom kém độ phủ hơn Sun Group và Masterise khi bán lại thứ cấp"
+  - "Thông tin tiến độ thi công và pháp lý chi tiết công khai còn khá hạn chế"
+  - "Cạnh tranh trực tiếp với rổ hàng Masteri Rivera đã nhận nhà ngay cùng khu vực"
 ---
 
 The Meridian Đà Nẵng là dự án căn hộ cao tầng tại Hải Châu, Đà Nẵng. Địa chỉ: KĐT Elysia Complex City, Hòa Cường, Hải Châu, Đà Nẵng. Dự án có quy mô 2 tòa tháp 25 tầng nổi, mật độ xây dựng 50%.

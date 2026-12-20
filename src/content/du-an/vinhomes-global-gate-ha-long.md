@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Global Gate Hạ Long, Hạ Long, Quảng Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Siêu đô thị 4.100–6.206 ha tổng vốn 18 tỷ USD tích hợp TOD Hạ Long Station của Vingroup"
+  - "Pháp lý nền tảng cấp Trung ương (529/QĐ-TTg), tính đến T12/2026 đã có >7.000 căn đủ điều kiện bán"
+  - "Tiềm lực vốn và tốc độ tạo lập tiện ích tầm vóc quốc tế từ Vinhomes"
+cons:
+  - "Nguồn cung khổng lồ (~55.000 sản phẩm) trải dài 5 giai đoạn trong 10–15 năm"
+  - "Phần lớn diện tích nằm xa trung tâm Bãi Cháy – Hòn Gai cũ"
+  - "Đan xen pháp lý giữa đất ở lâu dài và đất TMDV nên cần kiểm tra kỹ từng phân khu"
 ---
 
 Vinhomes Global Gate Hạ Long là dự án thấp tầng của Vinhomes tại Hạ Long, Quảng Ninh. Địa chỉ: Phường Tuần Châu, Hà An, Đông Mai, Quảng Ninh. Dự án có tổng diện tích 6.220 ha.

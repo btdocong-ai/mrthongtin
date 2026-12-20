@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án The Fullton
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Chủ đầu tư ngoại CapitaLand uy tín cao về thiết kế kiến trúc, cảnh quan và quản lý vận hành"
+  - "Nằm trong đại đô thị OCP3 đã quy hoạch hạ tầng và tiện ích đồng bộ"
+  - "Đa dạng biệt thự đơn/song/tứ lập (151–464 m²) và shophouse, quy mô GĐ1 vừa phải (342 căn)"
+cons:
+  - "Giá rumor ~158 tr/m² (chưa VAT/KPBT) khá cao đối với phân khúc thấp tầng tại Hưng Yên"
+  - "Chưa công bố bảng giá bán chính thức và mốc bàn giao/cấp sổ cụ thể"
+  - "Cạnh tranh trực tiếp với quỹ thấp tầng sẵn nhà bàn giao ngay của OCP2–OCP3"
 ---
 
 The Fullton là dự án thấp tầng của CapitaLand, địa chỉ Nghĩa Trụ, Văn Giang, Hưng Yên. Dự án có quy mô 25ha, tổng diện tích 25ha, mật độ xây dựng 10%.

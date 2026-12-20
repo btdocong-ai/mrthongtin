@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Central Riverside, TP Thanh Hóa, Thanh Hóa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí trung tâm phát triển mới TP. Thanh Hóa: gần Trung tâm hành chính mới, siêu thị Go!, nối Đại lộ Nam Sông Mã đi Sầm Sơn (~15 phút)"
+  - "Pháp lý minh bạch (sổ hồng đất ở lâu dài), CĐT Taseco Land uy tín, nhà đã bàn giao kiểm chứng trực tiếp"
+  - "Quy mô gọn (~15 ha, 493 căn), chính sách 2026 HTLS 0% trong 18 tháng cho các căn còn lại"
+cons:
+  - "Mặt bằng giá 65–90 tr/m² (liền kề 5,2–6,8 tỷ, shophouse 9,6–12,5 tỷ, biệt thự 15–18,9 tỷ) khá cao với thu nhập Thanh Hóa"
+  - "Cạnh tranh trực tiếp nguồn cung thấp tầng từ Vinhomes Star City kế bên và Eurowindow Light City (176 ha)"
+  - "Biên tăng giá ngắn hạn hạn chế do đã bàn giao; shophouse cần thêm thời gian để khu Đông Hải đông dân"
 ---
 
 Central Riverside là dự án thấp tầng tại TP Thanh Hóa, Thanh Hóa. Địa chỉ: Khu đô thị mới thuộc dự án số 4 KĐT mới trung tâm TP Thanh Hoá.

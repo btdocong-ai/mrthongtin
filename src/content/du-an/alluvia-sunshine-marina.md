@@ -27,6 +27,16 @@ gallery:
     alt: Phối cảnh dự án Alluvia Sunshine Marina
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Tích hợp tổ hợp bến du thuyền ven sông Hồng (Alluvia Yacht Club), khoáng nóng tự nhiên và tiện ích trị liệu chuẩn resort"
+  - "Mật độ xây dựng phân khu 55 ha công bố thấp (17%, mảng xanh và mặt nước 20%), hệ sinh thái khép kín"
+  - "Đa dạng sản phẩm từ căn hộ cao tầng đến biệt thự đơn/song lập (200–360 m²) và shophouse"
+  - "Hưởng trọn hạ tầng kết nối phía Đông Hà Nội (5–10 phút tới Ecopark, Ocean Park 2–3)"
+cons:
+  - "Nguồn cung gần 8.000 căn hộ cao tầng nội phân khu tạo áp lực cạnh tranh gay gắt về chuyển nhượng và cho thuê với khu vực xung quanh"
+  - "Đang ở giai đoạn giới thiệu/ra mắt; bảng giá chi tiết, tiến độ bàn giao và pháp lý từng lô chưa công bố rộng rãi"
+  - "Tiện ích bến du thuyền và khoáng nóng có chi phí bảo trì cao, dễ làm tăng phí dịch vụ hàng tháng"
+  - "Cần theo dõi sát tiến độ thi công thực tế của nhà phát triển trước khi xuống vốn lớn"
 ---
 
 Alluvia Sunshine Marina là dự án căn hộ cao tầng của Sunshine Group, địa chỉ Trung tâm phân khu Alluvia Onsen, Alluvia City, Văn Giang, Hưng Yên.

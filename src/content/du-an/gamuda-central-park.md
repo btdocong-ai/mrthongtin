@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Gamuda Central Park
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mật độ xây dựng thấp (23%), liền kề công viên Yên Sở và hạ tầng Gamuda City hoàn chỉnh"
+  - "Thương hiệu Gamuda Land uy tín, chú trọng mảng xanh, cảnh quan và chất lượng sống"
+  - "Kết nối nhanh trục Vành đai 3 – Pháp Vân và cửa ngõ phía Nam Hà Nội"
+cons:
+  - "Mặt bằng giá đã neo rất cao (~90–100 tr/m², 2PN 60 m² ~6 tỷ) so với khu vực Yên Sở – Hoàng Mai"
+  - "Mật độ căn trên mỗi tòa dày (2.605 căn trên 3 tòa 35 tầng), áp lực thang máy và tiện ích chung"
+  - "Kẹt xe, tiếng ồn và khói bụi thường xuyên tại nút giao Pháp Vân – Vành đai 3"
 ---
 
 Gamuda Central Park là dự án căn hộ cao tầng của Gamuda Land, địa chỉ Lô HH2, Công Viên Yên Sở, P. Yên Sở, Q. Hoàng Mai, Tp. Hà Nội. Dự án có quy mô 3 tòa 40 tầng, tổng diện tích 3,5 ha, mật độ xây dựng 23%.

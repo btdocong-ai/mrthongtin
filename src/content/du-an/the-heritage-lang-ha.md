@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án The Heritage Láng Hạ
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí lõi trung tâm Ba Đình/Đống Đa (ngõ 5 Láng Hạ – Thành Công) cực kỳ khan hiếm quỹ đất mới"
+  - "Thừa hưởng trọn vẹn hạ tầng tài chính, văn phòng và trường học trọng điểm nội đô"
+  - "Khả năng giữ giá trị tích sản bền vững theo thời gian"
+cons:
+  - "Thông tin công khai rất ít (thiếu số lượng căn, diện tích, bảng giá và hồ sơ pháp lý/GPXD)"
+  - "Nằm trong ngõ 5 Láng Hạ nên hạn chế tiếp cận ô tô, chỗ đỗ xe và mặt tiền thương mại"
+  - "Khu vực Láng Hạ thường xuyên ùn tắc giao thông giờ cao điểm"
 ---
 
 The Heritage Láng Hạ là dự án thấp tầng, địa chỉ Số 29 Láng Hạ, Quận Đống Đa, Hà Nội. Dự án có tổng diện tích 4096 m2, mật độ xây dựng 52%.

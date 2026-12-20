@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án An Bình Homeland
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Cạnh Aeon Mall Hà Đông, hưởng hạ tầng và cộng đồng KĐT Geleximco hiện hữu"
+  - "Quy mô vừa phải (4 tòa 25 tầng, 2 tầng hầm) tập trung căn ở thực 2–3PN (67,7–99 m²)"
+  - "Giá tin đăng 61–77,9 tr/m² dễ tiếp cận hơn khu Mỹ Đình – Nam Từ Liêm"
+cons:
+  - "Mật độ xây dựng cao (~45%) trên quỹ đất 1,8 ha khiến sân chơi mặt đất hạn chế"
+  - "Cần kiểm tra kỹ pháp nhân ký HĐMB (T9/2025 CĐT từng thông báo chưa ký đại lý phân phối)"
+  - "Tiện ích nội khu chưa vận hành thực tế; khu vực lân cận có điểm trũng dễ ngập khi mưa lớn"
 ---
 
 An Bình Homeland là dự án căn hộ cao tầng, địa chỉ KĐT Geleximco – Lê Trọng Tấn, P. Dương Nội, Hà Nội. Dự án có quy mô 𝟒 𝐭𝐨̀𝐚 𝐜𝐡𝐮𝐧𝐠 𝐜𝐮̛ 𝐜𝐚𝐨 𝐜𝐚̂́𝐩., tổng diện tích 18.702 m2, mật độ xây dựng 45%.

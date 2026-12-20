@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Golden City, Dương Kinh, Hải Phòng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Giá đầu vào mềm hơn đáng kể so với Vũ Yên (liền kề 5,5–10 tỷ, shophouse 7–15 tỷ, biệt thự 10–34 tỷ)"
+  - "Kết nối thuận tiện trục Nam Hải Phòng – Đồ Sơn – cao tốc Hà Nội – Hải Phòng"
+  - "Hệ sinh thái tiện ích và quản lý vận hành Vinhomes vượt trội các khu phân lô địa phương"
+cons:
+  - "Cạnh tranh trực tiếp nguồn vốn đầu tư với Vinhomes Royal Island (877 ha) ngay cùng Hải Phòng"
+  - "Tệp dân cư thu nhập cao khu vực Dương Kinh còn mỏng, khó khai thác shophouse ngay"
+  - "Bàn giao thô bên trong tốn thêm chi phí hoàn thiện"
 ---
 
 Vinhomes Golden City là dự án thấp tầng của Vinhomes tại Dương Kinh, Hải Phòng. Địa chỉ: Kiến Thuỵ, Dương Kinh, Hải Phòng. Dự án có quy mô Đại đô thị, tổng diện tích 240 ha, mật độ xây dựng Khoảng 27–30 %.

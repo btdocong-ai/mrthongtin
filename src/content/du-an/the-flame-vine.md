@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh dự án The Flame Vine
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mặt đường Vành đai 3.5 (gần QL32), cách ĐH Công nghiệp 800 m và Mỹ Đình ~4 km trong KĐT Hinode Royal Park"
+  - "Có 3 tầng hầm đỗ xe, bàn giao nội thất cao cấp (LG Multi, Hafele, Hager Đức)"
+  - "Diện tích căn rộng (70–118 m²) phù hợp gia đình mua ở thực"
+cons:
+  - "Đơn giá 7x–8x tr/m² tại Kim Chung – Hoài Đức khá cao, chịu cạnh tranh từ Smart City và Mỹ Đình"
+  - "Mật độ xây dựng 42% (4 tòa 35 tầng); số liệu tiếp thị chưa đồng nhất (1.380 căn vs giỏ 494 căn)"
+  - "Trục QL32 – Nhổn thường xuyên ùn tắc vào giờ cao điểm"
 ---
 
 The Flame Vine là dự án căn hộ cao tầng, địa chỉ Khu đô thị mới Kim Chung - Di Trạch, xã Hoài Đức, TP.Hà Nội. Dự án có tổng diện tích 13.653 m2.

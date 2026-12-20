@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án La Tiên Villa – Libera Nha Trang, Nha Trang, Khánh Hòa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Thuộc quần thể Libera Nha Trang đã vận hành thật (Nhà hát Đó đón ~700.000 khách/năm 2025, 3 bãi tắm riêng)"
+  - "668 biệt thự compound multikey có hồ bơi riêng (10–30 m²), dự kiến vận hành bởi The Ascott Limited"
+  - "Pháp lý xây dựng và đủ điều kiện kinh doanh rõ ràng (GPXD 62/GPXD, TB 293 căn Zone 3 ngày 16/09/2025)"
+cons:
+  - "Pháp lý đất TMDV có thời hạn đến năm 2071, không phải sở hữu lâu dài"
+  - "Cơ chế bàn giao 2 bước kéo dài (tạm 8/2027, chính thức 8/2029); chọn vay bị cộng thêm 5% vào giá"
+  - "Phí quản lý cao (~35.000 đ/m² trước thuế) và tổng vốn lớn (12–34 tỷ) giữa thị trường công suất phòng mùa vụ"
 ---
 
 La Tiên Villa – Libera Nha Trang là dự án thấp tầng của KDI Holdings tại Nha Trang, Khánh Hòa. Địa chỉ: Khu vực Bãi Tiên, Đại Lộ Phạm Văn Đồng, Phường Bắc Nha Trang, Tỉnh Khánh Hòa.. Dự án có quy mô 44ha, tổng diện tích 44ha, mật độ xây dựng 19,52%.

@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Starlake The Prime
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Chủ đầu tư Daewoo E&C uy tín, chất lượng vận hành đã kiểm chứng thực tế qua khu H9-CT1"
+  - "Vị trí lõi Starlake Tây Hồ Tây, sát Samsung R&D và khu trụ sở bộ ngành mới"
+  - "Nhu cầu thuê chuyên gia nước ngoài rất mạnh ($900–2.500/tháng), nội thất chuẩn Hàn Quốc"
+cons:
+  - "Mặt bằng giá rất cao 168–245 tr/m² (1PN ~8,8 tỷ, Penthouse ~69 tỷ)"
+  - "Biên độ tăng giá vốn ngắn hạn hẹp do giá đã ở đỉnh phân khúc"
+  - "Khu vực xung quanh đang trong giai đoạn đại công trường xây dựng gây ồn và bụi"
 ---
 
 Starlake The Prime là dự án căn hộ cao tầng, địa chỉ KĐT Tây Hồ Tây, Xuân Đỉnh, Hà Nội. Dự án có quy mô K8HH1: - Tổng số căn hộ: 284 căn - Số tòa: 2 tòa căn hộ và 1 tòa văn phòng K8CT1: - Tổng số căn hộ: 656 căn - Số tòa: 4 tòa căn hộ, tổng diện tích 3,88 ha, mật độ xây dựng 31.63%.

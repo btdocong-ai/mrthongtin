@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án The Vista Van La
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quy hoạch đồng bộ cả 2 tòa cao tầng (~832 căn) và 215 căn thấp tầng trên 12,29 ha, có bể bơi 4 mùa 800 m²"
+  - "Cơ cấu căn hộ tập trung ở thực (2PN 61–71,7 m², 3PN 95,9–104 m²), pháp lý sổ hồng lâu dài"
+  - "Đơn giá 80–95 tr/m² (4–10 tỷ/căn) dễ tiếp cận hơn nhiều dự án mới trong vành đai phía Tây"
+cons:
+  - "Mức giá 80–95 tr/m² vẫn thuộc nhóm cao nhất Hà Đông, cạnh tranh trực tiếp quỹ căn thứ cấp ParkCity/Văn Phú"
+  - "Thông tin tiến độ bàn giao chênh lệch rộng giữa các đại lý (cuối 2026 đến 2028)"
+  - "Khối cao tầng sát trục Quang Trung chịu tiếng ồn và khói bụi lớn; tiện ích không gian mặt nước không lớn"
 ---
 
 The Vista Van La là dự án căn hộ cao tầng, địa chỉ Đ. Quang Trung, P. Kiến Hưng, Hà Nội. Dự án có quy mô 02 Tòa 25 Tầng Và 02 Hầm, mật độ xây dựng 26%.

@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án The Sunrise Bay, Hạ Long, Quảng Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quỹ đất lấn biển 170,7 ha độc nhất ngay trung tâm quận Hải Châu (Đà Nẵng)"
+  - "Đã có QĐ 3605/QĐ-UBND (12/08/2026) và chính thức tái khởi động 17/11/2026 với Futa Land"
+  - "Khung ràng buộc ký quỹ và giám sát triển khai mới chặt chẽ hơn giai đoạn trước"
+cons:
+  - "Chưa đủ điều kiện mở bán (còn phải hoàn tất QH 1/500, nghĩa vụ tài chính đất và GPXD)"
+  - "Từng đình trệ nhiều năm vì vướng mắc pháp lý nên cần theo dõi tiến độ thực tế từng bước"
+  - "Hạn chế pháp lý: không được phép bán nhà ở cho tổ chức, cá nhân nước ngoài"
 ---
 
 The Sunrise Bay là dự án căn hộ cao tầng của Vinhomes tại Hạ Long, Quảng Ninh. Địa chỉ: Phường Tuần Châu, Hà An, Đông Mai, Quảng Ninh.

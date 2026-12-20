@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Flamingo Heritage Onsen & Resort, Sơn Dương, Tuyên Quang
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mô hình khác biệt kết hợp du lịch di sản Tân Trào, khoáng nóng onsen và cảnh quan sông Phó Đáy"
+  - "Trực tiếp vận hành bởi Flamingo Hotels & Resorts, phục vụ ngách wellness cuối tuần"
+  - "Quy mô 25 ha với ~300 shophouse đồng bộ"
+cons:
+  - "Khả năng kết nối giao thông và độ nhận diện điểm đến nghỉ dưỡng yếu hơn Đại Lải hay Cát Bà"
+  - "Nhu cầu ở thực gần như bằng 0, phụ thuộc 100% vào lượng khách du lịch"
+  - "Thiếu dữ liệu giao dịch thứ cấp minh bạch, thanh khoản chuyển nhượng yếu"
 ---
 
 Flamingo Heritage Onsen & Resort là dự án thấp tầng của Flamingo Holdings tại Sơn Dương, Tuyên Quang. Địa chỉ: Tân Trào, Sơn Dương, tỉnh Tuyên Quang.. Dự án có tổng diện tích 25ha.

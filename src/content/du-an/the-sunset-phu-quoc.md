@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án The Sunset Phú Quốc, Phú Quốc, An Giang
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Phát triển bởi Sun Property (Sun Group) tại An Thới, Nam Phú Quốc"
+  - "Giá căn hộ/Studio tham khảo dễ tiếp cận (Studio view biển từ ~2,3 tỷ T12/2026)"
+  - "Hưởng lợi trực tiếp hệ sinh thái du lịch – giải trí Nam đảo Phú Quốc"
+cons:
+  - "Thông tin pháp lý chi tiết (lâu dài hay TMDV 50 năm), tiến độ và quy mô chính thức công khai còn hạn chế"
+  - "Hiệu quả khai thác lưu trú phụ thuộc mùa vụ du lịch Phú Quốc"
+  - "Cạnh tranh trực tiếp với lượng lớn căn hộ/condotel hiện hữu tại An Thới"
 ---
 
 The Sunset Phú Quốc là dự án căn hộ cao tầng của Sun Group tại Phú Quốc, An Giang. Địa chỉ: Thị trấn Hoàng Hôn (Sunset Town), Phường An Thới, TP. Phú Quốc, Tỉnh An Giang. Dự án có tổng diện tích 21,12ha.

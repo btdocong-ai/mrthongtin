@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án TMC Smart Home
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mật độ xây dựng thấp (~30% gồm 512 căn hộ + 30 biệt thự trên 2,9 ha)"
+  - "Cách đường Phạm Văn Đồng ~500 m, gần công viên Hòa Bình"
+  - "Pháp lý sổ đỏ lâu dài, tích hợp Smart Home, diện tích rộng 60–120 m² phù hợp ở thực"
+cons:
+  - "Thương hiệu chủ đầu tư Bạch Đằng TMC ít nổi trội trên thị trường đại chúng"
+  - "Giá chuyển nhượng thứ cấp thường để thỏa thuận, thanh khoản khá trầm"
+  - "Chịu áp lực cạnh tranh trực tiếp từ nguồn cung cắt lỗ của Jade Square kế cận"
 ---
 
 TMC Smart Home là dự án căn hộ cao tầng, địa chỉ Ô đất A3-NO2-1, KĐT Bắc Cổ Nhuế-Chèm, Bắc Từ Liêm, Hà Nội. Dự án có tổng diện tích Hơn 2,9 ha, mật độ xây dựng từ 31,5% – 45%.

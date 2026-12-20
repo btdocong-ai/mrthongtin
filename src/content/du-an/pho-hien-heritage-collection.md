@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Phố Hiến Heritage Collection
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Nằm trong KĐT Happy Home Phố Hiến (31,1 ha) với ~4.400 căn hộ tạo sẵn nguồn khách tiêu dùng nội khu"
+  - "Số lượng thấp tầng hữu hạn (303 căn, 4 tầng), thuận lợi kinh doanh dịch vụ thiết yếu"
+  - "Được bảo chứng tiến độ và năng lực triển khai từ thương hiệu Vinhomes"
+cons:
+  - "Tệp cư dân chính khối cao tầng (NOXH/vừa túi tiền) có mức chi tiêu trung bình, giới hạn mô hình kinh doanh cao cấp"
+  - "Chưa công bố bảng giá chi tiết công khai để so sánh tương quan khu vực"
+  - "Thanh khoản thứ cấp tại TP. Hưng Yên/Phố Hiến chậm hơn nhiều so với Hà Nội và Văn Giang"
 ---
 
 Phố Hiến Heritage Collection là dự án thấp tầng của Vinhomes, địa chỉ Xã Trung Nghĩa, Phường Phố Hiến, Thành phố Hưng Yên, tỉnh Hưng Yên. Dự án có quy mô 303 căn hộ, tổng diện tích ≈ 2,49 ha, mật độ xây dựng 90%.

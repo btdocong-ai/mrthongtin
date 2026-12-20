@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Ibiza Party Resort, Hoằng Hóa, Thanh Hóa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí sát bãi biển Hải Tiến với định vị tiệc tùng – âm nhạc khác biệt, hút khách trẻ miền Bắc cuối tuần mùa hè"
+  - "Hưởng lợi hạ tầng du lịch biển Thanh Hóa và tệp khách nội địa lớn từ Hà Nội"
+  - "Diện tích căn nhỏ giúp tổng vốn đầu tư ban đầu vừa phải"
+cons:
+  - "Tồn tại vướng mắc/trao đổi hành chính với Sở Công Thương Thanh Hóa (T8/2026) về hồ sơ pháp lý và vận hành tòa nhà"
+  - "Pháp lý đất du lịch/TMDV có thời hạn (không sổ hồng ở lâu dài), thanh khoản thứ cấp thấp"
+  - "Công suất lấp đầy chịu ảnh hưởng nặng bởi mùa đông miền Bắc kéo dài hơn nửa năm"
 ---
 
 Ibiza Party Resort là dự án căn hộ cao tầng của Flamingo Holdings tại Hoằng Hóa, Thanh Hóa. Địa chỉ: Bãi biển Linh Trường, Xã Hoằng Trường, Huyện Hoằng Hóa, Tỉnh Thanh Hóa. Dự án có tổng diện tích 18,75 ha.

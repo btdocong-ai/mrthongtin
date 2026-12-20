@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Moonlight 2
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Hưởng trọn công viên hồ điều hòa và hạ tầng nội khu của KĐT Anlac Green Symphony"
+  - "Mật độ thang máy tốt (10 thang/494 căn, ~49 căn/thang), bàn giao nội thất cao cấp (Low-E, Daikin/LG, Hager, Smart Home Lumi)"
+  - "Chính sách hỗ trợ lãi suất 0% trong 24 tháng giảm áp lực tài chính ban đầu"
+cons:
+  - "Rủi ro pháp lý gián tiếp từ KĐT mẹ (tính đến 04/2026 thấp tầng An Lạc vẫn chưa cấp sổ đỏ do rà soát nghĩa vụ tài chính)"
+  - "Đơn giá 7x tr/m² tại Hoài Đức khá cao, cạnh tranh mạnh với nguồn cung sẵn sổ tại Smart City"
+  - "Áp lực lãi suất sau thời gian ân hạn 24 tháng"
 ---
 
 Moonlight 2 là dự án căn hộ cao tầng, địa chỉ Mặt đại lộ Ánh Trăng 58m, Khu đô thị Anlac Green Symphony, Hoài Đức, Hà Nội. Dự án có quy mô 0.65 ha, tổng diện tích 0.65 ha.

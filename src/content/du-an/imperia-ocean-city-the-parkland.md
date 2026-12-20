@@ -25,6 +25,16 @@ gallery:
     alt: Phối cảnh dự án Imperia Ocean City – The Parkland
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đơn giá cạnh tranh (53,4–70,6 tr/m² T12/2026; 2PN 3,26–4,01 tỷ), dễ tiếp cận hơn dòng Lumière và căn hộ nội đô"
+  - "Thiết kế bởi NBBJ (Mỹ) theo chuẩn Imperia thế hệ mới, hưởng trọn hệ sinh thái tiện ích Vinhomes Ocean Park 2"
+  - "Cơ cấu căn hộ đa dạng (Studio 28,5 m² đến 3PN 80+ m²) với chính sách đòn bẩy vốn ban đầu linh hoạt"
+  - "Uy tín phát triển cao tầng của MIK Group đã được kiểm chứng qua nhiều dự án tại Hà Nội"
+cons:
+  - "Nằm trong vùng nguồn cung căn hộ khổng lồ tại OCP2–OCP3, dễ cạnh tranh gay gắt khi bàn giao và chuyển nhượng"
+  - "Lợi suất cho thuê giai đoạn đầu khó cao do dân cư ở thực tại OCP2 chưa dày đặc như OCP1"
+  - "Phụ thuộc cầu Vĩnh Tuy/Thanh Trì khi vào trung tâm; áp lực trả gốc/lãi sau khi hết hỗ trợ lãi suất 0%"
+  - "Giá rao giữa các đại lý và phương án thanh toán chênh lệch khá lớn, cần đối chiếu kỹ giá sau chiết khấu"
 ---
 
 Imperia Ocean City – The Parkland là dự án căn hộ cao tầng của MIK Group, địa chỉ Vinhomes Ocean Park 2, Nghĩa Trụ, Văn Giang, Hưng Yên. Dự án có quy mô 32 tòa căn hộ cao 35 tầng, 2 tầng hầm, tổng diện tích 33,68 ha, mật độ xây dựng 29%.

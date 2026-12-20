@@ -26,6 +26,15 @@ gallery:
     alt: Phối cảnh dự án Berriver Jardin
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí đắc địa tại 390 Nguyễn Văn Cừ (Bồ Đề, Long Biên), cách phố cổ dưới 5 km, di chuyển nhanh qua cầu Chương Dương/Long Biên"
+  - "Dự án đã bàn giao và vận hành ổn định, người mua ở thực kiểm chứng trực tiếp chất lượng xây dựng và cộng đồng cư dân"
+  - "Hưởng lợi từ hệ thống trường học, y tế và thương mại hoàn thiện lâu năm dọc trục Nguyễn Văn Cừ"
+cons:
+  - "Trục Nguyễn Văn Cừ và nút giao cầu Chương Dương thường xuyên đông đúc, dễ ùn tắc giờ cao điểm"
+  - "Quy mô tiện ích nội khu nhỏ hơn nhiều so với các đại đô thị sinh thái khu Đông (Ecopark, Ocean Park)"
+  - "Quỹ căn chuyển nhượng ít, dữ liệu giao dịch công khai 2026 không dày nên thanh khoản phụ thuộc từng chủ nhà"
+  - "Công trình đã qua vài năm vận hành, cần kiểm tra thực tế chất lượng quản lý và chỗ đỗ ô tô trước khi mua"
 ---
 
 Berriver Jardin là dự án căn hộ cao tầng, địa chỉ Số 390 đường Nguyễn Văn Cừ, Long Biên, Hà Nội. Dự án có quy mô 476 căn.

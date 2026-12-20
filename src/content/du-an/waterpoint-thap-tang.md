@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Waterpoint (thấp tầng), Bến Lức, Tây Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị 355 ha ven sông Vàm Cỏ Đông (Nam Long, Bến Lức), công viên trung tâm 25 ha đã hình thành"
+  - "Pháp lý sổ hồng riêng lâu dài, nhiều phân khu đã bàn giao thực tế (Rivera, Aquaria)"
+  - "Giá mềm dễ tiếp cận (nhà phố 3,7–5,1 tỷ, song lập 5,6–7,5 tỷ)"
+cons:
+  - "Tỷ lệ cư dân về ở tại khu bàn giao đầu (Rivera) mới đạt ~35–37%, tốc độ lấp đầy chậm"
+  - "Thứ cấp xuất hiện tin rao chủ ngộp bank bán nhà phố từ 3,7 tỷ"
+  - "Khoảng cách xa trung tâm TP.HCM, phụ thuộc cao tốc Bến Lức – Long Thành và Vành đai 3"
 ---
 
 Waterpoint (thấp tầng) là dự án thấp tầng tại Bến Lức, Tây Ninh. Địa chỉ: ĐT830, Bến Lức, Tây Ninh. Dự án có quy mô 355ha, tổng diện tích 355ha.

@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh dự án Le Parc Place – Park City
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Thừa hưởng hệ sinh thái xanh, an ninh và cộng đồng văn minh của ParkCity Hanoi (77,4 ha)"
+  - "Sát công viên hồ trung tâm, trường quốc tế ISPH, The Linc, gần Metro Cát Linh – Hà Đông và BRT"
+  - "Căn hộ diện tích lớn (107,5–517 m²) hướng tới chất lượng sống gia đình cao cấp"
+cons:
+  - "Diện tích nhỏ nhất trên 107 m² (phổ biến 130–255 m²) đẩy tổng giá mỗi căn rất cao, kén khách mua và thuê"
+  - "Trang chủ dự án thiếu số liệu tổng căn/diện tích lô đất và chưa công khai bảng giá"
+  - "Khoảng cách xa trung tâm Hoàn Kiếm/Ba Đình, trục Lê Trọng Tấn – Tố Hữu đông giờ cao điểm"
 ---
 
 Le Parc Place – Park City là dự án căn hộ cao tầng, địa chỉ KĐT Park City, Đường Lê Trọng Tấn, P. Dương Nội, Hà Nội. Dự án có quy mô 16.234 m2, tổng diện tích 16.234 m2.

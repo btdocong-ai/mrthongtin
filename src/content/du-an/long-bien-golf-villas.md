@@ -25,6 +25,16 @@ gallery:
     alt: Phối cảnh dự án Long Biên Golf Villas
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mật độ xây dựng cực thấp (~13,4% trên 16,2 ha), tầm nhìn trực diện sân golf Long Biên – quỹ đất nội đô không thể tái tạo"
+  - "Số lượng giới hạn chỉ 112 biệt thự diện tích lớn (200–500 m²) có tầng hầm và bể bơi riêng"
+  - "Vị trí mặt trục Cổ Linh, 5 phút tới Aeon Mall và Vincom Long Biên, gần trường quốc tế Wellspring/BIS"
+  - "Pháp lý sổ đỏ lâu dài, định hướng vận hành an ninh đa lớp và dịch vụ quản gia riêng"
+cons:
+  - "Tổng giá trị mỗi căn thuộc phân khúc siêu sang, kén tệp khách hàng và thanh khoản thứ cấp chậm"
+  - "Chi phí duy tu, vận hành biệt thự cỡ lớn (bể bơi riêng, sân vườn, quản gia) rất cao"
+  - "Đường Cổ Linh và nút giao cầu Vĩnh Tuy thường xuyên quá tải vào giờ cao điểm và cuối tuần"
+  - "Mặt bằng giá giao dịch thứ cấp ít minh bạch rộng rãi do số lượng căn chào bán hạn chế"
 ---
 
 Long Biên Golf Villas là dự án thấp tầng của Him Lam, địa chỉ Tư Đình, Đường Cổ Linh, phường Long Biên, Hà Nội. Dự án có quy mô 162,391m2, tổng diện tích 162,391m2, mật độ xây dựng 13,4%.

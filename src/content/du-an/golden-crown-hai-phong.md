@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Golden Crown Hải Phòng, Hải An, Hải Phòng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí vàng ngã tư Lê Hồng Phong gần sân bay quốc tế Cát Bi"
+  - "Thiết kế biểu tượng nối tiếp thành công của Diamond Crown do DOJILand phát triển"
+  - "Nhu cầu thuê chuyên gia KCN Hải Phòng tốt; chính sách HTLS 0% trong 30 tháng"
+cons:
+  - "Mặt bằng giá rất cao 52–80 tr/m² (cao hơn đáng kể Diamond Crown cũ ~48 tr/m²)"
+  - "Quy mô 996 căn trên tòa tháp 40 tầng dễ gây áp lực mật độ giờ cao điểm"
+  - "Cạnh tranh trực tiếp với Ambience Gamuda và nguồn cung lớn từ đảo Vũ Yên"
 ---
 
 Golden Crown Hải Phòng là dự án căn hộ cao tầng tại Hải An, Hải Phòng. Địa chỉ: Ngã tư Lê Hồng Phong và Nguyễn Bỉnh Khiêm, Đằng Hải, Hải An, TP Hải Phòng.. Dự án có quy mô 1 toà 40 tầng.

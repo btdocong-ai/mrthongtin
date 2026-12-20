@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh dự án Hado Charm Villas
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Môi trường sống xanh khép kín hàng đầu khu Tây, nhà đã hoàn thiện có thể kiểm chứng trực tiếp"
+  - "Uy tín Tập đoàn Hà Đô; chính sách tốt (miễn 3 năm phí quản lý & Clubhouse, CK 5%, vay 70% LS 0% 18 tháng)"
+  - "Bám trục Đại lộ Thăng Long, kết nối thuận tiện về Mỹ Đình – Hòa Lạc"
+cons:
+  - "Bàn giao xây thô bên trong, tốn thêm chi phí và thời gian hoàn thiện nội thất lớn"
+  - "Mặt bằng giá đã neo cao (150–170 tr/m², 27–38 tỷ/căn biệt thự) khó tăng đột biến trong ngắn hạn"
+  - "Nằm ngoài vành đai, xung quanh chưa có trung tâm thương mại quy mô lớn sát cạnh"
 ---
 
 Hado Charm Villas là dự án thấp tầng của Hà Đô, địa chỉ Km 11 Đại Lộ Thăng Long, xã An Thượng và xã An Khánh, Huyện Hoài Đức, Hà Nội. Dự án có tổng diện tích 30,2ha, mật độ xây dựng 18,1%.

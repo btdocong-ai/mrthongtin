@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án The Sea, Hạ Long, Quảng Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quy mô giới hạn chỉ ~159 căn giúp giảm mạnh cạnh tranh cho thuê nội khu"
+  - "Trung tâm Bán đảo 2 Halong Marina (5–12 phút tới Sun World và Lotte Mart)"
+  - "Chính sách vay 70% HTLS 0% trong 24 tháng, chiết khấu thanh toán sớm 15%"
+cons:
+  - "Loại hình TMDV/căn hộ khách sạn đi kèm rủi ro thời hạn sở hữu 50–70 năm"
+  - "Thiếu công bố bảng giá đầy đủ và mốc tiến độ bàn giao chi tiết"
+  - "Cạnh tranh trực tiếp với các dự án căn hộ sở hữu lâu dài kế cận (Imperia, Aria Bay)"
 ---
 
 The Sea là dự án căn hộ cao tầng của BIM Land tại Hạ Long, Quảng Ninh. Địa chỉ: Bán đảo 2, Khu đô thị Vịnh biển Halong Marina, Phường Bãi Cháy, Quảng Ninh. Dự án có quy mô 159 căn hộ + 04 căn shop khối đế, tổng diện tích 1,516.17 m2, mật độ xây dựng 45.01%.

@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Hoàng Huy Commerce, Lê Chân, Hải Phòng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đã bàn giao vận hành, cộng đồng cư dân đông đúc và thanh khoản giao dịch thực tốt"
+  - "Giá mềm nhất trục Võ Nguyên Giáp (38,1–49,7 tr/m², 2PN 2,3–3,2 tỷ), lợi suất thuê gộp 4,7–5,7%/năm"
+  - "Vị trí sát Aeon Mall Hải Phòng, thuận tiện sinh hoạt hàng ngày"
+cons:
+  - "Mật độ cư dân đông, tiêu chuẩn tiện ích hạng sang kém hơn Ambience hay Golden Crown"
+  - "Nhiều căn 2PN diện tích nhỏ (49–51 m²) chỉ bố trí 1 nhà vệ sinh"
+  - "Áp lực cạnh tranh cho thuê gia tăng từ các tòa chung cư mới quanh quận Lê Chân"
 ---
 
 Hoàng Huy Commerce là dự án căn hộ cao tầng tại Lê Chân, Hải Phòng. Địa chỉ: Giao lộ Võ Nguyên Giáp, Thiên Lôi, Lê Chân, Hải Phòng. Dự án có tổng diện tích 2293,7 m2.

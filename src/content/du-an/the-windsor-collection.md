@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án The Windsor Collection
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí đảo hồ công viên trung tâm 60 ha và sân golf Ciputra không thể tái tạo"
+  - "Bộ sưu tập dinh thự diện tích lớn 300–1.000 m² siêu khan hiếm"
+  - "Thừa hưởng hệ sinh thái trường quốc tế, Lotte Mall và cận kề Samsung R&D"
+cons:
+  - "Tổng vốn đầu tư siêu lớn, tệp khách hàng cực hẹp và thanh khoản thứ cấp rất chậm"
+  - "Thiếu bảng giá niêm yết và tiến độ bàn giao chính thức công khai cuối 2026"
+  - "Chi phí duy tu, bảo trì và vận hành dinh thự hàng tháng rất cao"
 ---
 
 The Windsor Collection là dự án thấp tầng, địa chỉ Phường Phú Thượng, Hà Nội.

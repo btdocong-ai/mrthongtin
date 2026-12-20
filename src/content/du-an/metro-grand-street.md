@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Metro Grand Street
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quỹ hàng hiếm chỉ 41 biệt thự thương mại 2 mặt tiền có tầng hầm riêng"
+  - "Diện tích rộng 148,5–246,8 m², sổ đỏ lâu dài, gần ĐH Tài nguyên & Môi trường và Cầu Giấy"
+  - "Sát quy hoạch đại lộ 60 m và ga Metro số 6, số 8"
+cons:
+  - "Đơn giá rất cao từ 336 tr/m² (~50–55 tỷ/căn) cho vị trí trong ngõ 187 Phú Diễn"
+  - "Cảnh quan xung quanh xen kẽ khu tái định cư và dân cư cũ chưa đồng bộ"
+  - "Thiếu minh bạch thông tin pháp nhân chủ đầu tư trên các kênh công khai"
 ---
 
 Metro Grand Street là dự án khu thương mại, shophouse, địa chỉ Ngõ 187 Phú Diễn, Phường Phú Diễn, Hà Nội. Dự án có quy mô 14.351,6 m², tổng diện tích 14.351,6 m², mật độ xây dựng 30%.

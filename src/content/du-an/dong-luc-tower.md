@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Động Lực Tower
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí nội đô Thanh Xuân hiếm hoi, gần Nguyễn Trãi – Ngã Tư Sở và tuyến Metro Cát Linh – Hà Đông"
+  - "Quy mô gọn (156 căn, 24 tầng) nhưng có 3 tầng hầm và 4–5 tầng khối đế dịch vụ"
+  - "Diện tích tối ưu ở thực (55–95 m²), đơn giá ~8x tr/m² dễ tiếp cận hơn các dự án mới cùng trục"
+cons:
+  - "Từng chậm tiến độ (lùi từ Q2/2024 sang Q3/2026), cần kiểm tra thực tế bàn giao và nghiệm thu PCCC"
+  - "Quỹ đất nhỏ (2.329 m²), mật độ xây dựng cao (60,1%) gần như không có khuôn viên cây xanh"
+  - "Phố Hạ Đình hẹp dễ ùn ứ; chủ đầu tư không chuyên sâu phát triển BĐS nhà ở"
 ---
 
 Động Lực Tower là dự án căn hộ cao tầng, địa chỉ 130 Hạ Đình, Thanh Xuân, Hà Nội. Dự án có tổng diện tích 2.329 m2, mật độ xây dựng 60,1 %.

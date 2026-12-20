@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh dự án The Legatus
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí siêu đắc địa 22 Liễu Giai (lõi Ba Đình, hướng Hồ Tây, gần khu đại sứ quán và tuyến Metro)"
+  - "Quỹ căn giới hạn chỉ 112 căn, thiết kế mặt bằng thực dụng (bếp kín, 2 lô gia, tách tầng ở và khách sạn)"
+  - "3 tầng hầm đỗ xe và tiêu chuẩn bàn giao full nội thất cao cấp"
+cons:
+  - "Quỹ đất rất nhỏ (1.328 m²), mật độ xây dựng cao (63,13%) nên không có sân vườn mặt đất"
+  - "Mô hình mixed-use chung khối khách sạn dễ ồn; cần tách bạch rõ pháp lý tầng ở lâu dài vs 50 năm"
+  - "Giá bán dự kiến rất cao, kén khách và chưa công bố công khai rộng rãi"
 ---
 
 The Legatus là dự án căn hộ cao tầng của NHS Group, địa chỉ 22 phố Liễu Giai, phường Ngọc Hà, quận Ba Đình, Hà Nội. Dự án có quy mô 1.328,77 m², mật độ xây dựng 63,13%.

@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh dự án Gia by KITA
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Lõi Ciputra cạnh công viên 65 ha, Lotte Mall West Lake và trục Võ Chí Công"
+  - "Thiết kế hiện đại có 1 tầng hầm riêng + 3–4 tầng nổi và hố chờ thang máy"
+  - "Nhiều phân khu đã xong thô hoàn thiện mặt ngoài, sổ đỏ lâu dài, cộng đồng quốc tế hiện hữu"
+cons:
+  - "Tổng giá rất cao 52–180 tỷ/căn (378–537 tr/m² T12/2026), thanh khoản thứ cấp chậm"
+  - "Áp lực chuyển nhượng ngang giá HĐ 2024 (~53 tỷ/140 m²), biên tăng ngắn hạn thấp"
+  - "Tốn thêm chi phí hoàn thiện nội thất lớn và phí vận hành cao"
 ---
 
 Gia by KITA là dự án thấp tầng của KITA Group, địa chỉ Khu đô thị Nam Thăng Long (Ciputra), phường Phú Thượng, quận Tây Hồ, Hà Nội. Dự án có tổng diện tích 38,716m2, mật độ xây dựng Phân khu mật độ xây dựng thấp, nhiều khoảng xanh, công viên nội khu.

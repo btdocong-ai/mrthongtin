@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Khu đô thị Sala Thủ Thiêm, Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí lõi Thủ Thiêm (>106 ha, Đại Quang Minh/THACO), quy hoạch đồng bộ và cộng đồng tinh hoa bậc nhất TP.HCM"
+  - "Các phân khu cũ (Sarimi, Sarica, Sarina, Sadora, Saroma) đã cấp sổ hồng ổn định"
+  - "Phân khu mới Sarene & Savila mở bán T9/2026 tiếp tục gia tăng sức hút"
+cons:
+  - "Mặt bằng giá rất cao (thứ cấp 140–250 tr/m², Sarene/Savila 172–184 tr/m², biệt thự Saroma 225–500 tỷ)"
+  - "Thanh khoản thứ cấp kén khách mua ở tầm tài chính trăm tỷ"
+  - "Lợi suất cho thuê thấp so với tổng giá trị vốn bỏ ra"
 ---
 
 Khu đô thị Sala Thủ Thiêm là dự án căn hộ cao tầng tại Thủ Đức, TP.HCM. Địa chỉ: Số 10 Mai Chí Thọ, Khu đô thị mới Thủ Thiêm, phường An Khánh, TP. Hồ Chí Minh. Dự án có quy mô 106,9 ha, tổng diện tích 106,9 ha.

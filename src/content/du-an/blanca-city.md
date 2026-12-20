@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Blanca City, Vũng Tàu, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Hưởng lợi trực tiếp Sun World 15 ha đã vận hành và TTTM mặt biển 5 ha đang xây dựng"
+  - "Phân khu Beacon & Beachtro sở hữu lâu dài (Studio 2–2,9 tỷ, 2PN 3,1–4,5 tỷ)"
+  - "Chính sách HTLS 0% trong 30 tháng và chiết khấu thanh toán sớm cao"
+cons:
+  - "Phân biệt rõ pháp lý: các tòa Blanca là căn hộ nghỉ dưỡng TMDV có thời hạn (không phải ở lâu dài)"
+  - "Nguồn cung cao tầng khổng lồ (~14 tòa) dễ gây cạnh tranh cho thuê gay gắt với The Sóng và The Maris"
+  - "Thời điểm bàn giao kéo dài (Q4/2027 – T8/2028)"
 ---
 
 Blanca City là dự án căn hộ cao tầng của Sun Group tại Vũng Tàu, TP.HCM. Địa chỉ: 3 Tháng 2, Phường Phước Thắng, Thành phố Hồ Chí Minh. Dự án có tổng diện tích ~96,6 ha.

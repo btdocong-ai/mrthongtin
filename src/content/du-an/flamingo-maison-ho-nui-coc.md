@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Flamingo Maison 108 Hồ Núi Cốc, Hồ Núi Cốc, Thái Nguyên
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Số lượng siêu giới hạn chỉ 108 biệt thự đơn lập trên 61 ha (thuộc quần thể 250 ha Hồ Núi Cốc)"
+  - "Tích hợp wellness onsen, bến du thuyền và định hướng chuẩn xanh EDGE Advanced"
+  - "Kết nối khá thuận tiện từ sân bay Nội Bài (~50 phút) và Hà Nội (~90 phút)"
+cons:
+  - "Phân khúc second home siêu kén khách tại thị trường Thái Nguyên"
+  - "Chu kỳ đầu tư hoàn thiện toàn bộ tiện ích quần thể 250 ha kéo dài nhiều năm"
+  - "Chưa công bố rộng rãi pháp lý sở hữu chi tiết và bảng giá chính thức tính đến 12/2026"
 ---
 
 Flamingo Maison 108 Hồ Núi Cốc là dự án thấp tầng của Flamingo Holdings tại Hồ Núi Cốc, Thái Nguyên. Địa chỉ: Hồ Núi Cốc, xã Đại Phúc, tỉnh Thái Nguyên. Dự án có quy mô 61 ha, mật độ xây dựng 16.6%.

@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án The Reflection West Lake
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quỹ căn giới hạn chỉ 154 căn đảm bảo riêng tư cao tại khu vực Tây Hồ"
+  - "Cộng hưởng tháp khách sạn 25 tầng do Radisson vận hành cùng 42 tiện ích ven sông"
+  - "Savills phân phối độc quyền với tiến độ thanh toán giãn 45/50/5"
+cons:
+  - "Quỹ đất nhỏ (5.423 m²), dùng chung khối đế tiện ích với tòa khách sạn"
+  - "Thiếu thông tin bảng giá chính thức và tiến độ thi công chi tiết công khai cuối 2026"
+  - "Phí quản lý vận hành chuẩn khách sạn 5 sao ở mức cao"
 ---
 
 The Reflection West Lake là dự án căn hộ cao tầng, địa chỉ Lô A, Khu D1 Phường Tây Hồ, Thành phố Hà Nội. Dự án có quy mô Tháp căn hộ 20 tầng, tháp khách sạn 25 tầng, mật độ xây dựng 46,6%.

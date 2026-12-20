@@ -26,6 +26,16 @@ gallery:
     alt: Phối cảnh dự án The President Park
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quỹ căn thấp tầng cực kỳ giới hạn (149 căn trên 6,68 ha), mật độ xây dựng thấp (30,67%), compound khép kín tại lõi Mễ Trì"
+  - "Diện tích lớn (liền kề 100–245 m², biệt thự 196–640 m², dinh thự ~1.000 m²) phù hợp tích sản thượng lưu"
+  - "Pháp lý từng bước rõ ràng (QH 1/500, Thông báo khởi công số 85/CV-CTL-HN ngày 15/08/2026)"
+  - "Hưởng lợi hệ sinh thái hành chính – văn phòng – thương mại sẵn có trục Mễ Trì – Mỹ Đình"
+cons:
+  - "Tổng giá trị mỗi căn rất cao, tệp khách hàng hẹp và thanh khoản thứ cấp chậm"
+  - "Tiến độ cuối 2026 vẫn ở giai đoạn thi công móng/thân, thời gian chờ bàn giao và chi phí vốn dài"
+  - "Lưu lượng giao thông khu vực Mễ Trì – Phạm Hùng – Đại lộ Thăng Long hay ùn tắc giờ cao điểm"
+  - "Bảng giá chính thức và điều khoản mở bán công khai còn hạn chế"
 ---
 
 The President Park là dự án thấp tầng, địa chỉ Lô CQ1.1, Mễ Trì, Nam Từ Liêm, Hà Nội. Dự án có tổng diện tích Hơn 6ha, mật độ xây dựng 30,67%..

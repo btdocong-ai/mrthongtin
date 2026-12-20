@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Cara World, Cam Ranh, Khánh Hòa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị biển tích hợp quy mô gần 800 ha hiếm có ngay cạnh sân bay quốc tế Cam Ranh"
+  - "Đã bàn giao sản phẩm thực tế (nhà phố Sông Town đợt 1) và liên kết 7 đối tác lữ hành kéo khách"
+  - "Được vinh danh Dự án đáng sống 2026 (T12/2026), đa dạng sản phẩm từ condotel đến biệt thự biển"
+cons:
+  - "Quy mô ~800 ha quá lớn khiến tiến độ lấp đầy dân cư và vận hành đồng bộ cần chu kỳ rất dài"
+  - "Nhiều phân khu là đất TMDV/nghỉ dưỡng thời hạn đến 2085, phải kiểm tra kỹ pháp lý từng lô"
+  - "Cạnh tranh gay gắt tại Bãi Dài – Nha Trang; thanh khoản thứ cấp chậm hơn BĐS nội đô"
 ---
 
 Cara World là dự án thấp tầng tại Cam Ranh, Khánh Hòa. Địa chỉ: Khu vực Bãi Dài, phường Cam Nghĩa, thành phố Cam Ranh, tỉnh Khánh Hoà. Dự án có quy mô ~800 ha, tổng diện tích ~800 ha.

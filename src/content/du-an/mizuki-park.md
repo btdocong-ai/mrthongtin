@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Mizuki Park, Bình Chánh, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Khu đô thị 26 ha (Nam Long – đối tác Nhật), 2 mặt giáp sông tại Nguyễn Văn Linh (Bình Chánh), gần ĐH RMIT/UEH"
+  - "Cộng đồng cư dân đông đúc, nhiều phân khu Flora đã có sổ hồng sẵn"
+  - "Giá mềm nhất khu Nam TP.HCM (55–73 tr/m², 2PN 3,5–5,3 tỷ) phù hợp ở thực"
+cons:
+  - "Giao thông trục Nguyễn Văn Linh – Phạm Hùng thường xuyên ùn tắc giờ cao điểm"
+  - "Các công trình hạ tầng lớn (cầu đường Bình Tiên) vẫn chờ triển khai thực tế"
+  - "Dòng tiền thuê ở mức vừa phải (căn 78 m² full nội thất ~11 triệu/tháng), biên tăng giá ổn định hơn đột biến"
 ---
 
 Mizuki Park là dự án căn hộ cao tầng tại Bình Chánh, TP.HCM. Địa chỉ: Khu đô thị Mizuki Park, Đường số 1, xã Bình Hưng, huyện Bình Chánh, Tp. Hồ Chí Minh. Dự án có tổng diện tích 26 hecta, mật độ xây dựng 29%.

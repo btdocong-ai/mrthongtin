@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Central Lakeside
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí giao lộ Tố Hữu – Trung Văn sát công viên hồ Mễ Trì & Trung Văn, dành 55% diện tích cho cảnh quan/hạ tầng"
+  - "Quy mô gọn (112 thấp tầng + 402 căn hộ, 3 tầng hầm), thiết kế bởi StudioMilou & GroupGSA"
+  - "Thấp tầng bàn giao cuối 2026, pháp lý sở hữu lâu dài"
+cons:
+  - "Trục đường Tố Hữu là điểm nóng ùn tắc kéo dài vào giờ cao điểm sáng – chiều"
+  - "Mật độ xây dựng trên từng lô liền kề/shophouse cao (75–83%), ít không gian sân vườn cá nhân"
+  - "Chưa công bố rộng rãi bảng giá chi tiết từng loại sản phẩm"
 ---
 
 Central Lakeside là dự án thấp tầng, địa chỉ Đường Tố Hữu, P. Đại Mỗ, Quận Nam Từ Liêm, Hà Nội. Dự án có tổng diện tích 3.85 Ha.

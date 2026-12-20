@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh dự án Lalalay Residences
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Chiều cao vừa phải (4 tòa 20 tầng) nhưng bố trí tới 3 tầng hầm đỗ xe"
+  - "Có tổng thầu Delta và đơn vị thiết kế STELLAR uy tín tham gia"
+  - "Hưởng lợi quy hoạch phát triển khu vực Bắc An Khánh – Vành đai 3.5"
+cons:
+  - "Thông tin công khai cực kỳ hạn chế (chưa công bố tổng số căn, bảng giá, tiến độ và pháp lý mở bán)"
+  - "Chủ đầu tư CIRI ít tên tuổi trên phân khúc nhà ở thương mại đại chúng"
+  - "Hạ tầng xung quanh Lại Yên chưa đồng bộ hoàn toàn, chịu cạnh tranh mạnh từ các KĐT lớn phía Tây"
 ---
 
 Lalalay Residences là dự án căn hộ cao tầng của Ramond Holdings, địa chỉ Bắc An Khánh, Hà Nội.

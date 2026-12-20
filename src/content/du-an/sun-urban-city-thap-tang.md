@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sun Urban City (thấp tầng), Phủ Lý, Ninh Bình
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Sản phẩm thấp tầng trong đại đô thị 420 ha (200 ha cây xanh và mặt nước) của Sun Group tại Hà Nam"
+  - "Thiết kế tối ưu công năng 4 tầng + 1 tum + 1 hầm, pháp lý sổ đỏ lâu dài"
+  - "Chính sách vay 70% HTLS 0% trong 36 tháng, chiết khấu thanh toán sớm lên tới 19–25%"
+cons:
+  - "Diện tích đất nhỏ nhưng đơn giá cao (liền kề MT 4 m 52–60 m² giá 5,8–7,5 tỷ ≈ 110–130 tr/m²)"
+  - "Nguồn cung GĐ1 lớn (~2.200 căn) nên khó lấp đầy kinh doanh trong ngắn hạn"
+  - "Cách Hà Nội ~50 km, phụ thuộc tốc độ dịch chuyển dân cư và hạ tầng vùng"
 ---
 
 Sun Urban City (thấp tầng) là dự án thấp tầng của Sun Group tại Phủ Lý, Ninh Bình. Địa chỉ: Phường Lam Hạ, TP Phủ Lý, Tỉnh Hà Nam (Ninh Bình). Dự án có quy mô 420ha, mật độ xây dựng 18%.

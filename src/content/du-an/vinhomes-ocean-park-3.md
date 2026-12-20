@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh dự án Vinhomes Ocean Park 3
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Chính sách hỗ trợ dòng tiền mạnh (tự kinh doanh CK 12%, giao CĐT thuê 3 năm CK 18%, HTLS 0% 30 tháng)"
+  - "Hạ tầng đồng bộ kế cận OCP2, nổi bật với vịnh biển bốn mùa Paradise Bay"
+  - "Thu hút các CĐT lớn tham gia phát triển phân khu cao cấp (CapitaLand The Fullton, Masterise)"
+cons:
+  - "Giá sơ cấp vẫn neo cao (120–170 tr/m², liền kề 8–15 tỷ, đơn lập 20–40 tỷ) làm hẹp dư địa tăng giá ngắn hạn"
+  - "Thanh khoản thứ cấp còn trầm lắng ở nhiều phân khu thấp tầng"
+  - "Vị trí xa trung tâm Hà Nội nhất trong cụm 3 đại đô thị Vinhomes Ocean Park"
 ---
 
 Vinhomes Ocean Park 3 là dự án thấp tầng của Vinhomes, địa chỉ Văn Lâm, Hưng Yên. Dự án có quy mô phân khu Phố Biển, phân khu Thời Đại, phân khu Vịnh Tây, phân khu Đảo Ngọc, phân khu Vịnh Xanh, phân khu Ánh Dương, phân khu Hải Đăng, phân khu Vịnh Thiên Đường, tổng diện tích 294 ha, mật độ xây dựng 10 tòa căn hộ chung cư và 8.458 căn nhà ở thấp tầng.

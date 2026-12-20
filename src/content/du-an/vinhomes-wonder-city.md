@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh dự án Vinhomes Wonder City
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Thương hiệu Vinhomes bảo chứng tốc độ xây dựng, vận hành và hệ sinh thái Vincom – Vinschool"
+  - "Quy hoạch đồng bộ kết nối tỉnh lộ 422 và đón đầu trục Tây Thăng Long hướng về Tây Hồ Tây"
+  - "Đa dạng sản phẩm từ liền kề 88–128 m² (thứ cấp 12,5–18 tỷ) đến biệt thự 228–312 m²"
+cons:
+  - "Áp lực cắt lỗ thứ cấp rõ nét cuối 2026: nhiều tin rao liền kề ngộp bank quanh 104–137 tr/m² (12,5–16 tỷ)"
+  - "Khoảng cách xa lõi nội đô, hạ tầng kết nối (Tây Thăng Long, Vành đai 3.5/4) cần thêm thời gian đồng bộ"
+  - "Tỷ lệ căn đầu cơ/bỏ trống giai đoạn đầu cao khiến shophouse khó tạo dòng tiền thuê ổn định"
 ---
 
 Vinhomes Wonder City là dự án thấp tầng của Vinhomes, địa chỉ Xã Tân Hội & Liên Trung, huyện Đan Phượng, Hà Nội. Dự án có quy mô 133,4ha, tổng diện tích 133.4ha, mật độ xây dựng 26,7%.

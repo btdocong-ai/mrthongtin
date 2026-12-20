@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh dự án Vinhomes Ocean Park 2
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị 458 ha quy hoạch bài bản, các tiện ích trọng điểm đã vận hành (VinWonders Wave Park, BV Vinmec 2026)"
+  - "Nhiều phân khu có giá chuyển nhượng thứ cấp mềm hơn giai đoạn đỉnh 2022"
+  - "Hưởng lợi trực tiếp từ hệ sinh thái Ocean City và hạ tầng Vành đai 3.5, Vành đai 4"
+cons:
+  - "Tỷ lệ lấp đầy thấp tầng ở thực chưa cao, nhiều dãy shophouse vẫn bỏ trống chưa khai thác"
+  - "Phí dịch vụ vận hành cao (~14.000–16.000 đ/m²)"
+  - "Nguồn cung chung cư mới mở bán dồn dập làm tăng áp lực cạnh tranh chuyển nhượng và cho thuê, không hợp lướt sóng"
 ---
 
 Vinhomes Ocean Park 2 là dự án thấp tầng của Vinhomes, địa chỉ Văn Giang, Hưng Yên. Dự án có quy mô Biệt thự đơn lập, song lập, liền kề, shophouse thương mại, chưng cư, Tổ hợp khách sạn 5 sao và Văn phòng cao cấp, tổng diện tích 458000000, mật độ xây dựng 30%.

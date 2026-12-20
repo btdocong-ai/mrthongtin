@@ -39,12 +39,6 @@ serviceFee: 12500
 commuteMinutes: 40
 sampleUnitPrice: 5
 rentPerMonth: 26
-pros:
-  - Đã có sổ, cộng đồng cư dân đông, cho thuê nhanh.
-  - Tiện ích đầy đủ, trường học đã chạy.
-cons:
-  - Nguồn cung cho thuê lớn, cạnh tranh giá thuê.
-  - Giờ cao điểm ra trung tâm 40 phút.
 progress:
   - label: Bàn giao căn hộ
     percent: 100
@@ -71,6 +65,14 @@ gallery:
     label: Hồ điều hoà
 updated: 2026-12-20
 sample: true
+pros:
+  - "Hệ sinh thái all-in-one (biển hồ, hồ Ngọc Trai 24,5 ha, VinUni, Vincom, Vinmec) vận hành hoàn chỉnh nhất Ocean City"
+  - "Cộng đồng cư dân đông đúc, thanh khoản mua bán và cho thuê thực tốt nhất khu Đông"
+  - "Dải sản phẩm cực rộng từ Studio (~1–1,4 tỷ) đến biệt thự cao cấp đáp ứng mọi phân khúc"
+cons:
+  - "Ùn tắc giao thông giờ cao điểm tại cầu Vĩnh Tuy, đường Cổ Linh và nút ra cao tốc Hà Nội – Hải Phòng"
+  - "Chi phí sinh hoạt, gửi xe và phí quản lý (~13.000 đ/m² dòng Sapphire) cao hơn chung cư vùng ven thông thường"
+  - "Nguồn cung nội khu lớn nên tốc độ tăng giá vốn ngắn hạn diễn ra chậm"
 ---
 
 Vinhomes Ocean Park ở Gia Lâm đã bàn giao, có sổ hồng, cư dân đông.

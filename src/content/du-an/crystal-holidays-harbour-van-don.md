@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Crystal Holidays Harbour Vân Đồn, Vân Đồn, Quảng Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Sát bến cảng quốc tế Ao Tiên (cửa ngõ ra đảo Quan Lạn, Cô Tô), thuận tiện đón khách du lịch"
+  - "Vận hành quốc tế bởi Centara, có trung tâm hội nghị 1.500 chỗ khai thác khách MICE"
+  - "Đã bàn giao từng tòa, tổng giá Studio dễ tiếp cận (1,7–2,8 tỷ)"
+cons:
+  - "Pháp lý condotel sở hữu 50 năm, hạn chế vay thế chấp và chịu khấu hao theo thời hạn đất"
+  - "Rủi ro cam kết lợi nhuận 8%/năm được cộng vào giá bán (tòa A 65–88 tr/m² vs tòa D 38–45 tr/m²)"
+  - "Du lịch biển miền Bắc có tính mùa vụ mạnh, thanh khoản chuyển nhượng thứ cấp kém"
 ---
 
 Crystal Holidays Harbour Vân Đồn là dự án căn hộ cao tầng tại Vân Đồn, Quảng Ninh. Địa chỉ: KĐT Du lịch và Bến cảng Ao Tiên, Vân Đồn, TP. Quảng Ninh. Dự án có quy mô 26.020,16 m2, tổng diện tích 26.020,16 m2, mật độ xây dựng 58,2%.

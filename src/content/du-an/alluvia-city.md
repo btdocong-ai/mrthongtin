@@ -28,6 +28,16 @@ gallery:
     alt: Phối cảnh dự án Alluvia City
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mật độ xây dựng rất thấp (~16%) trên quỹ đất 198,3 ha của Xuân Cầu Holdings, ưu tiên mảng xanh và sinh thái ven sông Hồng"
+  - "Sở hữu nguồn khoáng nóng tự nhiên hiếm có tại cửa ngõ phía Đông Hà Nội, tạo lợi thế khác biệt rõ rệt"
+  - "Pháp lý sổ đỏ lâu dài, quy hoạch đồng bộ đa dạng từ liền kề thương mại đến biệt thự sinh thái cỡ lớn (160–451 m²)"
+  - "Hưởng lợi trực tiếp từ làn sóng hạ tầng khu Đông và chuỗi đại đô thị Ecopark – Ocean Park 2–3 tại Văn Giang"
+cons:
+  - "Tổng giá trị mỗi căn rất lớn (liền kề mặt hồ trục 36 m chào khoảng ~40 tỷ/căn 160 m²), kén khách và đòi hỏi vốn tự có cao"
+  - "Quy mô đại đô thị gần 200 ha cần thời gian dài để lấp đầy dân cư và vận hành đồng bộ toàn bộ tiện ích"
+  - "Cạnh tranh trực tiếp nguồn cung thấp tầng cao cấp với Ecopark và Vinhomes Ocean Park 2–3 lân cận"
+  - "Di chuyển qua cầu vào lõi trung tâm Hà Nội vẫn chịu áp lực ùn tắc giờ cao điểm cho tới khi các cầu mới hoàn thiện"
 ---
 
 Alluvia City là dự án thấp tầng, địa chỉ Thị trấn Văn Giang, huyện Văn Giang, tỉnh Hưng Yên. Dự án có quy mô 198.3ha quy hoạch thành 3 phân khu, mật độ xây dựng 16%.

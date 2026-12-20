@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Waterpoint (cao tầng), Bến Lức, Tây Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mức giá dễ tiếp cận nhất KĐT Waterpoint (EHome Southgate 1,0–1,65 tỷ; Solaria Rise 698 căn đã cất nóc từ 1,39–1,5 tỷ)"
+  - "Thừa hưởng không gian sông nước và tiện ích đại đô thị 355 ha của Nam Long"
+  - "Rất phù hợp người mua ở thực có ngân sách dưới 2 tỷ đồng"
+cons:
+  - "Thanh khoản cho thuê tại Bến Lức còn hạn chế, lợi suất không cao"
+  - "Nguồn cung căn hộ mở rộng thêm (>1.000 căn gồm Solaria Rise và các tòa kế cận) tạo cạnh tranh nội khu"
+  - "Phụ thuộc tiến độ hạ tầng kết nối về khu Tây và Nam TP.HCM"
 ---
 
 Waterpoint (cao tầng) là dự án căn hộ cao tầng tại Bến Lức, Tây Ninh. Địa chỉ: ĐT830, Bến Lức, Tây Ninh. Dự án có quy mô 355ha, tổng diện tích 355ha.

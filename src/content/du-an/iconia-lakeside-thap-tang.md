@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Iconia Lakeside (thấp tầng)
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Số lượng hữu hạn (104 lô thấp tầng, 3,5 tầng) trong tổ hợp 54 Tố Hữu, có shophouse 2 mặt tiền Lương Thế Vinh"
+  - "Thiết kế có khoảng lùi trước/sau 2 m tối ưu sân vườn và chỗ đỗ xe"
+  - "Thừa hưởng lưu lượng khách tự nhiên từ 603 căn hộ và tháp văn phòng 10 tầng cùng tổ hợp"
+cons:
+  - "Đường nội khu hẹp (lòng đường 6 m, vỉa hè 1,5 m) gây khó khăn cho khách dừng đỗ ô tô mua sắm"
+  - "Ùn tắc giao thông mãn tính trên trục Tố Hữu – Lương Thế Vinh giờ cao điểm"
+  - "Chiều cao chỉ 3,5 tầng giới hạn diện tích sàn kinh doanh; chưa công khai bảng giá chính thức"
 ---
 
 Iconia Lakeside (thấp tầng) là dự án thấp tầng của MIPEC, địa chỉ 54 Tố Hữu, Quận Thanh Xuân, TP Hà Nội. Dự án có tổng diện tích 23.567m².

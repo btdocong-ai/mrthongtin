@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Celestine Westlake
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mật độ cư dân rất thấp (~108 căn/tòa 26 tầng), mang lại sự riêng tư cao trên trục Võ Chí Công"
+  - "4 tầng hầm đỗ xe đảm bảo tỷ lệ slot ô tô vượt trội; tổng thầu Coteccons bảo chứng chất lượng thi công"
+  - "Vị trí mặt Vành đai 2 (300 Võ Chí Công), tầm nhìn thoáng về Hồ Tây/sông Hồng và kết nối nhanh Nội Bài"
+cons:
+  - "Mặt bằng giá rất cao (140–246 tr/m², Duplex/Penthouse tới ~300 tr/m²), tỷ suất cho thuê khó vượt 3–4%/năm"
+  - "Mặt đường Võ Chí Công lưu lượng xe lớn tốc độ cao, tiềm ẩn tiếng ồn và bất tiện tiếp cận trực tiếp"
+  - "Vốn CSH công bố của CĐT VINAENCO ở mức khiêm tốn so với phân khúc hạng sang, cần kiểm soát bảo lãnh ngân hàng"
 ---
 
 Celestine Westlake là dự án căn hộ cao tầng, địa chỉ Lô CHC1 khu D6, phường Phú Thượng, quận Tây Hồ, TP.Hà Nội. Dự án có quy mô 2 tòa tháp cao 23 tầng + 1 tầng mái + 4 tầng hầm, tổng diện tích 4.334m2.

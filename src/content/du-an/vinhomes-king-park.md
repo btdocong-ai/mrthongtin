@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes King Park, TP Bắc Ninh, Bắc Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Địa thế bán đảo Hòa Long ven sông Cầu, mật độ xây dựng thấp 18,5%, có sân golf 18 lỗ rộng 90 ha"
+  - "Nằm giữa thủ phủ công nghiệp Bắc Ninh thu hút mạnh chuyên gia FDI"
+  - "Chính sách hỗ trợ lãi suất 0% kéo dài 18–36 tháng"
+cons:
+  - "Giai đoạn đầu chưa ký HĐMB ngay (dự kiến TTKQ T1/2027, ký HĐMB T3/2027)"
+  - "Nguồn cung lớn (>4.200 căn thấp tầng cộng khối cao tầng) cần thời gian hấp thụ dài"
+  - "Cạnh tranh nguồn cung với các KĐT hiện hữu tại Từ Sơn và TP. Bắc Ninh"
 ---
 
 Vinhomes King Park là dự án thấp tầng của Vinhomes tại TP Bắc Ninh, Bắc Ninh. Địa chỉ: Phường Kinh Bắc, TP. Bắc Ninh.

@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Star City, TP Thanh Hóa, Thanh Hóa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đa dạng phân khu cao tầng (The Kyoto, K-Park Avenue, The Sentosa, The Victoria) chuẩn Vinhomes"
+  - "Tổng giá vừa túi tiền (1PN+ 1,8–2,5 tỷ, 2PN 2,2–3,0 tỷ, 3PN 3,1–3,6 tỷ)"
+  - "Dễ cho chuyên gia thuê với mức giá tốt tại Thanh Hóa (2PN ~12–15 triệu/tháng)"
+cons:
+  - "Nguồn cung căn hộ cao tầng liên tục ra hàng mới gây cạnh tranh chuyển nhượng thứ cấp"
+  - "Đơn giá 40–52 tr/m² cao hơn mặt bằng chung cư địa phương Thanh Hóa"
+  - "Phí quản lý và dịch vụ chuẩn Vinhomes cao hơn thói quen chi tiêu cư dân tỉnh"
 ---
 
 Vinhomes Star City là dự án căn hộ cao tầng của Vinhomes tại TP Thanh Hóa, Thanh Hóa. Địa chỉ: Đại lộ Lê Lợi, Phường Đông Hải, Thành phố Thanh Hoá. Dự án có quy mô 147,5ha, mật độ xây dựng 21%.

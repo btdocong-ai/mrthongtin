@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Ambience – Gamuda Hải Phòng, Lê Chân, Hải Phòng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Chủ đầu tư Gamuda Land (Malaysia) uy tín cao với triết lý thiết kế Biophilic xanh"
+  - "Vị trí mặt đường Võ Nguyên Giáp, đối diện trực diện Aeon Mall Hải Phòng"
+  - "2 tòa 37 tầng đa dạng loại căn, hưởng nhu cầu thuê ổn định từ chuyên gia KCN Hải Phòng"
+cons:
+  - "Đơn giá rất cao tại Hải Phòng (~60–65 tr/m², 2PN từ 4,2 tỷ) so với Hoàng Huy kế bên (38–49,7 tr/m²)"
+  - "Thời gian bàn giao xa (dự kiến 2028), chưa thể khai thác ở/thuê ngay"
+  - "Nút giao quanh Aeon Mall Hải Phòng thường xuyên đông đúc và ồn vào cuối tuần"
 ---
 
 Ambience – Gamuda Hải Phòng là dự án căn hộ cao tầng của Gamuda Land tại Lê Chân, Hải Phòng. Địa chỉ: Đường Võ Nguyên Giáp, Kênh Dương, Lê Chân, Hải Phòng, Việt Nam. Dự án có quy mô 983 căn, tổng diện tích 1,1 Ha, mật độ xây dựng 43,6%.

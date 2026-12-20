@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Star City (thấp tầng), TP Thanh Hóa, Thanh Hóa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Khu đô thị hoàn chỉnh bậc nhất Thanh Hóa, tiện ích Vinhomes đồng bộ và cư dân về ở đông"
+  - "Pháp lý sổ đỏ lâu dài từng căn thấp tầng"
+  - "Giá thứ cấp điều chỉnh về vùng hợp lý (liền kề/song lập 7,3–10 tỷ, 48–66 tr/m²)"
+cons:
+  - "Vẫn còn nhiều tin rao cắt lỗ 1–2 tỷ so với đỉnh 2021 phản ánh áp lực ngộp bank"
+  - "Nguồn cung thấp tầng lớn khiến biên tăng giá ngắn hạn chậm"
+  - "Dòng tiền cho thuê nhà nguyên căn/biệt thự còn thấp so với tổng vốn đầu tư"
 ---
 
 Vinhomes Star City (thấp tầng) là dự án thấp tầng của Vinhomes tại TP Thanh Hóa, Thanh Hóa. Địa chỉ: Đại lộ Lê Lợi, Phường Đông Hải, Thành phố Thanh Hoá. Dự án có quy mô 147,5ha, tổng diện tích 147,5 ha, mật độ xây dựng 21%.

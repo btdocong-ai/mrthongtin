@@ -27,6 +27,15 @@ gallery:
     alt: Phối cảnh dự án Legacy 89
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí lõi trung tâm Mỹ Hào (Hưng Yên), cách ĐH SPKT 0,5 km, BV Đa khoa Phố Nối 0,6 km, chợ Bao Bì 0,3 km"
+  - "Quy hoạch 9,3 ha đa chức năng (328 căn thấp tầng + 2 tòa chung cư & TTTM) tạo lưu lượng khách nội tại cho shophouse"
+  - "Chính sách hỗ trợ tài chính linh hoạt (chiết khấu thanh toán sớm 5%, HTLS 0% trong 12 tháng theo tài liệu giới thiệu)"
+cons:
+  - "Bảng giá chính thức chưa công bố rộng rãi; shop villa chào khoảng 25–30 tỷ khá cao với thị trường Mỹ Hào ngoài trục Văn Giang"
+  - "Mật độ xây dựng trên từng lô liền kề/shophouse cao (71–75%, 5 tầng), ít không gian sân vườn tự nhiên"
+  - "Thanh khoản thứ cấp thị trường Mỹ Hào chậm hơn đáng kể so với Hà Nội và Văn Giang khi thị trường chững"
+  - "Cần kiểm tra trực tiếp pháp lý từng phân khu (sổ đỏ lâu dài hay thời hạn 50 năm cho khu thương mại)"
 ---
 
 Legacy 89 là dự án thấp tầng, địa chỉ Đường trục trung tâm Mỹ Hào, Hưng Yên.

@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án The Parc One, Bắc Giang, Bắc Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí trung tâm đường Nguyễn Văn Cừ (TP. Bắc Giang cũ), đón sóng hành chính – công nghiệp khu vực Bắc Ninh mới"
+  - "Có dòng căn hộ dịch vụ hướng tới tệp chuyên gia FDI đông đảo"
+  - "Căn diện tích nhỏ 35 m² có tổng giá từ ~2 tỷ dễ tiếp cận"
+cons:
+  - "Đơn giá rumor 60–80+ tr/m² quá cao so với mặt bằng chung cư Bắc Giang cũ (30–40 tr/m²)"
+  - "Tiến độ mới ở phần ngầm (7/2026), thời gian chờ nhận nhà còn dài"
+  - "Cần kiểm tra kỹ bảo lãnh ngân hàng và năng lực triển khai thực tế của CĐT"
 ---
 
 The Parc One là dự án căn hộ cao tầng của Apec Group tại Bắc Giang, Bắc Ninh. Địa chỉ: Đường Nguyễn Văn Cừ, P. Bắc Giang, tỉnh Bắc Ninh. Dự án có quy mô 4.381,2 m², tổng diện tích 4.381,2 m².

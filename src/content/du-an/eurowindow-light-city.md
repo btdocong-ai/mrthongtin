@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Eurowindow Light City, TP Thanh Hóa, Thanh Hóa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị 176 ha (7 phân khu, 7 phong cách) định hướng đô thị xanh tại Bắc sông Mã, khởi công 10/03/2026"
+  - "Pháp lý nền tảng rõ ràng (QH 1/500, giao đất đợt 1 >172 ha, GPXD hạ tầng 46/GPXD), thấp tầng sổ đỏ lâu dài"
+  - "Thiết kế móng riêng, tường riêng; chính sách chiết khấu thanh toán sớm lên tới 12%"
+cons:
+  - "Nguồn cung cực lớn (>4.200 sản phẩm các loại) tạo áp lực hấp thụ và cạnh tranh nội bộ nhiều năm"
+  - "Đơn giá liền kề/shophouse 69–71 tr/m² khá cao với khu vực bờ Bắc sông Mã mới phát triển"
+  - "Tại thời điểm khởi công 3/2026 vẫn còn diện tích cần hoàn tất GPMB, tiềm ẩn độ trễ tiến độ cục bộ"
 ---
 
 Eurowindow Light City là dự án thấp tầng của Eurowindow Holding tại TP Thanh Hóa, Thanh Hóa. Địa chỉ: Phường Nguyệt Viên, tỉnh Thanh Hóa. Dự án có quy mô 176 ha.

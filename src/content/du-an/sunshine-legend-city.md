@@ -28,6 +28,14 @@ gallery:
     alt: Phối cảnh dự án Sunshine Legend City
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đơn giá mềm nhất khu Nghĩa Trụ – OCP2–3 (46,6–58,3 tr/m², 2PN 2,9–3,9 tỷ)"
+  - "Chính sách giãn dòng tiền tốt (HTLS 0% trong 36 tháng, vốn ban đầu thấp)"
+  - "Quy mô 50–54 ha tích hợp cảnh quan ven sông, thương mại và văn phòng"
+cons:
+  - "Tin rao T12/2026 ghi nhận nhiều căn cắt lỗ 450–700 triệu (rao 41–49 tr/m² so với giá HĐMB ~58 tr/m²)"
+  - "Nguồn cung gần 8.000 căn hộ tạo áp lực cạnh tranh cực lớn về chuyển nhượng và cho thuê"
+  - "Cần kiểm chứng tiến độ thi công và chất lượng bàn giao thực tế của chủ đầu tư"
 ---
 
 Sunshine Legend City là dự án căn hộ cao tầng của Sunshine Group, địa chỉ Xã Nghĩa Trụ (Văn Giang, Hưng Yên) nằm giữa các dự án lớn Vinhomes Ocean Park 2, 3 và Ecopark, giáp cao tốc Hà Nội – Hải Phòng. Dự án có quy mô ~50ha, tổng diện tích 50ha, mật độ xây dựng ~20%.

@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sun Urban City, Phủ Lý, Ninh Bình
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị 420 ha quy mô lớn đầu tiên phía Nam Hà Nội với 200 ha mặt nước và công viên"
+  - "Căn hộ cao tầng có đơn giá mềm 26–34 tr/m² (Studio 1,17–1,55 tỷ), sở hữu lâu dài"
+  - "Đã bắt đầu bàn giao những tòa đầu tiên trong năm 2026"
+cons:
+  - "Chung cư tỉnh lẻ cách Hà Nội ~50 km nên thanh khoản chuyển nhượng và cầu thuê dài hạn tại Phủ Lý còn hạn chế"
+  - "Nguồn cung cực lớn cần chu kỳ hấp thụ từ 5–10 năm"
+  - "Chênh lệch giá rất lớn giữa gói vay HTLS và gói thanh toán sớm, cần tính kỹ giá thực"
 ---
 
 Sun Urban City là dự án căn hộ cao tầng của Sun Group tại Phủ Lý, Ninh Bình. Địa chỉ: Phường Lam Hạ, TP Phủ Lý, Tỉnh Hà Nam (Ninh Bình). Dự án có quy mô 420ha, mật độ xây dựng 18%.

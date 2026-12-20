@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sun Glory Residences, TP Vinh, Nghệ An
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí đắc địa bùng binh Hải Quan, trục Lê Hồng Phong – V.I. Lê Nin (TP. Vinh, Nghệ An)"
+  - "CĐT Sun Group, tổng vốn 8.723 tỷ, 5 tháp 35–37 tầng, sổ hồng lâu dài"
+  - "Chính sách giãn thanh toán 1.000 ngày hoặc HTLS 0% trong 30 tháng"
+cons:
+  - "Nguồn cung cực lớn (~3.500 căn) dễ gây áp lực hấp thụ và cạnh tranh cho thuê tại TP. Vinh"
+  - "Thời gian bàn giao xa (dự kiến cuối 2029), rủi ro chôn vốn dài hạn"
+  - "Định vị hạng sang (1,5–5,3 tỷ) là phép thử lớn với sức mua thực địa phương"
 ---
 
 Sun Glory Residences là dự án căn hộ cao tầng của Sun Group tại TP Vinh, Nghệ An. Địa chỉ: Ngã 5 thành phố Vinh, Nghệ An. Dự án có tổng diện tích 37.425 m2, mật độ xây dựng 24,92%.

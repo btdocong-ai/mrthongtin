@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Elyse Island, Nhơn Trạch, Đồng Nai
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Biệt thự đảo Đại Phước (45 ha) do Nam Long phát triển, tổng thầu Ricons bảo chứng chất lượng"
+  - "Mật độ xây dựng thấp 35%, không gian sông nước biệt lập, sổ hồng lâu dài"
+  - "Đón cú hích hạ tầng cầu Cát Lái và Long Hưng, dự kiến bàn giao Zone B Q1/2027"
+cons:
+  - "Giá cao (89–130 tr/m², Garden Villas 16–20,5 tỷ, Park/Grand 32–48,5 tỷ)"
+  - "Hiện vẫn phụ thuộc phà hoặc đường vòng trước khi cầu Cát Lái hoàn thiện thực tế"
+  - "Thanh khoản thứ cấp thấp do tổng vốn lớn và cạnh tranh nguồn cung biệt thự đảo"
 ---
 
 Elyse Island là dự án thấp tầng tại Nhơn Trạch, Đồng Nai. Địa chỉ: Phân khu 8, đảo tự nhiên Đại Phước, huyện Nhơn Trạch, tỉnh Đồng Nai.. Dự án có tổng diện tích 45,4757 hecta., mật độ xây dựng 35%.

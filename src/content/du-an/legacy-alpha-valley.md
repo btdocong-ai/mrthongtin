@@ -24,6 +24,13 @@ gallery:
     alt: Phối cảnh dự án Legacy Alpha Valley
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí lô VP13 Khu CNC Hòa Lạc (Km29 Đại lộ Thăng Long), đón nhu cầu lưu trú chuyên gia, kỹ sư và ĐHQG"
+  - "Phát triển bởi Tập đoàn An Thịnh có quỹ đất lớn tại trục phía Tây"
+cons:
+  - "Rất thiếu thông tin công khai về quy mô căn, bảng giá, tiến độ thực tế và thời hạn sở hữu (50 năm hay lâu dài tại đất CNC)"
+  - "Thanh khoản BĐS căn hộ khu vực Hòa Lạc còn yếu so với khu vực trong vành đai 4"
+  - "Cách trung tâm Hà Nội ~30 km, không phù hợp người làm việc hàng ngày trong nội đô"
 ---
 
 Legacy Alpha Valley là dự án căn hộ cao tầng, địa chỉ Lô VP13 CNC Hoà Lạc, Km29 Đại lộ Thăng Long, Thạch Thất, Hà Nội. Dự án có tổng diện tích 1.9ha, mật độ xây dựng 30%.

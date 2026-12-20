@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Grand Park, Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Hệ sinh thái all-in-one đầy đủ nhất TP. Thủ Đức (Vincom Mega Mall, công viên 36 ha, Vinschool, Vinmec, VinBus)"
+  - "Nhiều phân khu đã bàn giao và có sổ hồng (Rainbow, Origami, Beverly Solari) giá từ 1,8–4,6 tỷ"
+  - "Thanh khoản ở thực tốt nhờ đa dạng phân khúc và ngân sách"
+cons:
+  - "Nguồn cung căn hộ cực lớn gây áp lực giá tăng chậm và cạnh tranh cho thuê khốc liệt"
+  - "Xa trung tâm Quận 1, thường xuyên kẹt xe trên đường Nguyễn Xiển và Lê Văn Việt"
+  - "Chất lượng tiện ích và phí quản lý chênh lệch mạnh giữa các phân khu"
 ---
 
 Vinhomes Grand Park là dự án căn hộ cao tầng của Vinhomes tại Thủ Đức, TP.HCM. Địa chỉ: Đường Nguyễn Xiển - Phước Thiện, phường Long Bình, TP. Hồ Chí Minh.

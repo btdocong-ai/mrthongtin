@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Charmora City, Nha Trang, Khánh Hòa
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Dải giá linh hoạt hơn thấp tầng (Studio The Fest 2 từ 2,12–2,60 tỷ; 1PN/1PN+ từ 2,65–3,99 tỷ; The Onsen/Charm 3,3–7,74 tỷ)"
+  - "Thừa hưởng hệ sinh thái 3 đảo, khoáng nóng Onsen và quảng trường sự kiện đầu tiên của Sun Group tại Nha Trang"
+  - "Kết nối thuận tiện giữa trung tâm biển Nha Trang và sân bay Cam Ranh, chiết khấu thanh toán sớm hấp dẫn"
+cons:
+  - "Nguồn cung căn hộ (đặc biệt dòng Studio) lớn dễ gây cạnh tranh cho thuê và bán lại khi bàn giao"
+  - "Đơn giá phân khu The Onsen (~97–100 tr/m²) đã ở mức rất cao so với mặt bằng chung Nha Trang"
+  - "Công suất lưu trú du lịch địa phương có tính mùa vụ (T10/2026 Khánh Hòa chỉ ~49,3%) và tiến độ hạ tầng 3 đảo cần thời gian"
 ---
 
 Charmora City là dự án căn hộ cao tầng của Sun Group tại Nha Trang, Khánh Hòa. Địa chỉ: Phường Nam Nha Trang, TP. Nha Trang, tỉnh Khánh Hòa.. Dự án có tổng diện tích 227 ha, mật độ xây dựng 26,7%.

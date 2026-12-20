@@ -26,6 +26,14 @@ gallery:
     alt: Phối cảnh dự án Flamingo Forest City
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mật độ xây dựng toàn khu thấp (23,9% trên 38,45 ha), dành 32% cho công viên và mặt nước, chuẩn xanh EDGE"
+  - "Vị trí lõi Đông Anh (đường Cao Lỗ, cách trung tâm hành chính 1,5 km), đón cầu Tứ Liên và trục sông Hồng"
+  - "Hệ tiện ích dự kiến bài bản (trường Archimedes, Central Retail, onsen) bởi liên danh Flamingo & TCT 319"
+cons:
+  - "Tiến độ còn rất sớm (động thổ 05/2026, cuối 2026 mới san lấp), thời gian hoàn thiện kéo dài tới 2030–2032"
+  - "Rủi ro chôn vốn dài hạn và cạnh tranh cực lớn tại Đông Anh với Vinhomes Global Gate, InterCentral"
+  - "Giá bán chính thức và điều kiện pháp lý mở bán từng phân khu chưa công bố đầy đủ tính đến 12/2026"
 ---
 
 Flamingo Forest City là dự án thấp tầng của Flamingo Holdings, địa chỉ Đường Cao Lỗ, Đông Anh, Hà Nội (trong Vành đai 3, liền kề Di tích Thành Cổ Loa). Dự án có tổng diện tích Khoảng 38,45ha, mật độ xây dựng Khoảng 23,9%.

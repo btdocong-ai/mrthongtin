@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Imperia Holiday Hạ Long – The Bayside, Hạ Long, Quảng Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Pháp lý sở hữu lâu dài trên trục Hoàng Quốc Việt (Bãi Cháy, Hạ Long)"
+  - "Đơn giá trung bình 75,9 tr/m² (2,17–8,8 tỷ) dễ tiếp cận hơn Aria Bay"
+  - "Chính sách HTLS 0% 24 tháng, chiết khấu TTS 11,5% và trả lãi 7,5% cho khoản 5% chờ sổ"
+cons:
+  - "Nguồn cung cao tầng khu Bãi Cháy giai đoạn 2026–2029 rất lớn gây cạnh tranh gay gắt"
+  - "Thời điểm bàn giao kéo dài tới 2028–2029"
+  - "Gói trần lãi suất 6,8%/năm đi kèm điều kiện tăng giá bán 6% và cắt giảm quà tặng"
 ---
 
 Imperia Holiday Hạ Long – The Bayside là dự án căn hộ cao tầng của MIK Group tại Hạ Long, Quảng Ninh. Địa chỉ: Đường Hoàng Quốc Việt, phường Bãi Cháy, TP Hạ Long, Quảng Ninh. Dự án có quy mô 1,6 ha, mật độ xây dựng 38%.

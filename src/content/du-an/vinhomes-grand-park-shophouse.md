@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vinhomes Grand Park (shophouse), Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Nhà phố/shophouse The Manhattan & Glory đã bàn giao trong cộng đồng cư dân lớn, sát công viên 36 ha"
+  - "Giá thứ cấp đã điều chỉnh về vùng dễ tiếp cận hơn (từ 12,5–13 tỷ/căn)"
+  - "Tiềm năng khai thác kinh doanh nội khu khi mật độ dân cư tiếp tục lấp đầy"
+cons:
+  - "Cạnh tranh nguồn cung mặt bằng cho thuê rất gay gắt với hệ thống shophouse khối đế chung cư"
+  - "Nhiều dãy phố nội khu xa công viên/Vincom vẫn vắng khách kinh doanh"
+  - "Chi phí hoàn thiện nội thất cao, khó đạt hiệu suất khai thác thuê nhanh"
 ---
 
 Vinhomes Grand Park (shophouse) là dự án khu thương mại, shophouse của Vinhomes tại Thủ Đức, TP.HCM. Địa chỉ: Đường Nguyễn Xiển - Phước Thiện, phường Long Bình, TP. Hồ Chí Minh.

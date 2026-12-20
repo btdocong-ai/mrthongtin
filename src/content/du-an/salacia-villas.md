@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Salacia Villas, Phú Mỹ, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "CĐT Vũ Việt, phát triển bởi VinaLiving (VinaCapital), quy mô 7,2 ha (333 căn) tại Phú Mỹ"
+  - "Pháp lý minh bạch: đã có giấy phép bán hàng và sổ hồng riêng từng căn"
+  - "Giá nhà phố từ 4,8 tỷ kèm gói cam kết thuê 25–30 triệu/tháng trong 24 tháng đầu"
+cons:
+  - "Bàn giao dự kiến tận Q4/2028 (TTTM và trường học cùng mốc 2028) dù hưởng lợi cảng Cái Mép/Long Thành"
+  - "Thanh khoản phụ thuộc lớn vào tệp chuyên gia công nghiệp – logistics địa phương"
+  - "Rủi ro duy trì công suất và giá thuê sau khi hết 24 tháng cam kết"
 ---
 
 Salacia Villas là dự án thấp tầng tại Phú Mỹ, TP.HCM. Địa chỉ: Phường Tân Thành, TP Hồ Chí Minh. Dự án có quy mô 333 căn, tổng diện tích 7.2ha, mật độ xây dựng ~35%.

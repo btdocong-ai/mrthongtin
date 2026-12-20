@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Fours Tower, Ngũ Hành Sơn, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Giao lộ Nguyễn Phước Lan – Minh Mạng trung tâm Sun Riverpolis (Đà Nẵng), kết nối nhanh biển Sơn Thủy, sân bay và Hội An"
+  - "Pháp lý rõ ràng (đã được Sở Xây dựng xác nhận đủ điều kiện bán), khởi công 7/2026 và đã nghiệm thu móng hầm"
+  - "Giá mở bán mềm hơn lõi Hải Châu (50–60 tr/m², Studio từ 1,77–2,12 tỷ), chính sách Sun Early Key nhận nhà khi đóng 70%"
+cons:
+  - "Nguồn cung nội khu lớn (2.394 căn), cạnh tranh trực tiếp với Sun Cora, Sun Spana và S-Light cùng cụm Nam Hòa Xuân"
+  - "Chờ bàn giao đến T3–T5/2028, không phù hợp nhu cầu ở ngay hay khai thác dòng tiền tức thì"
+  - "Giá bán chênh lệch lớn giữa các gói vay và trả sớm; khu vực ven sông cần kiểm soát chất lượng nền móng"
 ---
 
 Fours Tower là dự án căn hộ cao tầng của Sun Group tại Ngũ Hành Sơn, Đà Nẵng. Địa chỉ: Phường Hòa Quý, quận Ngũ Hành Sơn, thành phố Đà Nẵng.

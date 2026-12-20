@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Aria Bay Hạ Long, Hạ Long, Quảng Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí mặt biển Bán đảo 3 Halong Marina nhưng sở hữu sổ đỏ lâu dài hiếm hoi"
+  - "Tòa tháp 40 tầng thiết kế bởi HBA tầm nhìn vịnh Hạ Long, phù hợp nhu cầu second home"
+  - "Chính sách HTLS 0% trong 30–36 tháng, chiết khấu thanh toán sớm lên tới 16%"
+cons:
+  - "Mật độ căn hộ cực dày (2.314 căn trên quỹ đất 1,96 ha)"
+  - "Giá bán cao 2,8–12,5 tỷ (Studio 29–35 m² tới 3,8 tỷ), lợi suất cho thuê chịu áp lực lớn"
+  - "Cạnh tranh gay gắt với Imperia/Prima Bay cùng khu và tính mùa vụ rõ rệt của du lịch Hạ Long"
 ---
 
 Aria Bay Hạ Long là dự án căn hộ cao tầng của BIM Land tại Hạ Long, Quảng Ninh. Địa chỉ: Thuộc KĐT Halong Marina, P. Hùng Thắng - TP. Hạ Long - T. Quảng Ninh. Dự án có quy mô 19.611,99 m2, tổng diện tích 19.611,99 m2, mật độ xây dựng 50%.

@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Blanca City (thấp tầng), Vũng Tàu, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Đại đô thị biển 96,6 ha trục 3/2 Bãi Sau Vũng Tàu (Sun Group), Sun World 15 ha đã mở cửa T2/2026"
+  - "Khu thấp tầng Casa 939 căn sở hữu lâu dài, >96% nhà phố đã lên mái (T9/2026), bàn giao từ Q4/2026"
+  - "Thiết kế bởi AEDAS nâng tầm kiến trúc đô thị biển Vũng Tàu"
+cons:
+  - "Tổng giá rất cao (nhà phố 18–24 tỷ, song lập 22–28 tỷ, đơn lập 32–52 tỷ; 126–231 tr/m²)"
+  - "Áp lực chi phí vốn lớn nếu sử dụng đòn bẩy ngân hàng sau giai đoạn HTLS"
+  - "Nhu cầu nghỉ dưỡng Vũng Tàu thiên về cuối tuần, cần theo dõi công suất thuê thực tế"
 ---
 
 Blanca City (thấp tầng) là dự án thấp tầng của Sun Group tại Vũng Tàu, TP.HCM. Địa chỉ: 3 Tháng 2, Phường Phước Thắng, Thành phố Hồ Chí Minh. Dự án có quy mô ~96,6 ha., tổng diện tích ~96,6 ha.

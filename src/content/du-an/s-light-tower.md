@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án S-Light Tower, Cẩm Lệ, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Ngã tư Nguyễn Đình Thi – 29/3 cửa ngõ Sun Neo City (Hòa Xuân), sát Euro Village 2"
+  - "Chủ đầu tư Sun Group uy tín, pháp lý sổ hồng lâu dài"
+  - "Đơn giá mềm hơn lõi trung tâm Đà Nẵng (47–66 tr/m², Studio 1,7–2,2 tỷ, 2PN 2,8–3,5 tỷ)"
+cons:
+  - "Mật độ cao tầng tại Hòa Xuân tăng nhanh (cạnh tranh trực tiếp Cora, Spana, FourS)"
+  - "Hiệu quả ở thực phụ thuộc tiến độ hoàn thiện tiện ích toàn khu Sun Neo City"
+  - "Xa bãi biển Mỹ Khê hơn các dự án tại Sơn Trà và Ngũ Hành Sơn"
 ---
 
 S-Light Tower là dự án căn hộ cao tầng của Sun Group tại Cẩm Lệ, Đà Nẵng. Địa chỉ: Giao lộ đường Nguyễn Đình Thi và 29/3, trục đường lớn KĐT Hòa Xuân, P. Hoà Xuân, TP. Đà Nẵng. Dự án có quy mô 792 căn hộ, tổng diện tích 4.165 m².

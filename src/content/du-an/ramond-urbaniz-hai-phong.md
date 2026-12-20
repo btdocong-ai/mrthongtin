@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Ramond Urbaniz Hải Phòng, Dương Kinh, Hải Phòng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Tổng giá đầu vào dễ tiếp cận từ ~3,9 tỷ/căn thấp tầng tại thị trường Hải Phòng"
+  - "Quy hoạch gọn gồm 3 phân khu khép kín tích hợp clubhouse và bể bơi"
+  - "Đón sóng đô thị hóa mở rộng khu vực ngoại thành Hải Phòng"
+cons:
+  - "Dữ liệu công khai trên web xung đột về địa chỉ và quy mô (An Dương ~10 ha vs Kiến Thụy ~11,8 ha), bắt buộc kiểm tra QH 1/500 gốc"
+  - "Thương hiệu phát triển Ramond còn mới trên thị trường"
+  - "Chịu cạnh tranh nguồn cung lớn từ Vinhomes Golden City Dương Kinh"
 ---
 
 Ramond Urbaniz Hải Phòng là dự án thấp tầng của Ramond Holdings tại Dương Kinh, Hải Phòng. Địa chỉ: Xã Kiến Minh, TP Hải Phòng. Dự án có quy mô 11.8 ha, tổng diện tích 11.8 ha.

@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Sora Bay Hạ Long, Hạ Long, Quảng Ninh
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí Bán đảo 2 Halong Marina kết nối trực tiếp ra quảng trường biển"
+  - "Thiết kế nhà phố 5–6 tầng + 1 tum, mặt tiền rộng 6,5–7 m tối ưu làm mini hotel hoặc F&B"
+  - "Chủ đầu tư BIM Land có sẵn hệ tiện ích vận hành tại Halong Marina"
+cons:
+  - "Pháp lý đất TMDV (cần kiểm tra kỹ thời hạn 50–70 năm trên GCN, tránh tin quảng cáo lâu dài không chính xác)"
+  - "Chi phí hoàn thiện bên trong cho nhà xây thô 5–6 tầng rất lớn"
+  - "Khai thác lưu trú chịu tính mùa vụ rõ rệt của du lịch Bãi Cháy"
 ---
 
 Sora Bay Hạ Long là dự án thấp tầng của BIM Land tại Hạ Long, Quảng Ninh. Địa chỉ: Đường Hoàng Quốc Việt, phường Hùng Thắng, thành phố Hạ Long, tỉnh Quảng Ninh.

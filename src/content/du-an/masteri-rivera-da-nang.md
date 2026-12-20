@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Masteri Rivera Danang, Hải Châu, Đà Nẵng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí 50 Quy Mỹ (Hòa Cường Nam), tầm nhìn sông Hàn và lễ hội pháo hoa DIFF"
+  - "Pháp lý sở hữu lâu dài, đã bàn giao nhận nhà ngay T12/2026"
+  - "Tiện ích chuẩn Masteri, đa dạng căn 1PN+ đến 3PN/Dual Key dễ khai thác cho thuê"
+cons:
+  - "Thị trường thứ cấp xuất hiện nhiều tin rao cắt lỗ do áp lực thoát hàng sau khi bàn giao"
+  - "Đơn giá 70–99,6 tr/m² (2PN 4,8–6,5 tỷ) cao so với mặt bằng Hòa Cường"
+  - "Chênh lệch giá lớn ở nhóm căn view sông/pháo hoa khiến tỷ suất thuê dài hạn khó đột biến"
 ---
 
 Masteri Rivera Danang là dự án căn hộ cao tầng của Masterise Homes tại Hải Châu, Đà Nẵng. Địa chỉ: Nguyễn Lộ Trạch, Q. Hải Châu, Đà Nẵng. Dự án có quy mô 2 tòa, chiều cao 39 tầng, 2 tầng hầm đỗ xe, tổng diện tích 18.296 m2, mật độ xây dựng 70%.

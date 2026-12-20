@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh dự án Intercentral
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quy mô 42 ha theo mô hình TOD ngay giao lộ Võ Văn Kiệt – Hoàng Sa (Đông Anh), khởi công 08/10/2026"
+  - "Quy hoạch 7,2 ha mặt nước và ~4 ha công viên trung tâm"
+  - "Đa dạng sản phẩm từ căn hộ, văn phòng hạng A đến shophouse và biệt thự"
+cons:
+  - "Giá rumor 90–151 tr/m² chưa xác thực chính thức, ở mức cao so với khu vực hiện hữu"
+  - "Mới khởi công cuối 2026 nên thời gian chờ bàn giao và hoàn thiện tiện ích còn dài"
+  - "Báo chí từng lưu ý nhà đầu tư cần kiểm chứng năng lực thực thi và lịch sử triển khai của Hateco"
 ---
 
 Intercentral là dự án căn hộ cao tầng, địa chỉ Đại lộ Võ Văn Kiệt, xã Vĩnh Thanh (huyện Đông Anh cũ), Hà Nội. Dự án có tổng diện tích 43,89ha, mật độ xây dựng 27%.

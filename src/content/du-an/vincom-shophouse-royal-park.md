@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Vincom Shophouse Royal Park, Đông Hà, Quảng Trị
 updated: 2026-12-20
 source: salepro
+pros:
+  - "CĐT Vincom Retail (Vingroup), quy mô 13,2 ha mặt tiền Hùng Vương (Đông Hà, Quảng Trị), có sẵn Vincom Plaza"
+  - "Pháp lý sổ đỏ lâu dài từng căn"
+  - "Giá thứ cấp đã điều chỉnh về vùng dễ tiếp cận (3,2–4,6 tỷ/căn shophouse 75–87,5 m²)"
+cons:
+  - "Nhiều chủ nhà rao cắt lỗ, ngộp bank sâu (có biệt thự rao giảm gần 50%)"
+  - "Sức mua thương mại tại Đông Hà hạn chế, tỷ lệ lấp đầy kinh doanh chậm"
+  - "Thanh khoản chuyển nhượng thấp, khó kỳ vọng tăng giá nhanh"
 ---
 
 Vincom Shophouse Royal Park là dự án khu thương mại, shophouse của Vinhomes tại Đông Hà, Quảng Trị. Địa chỉ: 252 Hùng Vương, Đông Lương, Đông Hà, Quảng Trị. Dự án có quy mô 3 phân khu The Park, The Central và The Avenue, mật độ xây dựng 40%.

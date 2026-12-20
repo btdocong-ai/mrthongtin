@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án The Legend Residence, Hồng Bàng, Hải Phòng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí lõi quận Hồng Bàng cũ (Hải Phòng), đã bàn giao từ 2022 và có sổ hồng lâu dài"
+  - "Quy mô gọn chỉ 202 căn riêng tư, quản lý vận hành chuyên nghiệp bởi Savills"
+  - "Giá thuê tốt 15–25 triệu/tháng (1–2PN) nhờ tệp chuyên gia nước ngoài"
+cons:
+  - "Giá chuyển nhượng phân hóa mạnh và thanh khoản chậm ở căn lớn (3PN 124 m² rao ~54 tr/m² vs 93 m² ~92 tr/m²)"
+  - "Quỹ đất nhỏ (0,83 ha) nên thiếu cảnh quan công viên nội khu"
+  - "Chịu cạnh tranh từ các tòa cao cấp mới hơn như Golden Crown và Ambience"
 ---
 
 The Legend Residence là dự án căn hộ cao tầng của BRG Group tại Hồng Bàng, Hải Phòng. Địa chỉ: P. Trần Quang Khải/14 Hoàng Văn Thụ, Hồng Bàng, Hải Phòng. Dự án có tổng diện tích 8.318m2.

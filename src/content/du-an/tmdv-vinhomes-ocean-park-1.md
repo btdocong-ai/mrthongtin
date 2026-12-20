@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án TMDV Vinhomes Ocean Park 1
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí mặt trục lớn (Đại lộ 52 m, Đại Tây Dương 40 m), vỉa hè rộng, nhận nhà kinh doanh ngay"
+  - "Chính sách ưu đãi mạnh (chiết khấu 7,5%, HTLS 0% 36 tháng, hỗ trợ hoàn thiện 500 triệu và 60 tháng phí dịch vụ)"
+  - "Đơn giá đầu vào mềm hơn đáng kể so với shophouse sở hữu lâu dài cùng khu"
+cons:
+  - "Pháp lý đất TMDV chỉ sở hữu 50 năm, hạn chế tâm lý tích sản, tỷ lệ vay ngân hàng và biên tăng giá dài hạn"
+  - "Ngành nghề kinh doanh bị ràng buộc theo cụm quy hoạch trong HĐMB"
+  - "Cạnh tranh mạnh từ hệ thống shophouse chân đế OCP1, thanh khoản chuyển nhượng kén khách"
 ---
 
 TMDV Vinhomes Ocean Park 1 là dự án khu thương mại, shophouse của Vinhomes, địa chỉ Khu Đô Thị Vinhomes Ocean Park 1, Gia Lâm, Hà Nội.

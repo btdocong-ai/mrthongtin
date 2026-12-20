@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Eden Residences
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Quỹ biệt thự cực hiếm (75 căn) tại khu P yên tĩnh bậc nhất Ciputra, dãy P3 view thẳng hồ và sân golf"
+  - "Thiết kế 3 tầng nổi + 1 hầm tối ưu công năng, diện tích chuẩn 120–324 m² (căn đặc biệt ~530 m²)"
+  - "Pháp lý an toàn trong tổng thể Ciputra (QH 1/500, sổ đỏ lâu dài cho người Việt), cầu thuê ngoại giao ổn định"
+cons:
+  - "Giá bán siêu cao (403–505 tr/m², tổng giá 51,8–163,5 tỷ/căn), chỉ phù hợp tầng lớp siêu giàu tích sản"
+  - "Thanh khoản thứ cấp chậm do tổng vốn lớn; tỷ suất dòng tiền thuê thấp (~2%/năm)"
+  - "Chi phí hoàn thiện nội thất và phí quản lý vận hành hàng tháng cao"
 ---
 
 Eden Residences là dự án thấp tầng, địa chỉ Khu đô thị Nam Thăng Long - Ciputra, Phường Phú Thượng, Hà Nội. Dự án có quy mô 75 căn biệt thự, tổng diện tích 4,1ha.

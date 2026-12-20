@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Xanh Island Cát Bà, Cát Hải, Hải Phòng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mật độ xây dựng cực thấp 17,23% trên 49,9 ha, bãi biển Chu Tước dài 1 km và show pháo hoa của Sun Group"
+  - "Tiến độ tốt: tòa The Xanh 2 lên mái T12/2026 (dự kiến bàn giao 4/2027)"
+  - "Tổng giá Studio dễ tiếp cận từ 1,5–1,9 tỷ"
+cons:
+  - "Pháp lý sở hữu có thời hạn 70 năm (không phải đất ở lâu dài)"
+  - "Nguồn cung lớn (~3.500 căn hộ + ~877 thấp tầng) cạnh tranh mạnh với Flamingo và khách sạn đảo"
+  - "Tính mùa vụ du lịch biển miền Bắc rõ nét; phân khúc shophouse/biệt thự đòi hỏi vốn rất lớn"
 ---
 
 Xanh Island Cát Bà là dự án căn hộ cao tầng của Sun Group tại Cát Hải, Hải Phòng. Địa chỉ: Đảo Cát Bà, huyện Cát Hải, TP Hải Phòng. Dự án có quy mô 3500 căn, tổng diện tích 49,9ha, mật độ xây dựng 17,23%.

@@ -25,6 +25,15 @@ gallery:
     alt: Phối cảnh dự án D’. Diamant Bleu
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Nằm trong KĐT Việt Hưng đã phát triển hoàn chỉnh, cận kề công viên Long Biên và đón sóng cầu Trần Hưng Đạo (khởi công 8/2025)"
+  - "Quy mô căn hộ vừa phải (589 căn, diện tích 43,2–153,6 m², Duplex/Penthouse) kèm 3 tầng hầm đỗ xe"
+  - "Định vị bàn giao cao cấp (điều hòa âm trần Multi, thiết bị đồng bộ) cùng hơn 50 tiện ích tích hợp"
+cons:
+  - "Tích hợp 2 tháp văn phòng 19 tầng và khối shophouse thương mại lớn dễ gây đông đúc, giảm sự yên tĩnh của khu ở"
+  - "Mật độ xây dựng 40% tương đối cao so với các khu đô thị sinh thái tại Long Biên – Gia Lâm"
+  - "Cần kiểm tra kỹ pháp lý, bảo lãnh ngân hàng và tiến độ thi công thực tế do lịch sử uy tín đơn vị phát triển từng chịu ảnh hưởng"
+  - "Mặt bằng giá chính thức và hồ sơ đủ điều kiện bán hàng chưa công bố minh bạch rộng rãi trên các cổng tin lớn"
 ---
 
 D’. Diamant Bleu là dự án căn hộ cao tầng của Tân Hoàng Minh, địa chỉ Đường Vạn Hạnh, KĐT mới Việt Hưng, P. Việt Hưng, Hà Nội. Dự án có quy mô 01 tháp căn hộ; 02 tháp văn phòng; 21 căn shophouse, tổng diện tích 30.000 m2, mật độ xây dựng 40.00%.

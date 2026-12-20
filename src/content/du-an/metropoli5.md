@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh dự án Metropoli5
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Mật độ căn/sàn rất thấp (8–9 căn/sàn), hành lang rộng 2 m, thang máy Otis đảm bảo riêng tư"
+  - "Cam kết 1 chỗ đỗ ô tô/căn nhờ 3 tầng hầm thông 5 tòa"
+  - "Sát Đại lộ Thăng Long và Vành đai 3.5; có chính sách chiết khấu bàn giao thô 8 tr/m²"
+cons:
+  - "Giá cao (~75–105 tr/m², 2PN 5,8–8,4 tỷ) tại Nam An Khánh, cạnh tranh trực diện với Smart City"
+  - "Mật độ xây dựng 40% với 5 tòa 40 tầng trên 2,38 ha làm hẹp không gian cảnh quan mặt đất"
+  - "Chủ đầu tư Vietradico ít độ phủ thương hiệu hơn các ông lớn cùng khu vực"
 ---
 
 Metropoli5 là dự án căn hộ cao tầng, địa chỉ Khu đô thị Nam An Khánh, Xã An Khánh, Thành phố Hà Nội. Dự án có tổng diện tích ~23.872 m².

@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Flamingo Cát Bà, Cát Hải, Hải Phòng
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí độc tôn ngay bãi tắm Cát Cò 1–2 tầm nhìn vịnh Lan Hạ"
+  - "Điểm sáng pháp lý trong phân khúc nghỉ dưỡng: đã cấp sổ hồng thời hạn 70 năm"
+  - "Đã đi vào vận hành thực tế giúp kiểm chứng công suất phòng, đón hạ tầng du lịch Cát Bà"
+cons:
+  - "Pháp lý sở hữu có thời hạn 70 năm (không phải đất ở lâu dài)"
+  - "Tính mùa vụ du lịch đảo miền Bắc rất mạnh và phụ thuộc lưu thông phà/cáp treo"
+  - "Cạnh tranh lớn từ Xanh Island 49,9 ha; lợi suất thuê ròng thấp sau chi phí vận hành"
 ---
 
 Flamingo Cát Bà là dự án căn hộ cao tầng của Flamingo Holdings tại Cát Hải, Hải Phòng. Địa chỉ: Bãi tắm Cát Cò 1-2, Cát Bà, TP. Hải Phòng. Dự án có tổng diện tích 77.843 m2, mật độ xây dựng 13,2%.

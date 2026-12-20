@@ -24,6 +24,14 @@ gallery:
     alt: Phối cảnh dự án Noble Palace Tây Hồ
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí lõi Ciputra – Tây Hồ Tây gồm 469 dinh thự và shopvilla đẳng cấp"
+  - "100% căn có tầng hầm riêng, 5 tầng nổi (120–463 m²), hướng tới giới siêu giàu"
+  - "Hưởng lợi trực tiếp từ trung tâm R&D Samsung và Lotte Mall West Lake"
+cons:
+  - "Giá khởi điểm cực cao 700–800 tr/m², tổng vốn hàng trăm tỷ đồng mỗi căn"
+  - "Thanh khoản thứ cấp và tỷ suất dòng tiền cho thuê rất thấp"
+  - "Giao dịch qua Hợp đồng bảo đảm, người mua cần rà soát kỹ điều kiện pháp lý chuyển HĐMB"
 ---
 
 Noble Palace Tây Hồ là dự án thấp tầng của Sunshine Group, địa chỉ KĐT Nam Thăng Long - Ciputra, phường Phú Thượng Hà Nội. Dự án có quy mô 469 căn, tổng diện tích 17Ha.

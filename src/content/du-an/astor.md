@@ -25,6 +25,14 @@ gallery:
     alt: Phối cảnh dự án Astor 1
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Tọa lạc trong quần thể Ciputra hoàn thiện cộng đồng quốc tế, gần Võ Chí Công – Lotte Mall – Nội Bài"
+  - "Giới hạn 350 căn với 25 tiện ích nội khu, CBRE vận hành, hưởng hệ sinh thái sân golf/trường quốc tế Ciputra"
+  - "Đơn giá dự kiến (~95 tr/m²) mềm hơn đáng kể so với nhóm siêu sang kế cận (Starlake, Noble Crystal, Maison Privée)"
+cons:
+  - "Quỹ đất rất nhỏ (0,36 ha), thiếu cảnh quan mặt đất riêng, phụ thuộc tiện ích chung Ciputra"
+  - "Chỉ có 2 tầng hầm cho 350 căn hộ cao 40 tầng, cần theo dõi bài toán chỗ đỗ ô tô thực tế"
+  - "Chủ đầu tư Pristie ít độ phủ thương hiệu đại chúng; cạnh tranh cho thuê mạnh trong Ciputra – Ngoại Giao Đoàn"
 ---
 
 Astor 1 là dự án căn hộ cao tầng, địa chỉ Lô IA25, KĐT Nam Thăng Long – Ciputra, Phú Thượng, Hà Nội. Dự án có quy mô 40 tầng nổi + 2 tầng hầm, tổng diện tích 0,36 ha, mật độ xây dựng 37.07%.

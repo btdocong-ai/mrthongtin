@@ -27,6 +27,14 @@ gallery:
     alt: Phối cảnh tổng thể dự án Palm City, Thủ Đức, TP.HCM
 updated: 2026-12-20
 source: salepro
+pros:
+  - "Vị trí kim cương 30,2 ha mặt tiền Song Hành cao tốc, bao bọc bởi sông Giồng Ông Tố (Quận 2 cũ)"
+  - "Hưởng lợi lớn từ nút giao An Phú hoàn thiện 2026 (về Quận 1 chỉ ~8–10 phút)"
+  - "Các phân khu cũ đã hình thành cộng đồng văn minh, có điện dự phòng 100%"
+cons:
+  - "Biến động cổ đông lớn: Keppel đã thoái vốn, hiện Nam Rạch Chiếc do Palm Gateway (82%) & CHD (18%) nắm và vừa huy động 1.900 tỷ trái phiếu (T12/2026)"
+  - "Rủi ro tiến độ và áp lực tài chính cho GĐ3–4 (Palm River)"
+  - "Chưa công bố bảng giá mở bán chính thức cho phân khu mới"
 ---
 
 Palm City là dự án căn hộ cao tầng của Hướng Việt Properties tại Thủ Đức, TP.HCM. Địa chỉ: Đường Song Hành Cao Tốc, Phường Bình Trưng, Thành phố Hồ Chí Minh.. Dự án có quy mô 30.2ha, tổng diện tích 4 tòa, 620 căn hộ, 4,2ha công viên ven sông, 5 thang máy/ sàn, 4-6 căn/ sàn, đậu xe 1:1, mật độ xây dựng 33%.
