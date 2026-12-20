@@ -1,0 +1,281 @@
+{
+  "trigrams": {
+    "1": {
+      "name": "Khảm",
+      "element": "Thủy",
+      "group": "dong_tu_menh",
+      "groupLabel": "Đông Tứ Mệnh",
+      "dir": "N"
+    },
+    "2": {
+      "name": "Khôn",
+      "element": "Thổ",
+      "group": "tay_tu_menh",
+      "groupLabel": "Tây Tứ Mệnh",
+      "dir": "SW"
+    },
+    "3": {
+      "name": "Chấn",
+      "element": "Mộc",
+      "group": "dong_tu_menh",
+      "groupLabel": "Đông Tứ Mệnh",
+      "dir": "E"
+    },
+    "4": {
+      "name": "Tốn",
+      "element": "Mộc",
+      "group": "dong_tu_menh",
+      "groupLabel": "Đông Tứ Mệnh",
+      "dir": "SE"
+    },
+    "6": {
+      "name": "Càn",
+      "element": "Kim",
+      "group": "tay_tu_menh",
+      "groupLabel": "Tây Tứ Mệnh",
+      "dir": "NW"
+    },
+    "7": {
+      "name": "Đoài",
+      "element": "Kim",
+      "group": "tay_tu_menh",
+      "groupLabel": "Tây Tứ Mệnh",
+      "dir": "W"
+    },
+    "8": {
+      "name": "Cấn",
+      "element": "Thổ",
+      "group": "tay_tu_menh",
+      "groupLabel": "Tây Tứ Mệnh",
+      "dir": "NE"
+    },
+    "9": {
+      "name": "Ly",
+      "element": "Hỏa",
+      "group": "dong_tu_menh",
+      "groupLabel": "Đông Tứ Mệnh",
+      "dir": "S"
+    }
+  },
+  "directions": {
+    "N": {
+      "label": "Bắc",
+      "degreeRange": "337.5° – 22.5°",
+      "trigram": 1,
+      "element": "Thủy",
+      "climateScore": 3,
+      "climateTag": "Mát, lạnh mùa đông",
+      "climateNote": "Ít nắng trực tiếp, mát vào mùa hè nhưng đón gió lạnh mùa đông Bắc Bộ; hợp phòng ngủ và ban công có kính kín gió."
+    },
+    "NE": {
+      "label": "Đông Bắc",
+      "degreeRange": "22.5° – 67.5°",
+      "trigram": 8,
+      "element": "Thổ",
+      "climateScore": 3,
+      "climateTag": "Gió mùa đông lạnh",
+      "climateNote": "Mát mùa hè, nắng sớm nhẹ, nhưng mùa đông chịu gió mùa Đông Bắc trực diện; cần cửa cách âm – cách nhiệt tốt."
+    },
+    "E": {
+      "label": "Đông",
+      "degreeRange": "67.5° – 112.5°",
+      "trigram": 3,
+      "element": "Mộc",
+      "climateScore": 4,
+      "climateTag": "Nắng sáng dịu, thoáng",
+      "climateNote": "Đón nắng sớm giàu năng lượng, buổi chiều mát rượi. Rất dễ bán lại và cho thuê tốt tại Hà Nội."
+    },
+    "SE": {
+      "label": "Đông Nam",
+      "degreeRange": "112.5° – 157.5°",
+      "trigram": 4,
+      "element": "Mộc",
+      "climateScore": 5,
+      "climateTag": "Hướng vàng khí hậu",
+      "climateNote": "Đón gió mát mùa hè, tránh gió bấc mùa đông, không bị nắng gắt. Thanh khoản và giữ giá tốt nhất thị trường chung cư."
+    },
+    "S": {
+      "label": "Nam",
+      "degreeRange": "157.5° – 202.5°",
+      "trigram": 9,
+      "element": "Hỏa",
+      "climateScore": 5,
+      "climateTag": "Mát quanh năm",
+      "climateNote": "Mát mẻ mùa hè, ấm áp mùa đông, ánh sáng ổn định suốt ngày. Rất được ưa chuộng ở cả nhà đất lẫn chung cư."
+    },
+    "SW": {
+      "label": "Tây Nam",
+      "degreeRange": "202.5° – 247.5°",
+      "trigram": 2,
+      "element": "Thổ",
+      "climateScore": 2,
+      "climateTag": "Nắng chiều khá gắt",
+      "climateNote": "Hứng nắng xế chiều từ 14h–17h mùa hè nhưng thoáng gió hơn chính Tây. Nên dùng kính Low-E, rèm cản nhiệt 2 lớp và trồng cây ban công."
+    },
+    "W": {
+      "label": "Tây",
+      "degreeRange": "247.5° – 292.5°",
+      "trigram": 7,
+      "element": "Kim",
+      "climateScore": 1,
+      "climateTag": "Nắng gắt buổi chiều",
+      "climateNote": "Nhiệt độ cao vào chiều mùa hè, tốn điện điều hòa hơn 15–25%. Bù lại giá mua thường mềm hơn 3–7% so với căn Đông Nam cùng tòa."
+    },
+    "NW": {
+      "label": "Tây Bắc",
+      "degreeRange": "292.5° – 337.5°",
+      "trigram": 6,
+      "element": "Kim",
+      "climateScore": 2,
+      "climateTag": "Nắng chiều & gió lạnh",
+      "climateNote": "Mùa hè hứng nắng chiều muộn, mùa đông hơi lạnh; nên ưu tiên tòa có kính Low-E full trần hoặc có tòa lân cận che nắng tây."
+    }
+  },
+  "stars": {
+    "sinh_khi": {
+      "label": "Sinh Khí",
+      "isGood": true,
+      "rank": 1,
+      "summary": "Đại cát về tài lộc, thăng tiến sự nghiệp và vượng khí dài hạn.",
+      "useFor": "Cửa chính, phòng khách, bàn làm việc"
+    },
+    "thien_y": {
+      "label": "Thiên Y",
+      "isGood": true,
+      "rank": 2,
+      "summary": "Tốt cho sức khỏe, bình an, có quý nhân phù trợ và tài vận ổn định.",
+      "useFor": "Phòng ngủ chính, hướng bếp, bàn thờ"
+    },
+    "dien_nien": {
+      "label": "Diên Niên",
+      "isGood": true,
+      "rank": 3,
+      "summary": "Củng cố hòa khí gia đình, tình cảm bền chặt và quan hệ làm ăn vững vàng.",
+      "useFor": "Cửa chính, phòng khách, phòng ngủ vợ chồng"
+    },
+    "phuc_vi": {
+      "label": "Phục Vị",
+      "isGood": true,
+      "rank": 4,
+      "summary": "Mang lại sự an yên, tập trung tinh thần, tốt cho học hành và giữ của.",
+      "useFor": "Phòng thờ, phòng học, phòng làm việc"
+    },
+    "hoa_hai": {
+      "label": "Họa Hại",
+      "isGood": false,
+      "rank": 5,
+      "summary": "Dễ gặp thị phi nhỏ, trục trặc vặt trong giao tiếp; mức độ nhẹ nhất trong 4 hướng xấu.",
+      "counterStar": "phuc_vi"
+    },
+    "luc_sat": {
+      "label": "Lục Sát",
+      "isGood": false,
+      "rank": 6,
+      "summary": "Dễ xáo trộn tình cảm, bất đồng nội bộ hoặc hao hụt nhỏ nếu bố trí khí không thông.",
+      "counterStar": "dien_nien"
+    },
+    "ngu_quy": {
+      "label": "Ngũ Quỷ",
+      "isGood": false,
+      "rank": 7,
+      "summary": "Dễ phát sinh tranh cãi, công việc hay gặp trở ngại bất ngờ; cần dùng Sinh Khí chế hóa.",
+      "counterStar": "sinh_khi"
+    },
+    "tuyet_menh": {
+      "label": "Tuyệt Mệnh",
+      "isGood": false,
+      "rank": 8,
+      "summary": "Hướng xung mạnh nhất theo Bát Trạch; nên hóa giải kỹ bằng hướng bếp Thiên Y và ngũ hành cửa.",
+      "counterStar": "thien_y"
+    }
+  },
+  "matrix": {
+    "1": {
+      "SE": "sinh_khi",
+      "E": "thien_y",
+      "S": "dien_nien",
+      "N": "phuc_vi",
+      "SW": "tuyet_menh",
+      "NE": "ngu_quy",
+      "NW": "luc_sat",
+      "W": "hoa_hai"
+    },
+    "2": {
+      "NE": "sinh_khi",
+      "W": "thien_y",
+      "NW": "dien_nien",
+      "SW": "phuc_vi",
+      "N": "tuyet_menh",
+      "SE": "ngu_quy",
+      "S": "luc_sat",
+      "E": "hoa_hai"
+    },
+    "3": {
+      "S": "sinh_khi",
+      "N": "thien_y",
+      "SE": "dien_nien",
+      "E": "phuc_vi",
+      "W": "tuyet_menh",
+      "NW": "ngu_quy",
+      "NE": "luc_sat",
+      "SW": "hoa_hai"
+    },
+    "4": {
+      "N": "sinh_khi",
+      "S": "thien_y",
+      "E": "dien_nien",
+      "SE": "phuc_vi",
+      "NE": "tuyet_menh",
+      "SW": "ngu_quy",
+      "W": "luc_sat",
+      "NW": "hoa_hai"
+    },
+    "6": {
+      "W": "sinh_khi",
+      "NE": "thien_y",
+      "SW": "dien_nien",
+      "NW": "phuc_vi",
+      "S": "tuyet_menh",
+      "E": "ngu_quy",
+      "N": "luc_sat",
+      "SE": "hoa_hai"
+    },
+    "7": {
+      "NW": "sinh_khi",
+      "SW": "thien_y",
+      "NE": "dien_nien",
+      "W": "phuc_vi",
+      "E": "tuyet_menh",
+      "S": "ngu_quy",
+      "SE": "luc_sat",
+      "N": "hoa_hai"
+    },
+    "8": {
+      "SW": "sinh_khi",
+      "NW": "thien_y",
+      "W": "dien_nien",
+      "NE": "phuc_vi",
+      "SE": "tuyet_menh",
+      "N": "ngu_quy",
+      "E": "luc_sat",
+      "S": "hoa_hai"
+    },
+    "9": {
+      "E": "sinh_khi",
+      "SE": "thien_y",
+      "N": "dien_nien",
+      "S": "phuc_vi",
+      "NW": "tuyet_menh",
+      "W": "ngu_quy",
+      "SW": "luc_sat",
+      "NE": "hoa_hai"
+    }
+  },
+  "elementMatRemedies": {
+    "Thủy": "Đặt thảm cửa màu xanh lá (Mộc) hoặc cây xanh nhỏ cạnh lối vào để tiết giảm Thủy khí xấu.",
+    "Hỏa": "Đặt thảm cửa tông vàng kem, nâu đất (Thổ) tại cửa chính để hóa giải Hỏa khí gắt.",
+    "Mộc": "Đặt thảm cửa tông đỏ trầm, đất nung, cam ấm (Hỏa) giúp chuyển hóa Mộc khí xấu.",
+    "Kim": "Đặt thảm cửa màu xanh dương đậm hoặc đen (Thủy) ở sảnh vào để tiết bớt Kim khí.",
+    "Thổ": "Đặt thảm cửa tông trắng, xám bạc, ghi sáng (Kim) và giữ lối vào luôn sáng thoáng."
+  }
+}

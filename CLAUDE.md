@@ -16,6 +16,7 @@ Nguồn thiết kế: `_handoff/` (gitignored, chỉ có trên máy anh). Đối
 ## Đã chốt với anh (ghi đè handoff nếu khác)
 - Astro thay Next.js. Tên miền `.com`.
 - **Chữ trên nút vàng = trắng `#FFFFFF`** (anh chốt 21/12/2026, thay quy định chữ xanh than cũ; `.btn-gold` trong `site.css`, hover nền champagne vẫn chữ trắng).
+- **Chữ diễn giải đầu mỗi công cụ** (`.tool-head p`) nhỏ hơn chữ thân 20% (`calc(var(--body) * .8)` trong `site.css`, anh chốt 21/12/2026). Không đặt cỡ riêng cho từng trang.
 - Menu 5 tab (sửa trong `navigation.json`): Trang chủ · Góc nhìn Mr.Thông tin · Hub khu vực ▾ · Tra cứu dự án · Kho công cụ. Tab sáng tự tính theo URL (`lib/nav.ts`). Điện thoại: thanh tab dưới + menu 3 gạch + tìm kiếm toàn màn hình (Ctrl K).
 - Tên mục: "Góc nhìn Mr.Thông tin". Chuyên đề (collection `chuyen-de`): Quy hoạch & Chu kỳ, Bài toán Dòng tiền, Thẩm định Thực địa, Góc khuất & Kinh nghiệm.
 - Route chuẩn theo bản giao diện. Đường dẫn ngắn: `/hub-khu-*`, `/tinh-dong-tien` (redirect config), `/du-an/{slug}`, `/so-sanh/{slug}` (trang redirect noindex).
@@ -56,6 +57,8 @@ src/pages/search.json.ts chỉ mục Ctrl K
 - **3 Hub vùng miền** (19/12/2026): `mien-bac` (Quảng Ninh, Hải Phòng, Bắc Ninh, Ninh Bình, Phú Thọ, Thái Nguyên, Tuyên Quang), `mien-trung` (Thanh Hóa, Nghệ An, Quảng Trị, Đà Nẵng, Khánh Hòa), `mien-nam` (TP.HCM, Đồng Nai, Tây Ninh, An Giang): 103 dự án salepro vùng 2,4,5,6,7,8,9. `province` là chuỗi tự do theo **địa giới mới 2025** (Bình Dương, Vũng Tàu → TP.HCM; Long An → Tây Ninh; Phú Quốc → An Giang; Hà Nam → Ninh Bình; Vĩnh Phúc → Phú Thọ; Bắc Giang → Bắc Ninh). `isMien()` trong `labels.ts`: Hub miền ẩn bản đồ hạ tầng và giá theo quý, hiện khối "theo tỉnh thành". Menu Hub chia 2 nhóm Hà Nội / Toàn quốc. Số liệu Hub miền sinh bằng `tools/nhap-du-an/make-hubs.mjs`.
 - Ảnh bìa dự án vùng miền: ưu tiên ảnh phối cảnh trên web chủ đầu tư (`tools/nhap-du-an/anh-chu-dau-tu.json`: Sun Group, Vinhomes market, Masterise, MIK, Khang Điền), tiếp theo là ảnh phối cảnh tổng tìm qua Google/Bing Ảnh đã xem tay (`anh-cand-*.json` = ứng viên, `anh-pick-*.json` = số thứ tự ảnh đã chọn), cuối cùng mới dùng ảnh bìa salepro (có chữ). Không dùng ảnh nội thất, sự kiện, bản đồ, ảnh có logo/dấu web (batdongsan `_wm`, url web đại lý in trên ảnh). Tra Google Ảnh hàng loạt bị chặn 429 sau ~35 lượt: tra chậm, không vượt CAPTCHA. Slug chuẩn: không dấu, bỏ hậu tố `tt/ct/-1`, thấp tầng thêm `-thap-tang`.
 - Tra cứu có 6 nhóm lọc (Khu vực, Tỉnh thành, Chủ đầu tư, Loại hình, Khoảng giá, Tình trạng), lưu trên URL: `?khu=&tinh=&chu-dau-tu=&loai=&tam-tien=&tinh-trang=&q=` (`routes.traCuu`).
+- **Cụm Phong thủy và xây dựng v2.0** (21/12/2026, gói `goi-phong-thuy-v2`): lõi `src/lib/fengshui-core.ts` + dữ liệu `src/data/phong-thuy/*.json` (Bát Trạch 8×8 + vi khí hậu Hà Nội, 3 hệ Lỗ Ban, Can Chi/Tam Tai/Kim Lâu/Hoang Ốc). 3 trang tông Editorial Architectural trong `.fs-ed` (`kho-cong-cu/_fs.css`: nền `#F5F2EB`, nhấn `#B85D43`, chữ `#232323`): `/kho-cong-cu/huong-nha-theo-tuoi/`, `/kho-cong-cu/thuoc-lo-ban/` (mới), `/kho-cong-cu/nam-dep-lam-nha/` (đổi tên "Tuổi mua nhà và mượn tuổi", giữ URL). Thẻ "Công cụ khác" dùng `FsSiblings.astro`. Hướng nhà nối sang Tra cứu bằng `routes.traCuu({ huong: "SE,E,S,N", loai })`: trang Tra cứu chỉ hiện dải thông báo + nút Zalo (hồ sơ dự án chưa có hướng từng căn, không lọc). Đã sửa so với gói gốc: ghi chú mẫu 810 mm thước 42,9 là cung Bản (gói ghi Tài); câu "tuổi bạn đời rất đẹp" chỉ hiện khi sạch cả 3 hạn; tránh chữ "undefined" ở kết luận ban công.
+- **Lịch sử giá theo quý · Bản 2.1.0** (21/12/2026): dữ liệu `src/data/lich-su-gia/series.json` (khoá `zone__type__segment__tier`, 21 quý, hiện là số liệu mẫu sinh từ chuỗi cũ) + `meta.json` (nguồn, `isSampleData`, mốc sự kiện; sửa trong CMS). Bộ tính `src/lib/price-history.ts`. Căn hộ 4 khu đồng bộ `quarterlyPrices` của Hub lúc build. Khi có số thật: thay `series.json`, bỏ tích "Đang là số liệu mẫu".
 
 ## Hạ tầng (đã dựng 19/12/2026)
 - GitHub Pages (repo `btdocong-ai/mrthongtin`, build từ Actions, Enforce HTTPS) sau Cloudflare proxy (cam), SSL Full (strict), Always Use HTTPS, Bot Fight Mode, Always Online.
@@ -68,7 +71,7 @@ src/pages/search.json.ts chỉ mục Ctrl K
 Title/description/canonical/OG/Twitter tự sinh (BaseLayout). JSON-LD: Organization (mọi trang), BreadcrumbList, Article (bài), FAQPage (Có nên mua). Sitemap loại trừ trang nội bộ/redirect. Ảnh hero `loading=eager fetchpriority=high`, còn lại lazy. Ảnh tải lên: WebP, tên không dấu, có Alt.
 
 ## Đo lường
-`Analytics.astro`: GA4 + Clarity (env → settings.analytics). `window.mrtTrack(name, params)`. Sự kiện: `zalo_click`, `form_submit_click`, `generate_lead`, `form_submit_fallback`, `cashflow_interact`, `quiz_complete`.
+`Analytics.astro`: GA4 + Clarity (env → settings.analytics). `window.mrtTrack(name, params)`. Sự kiện: `zalo_click`, `form_submit_click`, `generate_lead`, `form_submit_fallback`, `cashflow_interact`, `price_history_interact`, `fengshui_interact`, `quiz_complete`.
 
 ## Kiểm tra trước khi đẩy
 `npm run build` · dò link chết trong `dist` (mọi href/src nội bộ + neo) · quét tràn ngang 360/390/412.

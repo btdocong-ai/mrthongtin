@@ -1,0 +1,175 @@
+{
+  "can": [
+    "Giáp",
+    "Ất",
+    "Bính",
+    "Đinh",
+    "Mậu",
+    "Kỷ",
+    "Canh",
+    "Tân",
+    "Nhâm",
+    "Quý"
+  ],
+  "chi": [
+    "Tý",
+    "Sửu",
+    "Dần",
+    "Mão",
+    "Thìn",
+    "Tỵ",
+    "Ngọ",
+    "Mùi",
+    "Thân",
+    "Dậu",
+    "Tuất",
+    "Hợi"
+  ],
+  "tamTaiGroups": [
+    {
+      "birthChis": [
+        8,
+        0,
+        4
+      ],
+      "badChis": [
+        2,
+        3,
+        4
+      ],
+      "label": "Thân – Tý – Thìn gặp năm Dần – Mão – Thìn"
+    },
+    {
+      "birthChis": [
+        2,
+        6,
+        10
+      ],
+      "badChis": [
+        8,
+        9,
+        10
+      ],
+      "label": "Dần – Ngọ – Tuất gặp năm Thân – Dậu – Tuất"
+    },
+    {
+      "birthChis": [
+        5,
+        9,
+        1
+      ],
+      "badChis": [
+        11,
+        0,
+        1
+      ],
+      "label": "Tỵ – Dậu – Sửu gặp năm Hợi – Tý – Sửu"
+    },
+    {
+      "birthChis": [
+        11,
+        3,
+        7
+      ],
+      "badChis": [
+        5,
+        6,
+        7
+      ],
+      "label": "Hợi – Mão – Mùi gặp năm Tỵ – Ngọ – Mùi"
+    }
+  ],
+  "tamHopGroups": [
+    [
+      8,
+      0,
+      4
+    ],
+    [
+      2,
+      6,
+      10
+    ],
+    [
+      5,
+      9,
+      1
+    ],
+    [
+      11,
+      3,
+      7
+    ]
+  ],
+  "lucHopPairs": {
+    "0": 1,
+    "1": 0,
+    "2": 11,
+    "11": 2,
+    "3": 10,
+    "10": 3,
+    "4": 9,
+    "9": 4,
+    "5": 8,
+    "8": 5,
+    "6": 7,
+    "7": 6
+  },
+  "kimLauTypes": {
+    "1": {
+      "name": "Kim Lâu Thân",
+      "impact": "Bất lợi trực tiếp cho bản thân gia chủ đứng tên động thổ."
+    },
+    "3": {
+      "name": "Kim Lâu Thê",
+      "impact": "Ảnh hưởng hòa khí, sức khỏe của người bạn đời."
+    },
+    "6": {
+      "name": "Kim Lâu Tử",
+      "impact": "Bất lợi cho đường con cái trong năm làm nhà."
+    },
+    "8": {
+      "name": "Kim Lâu Súc",
+      "impact": "Ảnh hưởng kinh tế, làm ăn hoặc tài sản tích lũy."
+    }
+  },
+  "hoangOcCungs": {
+    "1": {
+      "name": "Nhất Cát",
+      "isGood": true,
+      "meaning": "Làm nhà hay mua nhà đều an cư, mọi việc hanh thông."
+    },
+    "2": {
+      "name": "Nhì Nghi",
+      "isGood": true,
+      "meaning": "Hưng vượng, giàu có, tài lộc tăng tiến sau khi về nhà mới."
+    },
+    "3": {
+      "name": "Tam Địa Sát",
+      "isGood": false,
+      "meaning": "Cung xấu về sức khỏe gia chủ khi động thổ xây mới."
+    },
+    "4": {
+      "name": "Tứ Tấn Tài",
+      "isGood": true,
+      "meaning": "Phúc lộc dồi dào, tài chính khởi sắc mạnh mẽ."
+    },
+    "5": {
+      "name": "Ngũ Thọ Tử",
+      "isGood": false,
+      "meaning": "Cung xung nặng nhất của Hoang Ốc; nên tránh động thổ hoặc mượn tuổi."
+    },
+    "6": {
+      "name": "Lục Hoang Ốc",
+      "isGood": false,
+      "meaning": "Khó tụ khí, gia đạo dễ bất an nếu tự đứng làm lễ động thổ."
+    }
+  },
+  "muonTuoiChecklist": [
+    "1. Chọn người mượn tuổi: Ưu tiên nam giới, sức khỏe tốt, gia đạo êm ấm, không đang có tang và chưa cho người khác mượn tuổi trong cùng thời gian.",
+    "2. Làm giấy bán nhà tượng trưng: Gia chủ viết giấy tượng trưng nhượng quyền làm lễ động thổ cho người được mượn tuổi trước ngày khởi công.",
+    "3. Thực hiện nghi lễ: Người mượn tuổi trực tiếp khấn và cuốc nhát cuốc đầu tiên (động thổ), làm lễ cất nóc và lễ nhập trạch; gia chủ tạm lánh mặt trong khoảng 15–30 phút làm lễ.",
+    "4. Trường hợp mua chung cư / nhà xây sẵn: Thủ tục nhẹ nhàng hơn rất nhiều — chỉ cần người mượn tuổi làm lễ nhập trạch lấy ngày đẹp, không cần động thổ.",
+    "5. Thủ tục chuộc nhà: Sau khi hoàn thiện, gia chủ chọn ngày đẹp làm lễ chuộc nhà tượng trưng (giá cao hơn giấy bán tượng trưng) và tự tay dâng hương chính thức về ở."
+  ]
+}

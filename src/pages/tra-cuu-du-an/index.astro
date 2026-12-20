@@ -4,6 +4,7 @@ import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
 import ProjectCard from '@/components/du-an/ProjectCard.astro';
 import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
 import PhanTichThucTe from '@/components/bai-viet/PhanTichThucTe.astro';
 import { getDuAnList, getKhuList, getBaiPhanTichList } from '@/lib/data';
 import { TAM_TIEN, TAM_TIEN_LABEL, STATUS_LABEL, LOAI_HINH, TINH_TRANG, tamTienOf } from '@/lib/labels';
@@ -109,6 +110,20 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
       </div>
     </section>
 
+    {/* Đến từ công cụ Hướng nhà theo tuổi: ?huong=W,NE,SW,NW */}
+    <aside class="tc-huong" data-huong-note hidden>
+      <span class="tc-huong-ico"><Icon name="compass" size={20} /></span>
+      <div class="tc-huong-tx">
+        <b>Đang tìm căn hướng <span data-huong-list></span></b>
+        <p>Hồ sơ dự án chưa ghi hướng từng căn. Nhắn tôi tên dự án anh chị đang xem, tôi lọc quỹ căn đúng hướng cửa và ban công.</p>
+      </div>
+      <div class="tc-huong-acts">
+        <a class="tc-huong-zalo" href={links.zalo} target={links.isZaloExternal ? '_blank' : undefined} rel="noopener">Lọc căn theo hướng qua Zalo</a>
+        <a class="tc-huong-back" href={routes.huongNha()} data-huong-back>Đổi năm sinh</a>
+        <button type="button" class="tc-huong-x" data-huong-close aria-label="Ẩn thông báo hướng">×</button>
+      </div>
+    </aside>
+
     {/* 2. Project Grid (2-col Mobile, 2-col Tablet, 3-col Desktop) */}
     <div class="tc-grid" data-grid>{projects.map((p) => <ProjectCard p={p} />)}</div>
 
@@ -162,6 +177,19 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
     if (val) sel[k] = val;
   });
   if (params.get('q')) q.value = params.get('q')!;
+
+  // Hướng hợp mệnh mang từ công cụ Hướng nhà theo tuổi (chỉ hiện thông báo, không lọc vì hồ sơ chưa ghi hướng từng căn)
+  const HUONG_LABEL: Record<string, string> = { N: 'Bắc', NE: 'Đông Bắc', E: 'Đông', SE: 'Đông Nam', S: 'Nam', SW: 'Tây Nam', W: 'Tây', NW: 'Tây Bắc' };
+  let huong = (params.get('huong') || '').split(',').filter((c) => c in HUONG_LABEL).join(',');
+  const huongNote = document.querySelector<HTMLElement>('[data-huong-note]');
+  if (huong && huongNote) {
+    huongNote.querySelector('[data-huong-list]')!.textContent = huong.split(',').map((c) => HUONG_LABEL[c]).join(', ');
+    const back = huongNote.querySelector<HTMLAnchorElement>('[data-huong-back]');
+    const ref = document.referrer && new URL(document.referrer, location.href);
+    if (back && ref && ref.origin === location.origin && ref.pathname === back.pathname) back.href = ref.pathname + ref.search;
+    huongNote.hidden = false;
+    huongNote.querySelector('[data-huong-close]')?.addEventListener('click', () => { huongNote.hidden = true; huong = ''; apply(false); });
+  }
 
   const PAGE_SIZE = 12;
   let visibleLimit = PAGE_SIZE;
@@ -220,6 +248,7 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
     const p = new URLSearchParams();
     Object.entries(URLKEY).forEach(([k, u]) => { if (sel[k]) p.set(u, sel[k]); });
     if (q.value.trim()) p.set('q', q.value.trim());
+    if (huong) p.set('huong', huong);
     history.replaceState(null, '', location.pathname + (p.toString() ? `?${p}` : ''));
   }
 
@@ -434,5 +463,26 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
     .tc-grid :global(.pcard .ft .gate){display:none!important}
     .tc-grid :global(.pc-chip){font-size:8.5px!important;padding:2px 5px!important}
     .tc-grid :global(.pcard .ft .go){font-size:10px!important}
+  }
+</style>
+
+<style is:global>
+  .tc-huong{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin:0 0 20px;padding:16px 18px;border-radius:16px;background:#F5F2EB;border:1px solid rgba(184,93,67,.25);color:#232323}
+  .tc-huong[hidden]{display:none}
+  .tc-huong-ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#F4E9E4;color:#B85D43}
+  .tc-huong-tx b{display:block;font:700 15.5px/1.35 var(--f-head)}
+  .tc-huong-tx p{margin:4px 0 0;font-size:14px;line-height:1.55;color:#4A4744}
+  .tc-huong-acts{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .tc-huong-zalo{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#B85D43;color:#fff!important;font:700 14px/1.2 var(--f-head);text-decoration:none}
+  .tc-huong-zalo:hover{background:#9E4C35}
+  .tc-huong-back{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:#8F4632;font:600 14px/1.2 var(--f-head);text-decoration:underline;text-underline-offset:3px}
+  .tc-huong-x{width:36px;height:36px;border:0;border-radius:999px;background:transparent;color:#6B6560;font-size:22px;line-height:1;cursor:pointer}
+  .tc-huong-x:hover{background:#EDE7DC}
+  @media (max-width:760px){
+    .tc-huong{grid-template-columns:auto minmax(0,1fr);padding:14px}
+    .tc-huong-acts{grid-column:1 / -1;justify-content:flex-start}
+    .tc-huong-zalo{flex:1 1 auto;justify-content:center}
+    .tc-huong-x{position:absolute;right:8px;top:8px}
+    .tc-huong{position:relative;padding-right:40px}
   }
 </style>

@@ -1,0 +1,366 @@
+{
+  "rulers": {
+    "522": {
+      "id": "522",
+      "name": "Thước 52,2 cm (Thông thủy)",
+      "cycleMm": 522,
+      "usage": "Đo khoảng không lọt sáng: cửa chính, cửa thông phòng, cửa sổ, ô thoáng, giếng trời.",
+      "bigCungs": [
+        {
+          "name": "Quý Nhân",
+          "isGood": true,
+          "meaning": "Gia cảnh khả quan, gặp quý nhân giúp đỡ, bạn bè trung thành.",
+          "smallCungs": [
+            "Quyền Lộc",
+            "Trung Tín",
+            "Tác Quan",
+            "Phát Đạt",
+            "Thông Minh"
+          ]
+        },
+        {
+          "name": "Hiểm Họa",
+          "isGood": false,
+          "meaning": "Dễ hao tán tài sản, gia đạo bất ổn hoặc vướng chuyện bất trắc.",
+          "smallCungs": [
+            "Án Thành",
+            "Hỗn Nhân",
+            "Thất Hiếu",
+            "Tai Họa",
+            "Trường Bệnh"
+          ]
+        },
+        {
+          "name": "Thiên Tai",
+          "isGood": false,
+          "meaning": "Dễ gặp rủi ro sức khỏe, mất mát tiền bạc hoặc kiện tụng.",
+          "smallCungs": [
+            "Hoàn Tử",
+            "Quan Tài",
+            "Thân Tàn",
+            "Thất Tài",
+            "Hệ Quả"
+          ]
+        },
+        {
+          "name": "Thiên Tài",
+          "isGood": true,
+          "meaning": "Hanh thông học hành, tài lộc dồi dào, con cháu hiếu thảo.",
+          "smallCungs": [
+            "Thi Thơ",
+            "Văn Học",
+            "Thanh Quý",
+            "Tác Lộc",
+            "Thiên Lộc"
+          ]
+        },
+        {
+          "name": "Phúc Lộc",
+          "isGood": true,
+          "meaning": "Sung túc, nghề nghiệp phát triển, tích lũy tài sản bền vững.",
+          "smallCungs": [
+            "Trí Tồn",
+            "Phú Quý",
+            "Tiến Bửu",
+            "Thập Thiện",
+            "Văn Chương"
+          ]
+        },
+        {
+          "name": "Cô Độc",
+          "isGood": false,
+          "meaning": "Dễ bất hòa tình cảm, hao tài hoặc thiếu sự gắn kết trong nhà.",
+          "smallCungs": [
+            "Bạc Nghịch",
+            "Vô Vọng",
+            "Ly Tán",
+            "Tửu Thực",
+            "Dâm Dục"
+          ]
+        },
+        {
+          "name": "Thiên Tặc",
+          "isGood": false,
+          "meaning": "Đề phòng bệnh tật, trộm cắp hoặc trục trặc ngoài ý muốn.",
+          "smallCungs": [
+            "Phong Bệnh",
+            "Chiêu Ôn",
+            "Ôn Tài",
+            "Ngục Tù",
+            "Quang Tài"
+          ]
+        },
+        {
+          "name": "Tể Tướng",
+          "isGood": true,
+          "meaning": "Hanh thông công danh, sinh con quý tử, mọi việc thuận lợi.",
+          "smallCungs": [
+            "Đại Tài",
+            "Thi Thơ",
+            "Hoạch Tài",
+            "Hiếu Tử",
+            "Quý Nhân"
+          ]
+        }
+      ]
+    },
+    "429": {
+      "id": "429",
+      "name": "Thước 42,9 cm (Dương trạch)",
+      "cycleMm": 429,
+      "usage": "Đo khối đặc nội thất & xây dựng: bệ bếp, bậc cầu thang, giường, tủ, bàn ghế, khung cửa.",
+      "bigCungs": [
+        {
+          "name": "Tài",
+          "isGood": true,
+          "meaning": "Tiền tài vượng, phúc lộc đầy nhà, thuận lợi làm ăn.",
+          "smallCungs": [
+            "Tài Đức",
+            "Bảo Khố",
+            "Lục Hợp",
+            "Nghênh Phúc"
+          ]
+        },
+        {
+          "name": "Bệnh",
+          "isGood": false,
+          "meaning": "Bất lợi sức khỏe, dễ hao tài hoặc vướng chuyện công sự.",
+          "smallCungs": [
+            "Thoái Tài",
+            "Công Sự",
+            "Lao Chấp",
+            "Cô Quả"
+          ]
+        },
+        {
+          "name": "Ly",
+          "isGood": false,
+          "meaning": "Dễ thất thoát của cải, công việc hay bị gián đoạn.",
+          "smallCungs": [
+            "Trường Khố",
+            "Kiếp Tài",
+            "Quan Quỷ",
+            "Thất Thoát"
+          ]
+        },
+        {
+          "name": "Nghĩa",
+          "isGood": true,
+          "meaning": "Đại cát, gia đình hòa thuận, thêm người thêm của.",
+          "smallCungs": [
+            "Thêm Đinh",
+            "Ích Lợi",
+            "Quý Tử",
+            "Đại Cát"
+          ]
+        },
+        {
+          "name": "Quan",
+          "isGood": true,
+          "meaning": "Đường công danh, thi cử và tài lộc đều khởi sắc.",
+          "smallCungs": [
+            "Thuận Khoa",
+            "Hoành Tài",
+            "Tiến Ích",
+            "Phú Quý"
+          ]
+        },
+        {
+          "name": "Kiếp",
+          "isGood": false,
+          "meaning": "Bất lợi về nhân đinh và tài chính, nên tránh khi đóng đồ.",
+          "smallCungs": [
+            "Tử Biệt",
+            "Thoái Khẩu",
+            "Ly Hương",
+            "Tài Thất"
+          ]
+        },
+        {
+          "name": "Hại",
+          "isGood": false,
+          "meaning": "Dễ gặp thị phi khẩu thiệt hoặc trục trặc sức khỏe.",
+          "smallCungs": [
+            "Tai Chí",
+            "Tử Tuyệt",
+            "Bệnh Lâm",
+            "Khẩu Thiệt"
+          ]
+        },
+        {
+          "name": "Bản",
+          "isGood": true,
+          "meaning": "Nền tảng vững chắc, hưng vượng, tiến bảo và đỗ đạt.",
+          "smallCungs": [
+            "Tài Chí",
+            "Đăng Khoa",
+            "Tiến Bảo",
+            "Hưng Vượng"
+          ]
+        }
+      ]
+    },
+    "388": {
+      "id": "388",
+      "name": "Thước 38,8 cm (Bàn thờ / Âm phần)",
+      "cycleMm": 388,
+      "usage": "Đo đồ thờ cúng: chiều rộng, sâu, cao bàn thờ đứng, bàn thờ treo tường, tủ thờ.",
+      "bigCungs": [
+        {
+          "name": "Đinh",
+          "isGood": true,
+          "meaning": "Vượng nhân đinh, con cháu đỗ đạt, phúc tinh chiếu mệnh.",
+          "smallCungs": [
+            "Phúc Tinh",
+            "Cập Đệ",
+            "Tài Vượng",
+            "Đăng Khoa"
+          ]
+        },
+        {
+          "name": "Hại",
+          "isGood": false,
+          "meaning": "Dễ gặp khẩu thiệt, ốm đau hoặc rủi ro bất ngờ.",
+          "smallCungs": [
+            "Khẩu Thiệt",
+            "Lâm Bệnh",
+            "Tử Tuyệt",
+            "Tai Chí"
+          ]
+        },
+        {
+          "name": "Vượng",
+          "isGood": true,
+          "meaning": "Thêm hỷ sự, nạp phúc, tài lộc tăng tiến ổn định.",
+          "smallCungs": [
+            "Thiên Đức",
+            "Hỷ Sự",
+            "Tiến Bảo",
+            "Nạp Phúc"
+          ]
+        },
+        {
+          "name": "Khổ",
+          "isGood": false,
+          "meaning": "Khó tích lũy tài sản, dễ gặp tranh chấp không đáng có.",
+          "smallCungs": [
+            "Thất Thoát",
+            "Quan Quỷ",
+            "Kiếp Tài",
+            "Vô Tự"
+          ]
+        },
+        {
+          "name": "Nghĩa",
+          "isGood": true,
+          "meaning": "Đại cát, tài vượng lợi ích, gia đạo yên ấm.",
+          "smallCungs": [
+            "Đại Cát",
+            "Tài Vượng",
+            "Lợi Ích",
+            "Thiên Khố"
+          ]
+        },
+        {
+          "name": "Quan",
+          "isGood": true,
+          "meaning": "Phú quý, thuận lợi đường sự nghiệp và học hành.",
+          "smallCungs": [
+            "Phú Quý",
+            "Tiến Bảo",
+            "Tài Lộc",
+            "Thuận Khoa"
+          ]
+        },
+        {
+          "name": "Tử",
+          "isGood": false,
+          "meaning": "Cung xấu về nhân đinh và tài lộc, tuyệt đối tránh.",
+          "smallCungs": [
+            "Ly Hương",
+            "Tử Biệt",
+            "Thoái Đinh",
+            "Thất Tài"
+          ]
+        },
+        {
+          "name": "Hưng",
+          "isGood": true,
+          "meaning": "Gia đạo hưng vượng, quý tử, thêm đinh và đỗ đạt.",
+          "smallCungs": [
+            "Đăng Khoa",
+            "Quý Tử",
+            "Thêm Đinh",
+            "Hưng Vượng"
+          ]
+        },
+        {
+          "name": "Thất",
+          "isGood": false,
+          "meaning": "Hao tài, vướng chuyện thị phi hoặc cô độc.",
+          "smallCungs": [
+            "Cô Quả",
+            "Lao Chấp",
+            "Công Sự",
+            "Thoái Tài"
+          ]
+        },
+        {
+          "name": "Tài",
+          "isGood": true,
+          "meaning": "Nghênh phúc, lục hợp, tiến bảo và tài đức song toàn.",
+          "smallCungs": [
+            "Nghênh Phúc",
+            "Lục Hợp",
+            "Tiến Bảo",
+            "Tài Đức"
+          ]
+        }
+      ]
+    }
+  },
+  "presets": [
+    {
+      "label": "Cửa thông phòng (rộng 810 mm)",
+      "mm": 810,
+      "primaryRuler": "522",
+      "note": "Kích thước thông thủy chuẩn phổ biến nhất cho cửa phòng ngủ chung cư."
+    },
+    {
+      "label": "Cửa thông phòng (cao 2.140 mm)",
+      "mm": 2140,
+      "primaryRuler": "522",
+      "note": "Chiều cao lọt sáng đẹp, rơi vào cung Quý Nhân."
+    },
+    {
+      "label": "Cửa chính 1 cánh lớn (rộng 1.070 mm)",
+      "mm": 1070,
+      "primaryRuler": "522",
+      "note": "Lọt sáng rộng rãi, đẹp chuẩn thông thủy."
+    },
+    {
+      "label": "Chiều cao mặt bếp (810 mm)",
+      "mm": 810,
+      "primaryRuler": "429",
+      "note": "Vừa tầm đứng nấu của người Việt, thuộc cung Bản trên thước 42,9 cm."
+    },
+    {
+      "label": "Chiều sâu mặt bếp (600 mm)",
+      "mm": 600,
+      "primaryRuler": "429",
+      "note": "Chuẩn lắp bếp từ & máy rửa bát, thuộc cung Nghĩa."
+    },
+    {
+      "label": "Bàn thờ treo tường (610 × 1.070 mm)",
+      "mm": 1070,
+      "primaryRuler": "388",
+      "note": "Kích thước 1.070 mm thuộc cung Hưng (Thêm Đinh) trên thước 38,8 cm."
+    },
+    {
+      "label": "Bàn thờ đứng chung cư (rộng 1.270 mm)",
+      "mm": 1270,
+      "primaryRuler": "388",
+      "note": "Thuộc cung Vượng (Tiến Bảo), cân đối với căn hộ 2–3 phòng ngủ."
+    }
+  ]
+}

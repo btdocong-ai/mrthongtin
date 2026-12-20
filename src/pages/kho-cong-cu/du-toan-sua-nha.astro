@@ -147,17 +147,21 @@ const items = [
         <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
       </div>
       <div class="tk-sibs">
-        <a class="bento tk-sib" href="/kho-cong-cu/huong-nha-theo-tuoi/">
+        <a class="bento tk-sib" href={routes.huongNha()}>
           <span class="ico"><Icon name="compass" /></span>
-          <span><b>Hướng nhà theo tuổi</b><small>Bốn hướng hợp, bốn hướng nên tránh theo năm sinh.</small></span>
+          <span><b>Hướng nhà theo tuổi</b><small>Bát Trạch, cửa – ban công và cách hóa giải.</small></span>
           <Icon name="arrow" />
         </a>
-        <a class="bento tk-sib" href="/kho-cong-cu/nam-dep-lam-nha/">
+        <a class="bento tk-sib" href={routes.thuocLoBan()}>
+          <span class="ico"><Icon name="ruler" /></span>
+          <span><b>Thước Lỗ Ban trực tuyến</b><small>3 hệ 52,2 · 42,9 · 38,8 cm và gợi ý số đẹp.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href={routes.tuoiMuaNha()}>
           <span class="ico"><Icon name="calendar" /></span>
-          <span><b>Năm đẹp làm nhà</b><small>Xem Kim lâu, Hoang ốc, Tam tai cho 6 năm tới.</small></span>
+          <span><b>Tuổi mua nhà và mượn tuổi</b><small>Kim Lâu, Hoang Ốc, Tam Tai, xem cả hai vợ chồng.</small></span>
           <Icon name="arrow" />
-        </a>
-      </div>
+        </a>      </div>
     </section>
   </div>
 </BaseLayout>

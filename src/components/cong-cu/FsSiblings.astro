@@ -1,0 +1,29 @@
+---
+/** Thẻ "Công cụ khác" trong cụm Phong thủy và xây dựng (tông Editorial, dùng trong .fs-ed) */
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+
+interface Props { current: 'huong' | 'loban' | 'tuoi' | 'dutoan' }
+const { current } = Astro.props;
+
+const ALL = [
+  { id: 'huong', name: 'Hướng nhà theo tuổi', sub: 'Bát Trạch, cửa – ban công và cách hóa giải', icon: 'compass', href: routes.huongNha() },
+  { id: 'loban', name: 'Thước Lỗ Ban trực tuyến', sub: '3 hệ 52,2 · 42,9 · 38,8 cm và gợi ý số đẹp', icon: 'ruler', href: routes.thuocLoBan() },
+  { id: 'tuoi', name: 'Tuổi mua nhà và mượn tuổi', sub: 'Kim Lâu, Hoang Ốc, Tam Tai, xem cả hai vợ chồng', icon: 'calendar', href: routes.tuoiMuaNha() },
+  { id: 'dutoan', name: 'Dự toán hoàn thiện và sửa nhà', sub: 'Ước tính chi phí nội thất, đẩy sang Dòng tiền', icon: 'home', href: routes.duToanSuaNha() },
+] as const;
+const items = ALL.filter((x) => x.id !== current);
+---
+<section class="fs-more" aria-labelledby="fs-more-t">
+  <span class="fs-eyebrow">Cùng nhóm Phong thủy và xây dựng</span>
+  <h2 id="fs-more-t" style="margin:0">Công cụ khác</h2>
+  <div class="fs-sibs">
+    {items.map((x) => (
+      <a class="fs-sib" href={x.href}>
+        <span class="ico"><Icon name={x.icon} /></span>
+        <span><b>{x.name}</b><small>{x.sub}</small></span>
+        <Icon name="arrow" />
+      </a>
+    ))}
+  </div>
+</section>

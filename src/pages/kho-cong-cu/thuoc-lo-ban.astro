@@ -1,0 +1,310 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import FsSiblings from '@/components/cong-cu/FsSiblings.astro';
+import { routes } from '@/lib/routes';
+import luBan from '@/data/phong-thuy/luban-data.json';
+import './_tk.css';
+import './_fs.css';
+
+const RULERS = (['522', '429', '388'] as const).map((id) => ({ id, name: luBan.rulers[id].name, usage: luBan.rulers[id].usage }));
+const SHORT: Record<string, [string, string]> = { '522': ['52,2 cm', 'Thông thủy'], '429': ['42,9 cm', 'Dương trạch'], '388': ['38,8 cm', 'Bàn thờ'] };
+---
+<BaseLayout title="Thước Lỗ Ban trực tuyến" description="Tra kích thước theo cả 3 hệ thước Lỗ Ban 52,2 cm, 42,9 cm và 38,8 cm cùng lúc. Kéo trên thân thước, chọn nhanh kích thước cửa, bếp, bàn thờ và nhận gợi ý số đẹp gần nhất.">
+  <div class="wrap fs-ed">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Thước Lỗ Ban trực tuyến' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Phong thủy và xây dựng</span>
+        <h1 style="margin-top:12px">Thước Lỗ Ban trực tuyến</h1>
+        <p>Đọc một kích thước trên cả 3 hệ thước cùng lúc. Nếu rơi vào cung xấu, công cụ gợi ý số đẹp gần nhất theo bước 5 mm để thợ dễ thi công.</p>
+      </div>
+      <div class="out-acts hide-m">
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="bento fs-card lb-ctrl">
+      <div class="lb-row">
+        <div class="fs-field lb-size">
+          <label class="fs-lab" for="lb-mm">Kích thước <small id="lb-cm">81,0 cm</small></label>
+          <div class="lb-step">
+            <button type="button" data-step="-10" aria-label="Giảm 10 mm">−10</button>
+            <div class="lb-inpw"><input class="fs-inp" id="lb-mm" type="number" inputmode="numeric" min="10" max="9999" value="810" /><em>mm</em></div>
+            <button type="button" data-step="10" aria-label="Tăng 10 mm">+10</button>
+          </div>
+          <input class="lb-range" id="lb-range" type="range" min="100" max="3000" step="5" value="810" aria-label="Kéo chọn kích thước" />
+        </div>
+        <div class="fs-field lb-pick">
+          <span class="fs-lab" id="lb-l-ruler">Thước đang xét</span>
+          <div class="fs-seg tall" role="group" aria-labelledby="lb-l-ruler" data-seg="ruler">
+            {RULERS.map((r, i) => <button type="button" data-val={r.id} aria-pressed={i === 0 ? 'true' : 'false'}>{SHORT[r.id][0]}<small>{SHORT[r.id][1]}</small></button>)}
+          </div>
+          <small class="fs-hint" id="lb-usage">{RULERS[0].usage}</small>
+        </div>
+      </div>
+      <div class="lb-presets" role="group" aria-label="Kích thước phổ biến">
+        {luBan.presets.map((p, i) => <button type="button" class="lb-chip" data-preset={i}>{p.label}</button>)}
+      </div>
+    </div>
+
+    <div class="bento fs-card lb-rulers-card">
+      <div class="lb-rulers" id="lb-rulers" aria-label="Ba thanh thước, kéo ngang để đổi kích thước">
+        {RULERS.map((r) => (
+          <div class="lb-ruler" data-ruler={r.id}>
+            <div class="lb-rname"><b>{SHORT[r.id][0]}</b><span>{SHORT[r.id][1]}</span></div>
+            <svg class="lb-svg" aria-hidden="true"></svg>
+          </div>
+        ))}
+        <div class="lb-needle" aria-hidden="true"><span id="lb-needle-lab">810 mm</span></div>
+      </div>
+      <p class="fs-hint lb-drag-hint">Kéo ngang trên thân thước (chuột hoặc ngón tay) để dịch kích thước. Vạch đỏ ở giữa là kích thước đang đo.</p>
+    </div>
+
+    <div class="lb-results" id="lb-results" aria-live="polite"></div>
+
+    <div class="fs-verdict lb-fix" id="lb-fix"></div>
+
+    <div class="bento fs-card">
+      <span class="fs-eyebrow">Dùng thước nào cho việc gì</span>
+      <ul class="fs-rows">
+        {RULERS.map((r) => <li><b>{SHORT[r.id][0]}</b><span>{r.usage}</span></li>)}
+      </ul>
+    </div>
+
+    <p class="disclaim" style="margin-top:18px">Thước Lỗ Ban là tham khảo theo kinh nghiệm dân gian. Kích thước cửa, bếp, cầu thang vẫn cần đúng công năng, tiêu chuẩn thiết kế và an toàn sử dụng.</p>
+
+    <FsSiblings current="loban" />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .lb-ctrl{display:flex;flex-direction:column;gap:16px;margin-bottom:18px}
+  .lb-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+  .lb-step{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;gap:8px}
+  .lb-step button{height:48px;border:1px solid var(--fs-line-2);border-radius:12px;background:#fff;font:700 15px/1 var(--f-head);color:var(--fs-ink);cursor:pointer}
+  .lb-step button:hover{border-color:var(--fs-ac);color:var(--fs-ac-ink)}
+  .lb-inpw{position:relative}
+  .lb-inpw .fs-inp{text-align:center;font-size:20px;padding-right:44px}
+  .lb-inpw em{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:600 13px/1 var(--f-head);font-style:normal;color:var(--fs-muted)}
+  .lb-range{width:100%;accent-color:#B85D43;height:28px;margin:2px 0 0}
+  .lb-presets{display:flex;gap:8px;flex-wrap:wrap}
+  .lb-chip{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--fs-line-2);background:#fff;color:var(--fs-ink);font:600 13.5px/1.2 var(--f-head);cursor:pointer;white-space:nowrap}
+  .lb-chip:hover{border-color:var(--fs-ac)}
+  .lb-chip[aria-pressed="true"]{background:var(--fs-ink);border-color:var(--fs-ink);color:#fff}
+
+  .lb-rulers-card{margin-bottom:18px;padding:18px 0 12px}
+  .lb-rulers{position:relative;display:flex;flex-direction:column;gap:10px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+  .lb-rulers.drag{cursor:grabbing}
+  .lb-ruler{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center}
+  .lb-rname{padding:0 12px 0 20px}
+  .lb-rname b{display:block;font:800 14px/1.2 var(--f-head)}
+  .lb-rname span{display:block;font-size:11.5px;color:var(--fs-muted)}
+  .lb-ruler.on .lb-rname b{color:var(--fs-ac-ink)}
+  .lb-svg{display:block;width:100%;height:76px;overflow:hidden}
+  .lb-svg text{font-family:var(--f-head)}
+  .lb-needle{position:absolute;top:-8px;bottom:-6px;left:calc(96px + (100% - 96px) / 2);width:0;border-left:2.5px solid #B85D43;pointer-events:none}
+  .lb-needle span{position:absolute;top:-22px;left:50%;transform:translateX(-50%);padding:3px 8px;border-radius:999px;background:#B85D43;color:#fff;font:800 11.5px/1.2 var(--f-head);white-space:nowrap}
+  .lb-drag-hint{margin:12px 20px 0}
+
+  .lb-results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+  .lb-res{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:18px;background:var(--fs-card);border:1px solid var(--fs-line);text-align:left;cursor:pointer;font:inherit;color:inherit}
+  .lb-res.on{border:2px solid var(--fs-ac);padding:17px}
+  .lb-res .hd{display:flex;justify-content:space-between;align-items:center;gap:8px;font:700 13px/1.3 var(--f-head);color:var(--fs-muted)}
+  .lb-res .big{font:800 22px/1.2 var(--f-head)}
+  .lb-res .big.good{color:var(--fs-ac-ink)} .lb-res .big.bad{color:var(--fs-muted)}
+  .lb-res .small{font:600 14px/1.4 var(--f-head);color:var(--fs-ink-2)}
+  .lb-res p{margin:2px 0 0;font-size:13.5px;line-height:1.55;color:var(--fs-ink-2)}
+  .lb-fix{margin-bottom:18px}
+  .lb-fix .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .lb-fix .acts .fs-btn,.lb-fix .acts .fs-btn-line{flex:1 1 220px}
+
+  @media (max-width:760px){
+    .lb-row{grid-template-columns:minmax(0,1fr);gap:16px}
+    .lb-presets{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
+    .lb-presets::-webkit-scrollbar{display:none}
+    .lb-chip{flex:none}
+    .lb-rulers-card{padding:24px 0 10px}
+    .lb-ruler{grid-template-columns:minmax(0,1fr)}
+    .lb-rname{display:flex;gap:6px;align-items:baseline;padding:0 16px 4px}
+    .lb-needle{left:50%}
+    .lb-svg{height:70px}
+    .lb-drag-hint{margin:10px 16px 0}
+    .lb-results{grid-template-columns:minmax(0,1fr);gap:10px}
+    .lb-res{padding:14px}
+    .lb-res.on{padding:13px}
+    .lb-res .big{font-size:20px}
+  }
+</style>
+
+<script>
+  import { lookupLuBanAll, findNearestGoodLuBan, getLuBanRulerSegments, type LuBanRulerId } from '@/lib/fengshui-core';
+  import luBan from '@/data/phong-thuy/luban-data.json';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const inp = $('lb-mm') as HTMLInputElement;
+  const range = $('lb-range') as HTMLInputElement;
+  const rulersEl = $('lb-rulers');
+  const IDS: LuBanRulerId[] = ['522', '429', '388'];
+  const SHORT: Record<LuBanRulerId, string> = { '522': '52,2 cm', '429': '42,9 cm', '388': '38,8 cm' };
+  // Nửa cửa sổ hiển thị (mm): máy tính ±250 mm, điện thoại ±120 mm để tên cung đủ chỗ
+  let HALF = 250;
+  const sizeHalf = () => { const w = rulersEl.querySelector('svg')?.clientWidth || 600; HALF = w < 520 ? 120 : 250; };
+  const MIN = 10, MAX = 9999;
+
+  const st = { mm: 810, ruler: '522' as LuBanRulerId, preset: -1 };
+  const q = new URLSearchParams(location.search);
+  const qmm = Math.round(Number(q.get('mm')));
+  if (qmm >= MIN && qmm <= MAX) st.mm = qmm;
+  if (IDS.includes(q.get('thuoc') as LuBanRulerId)) st.ruler = q.get('thuoc') as LuBanRulerId;
+
+  const fmtCm = (mm: number) => (mm / 10).toLocaleString('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' cm';
+  const fmtMm = (mm: number) => mm.toLocaleString('vi-VN') + ' mm';
+
+  const drawRuler = (svg: SVGSVGElement, id: LuBanRulerId) => {
+    const W = svg.clientWidth || 600, H = svg.clientHeight || 76;
+    const start = st.mm - HALF, k = W / (HALF * 2);
+    const x = (mm: number) => ((mm - start) * k).toFixed(1);
+    const segs = getLuBanRulerSegments(id, Math.max(0, start), st.mm + HALF);
+    const bigH = 34, smY = bigH + 2, smH = 18;
+    let out = '';
+    for (const s of segs) {
+      const w = (s.endMm - s.startMm) * k;
+      out += `<rect x="${x(s.startMm)}" y="0" width="${w.toFixed(1)}" height="${bigH}" fill="${s.isGood ? '#F1D9CF' : '#E7E3DD'}" stroke="#FFFDF9" stroke-width="1.5"/>`;
+      // Tên cung lớn: đặt giữa phần đang thấy để luôn đọc được
+      const vis0 = Math.max(s.startMm, start), vis1 = Math.min(s.endMm, st.mm + HALF);
+      if ((vis1 - vis0) * k > 44) out += `<text x="${(((vis0 + vis1) / 2 - start) * k).toFixed(1)}" y="22" text-anchor="middle" font-size="13" font-weight="${s.isGood ? 800 : 600}" fill="${s.isGood ? '#8F4632' : '#6B6560'}">${s.bigCungName}</text>`;
+      for (const c of s.smallCungs) {
+        const cw = (c.endMm - c.startMm) * k;
+        out += `<rect x="${x(c.startMm)}" y="${smY}" width="${cw.toFixed(1)}" height="${smH}" fill="${s.isGood ? '#F8ECE6' : '#F1EEE9'}" stroke="#FFFDF9" stroke-width="1"/>`;
+        if (cw > 38) out += `<text x="${(((c.startMm + c.endMm) / 2 - start) * k).toFixed(1)}" y="${smY + 13}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${s.isGood ? '#8F4632' : '#7C766F'}">${c.name}</text>`;
+      }
+    }
+    // Vạch chia: 10 mm, số ở mỗi 50 mm
+    const tY = smY + smH + 2;
+    for (let m = Math.ceil(Math.max(0, start) / 10) * 10; m <= st.mm + HALF; m += 10) {
+      const major = m % 50 === 0;
+      out += `<line x1="${x(m)}" x2="${x(m)}" y1="${tY}" y2="${tY + (major ? 8 : 4)}" stroke="#9A938B" stroke-width="1"/>`;
+      if (major && m % 100 === 0) out += `<text x="${x(m)}" y="${H - 1}" text-anchor="middle" font-size="9.5" fill="#6B6560">${m / 10}</text>`;
+    }
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = out;
+  };
+
+  const render = (syncUrl: boolean) => {
+    const mm = st.mm;
+    sizeHalf();
+    inp.value = String(mm);
+    range.value = String(Math.min(3000, Math.max(100, mm)));
+    $('lb-cm').textContent = fmtCm(mm);
+    $('lb-needle-lab').textContent = fmtMm(mm);
+    document.querySelectorAll<HTMLButtonElement>('[data-seg="ruler"] button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === st.ruler)));
+    $('lb-usage').textContent = luBan.rulers[st.ruler].usage;
+    document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.preset) === st.preset)));
+
+    document.querySelectorAll<HTMLElement>('.lb-ruler').forEach((el) => {
+      const id = el.dataset.ruler as LuBanRulerId;
+      el.classList.toggle('on', id === st.ruler);
+      drawRuler(el.querySelector('svg')!, id);
+    });
+
+    const all = lookupLuBanAll(mm);
+    $('lb-results').innerHTML = IDS.map((id) => {
+      const r = all.results[id];
+      return `<button type="button" class="lb-res${id === st.ruler ? ' on' : ''}" data-pick="${id}" aria-pressed="${id === st.ruler}">
+        <span class="hd"><span>Thước ${SHORT[id]}</span><span class="fs-pill ${r.isGood ? 'ac' : 'bad'}">${r.isGood ? 'Cung tốt' : 'Cung xấu'}</span></span>
+        <span class="big ${r.isGood ? 'good' : 'bad'}">${r.bigCungName}</span>
+        <span class="small">Cung nhỏ: ${r.smallCungName}</span>
+        <p>${r.meaning}</p></button>`;
+    }).join('');
+
+    // Gợi ý số đẹp gần nhất trên thước đang xét
+    const fix = $('lb-fix');
+    const n = findNearestGoodLuBan(mm, st.ruler);
+    const pr = all.results[st.ruler];
+    const good3 = all.allGoodCount;
+    if (n.isCurrentGood) {
+      fix.className = 'fs-verdict lb-fix good';
+      fix.innerHTML = `<span class="fs-eyebrow">Kết luận</span><b class="t">${fmtMm(mm)} đạt cung ${pr.bigCungName} trên thước ${SHORT[st.ruler]}</b><p>${good3 === 3 ? 'Đẹp trên cả 3 hệ thước.' : `Đẹp trên ${good3}/3 hệ thước. Chỉ cần đạt thước đúng công năng (${SHORT[st.ruler]}) là được.`}</p>`;
+    } else {
+      const btn = (x: typeof n.nearestLower, cls: string) => x
+        ? `<button type="button" class="${cls}" data-go="${x.mm}">${x.deltaMm < 0 ? 'Giảm về' : 'Tăng lên'} ${fmtMm(x.mm)} (${x.deltaMm > 0 ? '+' : ''}${x.deltaMm} mm) · ${x.detail.bigCungName}</button>` : '';
+      const lo = n.nearestLower, hi = n.nearestHigher;
+      const nearFirst = lo && hi ? (Math.abs(lo.deltaMm) <= hi.deltaMm ? [lo, hi] : [hi, lo]) : [lo ?? hi, null];
+      fix.className = 'fs-verdict lb-fix bad';
+      fix.innerHTML = `<span class="fs-eyebrow">Nên chỉnh kích thước</span><b class="t">${fmtMm(mm)} rơi vào cung ${pr.bigCungName} (xấu) trên thước ${SHORT[st.ruler]}</b><p>Chạm một nút để nhảy sang kích thước đẹp gần nhất, bước 5 mm cho dễ thi công.</p>`
+        + `<div class="acts">${btn(nearFirst[0], 'fs-btn')}${btn(nearFirst[1], 'fs-btn-line')}</div>`;
+    }
+
+    if (syncUrl) {
+      const u = new URL(location.href);
+      u.search = `?mm=${mm}&thuoc=${st.ruler}`;
+      history.replaceState(null, '', u.toString());
+    }
+  };
+
+  const setMm = (v: number, sync = true) => {
+    if (!Number.isFinite(v)) return;
+    st.mm = Math.min(MAX, Math.max(MIN, Math.round(v)));
+    render(sync);
+  };
+  const track = (action: string) => (window as any).mrtTrack?.('fengshui_interact', { tool: 'lo_ban', action });
+
+  inp.addEventListener('change', () => { st.preset = -1; setMm(Number(inp.value)); });
+  inp.addEventListener('input', () => { const v = Number(inp.value); if (v >= MIN && v <= MAX) { st.preset = -1; setMm(v); } });
+  range.addEventListener('input', () => { st.preset = -1; setMm(Number(range.value)); });
+  document.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => { st.preset = -1; setMm(st.mm + Number(b.dataset.step)); }));
+  document.querySelector('[data-seg="ruler"]')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-val]');
+    if (!b) return;
+    st.ruler = b.dataset.val as LuBanRulerId; render(true); track('ruler');
+  });
+  document.querySelectorAll<HTMLButtonElement>('[data-preset]').forEach((b) => b.addEventListener('click', () => {
+    const p = luBan.presets[Number(b.dataset.preset)];
+    st.preset = Number(b.dataset.preset);
+    st.ruler = p.primaryRuler as LuBanRulerId;
+    setMm(p.mm); track('preset');
+  }));
+  $('lb-results').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-pick]');
+    if (b) { st.ruler = b.dataset.pick as LuBanRulerId; render(true); }
+  });
+  $('lb-fix').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-go]');
+    if (b) { st.preset = -1; setMm(Number(b.dataset.go)); track('nearest_good'); }
+  });
+
+  // Kéo trên thân thước: kéo sang trái = tăng kích thước (thước trượt qua vạch kim)
+  let dragX: number | null = null, dragMm = 0, dragged = false;
+  rulersEl.addEventListener('pointerdown', (e) => {
+    dragX = e.clientX; dragMm = st.mm; dragged = false;
+    try { rulersEl.setPointerCapture(e.pointerId); } catch { /* trình duyệt cũ */ }
+    rulersEl.classList.add('drag');
+  });
+  rulersEl.addEventListener('pointermove', (e) => {
+    if (dragX === null) return;
+    const svg = rulersEl.querySelector('svg')!;
+    const k = (svg.clientWidth || 600) / (HALF * 2);
+    const v = dragMm - (e.clientX - dragX) / k;
+    if (Math.abs(e.clientX - dragX) > 2) dragged = true;
+    st.preset = -1; setMm(v, false);
+  });
+  const end = () => { if (dragX !== null) { dragX = null; rulersEl.classList.remove('drag'); if (dragged) { render(true); track('drag'); } } };
+  rulersEl.addEventListener('pointerup', end);
+  rulersEl.addEventListener('pointercancel', end);
+
+  let rz = 0;
+  addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => render(false), 120); });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      render(true);
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', location.href); }
+    })
+  );
+
+  render(false);
+</script>

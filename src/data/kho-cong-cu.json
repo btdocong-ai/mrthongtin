@@ -1,5 +1,5 @@
 {
-  "badges": { "hot": "Dùng nhiều", "new": "Mới", "soon": "Sắp có" },
+  "badges": { "hot": "Dùng nhiều", "pop": "Phổ biến", "new": "Mới", "soon": "Sắp có" },
   "featured": {
     "name": "Tính dòng tiền khi vay mua nhà",
     "example": {
@@ -67,13 +67,14 @@
       "id": "fs",
       "short": "Phong thủy, xây dựng",
       "name": "Phong thủy và xây dựng",
-      "desc": "Tham khảo, không thay thế chuyên gia.",
-      "tint": "#FCE9E2",
-      "ink": "#9A3412",
+      "desc": "Bát Trạch, Lỗ Ban, tuổi làm nhà. Tham khảo, không thay thế chuyên gia.",
+      "tint": "#F4E9E4",
+      "ink": "#B85D43",
       "tools": [
-        ["Hướng nhà theo tuổi", ""],
-        ["Năm đẹp làm nhà", ""],
-        ["Dự toán sửa nhà", ""]
+        ["Hướng nhà theo tuổi", "new"],
+        ["Thước Lỗ Ban trực tuyến", "pop"],
+        ["Tuổi mua nhà & mượn tuổi", "new"],
+        ["Dự toán hoàn thiện & sửa nhà", ""]
       ]
     },
     {

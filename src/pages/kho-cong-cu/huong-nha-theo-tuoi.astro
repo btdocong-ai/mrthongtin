@@ -2,280 +2,316 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
+import FsSiblings from '@/components/cong-cu/FsSiblings.astro';
 import { routes } from '@/lib/routes';
+import { ALL_DIRECTIONS } from '@/lib/fengshui-core';
+import batTrach from '@/data/phong-thuy/battrach-data.json';
 import './_tk.css';
+import './_fs.css';
+
+const DIR_LABEL = Object.fromEntries(ALL_DIRECTIONS.map((d) => [d, batTrach.directions[d].label]));
 ---
-<BaseLayout title="Hướng nhà theo tuổi" description="Nhập năm sinh và giới tính gia chủ để xem cung mệnh, la bàn 4 hướng hợp và 4 hướng nên tránh theo Bát trạch.">
-  <div class="wrap">
+<BaseLayout title="Hướng nhà theo tuổi" description="Xem cung phi, 4 hướng tốt và 4 hướng xấu theo Bát Trạch. Chế độ chung cư xét cả cửa chính lẫn ban công, kèm vi khí hậu Hà Nội, cách hóa giải và bố trí bếp, bàn thờ, giường ngủ.">
+  <div class="wrap fs-ed">
     <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Hướng nhà theo tuổi' }]} />
 
     <div class="tool-head">
       <div>
         <span class="tag">Phong thủy và xây dựng</span>
         <h1 style="margin-top:12px">Hướng nhà theo tuổi</h1>
-        <p>Nhập năm sinh của gia chủ để xem bốn hướng hợp và bốn hướng nên tránh.</p>
+        <p>Xét hướng theo Bát Trạch và vi khí hậu Hà Nội cùng lúc. Với chung cư, xem cả cửa chính lẫn ban công, để không bỏ lỡ căn mát, dễ bán lại chỉ vì một hướng cửa.</p>
       </div>
-      <div class="out-acts">
+      <div class="out-acts hide-m">
         <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
       </div>
     </div>
 
-    <div class="tool">
-      <form class="bento inputs tk-tight" id="hn-form" onsubmit="return false">
-        <h3>Thông tin gia chủ</h3>
-        <div class="tk-duo2">
-          <div class="ig">
-            <div class="lab"><label for="hn-nam">Năm sinh</label></div>
-            <div class="u"><input class="inp" id="hn-nam" type="number" inputmode="numeric" min="1920" max="2030" value="1985" /></div>
+    <div class="fs-tool">
+      <form class="bento fs-form" id="hn-form" onsubmit="return false">
+        <h2>Thông tin gia chủ</h2>
+        <div class="fs-duo">
+          <div class="fs-field">
+            <label class="fs-lab" for="hn-nam">Năm sinh</label>
+            <input class="fs-inp" id="hn-nam" type="number" inputmode="numeric" min="1920" max="2030" value="1990" />
           </div>
-          <div class="ig">
-            <span class="lab">Giới tính</span>
-            <div class="seg" role="group" aria-label="Giới tính" style="width:100%" id="hn-gioi">
-              <button type="button" data-val="nam" aria-pressed="true" style="flex:1">Nam</button>
-              <button type="button" data-val="nu" aria-pressed="false" style="flex:1">Nữ</button>
+          <div class="fs-field">
+            <span class="fs-lab" id="hn-l-gioi">Giới tính</span>
+            <div class="fs-seg" role="group" aria-labelledby="hn-l-gioi" data-seg="gioi">
+              <button type="button" data-val="male" aria-pressed="true">Nam</button>
+              <button type="button" data-val="female" aria-pressed="false">Nữ</button>
             </div>
           </div>
         </div>
-        <div class="ig">
-          <span class="lab">Xem cho</span>
-          <div class="seg" role="group" aria-label="Xem cho" style="width:100%" id="hn-loai">
-            <button type="button" data-val="can-ho" aria-pressed="true" style="flex:1">Căn hộ</button>
-            <button type="button" data-val="nha-dat" aria-pressed="false" style="flex:1">Nhà đất</button>
+        <small class="fs-err" id="hn-err" hidden>Năm sinh cần từ 1920 đến 2030.</small>
+
+        <div class="fs-field">
+          <span class="fs-lab" id="hn-l-loai">Loại nhà</span>
+          <div class="fs-seg" role="group" aria-labelledby="hn-l-loai" data-seg="mode">
+            <button type="button" data-val="apartment" aria-pressed="true">Chung cư</button>
+            <button type="button" data-val="landed_house" aria-pressed="false">Nhà đất</button>
           </div>
         </div>
-        <small class="hint">Sinh trước Tết âm lịch thì nhập năm trước đó.</small>
-        <small class="tk-err" id="hn-err" hidden>Vui lòng nhập năm sinh từ 1920 đến 2030.</small>
-        <button class="btn btn-gold btn-lg btn-block tk-calc" type="button" id="hn-btn">Xem hướng</button>
+
+        <div class="fs-duo" id="hn-dirs">
+          <div class="fs-field">
+            <label class="fs-lab" for="hn-cua" id="hn-cua-lab">Hướng cửa chính</label>
+            <select class="fs-sel" id="hn-cua">
+              {ALL_DIRECTIONS.map((d) => <option value={d} selected={d === 'SW'}>{DIR_LABEL[d]}</option>)}
+            </select>
+          </div>
+          <div class="fs-field" data-apt>
+            <label class="fs-lab" for="hn-bc">Hướng ban công</label>
+            <select class="fs-sel" id="hn-bc">
+              {ALL_DIRECTIONS.map((d) => <option value={d} selected={d === 'SE'}>{DIR_LABEL[d]}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div class="fs-field" data-apt>
+          <span class="fs-lab" id="hn-l-tp">Xét theo</span>
+          <div class="fs-seg sm" role="group" aria-labelledby="hn-l-tp" data-seg="school">
+            <button type="button" data-val="balanced" aria-pressed="true">Cửa + ban công</button>
+            <button type="button" data-val="door_primary" aria-pressed="false">Cửa chính</button>
+            <button type="button" data-val="balcony_primary" aria-pressed="false">Ban công</button>
+          </div>
+          <small class="fs-hint">Khuyên dùng "Cửa + ban công": cửa theo Bát Trạch, ban công theo nắng gió.</small>
+        </div>
       </form>
 
-      <div class="out">
-        <div class="tk-two">
-          <div class="bento tk-card tk-compcard">
-            <svg class="tk-comp" id="hn-comp" viewBox="0 0 300 300" role="img" aria-label="La bàn hướng hợp và hướng nên tránh"></svg>
-            <div class="lg">
-              <span><i style="background:#15803D"></i>Hướng hợp</span>
-              <span><i style="background:#F3D4CF"></i>Nên tránh</span>
-            </div>
-          </div>
-
-          <div class="bento tk-card">
-            <h3>Bốn hướng hợp</h3>
-            <ul class="tk-dirs" id="hn-good"></ul>
-            <h3 style="margin-top:18px">Bốn hướng nên tránh</h3>
-            <ul class="tk-dirs" id="hn-bad"></ul>
-          </div>
+      <div class="fs-out" aria-live="polite">
+        <div class="bento fs-card">
+          <span class="fs-eyebrow">Hồ sơ mệnh</span>
+          <div class="fs-facts" id="hn-facts"></div>
+          <p class="fs-hint" id="hn-lapxuan" style="margin:12px 0 0"></p>
         </div>
 
-        <div class="bento expert-read">
-          <span class="ico gold"><Icon name="sparkle" /></span>
+        <div class="fs-verdict" id="hn-verdict"></div>
+
+        <div class="bento fs-card hn-compass-card">
+          <div class="hn-comp-wrap">
+            <svg class="hn-comp" id="hn-comp" viewBox="0 0 320 320" role="img" aria-label="La bàn 8 hướng theo Bát Trạch"></svg>
+            <div class="hn-lg">
+              <span><i class="g"></i>Hướng tốt</span>
+              <span><i class="b"></i>Hướng xấu</span>
+              <span><i class="d">C</i>Cửa chính</span>
+              <span data-apt><i class="c">B</i>Ban công</span>
+            </div>
+          </div>
+          <ul class="hn-dirs" id="hn-list"></ul>
+        </div>
+
+        <div class="bento fs-card hn-remedy" id="hn-remedy" hidden></div>
+
+        <div class="bento fs-card">
+          <span class="fs-eyebrow">Bố trí nội thất</span>
+          <ul class="fs-rows" id="hn-layout"></ul>
+        </div>
+
+        <div class="bento fs-card hn-funnel">
           <div>
-            <b class="h">Tôi gợi ý</b>
-            <p id="hn-tip">Với căn hộ, người ta thường xem hướng ban công và hướng tâm nhà. Nếu căn ưng ý mà hướng chưa hợp, có thể kê bàn làm việc và đầu giường theo hướng Tây hoặc Đông Bắc.</p>
+            <span class="fs-eyebrow">Bước tiếp theo</span>
+            <h2 style="margin:0;font-size:19px">Tìm căn đúng hướng hợp mệnh</h2>
+            <p class="fs-hint" id="hn-funnel-note" style="margin:6px 0 0"></p>
           </div>
+          <a class="fs-btn" id="hn-funnel" href={routes.traCuu()}><Icon name="search" /><span>Xem dự án theo hướng hợp mệnh</span></a>
         </div>
 
-        <div class="bento tk-card">
-          <div class="tk-ch">
-            <div>
-              <h3>Dự án có căn hướng hợp với anh chị</h3>
-              <p id="hn-proj-note">Lọc theo hướng Tây, Đông Bắc, Tây Nam, Tây Bắc.</p>
-            </div>
-            <a class="btn btn-line btn-sm" href={routes.traCuu()}>Mở Tra cứu dự án <Icon name="arrow" /></a>
-          </div>
-        </div>
-
-        <p class="disclaim">Theo Bát trạch, chỉ để tham khảo. Khi chọn nhà, giá, pháp lý và dòng tiền vẫn quan trọng hơn.</p>
+        <p class="disclaim">Theo trường phái Bát Trạch, chỉ để tham khảo. Khi chọn nhà, giá, pháp lý và dòng tiền vẫn quan trọng hơn hướng.</p>
       </div>
     </div>
 
-    <section class="sec tk-more">
-      <div class="sec-hl">
-        <div>
-          <span class="eyebrow">Cùng nhóm Phong thủy và xây dựng</span>
-          <h2 style="margin-top:10px">Công cụ khác</h2>
-        </div>
-        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
-      </div>
-      <div class="tk-sibs">
-        <a class="bento tk-sib" href="/kho-cong-cu/nam-dep-lam-nha/">
-          <span class="ico"><Icon name="calendar" /></span>
-          <span><b>Năm đẹp làm nhà</b><small>Xem Kim lâu, Hoang ốc, Tam tai cho 6 năm tới.</small></span>
-          <Icon name="arrow" />
-        </a>
-        <a class="bento tk-sib" href="/kho-cong-cu/du-toan-sua-nha/">
-          <span class="ico"><Icon name="home" /></span>
-          <span><b>Dự toán sửa nhà</b><small>Chọn hạng mục và mức hoàn thiện, ra tổng chi phí và thời gian thi công.</small></span>
-          <Icon name="arrow" />
-        </a>
-      </div>
-    </section>
+    <FsSiblings current="huong" />
   </div>
 </BaseLayout>
 
-<script>
-  const CAN = ['Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'];
-  const CHI = ['Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'];
-  const DIRS = [
-    { key: 'bac', label: 'Bắc', angle: -90 },
-    { key: 'dong-bac', label: 'Đông Bắc', angle: -45 },
-    { key: 'dong', label: 'Đông', angle: 0 },
-    { key: 'dong-nam', label: 'Đông Nam', angle: 45 },
-    { key: 'nam', label: 'Nam', angle: 90 },
-    { key: 'tay-nam', label: 'Tây Nam', angle: 135 },
-    { key: 'tay', label: 'Tây', angle: 180 },
-    { key: 'tay-bac', label: 'Tây Bắc', angle: 225 },
-  ] as const;
-
-  type KuaInfo = {
-    name: string;
-    group: 'Đông tứ mệnh' | 'Tây tứ mệnh';
-    good: [string, string, string, string]; // [Sinh khí, Thiên y, Diên niên, Phục vị]
-    bad: [string, string, string, string];  // [Họa hại, Ngũ quỷ, Lục sát, Tuyệt mệnh]
-  };
-
-  const KUA: Record<number, KuaInfo> = {
-    1: { name: 'Khảm', group: 'Đông tứ mệnh', good: ['Đông Nam', 'Đông', 'Nam', 'Bắc'], bad: ['Tây', 'Đông Bắc', 'Tây Bắc', 'Tây Nam'] },
-    2: { name: 'Khôn', group: 'Tây tứ mệnh', good: ['Đông Bắc', 'Tây', 'Tây Bắc', 'Tây Nam'], bad: ['Đông', 'Đông Nam', 'Nam', 'Bắc'] },
-    3: { name: 'Chấn', group: 'Đông tứ mệnh', good: ['Nam', 'Bắc', 'Đông Nam', 'Đông'], bad: ['Tây Nam', 'Tây Bắc', 'Đông Bắc', 'Tây'] },
-    4: { name: 'Tốn', group: 'Đông tứ mệnh', good: ['Bắc', 'Nam', 'Đông', 'Đông Nam'], bad: ['Tây Bắc', 'Tây Nam', 'Tây', 'Đông Bắc'] },
-    6: { name: 'Càn', group: 'Tây tứ mệnh', good: ['Tây', 'Đông Bắc', 'Tây Nam', 'Tây Bắc'], bad: ['Đông Nam', 'Đông', 'Bắc', 'Nam'] },
-    7: { name: 'Đoài', group: 'Tây tứ mệnh', good: ['Tây Bắc', 'Tây Nam', 'Đông Bắc', 'Tây'], bad: ['Bắc', 'Nam', 'Đông Nam', 'Đông'] },
-    8: { name: 'Cấn', group: 'Tây tứ mệnh', good: ['Tây Nam', 'Tây Bắc', 'Tây', 'Đông Bắc'], bad: ['Nam', 'Bắc', 'Đông', 'Đông Nam'] },
-    9: { name: 'Ly', group: 'Đông tứ mệnh', good: ['Đông', 'Đông Nam', 'Bắc', 'Nam'], bad: ['Đông Bắc', 'Tây', 'Tây Nam', 'Tây Bắc'] },
-  };
-
-  const GOOD_LABELS = [
-    { name: 'Sinh khí', desc: 'Tốt nhất: tài lộc, công việc' },
-    { name: 'Thiên y', desc: 'Sức khỏe, quý nhân' },
-    { name: 'Diên niên', desc: 'Gia đình êm ấm' },
-    { name: 'Phục vị', desc: 'Bình yên, vững vàng' },
-  ];
-  const BAD_LABELS = ['Họa hại', 'Ngũ quỷ', 'Lục sát', 'Tuyệt mệnh'];
-
-  const digitSum = (n: number) => {
-    let s = Math.abs(n) % 9;
-    return s === 0 ? 9 : s;
-  };
-
-  const calcKua = (year: number, gioi: 'nam' | 'nu') => {
-    const s = digitSum(year);
-    let k = gioi === 'nam' ? (11 - s) % 9 : (s + 4) % 9;
-    if (k === 0) k = 9;
-    if (k === 5) k = gioi === 'nam' ? 2 : 8;
-    return k;
-  };
-
-  const canChi = (year: number) => `${CAN[(year + 6) % 10]} ${CHI[(year + 8) % 12]}`;
-
-  const polar = (cx: number, cy: number, r: number, deg: number) => {
-    const rad = (deg * Math.PI) / 180;
-    return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
-  };
-
-  const renderCompass = (info: KuaInfo) => {
-    const goodSet = new Set(info.good);
-    const cx = 150, cy = 150, rIn = 60, rOut = 132, rTxt = 96;
-    const wedges = DIRS.map((d) => {
-      const a0 = d.angle - 22.5, a1 = d.angle + 22.5;
-      const [x1, y1] = polar(cx, cy, rIn, a0);
-      const [x2, y2] = polar(cx, cy, rOut, a0);
-      const [x3, y3] = polar(cx, cy, rOut, a1);
-      const [x4, y4] = polar(cx, cy, rIn, a1);
-      const [tx, ty] = polar(cx, cy, rTxt, d.angle);
-      const ok = goodSet.has(d.label);
-      const fill = ok ? '#15803D' : '#B42318';
-      const op = ok ? '0.85' : '0.16';
-      const tFill = ok ? '#fff' : '#0F172A';
-      return `<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} L${x2.toFixed(1)} ${y2.toFixed(1)} A${rOut} ${rOut} 0 0 1 ${x3.toFixed(1)} ${y3.toFixed(1)} L${x4.toFixed(1)} ${y4.toFixed(1)} A${rIn} ${rIn} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${fill}" opacity="${op}" stroke="#fff" stroke-width="2"/><text x="${tx.toFixed(1)}" y="${(ty + 4).toFixed(1)}" text-anchor="middle" class="cl" fill="${tFill}">${d.label}</text>`;
-    }).join('');
-    return `<circle cx="150" cy="150" r="138" fill="#fff" stroke="rgba(15,23,42,.1)"/>${wedges}<circle cx="150" cy="150" r="52" fill="#0F172A"/><text x="150" y="146" text-anchor="middle" class="cc">Cung ${info.name}</text><text x="150" y="166" text-anchor="middle" class="cs">${info.group}</text>`;
-  };
-
-  const inpNam = document.getElementById('hn-nam') as HTMLInputElement;
-  const errEl = document.getElementById('hn-err')!;
-  const compEl = document.getElementById('hn-comp')!;
-  const goodEl = document.getElementById('hn-good')!;
-  const badEl = document.getElementById('hn-bad')!;
-  const tipEl = document.getElementById('hn-tip')!;
-  const projNote = document.getElementById('hn-proj-note')!;
-
-  let gioi: 'nam' | 'nu' = 'nam';
-  let loai: 'can-ho' | 'nha-dat' = 'can-ho';
-
-  const setSeg = (id: string, val: string) => {
-    document.querySelectorAll<HTMLButtonElement>(`#${id} button`).forEach((b) => {
-      b.setAttribute('aria-pressed', String(b.dataset.val === val));
-    });
-  };
-
-  const params = new URLSearchParams(location.search);
-  const qNam = Number(params.get('nam'));
-  if (qNam >= 1920 && qNam <= 2030) inpNam.value = String(qNam);
-  const qGioi = params.get('gioi');
-  if (qGioi === 'nam' || qGioi === 'nu') {
-    gioi = qGioi;
-    setSeg('hn-gioi', gioi);
+<style is:global>
+  .hn-compass-card{display:grid;grid-template-columns:300px minmax(0,1fr);gap:22px;align-items:center}
+  .hn-comp-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .hn-comp{width:100%;max-width:300px;height:auto;display:block}
+  .hn-comp text{font-family:var(--f-head)}
+  .hn-lg{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;font-size:12.5px;color:var(--fs-ink-2)}
+  .hn-lg span{display:inline-flex;align-items:center;gap:6px}
+  .hn-lg i{display:inline-grid;place-items:center;width:14px;height:14px;border-radius:4px;font:800 9px/1 var(--f-head);font-style:normal;color:#fff}
+  .hn-lg i.g{background:#2F6B4F} .hn-lg i.b{background:#E4D7CF} .hn-lg i.d{background:#232323;border-radius:999px} .hn-lg i.c{background:#B85D43;border-radius:999px}
+  .hn-dirs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .hn-dirs li{padding:10px 12px;border-radius:12px;background:var(--fs-bg);border:1px solid transparent;min-width:0}
+  .hn-dirs li.good{background:var(--fs-good-bg)}
+  .hn-dirs li.sel{border-color:var(--fs-ac)}
+  .hn-dirs .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .hn-dirs b{font:700 14.5px/1.3 var(--f-head)}
+  .hn-dirs small{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--fs-ink-2)}
+  .hn-dirs .tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+  .hn-dirs em{font-style:normal;font:700 11px/1 var(--f-head);padding:3px 7px;border-radius:999px;background:#232323;color:#fff}
+  .hn-dirs em.b{background:#B85D43}
+  .hn-remedy{border-left:5px solid var(--fs-ac)}
+  .hn-remedy .hl{font:700 16px/1.45 var(--f-head);margin:0}
+  .hn-remedy .kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+  .hn-remedy .kv div{padding:10px 12px;border-radius:12px;background:var(--fs-tint)}
+  .hn-remedy .kv small{display:block;font-size:12px;color:var(--fs-ac-ink)}
+  .hn-remedy .kv b{display:block;margin-top:2px;font:700 14.5px/1.4 var(--f-head)}
+  .hn-funnel{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--fs-tint)!important;border-color:rgba(184,93,67,.25)!important}
+  .hn-funnel>div{flex:1 1 280px;min-width:0}
+  @media (max-width:760px){
+    .hn-compass-card{grid-template-columns:minmax(0,1fr);gap:16px}
+    .hn-comp{max-width:280px}
+    .hn-remedy .kv{grid-template-columns:minmax(0,1fr)}
   }
+</style>
 
-  const update = (syncUrl = false) => {
+<script>
+  import { analyzeHouseDirection, ALL_DIRECTIONS, type DirectionId, type Gender, type PropertyMode, type EvaluationSchool } from '@/lib/fengshui-core';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const inpNam = $('hn-nam') as HTMLInputElement;
+  const selCua = $('hn-cua') as HTMLSelectElement;
+  const selBc = $('hn-bc') as HTMLSelectElement;
+  const st: { gioi: Gender; mode: PropertyMode; school: EvaluationSchool } = { gioi: 'male', mode: 'apartment', school: 'balanced' };
+
+  const setSeg = (name: string, val: string) =>
+    document.querySelectorAll<HTMLButtonElement>(`[data-seg="${name}"] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === val)));
+
+  // Đọc URL: ?nam=1990&gioi=nam|nu&loai=can-ho|nha-dat&cua=SW&bc=SE&xet=cua|bc
+  const q = new URLSearchParams(location.search);
+  const qNam = Number(q.get('nam'));
+  if (qNam >= 1920 && qNam <= 2030) inpNam.value = String(qNam);
+  if (q.get('gioi') === 'nu') st.gioi = 'female';
+  if (q.get('loai') === 'nha-dat') st.mode = 'landed_house';
+  if (ALL_DIRECTIONS.includes(q.get('cua') as DirectionId)) selCua.value = q.get('cua')!;
+  if (ALL_DIRECTIONS.includes(q.get('bc') as DirectionId)) selBc.value = q.get('bc')!;
+  if (q.get('xet') === 'cua') st.school = 'door_primary';
+  if (q.get('xet') === 'bc') st.school = 'balcony_primary';
+  setSeg('gioi', st.gioi); setSeg('mode', st.mode); setSeg('school', st.school);
+
+  // La bàn: Bắc ở trên, theo chiều kim đồng hồ
+  const ANG: Record<DirectionId, number> = { N: -90, NE: -45, E: 0, SE: 45, S: 90, SW: 135, W: 180, NW: 225 };
+  const pt = (r: number, deg: number) => { const a = (deg * Math.PI) / 180; return [160 + r * Math.cos(a), 160 + r * Math.sin(a)]; };
+  const f = (n: number) => n.toFixed(1);
+
+  type R = ReturnType<typeof analyzeHouseDirection>;
+  const compass = (r: R) => {
+    const rIn = 58, rOut = 134;
+    const door = r.doorEval.dir, bc = r.balconyEval?.dir;
+    const wedges = r.goodDirections.concat(r.badDirections).map((d) => {
+      const a = ANG[d.dir];
+      const [x1, y1] = pt(rIn, a - 22.5), [x2, y2] = pt(rOut, a - 22.5), [x3, y3] = pt(rOut, a + 22.5), [x4, y4] = pt(rIn, a + 22.5);
+      const [tx, ty] = pt(97, a); // tên hướng ở trên, tên sao ở dưới (không chồng chữ ở hướng Đông, Tây)
+      const fill = d.isGood ? '#2F6B4F' : '#E4D7CF';
+      const tc = d.isGood ? '#fff' : '#232323', sc = d.isGood ? '#D6E9DE' : '#6B6560';
+      return `<path d="M${f(x1)} ${f(y1)}L${f(x2)} ${f(y2)}A${rOut} ${rOut} 0 0 1 ${f(x3)} ${f(y3)}L${f(x4)} ${f(y4)}A${rIn} ${rIn} 0 0 0 ${f(x1)} ${f(y1)}Z" fill="${fill}" stroke="#FFFDF9" stroke-width="2.5"/>`
+        + `<text x="${f(tx)}" y="${f(ty - 1)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${tc}">${d.label}</text>`
+        + `<text x="${f(tx)}" y="${f(ty + 12)}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${sc}">${d.starLabel}</text>`;
+    }).join('');
+    const mark = (dir: DirectionId, ch: string, color: string, off: number) => {
+      const [x, y] = pt(148, ANG[dir] + off);
+      return `<circle cx="${f(x)}" cy="${f(y)}" r="11" fill="${color}" stroke="#FFFDF9" stroke-width="2"/><text x="${f(x)}" y="${f(y + 4)}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${ch}</text>`;
+    };
+    const same = bc && bc === door;
+    return `<circle cx="160" cy="160" r="140" fill="#FFFDF9" stroke="rgba(35,35,35,.12)"/>${wedges}`
+      + `<circle cx="160" cy="160" r="52" fill="#232323"/><text x="160" y="156" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Cung ${r.profile.cungPhi}</text><text x="160" y="175" text-anchor="middle" font-size="10.5" font-weight="600" fill="#E9B8A6">${r.profile.groupLabel}</text>`
+      + mark(door, 'C', '#232323', same ? -9 : 0) + (bc ? mark(bc, 'B', '#B85D43', same ? 9 : 0) : '');
+  };
+
+  const VERDICT_CLS = { excellent: 'good', good_with_remedy: 'good', good_need_heat_fix: 'mid', caution: 'bad' } as const;
+
+  const render = (syncUrl: boolean) => {
     const year = Math.round(Number(inpNam.value));
-    if (!Number.isFinite(year) || year < 1920 || year > 2030) {
-      errEl.hidden = false;
-      inpNam.classList.add('is-error');
-      return;
+    const ok = Number.isFinite(year) && year >= 1920 && year <= 2030;
+    $('hn-err').hidden = ok;
+    inpNam.classList.toggle('is-error', !ok);
+    if (!ok) return;
+
+    const apt = st.mode === 'apartment';
+    document.querySelectorAll<HTMLElement>('[data-apt]').forEach((el) => (el.hidden = !apt));
+    $('hn-cua-lab').textContent = apt ? 'Hướng cửa chính' : 'Hướng nhà';
+    $('hn-dirs').style.gridTemplateColumns = apt ? '' : 'minmax(0,1fr)';
+
+    const r = analyzeHouseDirection({
+      birthYear: year, gender: st.gioi, propertyMode: st.mode,
+      doorDirection: selCua.value as DirectionId,
+      balconyDirection: apt ? (selBc.value as DirectionId) : undefined,
+      school: st.school,
+    });
+
+    $('hn-facts').innerHTML = [
+      ['Can Chi', r.profile.canChi], ['Cung phi', r.profile.cungPhi], ['Ngũ hành', r.profile.element], ['Nhóm', r.profile.groupLabel],
+    ].map(([k, v]) => `<div class="fs-fact"><small>${k}</small><b>${v}</b></div>`).join('');
+    $('hn-lapxuan').textContent = r.profile.lapXuanNote;
+
+    // Kết luận: chung cư dùng apartmentVerdict, nhà đất dùng đánh giá hướng nhà
+    const v = $('hn-verdict');
+    if (r.apartmentVerdict) {
+      v.className = `fs-verdict ${VERDICT_CLS[r.apartmentVerdict.tier]}`;
+      v.innerHTML = `<span class="fs-eyebrow">Kết luận cho căn hộ</span><b class="t">${r.apartmentVerdict.title}</b><p>${r.apartmentVerdict.summary}</p>`;
+    } else {
+      const d = r.doorEval;
+      v.className = `fs-verdict ${d.isGood ? 'good' : 'bad'}`;
+      v.innerHTML = `<span class="fs-eyebrow">Kết luận hướng nhà</span><b class="t">Hướng ${d.label}: ${d.starLabel} (${d.isGood ? 'hợp tuổi' : 'chưa hợp tuổi'})</b><p>${d.summary} Về khí hậu: ${d.climateNote}</p>`;
     }
-    errEl.hidden = true;
-    inpNam.classList.remove('is-error');
 
-    const k = calcKua(year, gioi);
-    const info = KUA[k];
-    compEl.innerHTML = renderCompass(info);
-    goodEl.innerHTML = info.good.map((dir, i) =>
-      `<li><b>${dir}</b><span class="tk-st ok">${GOOD_LABELS[i].name}</span><small>${GOOD_LABELS[i].desc}</small></li>`
-    ).join('');
-    badEl.innerHTML = info.bad.map((dir, i) =>
-      `<li><b>${dir}</b><span class="tk-st bad">${BAD_LABELS[i]}</span></li>`
-    ).join('');
+    $('hn-comp').innerHTML = compass(r);
+    const all = r.goodDirections.concat(r.badDirections);
+    $('hn-list').innerHTML = all.map((d) => {
+      const tags = (d.dir === r.doorEval.dir ? `<em>${apt ? 'Cửa chính' : 'Hướng nhà'}</em>` : '') + (r.balconyEval && d.dir === r.balconyEval.dir ? '<em class="b">Ban công</em>' : '');
+      const sel = tags ? ' sel' : '';
+      return `<li class="${d.isGood ? 'good' : 'bad'}${sel}"><div class="top"><b>${d.label}</b><span class="fs-pill ${d.isGood ? 'good' : 'bad'}">${d.starLabel}</span></div><small>${d.climateTag}</small>${tags ? `<span class="tags">${tags}</span>` : ''}</li>`;
+    }).join('');
 
-    const best = `${info.good[0]} hoặc ${info.good[1]}`;
-    tipEl.textContent = loai === 'can-ho'
-      ? `Gia chủ ${year} (${canChi(year)}), cung ${info.name} (${info.group}). Với căn hộ, người ta thường xem hướng ban công và hướng tâm nhà. Nếu căn ưng ý mà hướng chưa hợp, có thể kê bàn làm việc và đầu giường theo hướng ${best}.`
-      : `Gia chủ ${year} (${canChi(year)}), cung ${info.name} (${info.group}). Với nhà đất, ưu tiên hướng cửa chính hợp tuổi; bàn thờ và bếp đặt ở vị trí tốt, quay về ${best}.`;
-    projNote.textContent = `Lọc theo hướng ${info.good.join(', ')}.`;
+    const rm = $('hn-remedy');
+    if (r.remedyPlan) {
+      const p = r.remedyPlan;
+      rm.hidden = false;
+      rm.innerHTML = `<span class="fs-eyebrow">Cách hóa giải</span><p class="hl">${p.headline}</p>`
+        + `<div class="kv"><div><small>Sao hóa giải</small><b>${p.counterStarLabel}</b></div><div><small>Hướng bếp nên quay về</small><b>${p.recommendedKitchenFace}</b></div><div><small>Bàn thờ quay về</small><b>${p.recommendedAltarFace}</b></div><div><small>Thảm cửa</small><b>${p.matRemedy}</b></div></div>`
+        + `<ol class="fs-tips">${p.practicalTips.map((t) => `<li>${t}</li>`).join('')}</ol>`;
+    } else {
+      rm.hidden = true;
+    }
+
+    $('hn-layout').innerHTML = [['Bếp', r.layoutRecommendations.kitchen], ['Bàn thờ', r.layoutRecommendations.altar], ['Đầu giường ngủ chính', r.layoutRecommendations.masterBedHead]]
+      .map(([k, v2]) => `<li><b>${k}</b><span>${v2}</span></li>`).join('');
+
+    const fl = $('hn-funnel') as HTMLAnchorElement;
+    fl.href = r.funnelLink.url;
+    fl.querySelector('span')!.textContent = apt ? 'Xem chung cư theo hướng hợp mệnh' : 'Xem dự án theo hướng hợp mệnh';
+    $('hn-funnel-note').textContent = r.funnelLink.label + '.';
 
     if (syncUrl) {
       const u = new URL(location.href);
+      u.search = '';
       u.searchParams.set('nam', String(year));
-      u.searchParams.set('gioi', gioi);
+      u.searchParams.set('gioi', st.gioi === 'male' ? 'nam' : 'nu');
+      u.searchParams.set('loai', apt ? 'can-ho' : 'nha-dat');
+      u.searchParams.set('cua', selCua.value);
+      if (apt) { u.searchParams.set('bc', selBc.value); if (st.school !== 'balanced') u.searchParams.set('xet', st.school === 'door_primary' ? 'cua' : 'bc'); }
       history.replaceState(null, '', u.toString());
     }
   };
 
-  document.querySelectorAll<HTMLButtonElement>('#hn-gioi button').forEach((b) => {
-    b.addEventListener('click', () => {
-      gioi = b.dataset.val as 'nam' | 'nu';
-      setSeg('hn-gioi', gioi);
-      update(true);
-    });
-  });
-  document.querySelectorAll<HTMLButtonElement>('#hn-loai button').forEach((b) => {
-    b.addEventListener('click', () => {
-      loai = b.dataset.val as 'can-ho' | 'nha-dat';
-      setSeg('hn-loai', loai);
-      update(false);
-    });
-  });
-  inpNam.addEventListener('input', () => update(true));
-  document.getElementById('hn-btn')?.addEventListener('click', () => update(true));
+  const track = (action: string) => (window as any).mrtTrack?.('fengshui_interact', { tool: 'huong_nha', action });
 
-  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
+  document.querySelectorAll<HTMLElement>('[data-seg]').forEach((g) => {
+    g.addEventListener('click', (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-val]');
+      if (!b) return;
+      const name = g.dataset.seg as 'gioi' | 'mode' | 'school';
+      (st as any)[name] = b.dataset.val;
+      setSeg(name, b.dataset.val!);
+      render(true);
+      track(name);
+    });
+  });
+  inpNam.addEventListener('input', () => render(true));
+  selCua.addEventListener('change', () => { render(true); track('door'); });
+  selBc.addEventListener('change', () => { render(true); track('balcony'); });
+  $('hn-funnel').addEventListener('click', () => track('funnel_tra_cuu'));
+
   document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
     b.addEventListener('click', async () => {
-      update(true);
+      render(true);
       try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
       catch { prompt('Chép đường dẫn này:', location.href); }
     })
   );
 
-  update(false);
+  render(false);
 </script>
