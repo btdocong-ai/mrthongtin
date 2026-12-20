@@ -1,5 +1,6 @@
 ﻿/* Điểm vào CSS duy nhất. Thành phần nằm trong layer components để class Tailwind (utilities) vẫn ghi đè được. */
 @import "tailwindcss";
+@import "./fonts.css";
 @import "./tokens.css";
 @import "./site.css" layer(components);
 @import "./mobile.css" layer(components);

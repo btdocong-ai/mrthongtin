@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
-import SampleBadge from '@/components/chung/SampleBadge.astro';
 import ProjectCard from '@/components/du-an/ProjectCard.astro';
 import { settings, links } from '@/lib/site';
 import RegionalInfraMap, { type RegionalMapData } from '@/components/map/RegionalInfraMap.astro';
@@ -59,9 +58,7 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
   <section class="hero" style="padding-top:28px"><div class="wrap">
     <span class="kicker"><i></i>Hub {d.name}{d.updatedLabel && ` · ${d.updatedLabel}`}</span>
     <h1>{d.titleLead} {d.titleEm && <em>{d.titleEm}</em>} {d.titleTail}</h1>
-    <p class="lede">{d.lede}</p>
     <div class="stats">{d.stats.map((s) => <div class="bento"><span>{s.label}</span><b>{s.value}</b>{s.note && <small>{s.note}</small>}</div>)}</div>
-    {d.sample && <p style="margin-top:14px"><SampleBadge note text="Số liệu mẫu, thay bằng số thật" /></p>}
   </div></section>
 
   {hasHanoiMap && mapData && (
