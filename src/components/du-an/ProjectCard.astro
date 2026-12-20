@@ -16,6 +16,19 @@ const needsVerif = tl?.needsFieldVerification !== false;
 const conflictText = tl?.csvStatusConflict || '';
 const img = d.gallery.find((g) => g.image)?.image;
 const score = d.gates ? d.gates.phapLy + d.gates.haTang + d.gates.dongTien : 0;
+const locationLine = [d.district, d.province].filter(Boolean).join(', ');
+const devShort = d.developer && d.developer.length > 26 ? `${d.developer.slice(0, 24).trim()}…` : d.developer;
+const metaLine = [locationLine, devShort].filter(Boolean).join(' · ');
+const secondaryLabel = d.pricePerM2 && d.status !== 'giao' && (d.priceFrom ?? 0) < 8
+  ? 'Đơn giá'
+  : d.handover || !d.scale
+    ? 'Bàn giao'
+    : 'Quy mô';
+const secondaryValue = d.pricePerM2 && d.status !== 'giao' && (d.priceFrom ?? 0) < 8
+  ? `${fmtNum(d.pricePerM2)} tr/m²`
+  : d.handover || !d.scale
+    ? (d.handover || '—')
+    : d.scale;
 ---
 <a class="card pcard" href={routes.duAn(d.slug)}
   data-p={d.slug} data-name={d.name} data-search={`${d.name} ${d.district} ${d.province} ${d.developer} ${d.address}`}
@@ -27,53 +40,166 @@ const score = d.gates ? d.gates.phapLy + d.gates.haTang + d.gates.dongTien : 0;
       <img src={img} alt={`Ảnh dự án ${d.name}`} loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
     ) : (
       <svg class="sky" viewBox="0 0 360 225" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <rect width="360" height="225" fill="#E8EDF3"/>
-        <circle cx="244" cy="64" r="18" fill="#FBF0CE"/>
-        <g fill="#B8C4D4">
-          <rect x="26" y="102" width="38" height="123" rx="2"/>
-          <rect x="74" y="68" width="46" height="157" rx="2"/>
-          <rect x="130" y="92" width="34" height="133" rx="2"/>
-          <rect x="174" y="48" width="52" height="177" rx="2"/>
-          <rect x="236" y="84" width="42" height="141" rx="2"/>
-          <rect x="288" y="64" width="46" height="161" rx="2"/>
+        <defs>
+          <linearGradient id={`pgrad-${d.slug}`} x1="0" y1="0" x2="360" y2="225" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#1E293B"/>
+            <stop offset="55%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+        </defs>
+        <rect width="360" height="225" fill={`url(#pgrad-${d.slug})`}/>
+        <circle cx="268" cy="56" r="24" fill="#C89B2B" fill-opacity="0.22"/>
+        <circle cx="268" cy="56" r="12" fill="#FBF6E9" fill-opacity="0.45"/>
+        <g fill="#FFFFFF" fill-opacity="0.09">
+          <rect x="28" y="108" width="42" height="117" rx="3"/>
+          <rect x="82" y="72" width="48" height="153" rx="3"/>
+          <rect x="142" y="96" width="38" height="129" rx="3"/>
+          <rect x="192" y="52" width="56" height="173" rx="3"/>
+          <rect x="260" y="88" width="44" height="137" rx="3"/>
         </g>
-        <g fill="#D5DEE9">
-          <rect x="86" y="82" width="22" height="4" rx="1"/>
-          <rect x="86" y="94" width="22" height="4" rx="1"/>
-          <rect x="86" y="106" width="22" height="4" rx="1"/>
-          <rect x="188" y="64" width="24" height="4" rx="1"/>
-          <rect x="188" y="76" width="24" height="4" rx="1"/>
-          <rect x="188" y="88" width="24" height="4" rx="1"/>
-          <rect x="188" y="100" width="24" height="4" rx="1"/>
-          <rect x="300" y="80" width="22" height="4" rx="1"/>
-          <rect x="300" y="92" width="22" height="4" rx="1"/>
+        <g fill="#FBF6E9" fill-opacity="0.22">
+          <rect x="94" y="88" width="24" height="3" rx="1.5"/>
+          <rect x="94" y="100" width="24" height="3" rx="1.5"/>
+          <rect x="206" y="68" width="28" height="3" rx="1.5"/>
+          <rect x="206" y="80" width="28" height="3" rx="1.5"/>
+          <rect x="206" y="92" width="28" height="3" rx="1.5"/>
+          <rect x="272" y="104" width="20" height="3" rx="1.5"/>
         </g>
-        <path d="M0 198Q180 184 360 198V225H0Z" fill="#CBD5E1" fill-opacity="0.55"/>
+        <path d="M0 198Q180 182 360 198V225H0Z" fill="#0F172A" fill-opacity="0.5"/>
       </svg>
     )}
     <span class:list={['badge', d.status]}>{STATUS_LABEL[d.status]}</span>
   </div>
   <div class="in">
-    <span class="tag navy" style="align-self:flex-start">{d.types.join(' · ')}</span>
-    <h3>{d.name}</h3>
-    <span class="loc"><Icon name="pin" />{d.district}, {d.province}</span>
-    <span class="dev">Chủ đầu tư: {d.developer}</span>
+    <div class="pc-head">
+      <span class="pc-type">{d.types.join(' · ')}</span>
+      <span class:list={['pc-mstatus', d.status]}>{STATUS_LABEL[d.status]}</span>
+    </div>
+    <h3 title={d.name}>{d.name}</h3>
+    <span class="pc-meta" title={metaLine}>{metaLine}</span>
+    <span class="pc-mmeta" title={`${locationLine} · ${d.types[0] || ''}`}>{locationLine}{d.types[0] ? ` · ${d.types[0]}` : ''}</span>
     <div class="two">
       <div><span>Giá từ</span><b>{d.priceFrom != null ? `${fmtNum(d.priceFrom)} tỷ` : 'Đang cập nhật'}</b></div>
-      {d.pricePerM2 && d.status !== 'giao' && (d.priceFrom ?? 0) < 8
-        ? <div><span>Đơn giá</span><b>{fmtNum(d.pricePerM2)} tr/m²</b></div>
-        : d.handover || !d.scale
-          ? <div><span>Bàn giao</span><b>{d.handover || '—'}</b></div>
-          : <div><span>Quy mô</span><b class="clamp1">{d.scale}</b></div>}
+      <div><span>{secondaryLabel}</span><b class="clamp1">{secondaryValue}</b></div>
     </div>
-    <div class="pc-flags">
-      <span class:list={['pc-flag', needsVerif ? 'is-warn' : 'is-ok']}>
-        {needsVerif ? 'Cần xác minh thực địa' : 'Đã đối chiếu nguồn'}
-      </span>
-      {conflictText && (
-        <span class="pc-flag is-conflict" title={conflictText}>Lệch trạng thái CSV</span>
+    <div class="pc-mfoot">
+      <span class="pc-mprice"><b>{d.priceFrom != null ? `${fmtNum(d.priceFrom)} tỷ` : 'Đang cập nhật'}</b>{d.pricePerM2 ? ` · ${fmtNum(d.pricePerM2)} tr/m²` : ''}</span>
+      <span class="pc-marrow" aria-hidden="true">→</span>
+    </div>
+    <div class="ft">
+      {d.gates ? (
+        <GateDots gates={d.gates} />
+      ) : (
+        <span class:list={['pc-chip', needsVerif ? 'is-warn' : 'is-ok']}>
+          {needsVerif ? 'Cần xác minh thực địa' : 'Đang đối chiếu'}
+        </span>
       )}
+      <span class="go">Hồ sơ →</span>
     </div>
-    <div class="ft">{d.gates ? <GateDots gates={d.gates} /> : <span class="pc-basic">Hồ sơ cơ bản · chưa chấm ba cửa</span>}<span class="go">Hồ sơ <Icon name="arrow" /></span></div>
   </div>
 </a>
+
+<style is:global>
+  .pcard{
+    border-radius:16px!important;border:1px solid rgba(226,232,240,.85)!important;
+    background:#FFFFFF!important;overflow:hidden!important;
+    box-shadow:0 1px 2px 0 rgba(15,23,42,.05)!important;
+    transition:border-color .16s ease,box-shadow .16s ease!important;
+    display:flex!important;flex-direction:column!important;
+  }
+  .pcard:hover{border-color:rgba(200,155,43,.6)!important;box-shadow:0 8px 20px -6px rgba(15,23,42,.12)!important}
+  .pcard .ph{position:relative;height:144px!important;aspect-ratio:auto!important;overflow:hidden;background:#1E293B;flex:0 0 auto}
+  .pcard .ph .sky{position:absolute;inset:0;width:100%;height:100%}
+  .pcard .ph .badge{
+    left:10px!important;top:10px!important;padding:3px 9px!important;border-radius:999px!important;
+    background:rgba(255,255,255,.94)!important;backdrop-filter:blur(6px);
+    color:#0F172A!important;font:600 10.5px/1.2 var(--f-head)!important;
+    display:inline-flex!important;align-items:center;gap:5px;
+    box-shadow:0 2px 8px rgba(15,23,42,.14);border:0!important;
+  }
+  .pcard .ph .badge::before{content:"";width:6px;height:6px;border-radius:999px;background:#10B981;flex:none}
+  .pcard .ph .badge.sap::before{background:#C89B2B}
+  .pcard .ph .badge.het::before{background:#94A3B8}
+  .pcard .ph .badge.giao::before{background:#0284C7}
+
+  .pcard .in{padding:14px!important;display:flex!important;flex-direction:column!important;flex:1!important;gap:0!important;min-width:0}
+  .pc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  .pc-type{
+    font:700 10px/1.2 var(--f-head);letter-spacing:.06em;text-transform:uppercase;
+    color:#94A3B8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .pc-mstatus,.pc-mmeta,.pc-mfoot{display:none}
+  .pcard .in h3{
+    margin:3px 0 0!important;font:700 15px/1.35 var(--f-head)!important;color:#0F172A!important;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .pc-meta{
+    display:block;margin-top:3px;font:400 12px/1.35 var(--f-body);color:#64748B;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  .pcard .two{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;
+    background:#FBF6E9!important;border-radius:12px!important;padding:8px 10px!important;
+    margin:10px 0!important;border:0!important;
+  }
+  .pcard .two > div{min-width:0;padding-right:8px}
+  .pcard .two > div + div{padding-right:0;padding-left:10px;border-left:1px solid rgba(200,155,43,.22)}
+  .pcard .two span{display:block!important;font:500 10px/1.2 var(--f-head)!important;color:#8A6818!important;text-transform:uppercase;letter-spacing:.04em}
+  .pcard .two b{display:block!important;margin-top:2px!important;font:700 13.5px/1.25 var(--f-head)!important;color:#0F172A!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+
+  .pcard .ft{
+    margin-top:auto!important;padding-top:10px!important;border-top:1px solid #F1F5F9!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;
+  }
+  .pcard .ft .gate{display:flex!important;flex-direction:row!important;align-items:center;gap:8px!important;flex-wrap:nowrap;min-width:0;overflow:hidden}
+  .pcard .ft .gate > div{display:inline-flex;align-items:center;gap:3px;font:600 9.5px/1 var(--f-head);color:#64748B;white-space:nowrap}
+  .pcard .ft .gate .dots{display:inline-flex;gap:1.5px}
+  .pcard .ft .gate .dots i{width:4px;height:4px;border-radius:999px}
+  .pc-chip{
+    display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;
+    font:600 10.5px/1.2 var(--f-head);white-space:nowrap;
+  }
+  .pc-chip.is-warn{background:#FBF6E9;color:#8A6818}
+  .pc-chip.is-ok{background:#ECFDF5;color:#047857}
+  .pcard .ft .go{
+    flex:0 0 auto;font:600 12px/1 var(--f-head)!important;color:#0F172A!important;
+    white-space:nowrap;transition:color .15s ease;
+  }
+  .pcard:hover .ft .go{color:#C89B2B!important}
+
+  @media (max-width:639px){
+    .pcard{
+      flex-direction:row!important;align-items:center!important;
+      padding:10px!important;gap:12px!important;border-radius:14px!important;
+    }
+    .pcard .ph{
+      width:96px!important;height:96px!important;border-radius:12px!important;flex:0 0 96px!important;
+    }
+    .pcard .ph .badge{display:none!important}
+    .pcard .in{padding:0!important;gap:4px!important;justify-content:center}
+    .pc-type,.pc-meta,.pcard .two,.pcard .ft{display:none!important}
+    .pc-head{gap:6px}
+    .pc-mstatus{
+      display:inline-flex;align-items:center;gap:4px;
+      padding:2px 7px;border-radius:999px;
+      background:#F1F5F9;color:#334155;font:600 10px/1.2 var(--f-head);white-space:nowrap;
+    }
+    .pc-mstatus::before{content:"";width:5px;height:5px;border-radius:999px;background:#10B981}
+    .pc-mstatus.sap{background:#FBF6E9;color:#8A6818}
+    .pc-mstatus.sap::before{background:#C89B2B}
+    .pc-mstatus.het::before{background:#94A3B8}
+    .pc-mstatus.giao::before{background:#0284C7}
+    .pcard .in h3{margin:0!important;font-size:14px!important;line-height:1.3!important}
+    .pc-mmeta{
+      display:block;font:400 12px/1.3 var(--f-body);color:#64748B;
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    }
+    .pc-mfoot{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px;
+    }
+    .pc-mprice{font:400 12px/1.2 var(--f-body);color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .pc-mprice b{font:700 13.5px/1.2 var(--f-head);color:#0F172A}
+    .pc-marrow{font:700 14px/1 var(--f-head);color:#C89B2B;flex:none}
+  }
+</style>

@@ -90,6 +90,119 @@ const hasOverlayImages = data.projects.some(
   (p) => Boolean(p.overlayImage?.imageUrl && p.overlayImage?.coordinates)
 );
 
+function isSellingOrUpcoming(status: string): boolean {
+  return /đang mở bán|sắp mở bán|mở bán/i.test(status || '');
+}
+
+function getTypeBadge(p: MapProject): { label: string; cls: string } {
+  if (p.type === 'chung-cu') {
+    return { label: 'Chung cư', cls: 'type-cc' };
+  }
+  if (p.type === 'thap-tang') {
+    const label = /shophouse/i.test(p.typeLabel) ? 'Shophouse' : 'Thấp tầng';
+    return { label, cls: 'type-tt' };
+  }
+  return { label: 'Đa loại hình', cls: 'type-hh' };
+}
+
+function parsePriceDisplay(raw: string):
+  | { kind: 'split'; leftLabel: string; leftVal: string; rightLabel: string; rightVal: string }
+  | { kind: 'single'; text: string; isUpdating: boolean } {
+  const cleaned = (raw || '').replace(/\s*\(tham chiếu\)\s*/gi, '').replace(/^Tham chiếu\s+/i, '').trim();
+  if (!cleaned || /đang cập nhật/i.test(cleaned)) {
+    return { kind: 'single', text: cleaned || 'Đang cập nhật giá', isUpdating: true };
+  }
+  if (cleaned.includes('·')) {
+    const parts = cleaned.split('·').map((s) => s.trim()).filter(Boolean);
+    if (parts.length === 2) {
+      const parsePart = (part: string, fallbackLabel: string) => {
+        const m = part.match(/^(Chung cư|Cao tầng|Thấp tầng|Biệt thự\/Liền kề|Liền kề\/Shophouse|Đất\/liền kề|Shophouse|Liền kề)\s+(.+)$/i);
+        if (m) return { label: m[1], val: m[2].replace(/\s*tr\/m²/i, ' tr/m²') };
+        return { label: fallbackLabel, val: part };
+      };
+      const left = parsePart(parts[0], 'Cao tầng');
+      const right = parsePart(parts[1], 'Thấp tầng');
+      return {
+        kind: 'split',
+        leftLabel: left.label,
+        leftVal: left.val,
+        rightLabel: right.label,
+        rightVal: right.val,
+      };
+    }
+  }
+  return { kind: 'single', text: cleaned, isUpdating: false };
+}
+
+function parseHighlights(p: MapProject): {
+  mode: 'chips' | 'bullets';
+  items: string[];
+  scaleHint?: string;
+} {
+  const list = (p.highlights || []).map((h) => h.trim()).filter(Boolean);
+  const metaPattern = /^(Địa chỉ|Chủ đầu tư|CĐT|Pháp lý|Quy mô)\s*:/i;
+  const isMetaStyle = list.length > 0 && list.some((h) => metaPattern.test(h));
+
+  if (isMetaStyle) {
+    let cdt = '';
+    let phapLy = '';
+    let quyMo = '';
+    for (const h of list) {
+      const clean = h.replace(/\.+$/, '').trim();
+      if (/^(Chủ đầu tư|CĐT)\s*:/i.test(clean)) {
+        cdt = clean.replace(/^(Chủ đầu tư|CĐT)\s*:\s*/i, '').trim();
+      } else if (/^Pháp lý\s*:/i.test(clean)) {
+        phapLy = clean.replace(/^Pháp lý\s*:\s*/i, '').trim();
+      } else if (/^Quy mô\s*:/i.test(clean)) {
+        quyMo = clean.replace(/^Quy mô\s*:\s*/i, '').trim();
+      }
+    }
+    const chips: string[] = [];
+    if (cdt) chips.push(`CĐT: ${cdt}`);
+    if (phapLy) chips.push(phapLy.replace(/^Sở hữu\s+/i, '').replace(/^Sổ hồng\s+/i, 'Sổ hồng '));
+    const scaleHint = quyMo && quyMo.length <= 26 ? quyMo : undefined;
+    if (quyMo && !scaleHint && chips.length < 2) chips.push(quyMo);
+    if (chips.length > 0) {
+      return { mode: 'chips', items: chips.slice(0, 2), scaleHint };
+    }
+  }
+
+  let scaleHint: string | undefined;
+  const scaleMatch = list[0]?.match(/Quy mô\s*~?\s*([\d.,]+\s*(?:ha|m²|căn))/i);
+  if (scaleMatch) {
+    scaleHint = `~${scaleMatch[1].replace(/\s+/g, ' ')}`;
+  }
+
+  return { mode: 'bullets', items: list.slice(0, 2), scaleHint };
+}
+
+function buildCardSubtitle(p: MapProject, scaleHint?: string): string {
+  if (!scaleHint) return p.segment;
+  if (p.segment.toLowerCase().includes(scaleHint.toLowerCase().replace(/^~/, ''))) {
+    return p.segment;
+  }
+  return `${p.segment} · ${scaleHint}`;
+}
+
+function getInfraFilterKey(cat: MapInfra['category']): 'cau-truc' | 'vanh-dai' | 'metro' {
+  if (cat === 'vanh-dai') return 'vanh-dai';
+  if (cat === 'metro') return 'metro';
+  return 'cau-truc';
+}
+
+function getInfraBadge(h: MapInfra): { label: string; cls: string } {
+  if (h.category === 'vanh-dai') return { label: 'Vành đai', cls: 'ibadge-ring' };
+  if (h.category === 'metro') return { label: 'Metro', cls: 'ibadge-metro' };
+  if (h.category === 'truc-lon') return { label: 'Trục lớn', cls: 'ibadge-bridge' };
+  return { label: 'Cầu', cls: 'ibadge-bridge' };
+}
+
+function cleanTimeline(raw: string): string {
+  return (raw || '').replace(/\s*\(tham chiếu\)\s*/gi, '').trim();
+}
+
+const initialMoreCount = Math.max(0, data.projects.length - 6);
+
 const payload = JSON.stringify({
   ...data,
   zaloUrl: links.zalo,
@@ -215,159 +328,173 @@ const payload = JSON.stringify({
 
   {/* Khối 1: Dự án nổi bật trong khu vực */}
   <section class="rmap-section" data-mob-panel="projects" aria-labelledby={`${mapId}-proj-h`}>
-    <div class="rmap-sec-head">
-      <div>
-        <span class="eyebrow">Khối 1 · Dự án theo dõi</span>
+    <div class="rmap-sec-head rmap-proj-head">
+      <div class="rmap-proj-title-wrap">
         <h3 id={`${mapId}-proj-h`}>Dự án nổi bật tại {data.regionName}</h3>
+        <p class="rmap-sec-sub rmap-proj-sub" data-proj-subtitle>{data.projects.length} dự án · Số liệu &amp; giá mang tính tham chiếu</p>
       </div>
-      <span class="rmap-sec-sub" data-proj-subtitle>{data.projects.length} dự án khớp bộ lọc</span>
+      <div class="rmap-chip-bar" role="group" aria-label="Lọc danh sách dự án" data-rmap-cardfilter>
+        <button type="button" class="rmap-chip" data-proj-filter="all" aria-pressed="true">Tất cả</button>
+        <button type="button" class="rmap-chip" data-proj-filter="chung-cu" aria-pressed="false">Chung cư</button>
+        <button type="button" class="rmap-chip" data-proj-filter="thap-tang" aria-pressed="false">Thấp tầng</button>
+        <button type="button" class="rmap-chip" data-proj-filter="dang-sap-mo-ban" aria-pressed="false">Đang/Sắp mở bán</button>
+      </div>
     </div>
 
     <div class="rmap-proj-grid" data-rmap-proj-grid>
-      {data.projects.slice(0, 6).map((p) => (
-        <article
-          class:list={['bento rmap-pcard', { 'is-feat': p.featured }]}
-          data-proj-card={p.id}
-          data-proj-type={p.type}
-        >
-          <div class="rmap-pcard-top">
-            <div class="rmap-badges">
-              <span class:list={['rmap-badge', p.featured ? 'badge-gold' : 'badge-navy']}>
-                {p.typeLabel}
-              </span>
-              {p.sample && <span class="rmap-badge badge-ref">Số liệu tham chiếu</span>}
+      {data.projects.map((p, idx) => {
+        const badge = getTypeBadge(p);
+        const price = parsePriceDisplay(p.priceRange);
+        const hl = parseHighlights(p);
+        const subtitle = buildCardSubtitle(p, hl.scaleHint);
+        const selling = isSellingOrUpcoming(p.status);
+        const zaloMsg = p.zaloPrompt || `Chào Mr.Thông tin, tôi muốn hỏi giá và pháp lý dự án ${p.name}.`;
+        return (
+          <article
+            class:list={['rmap-pcard', { 'hide-more': idx >= 6 }]}
+            data-proj-card={p.id}
+            data-proj-type={p.type}
+            data-proj-selling={selling ? '1' : '0'}
+          >
+            <div class="rmap-pcard-hd">
+              <div class="rmap-pcard-row1">
+                <h4 title={p.name}>{p.name}</h4>
+                <span class:list={['rmap-tbadge', badge.cls]}>{badge.label}</span>
+              </div>
+              <p class="rmap-pseg" title={subtitle}>{subtitle}</p>
             </div>
-            <h4>{p.name}</h4>
-            <p class="rmap-pseg">{p.segment}</p>
-          </div>
 
-          <div class="rmap-kpi-box">
-            <span>Khoảng giá tham chiếu</span>
-            <b>{p.priceRange}</b>
-          </div>
-
-          <ul class="rmap-plist">
-            {p.highlights.slice(0, 3).map((item) => (
-              <li><Icon name="check" size={16} /><span>{item}</span></li>
-            ))}
-          </ul>
-
-          <div class="rmap-pcard-foot">
-            <button
-              type="button"
-              class="btn btn-line rmap-fly-btn"
-              data-fly-project={p.id}
-            >
-              <Icon name="pin" size={16} />
-              <span>Xem trên bản đồ</span>
-            </button>
-            {p.detailUrl && (
-              <a class="rmap-detail-link" href={p.detailUrl}>
-                Hồ sơ <Icon name="arrow" size={15} />
-              </a>
-            )}
-          </div>
-        </article>
-      ))}
-      {data.projects.slice(6).map((p) => (
-        <article
-          class:list={['bento rmap-pcard rmap-pcard-extra hide-more', { 'is-feat': p.featured }]}
-          data-proj-card={p.id}
-          data-proj-type={p.type}
-        >
-          <div class="rmap-pcard-top">
-            <div class="rmap-badges">
-              <span class:list={['rmap-badge', p.featured ? 'badge-gold' : 'badge-navy']}>
-                {p.typeLabel}
-              </span>
-              {p.sample && <span class="rmap-badge badge-ref">Số liệu tham chiếu</span>}
+            <div class="rmap-price-box">
+              <span class="rmap-price-lbl">Giá tham chiếu</span>
+              {price.kind === 'split' ? (
+                <div class="rmap-price-split">
+                  <div class="rmap-price-col">
+                    <small>{price.leftLabel}</small>
+                    <b>{price.leftVal}</b>
+                  </div>
+                  <div class="rmap-price-col">
+                    <small>{price.rightLabel}</small>
+                    <b>{price.rightVal}</b>
+                  </div>
+                </div>
+              ) : (
+                <b class:list={['rmap-price-single', { 'is-updating': price.isUpdating }]}>
+                  {price.text}
+                </b>
+              )}
             </div>
-            <h4>{p.name}</h4>
-            <p class="rmap-pseg">{p.segment}</p>
-          </div>
 
-          <div class="rmap-kpi-box">
-            <span>Khoảng giá tham chiếu</span>
-            <b>{p.priceRange}</b>
-          </div>
+            <div class="rmap-pcard-hl">
+              {hl.mode === 'chips' ? (
+                <div class="rmap-hl-chips">
+                  {hl.items.map((item) => (
+                    <span class="rmap-hl-chip" title={item}>{item}</span>
+                  ))}
+                </div>
+              ) : (
+                <ul class="rmap-plist">
+                  {hl.items.map((item) => (
+                    <li title={item}><span class="rmap-hldot" aria-hidden="true"></span><span>{item}</span></li>
+                  ))}
+                </ul>
+              )}
+            </div>
 
-          <ul class="rmap-plist">
-            {p.highlights.slice(0, 3).map((item) => (
-              <li><Icon name="check" size={16} /><span>{item}</span></li>
-            ))}
-          </ul>
-
-          <div class="rmap-pcard-foot">
-            <button
-              type="button"
-              class="btn btn-line rmap-fly-btn"
-              data-fly-project={p.id}
-            >
-              <Icon name="pin" size={16} />
-              <span>Xem trên bản đồ</span>
-            </button>
-            {p.detailUrl && (
-              <a class="rmap-detail-link" href={p.detailUrl}>
-                Hồ sơ <Icon name="arrow" size={15} />
-              </a>
-            )}
-          </div>
-        </article>
-      ))}
+            <div class="rmap-pcard-foot">
+              <button
+                type="button"
+                class="rmap-btn-map"
+                data-fly-project={p.id}
+              >
+                <Icon name="pin" size={14} />
+                <span>Bản đồ</span>
+              </button>
+              {p.detailUrl ? (
+                <a class="rmap-btn-detail" href={p.detailUrl}>
+                  <span>Hồ sơ →</span>
+                </a>
+              ) : (
+                <a
+                  class="rmap-btn-ask"
+                  href={links.zalo}
+                  data-zalo
+                  data-zalo-msg={zaloMsg}
+                  {...ext}
+                >
+                  <span>Hỏi giá</span>
+                </a>
+              )}
+            </div>
+          </article>
+        );
+      })}
     </div>
-    {data.projects.length > 6 && (
-      <div class="rmap-more-wrap">
-        <button type="button" class="btn btn-line" data-rmap-showmore>
-          Xem thêm {data.projects.length - 6} dự án trong {data.regionName} ↓
-        </button>
-      </div>
-    )}
+
+    <div class:list={['rmap-more-wrap', { 'is-hidden': initialMoreCount === 0 }]} data-rmap-more-wrap>
+      <button type="button" class="rmap-more-btn" data-rmap-showmore data-region-name={data.regionName}>
+        Xem thêm {initialMoreCount} dự án tại {data.regionName}
+      </button>
+      <button type="button" class="rmap-more-btn rmap-collapse-btn is-hidden" data-rmap-collapse>
+        Thu gọn
+      </button>
+    </div>
   </section>
 
   {/* Khối 2: Hạ tầng nổi bật */}
   <section class="rmap-section" data-mob-panel="infra" aria-labelledby={`${mapId}-infra-h`}>
-    <div class="rmap-sec-head">
-      <div>
-        <span class="eyebrow">Khối 2 · Động lực kết nối</span>
-        <h3 id={`${mapId}-infra-h`}>Hạ tầng nổi bật (Cầu · Vành đai · Metro · Trục lớn)</h3>
+    <div class="rmap-sec-head rmap-infra-head">
+      <div class="rmap-infra-title-wrap">
+        <span class="rmap-eyebrow-bar">Khối 2 · Động lực kết nối</span>
+        <h3 id={`${mapId}-infra-h`}>Hạ tầng nổi bật tại {data.regionName}</h3>
+        <p class="rmap-sec-sub rmap-infra-sub">
+          {data.infrastructure.length} công trình · Bấm vào thẻ để phóng tới trên bản đồ (số liệu mang tính tham chiếu)
+        </p>
       </div>
-      <span class="rmap-sec-sub">Bấm vào từng công trình để phóng tới &amp; làm nổi bật trên bản đồ</span>
+      <div class="rmap-chip-bar" role="group" aria-label="Lọc nhóm hạ tầng" data-rmap-infrafilter>
+        <button type="button" class="rmap-chip" data-infra-filter="all" aria-pressed="true">
+          Tất cả ({data.infrastructure.length})
+        </button>
+        <button type="button" class="rmap-chip" data-infra-filter="cau-truc" aria-pressed="false">
+          <i class="rmap-chip-dot dot-bridge" aria-hidden="true"></i>
+          <span>Cầu &amp; Trục lớn</span>
+        </button>
+        <button type="button" class="rmap-chip" data-infra-filter="vanh-dai" aria-pressed="false">
+          <i class="rmap-chip-dot dot-ring" aria-hidden="true"></i>
+          <span>Vành đai</span>
+        </button>
+        <button type="button" class="rmap-chip" data-infra-filter="metro" aria-pressed="false">
+          <i class="rmap-chip-dot dot-metro" aria-hidden="true"></i>
+          <span>Metro</span>
+        </button>
+      </div>
     </div>
 
-    <div class="rmap-infra-groups">
-      {infraGroups.map((grp) => {
-        const items = data.infrastructure.filter((x) => x.category === grp.key);
-        if (!items.length) return null;
+    <div class="rmap-infra-grid" data-rmap-infra-grid>
+      {data.infrastructure.map((h) => {
+        const badge = getInfraBadge(h);
+        const filterKey = getInfraFilterKey(h.category);
+        const timeline = cleanTimeline(h.timeline);
         return (
-          <div class="rmap-infra-group">
-            <div class="rmap-grp-head">
-              <span class:list={['rmap-cat-tag', grp.badgeCls]}>{grp.label}</span>
-              <span class="rmap-grp-count">{items.length} công trình</span>
+          <button
+            type="button"
+            class="rmap-icard"
+            data-fly-infra={h.id}
+            data-infra-group={filterKey}
+          >
+            <div class="rmap-icard-top">
+              <span class:list={['rmap-ibadge', badge.cls]}>{badge.label}</span>
+              <span class:list={['rmap-st', `st-${h.status}`]}>{h.statusLabel}</span>
             </div>
-            <div class="rmap-infra-grid">
-              {items.map((h) => (
-                <button
-                  type="button"
-                  class="bento rmap-icard"
-                  data-fly-infra={h.id}
-                >
-                  <div class="rmap-icard-top">
-                    <span class:list={['rmap-st', `st-${h.status}`]}>{h.statusLabel}</span>
-                    {h.sample && <span class="rmap-iref">Số liệu tham chiếu</span>}
-                  </div>
-                  <h4>{h.name}</h4>
-                  <p class="rmap-itime">
-                    <Icon name="clock" size={14} />
-                    <span>{h.timeline}</span>
-                  </p>
-                  <p class="rmap-iimpact">{h.impact}</p>
-                  <span class="rmap-igo">
-                    Xem trên bản đồ <Icon name="arrow" size={14} />
-                  </span>
-                </button>
-              ))}
+            <h4>{h.name}</h4>
+            <p class="rmap-itime" title={timeline}>
+              <Icon name="clock" size={13} />
+              <span>{timeline}</span>
+            </p>
+            <p class="rmap-iimpact">{h.impact}</p>
+            <div class="rmap-icard-foot">
+              <span class="rmap-igo">Xem trên bản đồ →</span>
             </div>
-          </div>
+          </button>
         );
       })}
     </div>
@@ -568,8 +695,18 @@ const payload = JSON.stringify({
     opacity:0;transition:opacity .12s ease;box-shadow:0 4px 12px rgba(15,23,42,.25);
   }
   .rmap-dotpin:hover .rmap-dotpin-tip,.rmap-dotpin:focus-visible .rmap-dotpin-tip,.rmap-dotpin.is-active .rmap-dotpin-tip{opacity:1}
-  .rmap-pcard.hide-more{display:none}
-  .rmap-more-wrap{display:flex;justify-content:center;margin-top:6px}
+  .rmap-pcard.hide-more{display:none!important}
+  .rmap-more-wrap{display:flex;justify-content:center;gap:10px;margin-top:4px}
+  .rmap-more-wrap.is-hidden,.rmap-more-btn.is-hidden{display:none}
+  .rmap-more-btn{
+    display:inline-flex;align-items:center;justify-content:center;
+    height:40px;padding:0 18px;border-radius:999px;
+    border:1px solid #CBD5E1;background:#FFFFFF;
+    font:600 13px/1 var(--f-head);color:#0F172A;cursor:pointer;
+    transition:border-color .16s ease,background .16s ease,color .16s ease;
+  }
+  .rmap-more-btn:hover{border-color:#C89B2B;background:#FBF6E9;color:#0F172A}
+  .rmap-collapse-btn{color:#475569;border-color:#E2E8F0;background:#F8FAFC}
 
   /* MapLibre Popup Override */
   .maplibregl-popup-content{
@@ -621,86 +758,216 @@ const payload = JSON.stringify({
   .rmap-mob-tabs{display:none}
 
   /* Below-map Bento sections */
-  .rmap-section{display:flex;flex-direction:column;gap:16px;margin-top:6px}
+  .rmap-section{display:flex;flex-direction:column;gap:14px;margin-top:6px}
   .rmap-sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
-  .rmap-sec-head h3{margin:6px 0 0;font:700 24px/1.25 var(--f-head);color:var(--navy)}
-  .rmap-sec-sub{font:500 13.5px/1.4 var(--f-body);color:var(--muted)}
+  .rmap-sec-head h3{margin:0;font:700 22px/1.25 var(--f-head);color:#0F172A}
+  .rmap-sec-sub{font:500 13px/1.4 var(--f-body);color:#64748B}
 
+  /* Compact project header + horizontal filter chips */
+  .rmap-proj-head{flex-direction:column;align-items:stretch;gap:10px}
+  .rmap-proj-title-wrap{display:flex;flex-direction:column;gap:4px}
+  .rmap-proj-sub{margin:0;font:500 13px/1.35 var(--f-body);color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rmap-chip-bar{
+    display:flex;align-items:center;gap:8px;
+    overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;padding-bottom:2px;
+  }
+  .rmap-chip-bar::-webkit-scrollbar{display:none}
+  .rmap-chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+    height:34px;padding:0 14px;border-radius:999px;
+    border:1px solid #E2E8F0;background:#FFFFFF;
+    font:600 12.5px/1 var(--f-head);color:#334155;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+  }
+  .rmap-chip:hover{border-color:#CBD5E1;color:#0F172A}
+  .rmap-chip[aria-pressed="true"]{background:#0F172A;border-color:#0F172A;color:#FFFFFF}
+
+  /* Compact responsive project card grid */
   .rmap-proj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .rmap-pcard{
-    display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:var(--r-bento);
-    background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
-    transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+    display:flex;flex-direction:column;padding:16px;border-radius:16px;
+    background:#FFFFFF;border:1px solid rgba(226,232,240,.8);
+    box-shadow:0 1px 2px 0 rgba(15,23,42,.05);
+    transition:border-color .16s ease,box-shadow .16s ease;
+    min-width:0;
   }
-  .rmap-pcard.is-feat{border-color:var(--gold-ring)}
-  .rmap-pcard.is-selected{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,155,43,.2),var(--shadow-pop)}
-  .rmap-pcard.hide{display:none}
-  .rmap-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-  .rmap-badge{
-    display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;
-    font:700 11px/1 var(--f-head);
+  .rmap-pcard:hover{border-color:rgba(200,155,43,.6);box-shadow:0 6px 18px -6px rgba(15,23,42,.12)}
+  .rmap-pcard.is-selected{border-color:#C89B2B;box-shadow:0 0 0 3px rgba(200,155,43,.2),0 8px 22px -8px rgba(15,23,42,.16)}
+  .rmap-pcard.hide{display:none!important}
+
+  .rmap-pcard-hd{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .rmap-pcard-row1{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  .rmap-pcard-row1 h4{
+    margin:0;flex:1;min-width:0;
+    font:700 15px/1.35 var(--f-head);color:#0F172A;
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
   }
-  .badge-gold{background:var(--gold);color:#FFFFFF}
-  .badge-navy{background:var(--navy-tint);color:var(--navy)}
-  .badge-ref{background:var(--bg);color:var(--muted);border:1px solid var(--line)}
-  .rmap-pcard h4{margin:0;font:700 18px/1.3 var(--f-head);color:var(--navy)}
-  .rmap-pseg{margin:4px 0 0;font:500 13.5px/1.4 var(--f-body);color:var(--muted)}
-
-  .rmap-kpi-box{
-    background:var(--gold-tint);border:1px solid var(--gold-ring);
-    border-radius:14px;padding:11px 13px;
+  .rmap-tbadge{
+    flex:0 0 auto;display:inline-flex;align-items:center;
+    padding:3px 10px;border-radius:999px;
+    font:600 11px/1.2 var(--f-head);white-space:nowrap;
   }
-  .rmap-kpi-box span{display:block;font:600 11px/1.2 var(--f-head);letter-spacing:.04em;text-transform:uppercase;color:var(--gold-ink)}
-  .rmap-kpi-box b{display:block;margin-top:4px;font:700 15px/1.35 var(--f-head);color:#0F172A;font-variant-numeric:tabular-nums}
-
-  .rmap-plist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;flex:1}
-  .rmap-plist li{display:flex;align-items:flex-start;gap:8px;font:400 14px/1.5 var(--f-body);color:var(--ink-2)}
-  .rmap-plist li svg{flex:none;margin-top:3px;color:var(--gold-ink)}
-
-  .rmap-pcard-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:4px;border-top:1px solid var(--line)}
-  .rmap-fly-btn{min-height:42px;padding:0 14px;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
-  .rmap-detail-link{display:inline-flex;align-items:center;gap:4px;font:600 13.5px/1 var(--f-head);color:var(--navy);text-decoration:none;white-space:nowrap}
-  .rmap-detail-link:hover{color:var(--gold-ink)}
-
-  /* Infrastructure cards */
-  .rmap-infra-groups{display:flex;flex-direction:column;gap:18px}
-  .rmap-grp-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-  .rmap-cat-tag{
-    display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;
-    font:700 12px/1 var(--f-head);
+  .rmap-tbadge.type-cc{background:#EEF2F7;color:#0F172A}
+  .rmap-tbadge.type-tt{background:#FBF6E9;color:#8A6818}
+  .rmap-tbadge.type-hh{background:#F1F5F9;color:#334155}
+  .rmap-pseg{
+    margin:0;font:500 12px/1.35 var(--f-body);color:#64748B;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   }
-  .cat-cau{background:#FEF3C7;color:#92400E;border:1px solid rgba(217,119,6,.25)}
-  .cat-vanh-dai{background:#E0F2FE;color:#075985;border:1px solid rgba(2,132,199,.25)}
-  .cat-metro{background:#F3E8FF;color:#6B21A8;border:1px solid rgba(147,51,234,.25)}
-  .cat-truc-lon{background:#EEF2F7;color:#0F172A;border:1px solid rgba(15,23,42,.15)}
-  .rmap-grp-count{font:500 13px/1 var(--f-body);color:var(--muted)}
 
-  .rmap-infra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  /* Compact price box */
+  .rmap-price-box{
+    background:#FBF6E9;border-radius:12px;padding:10px 12px;margin:12px 0;
+  }
+  .rmap-price-lbl{
+    display:block;font:600 10px/1.2 var(--f-head);
+    text-transform:uppercase;letter-spacing:.05em;color:rgba(138,104,24,.8);
+    margin-bottom:4px;
+  }
+  .rmap-price-single{
+    display:block;font:700 14px/1.3 var(--f-head);color:#0F172A;
+    font-variant-numeric:tabular-nums;
+  }
+  .rmap-price-single.is-updating{font-weight:500;color:#64748B;font-size:13px}
+  .rmap-price-split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+  .rmap-price-col{min-width:0;padding-right:8px}
+  .rmap-price-col + .rmap-price-col{
+    padding-right:0;padding-left:10px;
+    border-left:1px solid rgba(200,155,43,.25);
+  }
+  .rmap-price-col small{
+    display:block;font:500 10.5px/1.2 var(--f-body);color:#8A6818;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px;
+  }
+  .rmap-price-col b{
+    display:block;font:700 13px/1.25 var(--f-head);color:#0F172A;
+    font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  /* Highlights: max 2 compact bullets OR 1 chip row */
+  .rmap-pcard-hl{margin-bottom:12px;min-height:22px}
+  .rmap-plist{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+  .rmap-plist li{
+    display:flex;align-items:flex-start;gap:7px;
+    font:400 12px/1.4 var(--f-body);color:#475569;min-width:0;
+  }
+  .rmap-plist li span:last-child{
+    display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .rmap-hldot{
+    flex:0 0 auto;width:5px;height:5px;border-radius:999px;
+    background:#C89B2B;margin-top:6px;
+  }
+  .rmap-hl-chips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .rmap-hl-chip{
+    display:inline-flex;align-items:center;max-width:100%;
+    padding:3px 8px;border-radius:6px;
+    background:#F8FAFC;border:1px solid #E2E8F0;
+    font:500 11px/1.3 var(--f-body);color:#475569;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+
+  /* Bottom action bar */
+  .rmap-pcard-foot{
+    margin-top:auto;padding-top:12px;border-top:1px solid #F1F5F9;
+    display:flex;align-items:center;gap:8px;
+  }
+  .rmap-btn-map,.rmap-btn-detail,.rmap-btn-ask{
+    flex:1;height:36px;border-radius:12px;
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    font:600 12px/1 var(--f-head);text-decoration:none;cursor:pointer;
+    transition:background .15s ease,border-color .15s ease,color .15s ease;
+    white-space:nowrap;
+  }
+  .rmap-btn-map{border:1px solid #E2E8F0;background:#F8FAFC;color:#0F172A}
+  .rmap-btn-map:hover{background:#F1F5F9;border-color:#CBD5E1}
+  .rmap-btn-detail{border:0;background:#0F172A;color:#FFFFFF}
+  .rmap-btn-detail:hover{background:#1E293B;color:#FFFFFF}
+  .rmap-btn-ask{border:1px solid rgba(200,155,43,.45);background:#FBF6E9;color:#8A6818}
+  .rmap-btn-ask:hover{background:#F5EBD0;color:#6E5111}
+
+  /* Infrastructure cards (Khối 2 - iOS Bento compact) */
+  .rmap-infra-head{flex-direction:column;align-items:stretch;gap:10px}
+  .rmap-infra-title-wrap{display:flex;flex-direction:column;gap:4px}
+  .rmap-eyebrow-bar{
+    display:inline-flex;align-items:center;gap:8px;
+    font:700 11px/1 var(--f-head);letter-spacing:.08em;text-transform:uppercase;color:#8A6818;
+  }
+  .rmap-eyebrow-bar::before{
+    content:"";display:inline-block;width:18px;height:2px;border-radius:999px;background:#C89B2B;flex:none;
+  }
+  .rmap-infra-sub{margin:0;font:500 13px/1.4 var(--f-body);color:#64748B}
+  .rmap-chip-dot{display:inline-block;width:7px;height:7px;border-radius:999px;margin-right:6px;flex:none}
+  .dot-bridge{background:#F59E0B}
+  .dot-ring{background:#38BDF8}
+  .dot-metro{background:#A855F7}
+
+  .rmap-infra-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
   .rmap-icard{
-    text-align:left;width:100%;cursor:pointer;display:flex;flex-direction:column;gap:8px;
-    padding:16px 18px;border-radius:var(--r-card);background:#fff;
-    border:1px solid var(--line);box-shadow:var(--shadow);
-    transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease;
+    text-align:left;width:100%;cursor:pointer;display:flex;flex-direction:column;
+    padding:16px;border-radius:16px;background:#FFFFFF;
+    border:1px solid rgba(226,232,240,.8);
+    box-shadow:0 1px 2px 0 rgba(15,23,42,.05);
+    transition:border-color .16s ease,box-shadow .16s ease;
+    min-width:0;
   }
-  .rmap-icard:hover{transform:translateY(-2px);border-color:var(--gold-ring);box-shadow:var(--shadow-pop)}
-  .rmap-icard.is-selected{border-color:var(--gold);background:var(--gold-tint);box-shadow:0 0 0 3px rgba(200,155,43,.22)}
-  .rmap-icard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .rmap-st{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;font:700 11px/1 var(--f-head)}
-  .st-da-van-hanh{background:var(--pos-bg);color:var(--pos)}
-  .st-dang-thi-cong{background:var(--gold-tint);color:var(--gold-ink);border:1px solid var(--gold-ring)}
-  .st-quy-hoach{background:var(--navy-tint);color:var(--slate)}
-  .rmap-iref{font:600 10.5px/1 var(--f-head);color:var(--muted)}
-  .rmap-icard h4{margin:0;font:700 15.5px/1.35 var(--f-head);color:var(--navy)}
-  .rmap-itime{display:flex;align-items:flex-start;gap:5px;margin:0;font:600 12.5px/1.4 var(--f-head);color:var(--gold-ink)}
-  .rmap-itime svg{flex:none;margin-top:2px}
-  .rmap-iimpact{margin:0;font:400 13.5px/1.5 var(--f-body);color:var(--ink-2);flex:1}
-  .rmap-igo{display:inline-flex;align-items:center;gap:4px;font:700 12.5px/1 var(--f-head);color:var(--navy);margin-top:4px}
+  .rmap-icard:hover{border-color:rgba(200,155,43,.6);box-shadow:0 6px 18px -6px rgba(15,23,42,.12)}
+  .rmap-icard.is-selected{border-color:#C89B2B;background:#FBF6E9;box-shadow:0 0 0 3px rgba(200,155,43,.2)}
+  .rmap-icard.hide{display:none!important}
+
+  .rmap-icard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%}
+  .rmap-ibadge{
+    display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+    font:600 11px/1.2 var(--f-head);white-space:nowrap;
+  }
+  .ibadge-bridge{background:#FFF7ED;color:#C2410C;border:1px solid rgba(245,158,11,.28)}
+  .ibadge-ring{background:#F0F9FF;color:#0369A1;border:1px solid rgba(56,189,248,.32)}
+  .ibadge-metro{background:#FAF5FF;color:#7E22CE;border:1px solid rgba(168,85,247,.28)}
+
+  .rmap-st{
+    display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+    font:600 11px/1.2 var(--f-head);white-space:nowrap;
+  }
+  .st-da-van-hanh{background:#ECFDF5;color:#047857}
+  .st-dang-thi-cong{background:#FBF6E9;color:#8A6818}
+  .st-quy-hoach{background:#F1F5F9;color:#475569}
+
+  .rmap-icard h4{
+    margin:10px 0 0;font:700 15px/1.35 var(--f-head);color:#0F172A;
+  }
+  .rmap-itime{
+    display:flex;align-items:center;gap:5px;margin:6px 0 0;width:100%;min-width:0;
+    font:500 12px/1.35 var(--f-body);color:#8A6818;
+  }
+  .rmap-itime svg{flex:none;color:#C89B2B}
+  .rmap-itime span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rmap-iimpact{
+    margin:6px 0 12px;font:400 12px/1.55 var(--f-body);color:#475569;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .rmap-icard-foot{
+    margin-top:auto;padding-top:12px;border-top:1px solid #F1F5F9;
+    display:flex;align-items:center;justify-content:space-between;width:100%;
+  }
+  .rmap-igo{
+    display:inline-flex;align-items:center;gap:4px;
+    font:600 12px/1 var(--f-head);color:#0F172A;
+    transition:color .15s ease;
+  }
+  .rmap-icard:hover .rmap-igo{color:#C89B2B}
 
   .rmap-cta{margin-top:10px}
 
   /* Responsive: Tablet & Mobile */
-  @media (max-width:1024px){
-    .rmap-proj-grid,.rmap-infra-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:1023px){
+    .rmap-proj-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .rmap-infra-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  }
+  @media (max-width:639px){
+    .rmap-proj-grid,.rmap-infra-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+    .rmap-pcard,.rmap-icard{padding:14px}
+    .rmap-sec-head h3{font-size:19px}
   }
   @media (max-width:760px){
     .rmap-topbar{padding:10px;gap:10px}
@@ -739,9 +1006,7 @@ const payload = JSON.stringify({
     .rmap-mtab.active{background:var(--navy);color:#fff}
     .rmap-section[data-mob-hidden="true"]{display:none}
 
-    .rmap-sec-head h3{font-size:20px}
-    .rmap-proj-grid,.rmap-infra-grid{grid-template-columns:minmax(0,1fr)}
-    .rmap-pcard{padding:16px}
+    .rmap-infra-grid{grid-template-columns:minmax(0,1fr)}
   }
 </style>
 
@@ -848,6 +1113,72 @@ const payload = JSON.stringify({
     const countEl = root.querySelector<HTMLElement>('[data-rmap-count]');
     const mobCountEl = root.querySelector<HTMLElement>('[data-mob-pcount]');
     const projSubEl = root.querySelector<HTMLElement>('[data-proj-subtitle]');
+    const moreWrapEl = root.querySelector<HTMLElement>('[data-rmap-more-wrap]');
+    const showMoreBtn = root.querySelector<HTMLButtonElement>('[data-rmap-showmore]');
+    const collapseBtn = root.querySelector<HTMLButtonElement>('[data-rmap-collapse]');
+    const projSectionEl = root.querySelector<HTMLElement>('[data-mob-panel="projects"]');
+
+    const INITIAL_LIMIT = 6;
+    const STEP_LIMIT = 12;
+    let activeCardFilter = 'all';
+    let visibleLimit = INITIAL_LIMIT;
+
+    function isSellingMatch(status: string): boolean {
+      return /đang mở bán|sắp mở bán|mở bán/i.test(status || '');
+    }
+
+    function matchesCardFilter(p: MapProject, f: string): boolean {
+      if (f === 'dang-sap-mo-ban') return isSellingMatch(p.status);
+      return matchesType(p, f);
+    }
+
+    function syncProjectCardsView() {
+      const matched: HTMLElement[] = [];
+
+      cfg.projects.forEach((p) => {
+        const card = root.querySelector<HTMLElement>(`[data-proj-card="${p.id}"]`);
+        if (!card) return;
+        const ok = matchesCardFilter(p, activeCardFilter);
+        card.classList.toggle('hide', !ok);
+        if (ok) matched.push(card);
+        else card.classList.remove('hide-more');
+      });
+
+      matched.forEach((card, idx) => {
+        card.classList.toggle('hide-more', idx >= visibleLimit);
+      });
+
+      const total = matched.length;
+      if (projSubEl) {
+        projSubEl.textContent = `${total} dự án · Số liệu & giá mang tính tham chiếu`;
+      }
+      if (mobCountEl) mobCountEl.textContent = String(total);
+
+      const remaining = Math.max(0, total - visibleLimit);
+      if (moreWrapEl && showMoreBtn && collapseBtn) {
+        if (total <= INITIAL_LIMIT) {
+          moreWrapEl.classList.add('is-hidden');
+        } else {
+          moreWrapEl.classList.remove('is-hidden');
+          if (remaining > 0) {
+            showMoreBtn.classList.remove('is-hidden');
+            showMoreBtn.textContent = `Xem thêm ${remaining} dự án tại ${cfg.regionName}`;
+          } else {
+            showMoreBtn.classList.add('is-hidden');
+          }
+          collapseBtn.classList.toggle('is-hidden', visibleLimit <= INITIAL_LIMIT);
+        }
+      }
+    }
+
+    function setCardFilter(filterVal: string) {
+      activeCardFilter = filterVal;
+      visibleLimit = INITIAL_LIMIT;
+      root.querySelectorAll<HTMLButtonElement>('[data-rmap-cardfilter] [data-proj-filter]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(b.dataset.projFilter === filterVal));
+      });
+      syncProjectCardsView();
+    }
 
     const infraLineFeatures: GeoJSON.Feature<GeoJSON.LineString>[] = cfg.infrastructure
       .filter((h) => h.geometryType === 'LineString' && Array.isArray(h.coordinates) && (h.coordinates as unknown[]).length >= 2)
@@ -1217,13 +1548,10 @@ const payload = JSON.stringify({
         if (show) count++;
         const m = markers.get(p.id);
         if (m) m.el.style.display = show ? 'inline-flex' : 'none';
-        const card = root.querySelector<HTMLElement>(`[data-proj-card="${p.id}"]`);
-        if (card) card.classList.toggle('hide', !show);
       });
 
       if (countEl) countEl.textContent = String(count);
-      if (mobCountEl) mobCountEl.textContent = String(count);
-      if (projSubEl) projSubEl.textContent = `${count} dự án khớp bộ lọc`;
+      setCardFilter(typeVal);
 
       if (currentPopup && count === 0) currentPopup.remove();
     }
@@ -1303,12 +1631,22 @@ const payload = JSON.stringify({
       markers.set(p.id, { marker, el: btn, project: p });
     });
 
-    // Show-more toggle for catalog project cards below the map
-    root.querySelector<HTMLButtonElement>('[data-rmap-showmore]')?.addEventListener('click', (ev) => {
-      const b = ev.currentTarget as HTMLButtonElement;
-      root.querySelectorAll<HTMLElement>('.rmap-pcard.hide-more').forEach((c) => c.classList.remove('hide-more'));
-      b.parentElement?.remove();
+    // Show-more / collapse toggle & horizontal filter chips for project cards
+    showMoreBtn?.addEventListener('click', () => {
+      visibleLimit += STEP_LIMIT;
+      syncProjectCardsView();
     });
+    collapseBtn?.addEventListener('click', () => {
+      visibleLimit = INITIAL_LIMIT;
+      syncProjectCardsView();
+      projSectionEl?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-rmap-cardfilter] [data-proj-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setCardFilter(btn.dataset.projFilter || 'all');
+      });
+    });
+    syncProjectCardsView();
 
     // Basemap switcher buttons ("Vệ tinh" / "Bản đồ mặc định")
     root.querySelectorAll<HTMLButtonElement>('[data-rmap-basemap] [data-bm]').forEach((btn) => {
@@ -1384,6 +1722,20 @@ const payload = JSON.stringify({
         highlightInfra(null);
         shell.scrollIntoView({ behavior: 'smooth', block: 'center' });
         setTimeout(() => openProjectPopup(p, true), 260);
+      });
+    });
+
+    // Infra category filter chip bar
+    root.querySelectorAll<HTMLButtonElement>('[data-rmap-infrafilter] [data-infra-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.infraFilter || 'all';
+        root.querySelectorAll<HTMLButtonElement>('[data-rmap-infrafilter] [data-infra-filter]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        root.querySelectorAll<HTMLElement>('[data-rmap-infra-grid] .rmap-icard').forEach((card) => {
+          const match = key === 'all' || card.dataset.infraGroup === key;
+          card.classList.toggle('hide', !match);
+        });
       });
     });
 

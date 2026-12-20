@@ -48,54 +48,128 @@ const groups: { key: string; label: string; opts: [string, string, number][] }[]
 const bpt = (await getBaiPhanTichList()).slice(0, 3);
 const anySample = projects.some((p) => p.data.sample);
 const daCham = projects.filter((p) => p.data.gates).length;
+const loaiOpts = LOAI_HINH.filter((t) => has((p) => p.data.types.includes(t))).map((t) => [t, t, cnt((p) => p.data.types.includes(t))] as [string, string, number]);
+const giaOpts = ([...TAM_TIEN.map((t) => [t, TAM_TIEN_LABEL[t]]), ['cap-nhat', 'Đang cập nhật']] as [string, string][]).map(([v, l]) => [v, l, cnt((p) => giaOf(p) === v)] as [string, string, number]).filter((o) => o[2] > 0);
+const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s) => [s, STATUS_LABEL[s], cnt((p) => p.data.status === s)] as [string, string, number]);
 ---
 <BaseLayout title="Tra cứu dự án bất động sản Hà Nội và toàn quốc" description={`${projects.length} dự án Hà Nội, miền Bắc, miền Trung, miền Nam: lọc theo khu vực, tỉnh thành, chủ đầu tư, loại hình, khoảng giá, tình trạng mở bán. Dự án đã thẩm định có điểm ba cửa: Pháp lý, hạ tầng, dòng tiền.`}>
   <div class="wrap">
     <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Tra cứu dự án' }]} />
-    <div class="tool-head">
-      <div><h1>Tra cứu dự án</h1><p>{projects.length} dự án ở Hà Nội, miền Bắc, miền Trung và miền Nam. {daCham} dự án đã chấm ba cửa (pháp lý, hạ tầng, dòng tiền), số còn lại là hồ sơ cơ bản. {anySample && <SampleBadge />}</p></div>
-      <label class="spotbar" style="min-width:380px"><Icon name="search" /><span class="sr-only">Tìm trong danh sách</span>
-        <input class="q" type="search" placeholder="Tên dự án, huyện hoặc chủ đầu tư" data-q style="flex:1;border:0;outline:0;background:none;font:500 15px/1.2 var(--f-head);min-width:0" /><span class="kbd hide-m">/</span></label>
-    </div>
-  </div>
 
-  <div class="fbar pf" data-fbar><div class="wrap pf-in">
-    <span class="pf-t"><Icon name="filter" />Lọc</span>
-    <div class="pf-row">
-      {groups.map((g) => (
-        <div class="fdd" data-filter={g.key} data-label={g.label}>
-          <button class="fdd-btn" type="button" aria-expanded="false" aria-haspopup="true" data-fdd-btn>
-            <span class="fdd-l">{g.label}</span><span class="fdd-v" data-fdd-v></span>
-            <svg class="fdd-c" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-          </button>
-          <div class="fdd-pop" role="group" aria-label={g.label} hidden data-fdd-pop>
-            <div class="fdd-head"><b>{g.label}</b><button class="fdd-x" type="button" aria-label="Đóng" data-fdd-close>×</button></div>
-            <div class="fdd-opts">
-              <button class="fdd-o" type="button" aria-pressed="true" data-f="all">Tất cả<small>{projects.length}</small></button>
-              {g.opts.map(([v, l, n]) => <button class="fdd-o" type="button" aria-pressed="false" data-f={v}>{l}<small>{n}</small></button>)}
-            </div>
-          </div>
+    {/* 1. Unified iOS Bento Header + Search + Filter Block */}
+    <section class="tc-bento" aria-label="Tìm kiếm và lọc dự án">
+      <div class="tc-bento-top">
+        <span class="tc-brand"><i aria-hidden="true"></i>MRTHONGTIN.COM</span>
+        <span class="tc-ref-pill">Tham chiếu · T12/2026</span>
+      </div>
+
+      <div class="tc-bento-hd">
+        <h1>Tra cứu dự án</h1>
+        <div class="tc-metrics">
+          <span class="tc-metric"><b>{projects.length}</b> dự án</span>
+          <span class="tc-metric tc-metric-desk"><b>{daCham}</b> chấm 3 cửa</span>
         </div>
-      ))}
-      <button class="pf-reset" type="button" hidden data-reset>Xoá lọc</button>
-    </div>
-  </div></div>
-  <div class="fdd-scrim" hidden data-fdd-scrim></div>
+      </div>
 
-  <div class="wrap">
-    <div class="resbar"><span>Hiển thị <b data-count>{projects.length}</b> dự án</span>
-      <label><span class="sr-only">Sắp xếp</span><select class="inp" data-sort><option value="new">Mới cập nhật</option><option value="price">Giá thấp đến cao</option><option value="score">Điểm ba cửa cao nhất</option></select></label></div>
-    <div class="pgrid pgrid-compact-m" data-grid>{projects.map((p) => <ProjectCard p={p} />)}</div>
+      {/* Search bar with clear button */}
+      <div class="tc-search-wrap">
+        <Icon name="search" size={16} />
+        <span class="sr-only">Tìm trong danh sách</span>
+        <input
+          class="tc-search-inp"
+          type="search"
+          placeholder="Tìm tên dự án, khu vực hoặc chủ đầu tư..."
+          data-q
+          autocomplete="off"
+        />
+        <button type="button" class="tc-search-clear" data-q-clear aria-label="Xoá từ khoá" hidden>×</button>
+      </div>
+
+      {/* 7 Hub chips + All (horizontal swipe on mobile) */}
+      <div class="tc-hub-chips" role="group" aria-label="Lọc theo khu vực" data-hub-chips>
+        <button type="button" class="tc-hub-chip" data-khu-chip="all" aria-pressed="true">
+          Tất cả <small>{projects.length}</small>
+        </button>
+        {khu.map((k) => {
+          const n = cnt((p) => p.data.khu.id === k.data.slug);
+          return (
+            <button type="button" class="tc-hub-chip" data-khu-chip={k.data.slug} aria-pressed="false">
+              {k.data.name} <small>{n}</small>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Mobile collapsible toggle */}
+      <div class="tc-mob-ctrl">
+        <button type="button" class="tc-filter-toggle" data-filter-toggle aria-expanded="false">
+          <Icon name="filter" size={14} />
+          <span>Bộ lọc</span>
+          <span class="tc-filter-badge" data-filter-badge hidden>0</span>
+        </button>
+        <span class="tc-res-mini">Hiển thị <b data-count-mini>{projects.length}</b> dự án</span>
+        <button type="button" class="tc-reset-btn" data-reset hidden>Đặt lại</button>
+      </div>
+
+      {/* 4 Filter Dropdowns (collapsed on mobile behind Bộ lọc, inline on desktop) */}
+      <div class="tc-selects" data-selects>
+        <label class="tc-sel-field">
+          <span>Loại hình</span>
+          <select class="tc-sel" data-sel="loai">
+            <option value="all">Tất cả loại hình</option>
+            {loaiOpts.map(([v, l, n]) => <option value={v}>{l} ({n})</option>)}
+          </select>
+        </label>
+        <label class="tc-sel-field">
+          <span>Khoảng giá</span>
+          <select class="tc-sel" data-sel="gia">
+            <option value="all">Tất cả mức giá</option>
+            {giaOpts.map(([v, l, n]) => <option value={v}>{l} ({n})</option>)}
+          </select>
+        </label>
+        <label class="tc-sel-field">
+          <span>Tình trạng</span>
+          <select class="tc-sel" data-sel="tt">
+            <option value="all">Tất cả tình trạng</option>
+            {ttOpts.map(([v, l, n]) => <option value={v}>{l} ({n})</option>)}
+          </select>
+        </label>
+        <label class="tc-sel-field">
+          <span>Sắp xếp</span>
+          <select class="tc-sel" data-sort>
+            <option value="new">Mới cập nhật</option>
+            <option value="price">Giá thấp đến cao</option>
+            <option value="score">Điểm 3 cửa cao nhất</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="tc-bento-foot">
+        <span class="tc-res-text">Hiển thị <b data-count>{projects.length}</b> dự án</span>
+        <button type="button" class="tc-reset-desk" data-reset-desk hidden>Đặt lại bộ lọc</button>
+      </div>
+    </section>
+
+    {/* 2. Project Grid (2-col Mobile, 2-col Tablet, 3-col Desktop) */}
+    <div class="tc-grid" data-grid>{projects.map((p) => <ProjectCard p={p} />)}</div>
+
     <div class="tc-more-wrap" data-more-wrap hidden>
       <button type="button" class="tc-more-btn" data-show-more>Xem thêm <Icon name="chev" size={16} /></button>
     </div>
-    <div class="empty" data-empty><b style="font:700 18px/1.3 var(--f-head);color:var(--ink)">Chưa có dự án khớp bộ lọc</b><p style="margin:8px 0 16px">Bỏ bớt một điều kiện, hoặc gửi tên dự án để tôi làm hồ sơ.</p><button class="btn btn-line" type="button" data-reset>Xoá bộ lọc</button></div>
 
-    <section class="sec"><div class="sec-hl"><div><span class="eyebrow">Bài phân tích dự án</span><h2 style="margin-top:10px">Điểm trừ, so sánh, bảng giá thực tế</h2></div><a class="btn btn-line" href={routes.baiPhanTichList()}>Xem tất cả bài <Icon name="arrow" /></a></div>
-      <div class="alist">{bpt.map((a) => <ArticleCard a={a} />)}</div></section>
+    <div class="empty" data-empty>
+      <b style="font:700 18px/1.3 var(--f-head);color:var(--ink)">Chưa có dự án khớp bộ lọc</b>
+      <p style="margin:8px 0 16px">Bỏ bớt một điều kiện, hoặc gửi tên dự án để tôi làm hồ sơ.</p>
+      <button class="btn btn-line" type="button" data-reset>Xoá bộ lọc</button>
+    </div>
 
-    <section class="sec"><div class="band"><div><h2>Không thấy dự án anh chị cần?</h2><p>Gửi tên dự án, tôi thẩm định ba cửa và gửi hồ sơ qua Zalo.</p></div>
-      <div class="acts"><a class="btn btn-gold btn-lg" href={links.zalo} data-zalo {...ext}>Gửi tên qua Zalo</a></div></div></section>
+    <section class="sec">
+      <div class="sec-hl">
+        <div><span class="eyebrow">Bài phân tích dự án</span><h2 style="margin-top:10px">Điểm trừ, so sánh, bảng giá thực tế</h2></div>
+        <a class="btn btn-line" href={routes.baiPhanTichList()}>Xem tất cả bài <Icon name="arrow" /></a>
+      </div>
+      <div class="alist">{bpt.map((a) => <ArticleCard a={a} />)}</div>
+    </section>
   </div>
 </BaseLayout>
 
@@ -103,28 +177,70 @@ const daCham = projects.filter((p) => p.data.gates).length;
   const grid = document.querySelector<HTMLElement>('[data-grid]')!;
   const cards = [...grid.querySelectorAll<HTMLElement>('.pcard')];
   const q = document.querySelector<HTMLInputElement>('[data-q]')!;
+  const qClear = document.querySelector<HTMLButtonElement>('[data-q-clear]')!;
   const sort = document.querySelector<HTMLSelectElement>('[data-sort]')!;
+  const selEls = [...document.querySelectorAll<HTMLSelectElement>('[data-sel]')];
+  const hubChips = [...document.querySelectorAll<HTMLButtonElement>('[data-khu-chip]')];
+  const filterToggle = document.querySelector<HTMLButtonElement>('[data-filter-toggle]')!;
+  const filterBadge = document.querySelector<HTMLElement>('[data-filter-badge]')!;
+  const selectsWrap = document.querySelector<HTMLElement>('[data-selects]')!;
+  const resets = [...document.querySelectorAll<HTMLButtonElement>('[data-reset], [data-reset-desk]')];
+  const countEl = document.querySelector<HTMLElement>('[data-count]')!;
+  const countMiniEl = document.querySelector<HTMLElement>('[data-count-mini]')!;
+  const emptyEl = document.querySelector<HTMLElement>('[data-empty]')!;
+  const moreWrap = document.querySelector<HTMLElement>('[data-more-wrap]');
+  const moreBtn = document.querySelector<HTMLButtonElement>('[data-show-more]');
+
   const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
   const sel: Record<string, string> = {};
   const params = new URLSearchParams(location.search);
-  // Nhận bộ lọc từ trang chủ / Hub: ?khu=khu-dong&tam-tien=4-8&muc-dich=cho-thue
-  // Tên tham số trên URL cho từng nhóm lọc (giữ ?khu ?tam-tien như cũ)
-  const URLKEY: Record<string, string> = { khu: 'khu', tinh: 'tinh', cdt: 'chu-dau-tu', loai: 'loai', gia: 'tam-tien', tt: 'tinh-trang', verif: 'xac-minh' };
-  Object.entries(URLKEY).forEach(([k, u]) => { if (params.get(u)) sel[k] = params.get(u)!; });
+  const URLKEY: Record<string, string> = {
+    khu: 'khu',
+    tinh: 'tinh',
+    cdt: 'chu-dau-tu',
+    loai: 'loai',
+    gia: 'tam-tien',
+    tt: 'tinh-trang',
+    verif: 'xac-minh',
+  };
+  Object.entries(URLKEY).forEach(([k, u]) => {
+    const val = params.get(u);
+    if (val) sel[k] = val;
+  });
   if (params.get('q')) q.value = params.get('q')!;
-  const groupsEl = [...document.querySelectorAll<HTMLElement>('[data-filter]')];
-  const resets = document.querySelectorAll<HTMLButtonElement>('[data-reset]');
-  const fxReset = document.querySelector<HTMLButtonElement>('.pf-reset');
 
-  const PAGE_SIZE = 9;
+  const PAGE_SIZE = 12;
   let visibleLimit = PAGE_SIZE;
-  const moreWrap = document.querySelector<HTMLElement>('[data-more-wrap]');
-  const moreBtn = document.querySelector<HTMLButtonElement>('[data-show-more]');
+
+  function syncControlsFromState() {
+    hubChips.forEach((b) => {
+      const k = b.dataset.khuChip || 'all';
+      const active = (sel.khu || 'all') === k;
+      b.setAttribute('aria-pressed', String(active));
+    });
+    selEls.forEach((el) => {
+      const key = el.dataset.sel!;
+      el.value = sel[key] || 'all';
+    });
+    qClear.hidden = !q.value.trim();
+
+    const activeCount = Object.keys(sel).filter((k) => k !== 'khu').length;
+    if (filterBadge) {
+      filterBadge.textContent = String(activeCount);
+      filterBadge.hidden = activeCount === 0;
+    }
+    const anyFilter = Object.keys(sel).length > 0 || Boolean(q.value.trim());
+    resets.forEach((r) => {
+      if (r.closest('[data-empty]')) return;
+      r.hidden = !anyFilter;
+    });
+  }
 
   function apply(resetPage = true) {
     if (resetPage) visibleLimit = PAGE_SIZE;
     const words = norm(q.value.trim()).split(/\s+/).filter(Boolean);
     let n = 0;
+
     cards.forEach((c) => {
       const d = c.dataset;
       const ok =
@@ -140,125 +256,247 @@ const daCham = projects.filter((p) => p.data.gates).length;
       const showCard = ok && n <= visibleLimit;
       c.classList.toggle('hide', !showCard);
     });
+
     if (moreWrap) moreWrap.hidden = n <= visibleLimit;
-    document.querySelector('[data-count]')!.textContent = String(n);
-    document.querySelector('[data-empty]')!.classList.toggle('show', n === 0);
-    groupsEl.forEach((g) => {
-      const cur = sel[g.dataset.filter!] ?? 'all';
-      let label = '';
-      g.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => {
-        const on = cur === b.dataset.f;
-        b.setAttribute('aria-pressed', String(on));
-        if (on && cur !== 'all') label = b.firstChild?.textContent?.trim() ?? '';
-      });
-      // Nút thả: chưa chọn thì hiện tên nhóm, đã chọn thì hiện giá trị và tô đậm
-      g.classList.toggle('on', cur !== 'all');
-      g.querySelector('[data-fdd-v]')!.textContent = label;
-    });
-    const any = Object.keys(sel).length > 0;
-    if (fxReset) fxReset.hidden = !any && !q.value.trim();
+    countEl.textContent = String(n);
+    countMiniEl.textContent = String(n);
+    emptyEl.classList.toggle('show', n === 0);
+    syncControlsFromState();
+
     const p = new URLSearchParams();
     Object.entries(URLKEY).forEach(([k, u]) => { if (sel[k]) p.set(u, sel[k]); });
     if (q.value.trim()) p.set('q', q.value.trim());
     history.replaceState(null, '', location.pathname + (p.toString() ? `?${p}` : ''));
   }
 
-  // ===== Nút thả xuống: máy tính là hộp nổi, điện thoại là tấm trượt từ dưới lên =====
-  const fbar = document.querySelector<HTMLElement>('[data-fbar]')!;
-  const scrim = document.querySelector<HTMLElement>('[data-fdd-scrim]')!;
-  const mq = matchMedia('(max-width:760px)');
-  let openG: HTMLElement | null = null;
-  function closeDd(focusBtn = false) {
-    if (!openG) return;
-    const btn = openG.querySelector<HTMLButtonElement>('[data-fdd-btn]')!;
-    btn.setAttribute('aria-expanded', 'false');
-    openG.querySelector<HTMLElement>('[data-fdd-pop]')!.hidden = true;
-    openG.classList.remove('open');
-    if (focusBtn) btn.focus();
-    openG = null;
-    scrim.hidden = true;
-    fbar.classList.remove('sheet-open');
-    document.documentElement.classList.remove('fdd-lock');
-  }
-  function openDd(g: HTMLElement) {
-    closeDd();
-    openG = g;
-    g.classList.add('open');
-    g.querySelector('[data-fdd-btn]')!.setAttribute('aria-expanded', 'true');
-    const pop = g.querySelector<HTMLElement>('[data-fdd-pop]')!;
-    pop.hidden = false;
-    if (mq.matches) {
-      scrim.hidden = false;
-      fbar.classList.add('sheet-open');
-      fbar.classList.remove('is-hidden');
-      document.documentElement.classList.add('fdd-lock');
-    } else {
-      // Hộp nổi không tràn mép phải màn hình
-      pop.style.left = '0px';
-      const r = pop.getBoundingClientRect();
-      const over = r.right - (document.documentElement.clientWidth - 16);
-      if (over > 0) pop.style.left = `${-over}px`;
-    }
-    pop.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus();
-  }
-  groupsEl.forEach((g) => {
-    g.querySelector('[data-fdd-btn]')!.addEventListener('click', () => (openG === g ? closeDd() : openDd(g)));
-    g.querySelector('[data-fdd-close]')!.addEventListener('click', () => closeDd(true));
-  });
-  scrim.addEventListener('click', () => closeDd());
-  document.addEventListener('click', (e) => { if (openG && !mq.matches && !openG.contains(e.target as Node)) closeDd(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && openG) closeDd(true); });
-  mq.addEventListener('change', () => closeDd());
-
-  // ===== Điện thoại: lướt xuống thì ẩn thanh lọc, lướt lên thì hiện lại =====
-  let lastY = scrollY;
-  let ticking = false;
-  addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const y = scrollY;
-      const dy = y - lastY;
-      if (!mq.matches || openG) fbar.classList.remove('is-hidden');
-      // Mốc theo lưới thẻ (thanh lọc là sticky nên offsetTop của nó trôi theo khi cuộn)
-      else if (dy > 6 && y > grid.offsetTop - 160) fbar.classList.add('is-hidden');
-      else if (dy < -6 || y < 120) fbar.classList.remove('is-hidden');
-      if (Math.abs(dy) > 6) lastY = y;
-      ticking = false;
-    });
-  }, { passive: true });
   function doSort() {
     const key = sort.value;
     const val = (c: HTMLElement) => (key === 'price' ? Number(c.dataset.tu) : key === 'score' ? -Number(c.dataset.score) : -Number(c.dataset.updated));
     cards.sort((a, b) => val(a) - val(b)).forEach((c) => grid.appendChild(c));
     apply(true);
   }
+
+  hubChips.forEach((b) => {
+    b.addEventListener('click', () => {
+      const val = b.dataset.khuChip || 'all';
+      if (val === 'all') delete sel.khu;
+      else sel.khu = val;
+      apply(true);
+    });
+  });
+
+  selEls.forEach((el) => {
+    el.addEventListener('change', () => {
+      const k = el.dataset.sel!;
+      if (el.value === 'all') delete sel[k];
+      else sel[k] = el.value;
+      apply(true);
+    });
+  });
+
+  filterToggle?.addEventListener('click', () => {
+    const open = selectsWrap.classList.toggle('is-open');
+    filterToggle.setAttribute('aria-expanded', String(open));
+  });
+
+  q.addEventListener('input', () => apply(true));
+  qClear.addEventListener('click', () => {
+    q.value = '';
+    q.focus();
+    apply(true);
+  });
+  sort.addEventListener('change', doSort);
   moreBtn?.addEventListener('click', () => {
     visibleLimit += PAGE_SIZE;
     apply(false);
   });
-  document.querySelectorAll<HTMLElement>('[data-filter]').forEach((g) =>
-    g.querySelectorAll<HTMLButtonElement>('[data-f]').forEach((b) => b.addEventListener('click', () => {
-      const k = g.dataset.filter!;
-      if (b.dataset.f === 'all') delete sel[k]; else sel[k] = b.dataset.f!;
-      apply();
-      closeDd(true);
-    })));
-  q.addEventListener('input', apply);
-  sort.addEventListener('change', doSort);
-  resets.forEach((r) => r.addEventListener('click', () => { Object.keys(sel).forEach((k) => delete sel[k]); q.value = ''; apply(); }));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') { e.preventDefault(); q.focus(); }
+  resets.forEach((r) => {
+    r.addEventListener('click', () => {
+      Object.keys(sel).forEach((k) => delete sel[k]);
+      q.value = '';
+      sort.value = 'new';
+      apply(true);
+    });
   });
-  apply();
+  document.addEventListener('keydown', (e) => {
+    if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+      e.preventDefault();
+      q.focus();
+    }
+  });
+
+  apply(true);
 </script>
 
 <style>
-  .tc-more-wrap{display:flex;justify-content:center;margin:28px 0 8px}
+  /* 1. Unified iOS Bento Header + Search + Filters */
+  .tc-bento{
+    margin:12px 0 20px;padding:18px 20px;border-radius:20px;
+    background:#FFFFFF;border:1px solid rgba(226,232,240,.9);
+    box-shadow:0 2px 10px -2px rgba(15,23,42,.05);
+    overflow:hidden;min-width:0;display:flex;flex-direction:column;gap:12px;
+  }
+  .tc-bento-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+  .tc-brand{
+    display:inline-flex;align-items:center;gap:8px;min-width:0;
+    font:700 11px/1 var(--f-head);letter-spacing:.08em;color:#8A6818;white-space:nowrap;
+  }
+  .tc-brand i{display:inline-block;width:18px;height:2px;border-radius:999px;background:#C89B2B;flex:none}
+  .tc-ref-pill{
+    flex:0 0 auto;display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;
+    background:#FBF6E9;border:1px solid rgba(200,155,43,.28);
+    font:600 10.5px/1 var(--f-head);color:#8A6818;white-space:nowrap;
+  }
+
+  .tc-bento-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0}
+  .tc-bento-hd h1{margin:0;font:700 26px/1.2 var(--f-head);color:#0F172A}
+  .tc-metrics{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
+  .tc-metric{
+    display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;
+    background:#F8FAFC;border:1px solid #E2E8F0;
+    font:500 12px/1 var(--f-head);color:#475569;white-space:nowrap;
+  }
+  .tc-metric b{color:#0F172A;font-weight:700}
+
+  /* Search input */
+  .tc-search-wrap{
+    display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;
+    border-radius:12px;border:1px solid #E2E8F0;background:#F8FAFC;
+    color:#64748B;min-width:0;transition:border-color .15s ease,background .15s ease;
+  }
+  .tc-search-wrap:focus-within{border-color:#C89B2B;background:#FFFFFF;box-shadow:0 0 0 3px rgba(200,155,43,.14)}
+  .tc-search-inp{
+    flex:1;min-width:0;border:0;outline:0;background:transparent;
+    font:500 14px/1.2 var(--f-body);color:#0F172A;
+  }
+  .tc-search-inp::-webkit-search-cancel-button{display:none}
+  .tc-search-clear{
+    flex:0 0 auto;width:22px;height:22px;border-radius:999px;border:0;
+    background:#E2E8F0;color:#334155;font:700 15px/1 var(--f-head);
+    display:grid;place-items:center;cursor:pointer;padding:0;
+  }
+  .tc-search-clear:hover{background:#CBD5E1;color:#0F172A}
+
+  /* 7 Hub chips */
+  .tc-hub-chips{
+    display:flex;align-items:center;gap:7px;
+    overflow-x:auto;white-space:nowrap;scrollbar-width:none;
+    -webkit-overflow-scrolling:touch;padding-bottom:2px;min-width:0;
+  }
+  .tc-hub-chips::-webkit-scrollbar{display:none}
+  .tc-hub-chip{
+    flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;
+    height:32px;padding:0 12px;border-radius:999px;
+    border:1px solid #E2E8F0;background:#FFFFFF;
+    font:600 12.5px/1 var(--f-head);color:#334155;cursor:pointer;white-space:nowrap;
+    transition:all .15s ease;
+  }
+  .tc-hub-chip small{font:600 11px/1 var(--f-head);color:#94A3B8}
+  .tc-hub-chip:hover{border-color:#CBD5E1;color:#0F172A}
+  .tc-hub-chip[aria-pressed="true"]{background:#0F172A;border-color:#0F172A;color:#FFFFFF}
+  .tc-hub-chip[aria-pressed="true"] small{color:#E0B442}
+
+  /* Mobile toggle row (hidden on desktop) */
+  .tc-mob-ctrl{display:none}
+
+  /* 4 Filter dropdowns */
+  .tc-selects{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-width:0}
+  .tc-sel-field{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .tc-sel-field span{font:600 10.5px/1 var(--f-head);letter-spacing:.04em;text-transform:uppercase;color:#64748B}
+  .tc-sel{
+    width:100%;height:38px;padding:0 10px;border-radius:10px;
+    border:1px solid #E2E8F0;background:#F8FAFC;
+    font:600 12.5px/1 var(--f-head);color:#0F172A;outline:0;cursor:pointer;min-width:0;
+  }
+  .tc-sel:focus{border-color:#C89B2B;background:#FFFFFF}
+
+  .tc-bento-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:2px}
+  .tc-res-text{font:500 12.5px/1.2 var(--f-body);color:#64748B}
+  .tc-res-text b{color:#0F172A;font-weight:700}
+  .tc-reset-desk{
+    border:0;background:transparent;padding:0;cursor:pointer;
+    font:600 12px/1 var(--f-head);color:#8A6818;text-decoration:underline;text-underline-offset:3px;
+  }
+
+  /* 2. Project Grid (Desktop 3-col, Tablet 2-col, Mobile 2-col compact!) */
+  .tc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+  .tc-grid :global(.pcard){height:100%!important}
+  .tc-grid :global(.pcard.hide){display:none!important}
+  .tc-grid :global(.pcard .ph){height:auto!important;aspect-ratio:16/9!important}
+  .tc-grid :global(.pcard .ft){min-height:40px!important}
+
+  .tc-more-wrap{display:flex;justify-content:center;margin:24px 0 8px}
   .tc-more-btn{
     display:inline-flex;align-items:center;gap:6px;padding:10px 22px;border-radius:999px;
-    border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);
-    font:600 14px/1 var(--f-head);cursor:pointer;transition:all .15s ease;
+    border:1px solid var(--line-2);background:#FFFFFF;color:#0F172A;
+    font:600 13.5px/1 var(--f-head);cursor:pointer;transition:all .15s ease;
   }
-  .tc-more-btn:hover{border-color:var(--gold);color:var(--navy);background:var(--gold-tint)}
+  .tc-more-btn:hover{border-color:#C89B2B;background:#FBF6E9}
+
+  @media (max-width:1023px){
+    .tc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .tc-selects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+
+  @media (max-width:639px){
+    .tc-bento{padding:14px;border-radius:16px;gap:10px;margin:10px 0 14px}
+    .tc-bento-hd h1{font-size:21px}
+    .tc-metric-desk,.tc-bento-foot{display:none}
+    .tc-mob-ctrl{display:flex;align-items:center;gap:8px;min-width:0}
+    .tc-filter-toggle{
+      display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;
+      border-radius:999px;border:1px solid #E2E8F0;background:#F8FAFC;
+      font:600 12px/1 var(--f-head);color:#0F172A;cursor:pointer;white-space:nowrap;
+    }
+    .tc-filter-toggle[aria-expanded="true"]{background:#0F172A;border-color:#0F172A;color:#FFFFFF}
+    .tc-filter-badge{
+      display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;
+      border-radius:999px;background:#C89B2B;color:#FFFFFF;font:700 10.5px/1 var(--f-head);
+    }
+    .tc-res-mini{font:500 12px/1 var(--f-body);color:#64748B;white-space:nowrap;margin-left:auto}
+    .tc-res-mini b{color:#0F172A;font-weight:700}
+    .tc-reset-btn{
+      border:0;background:transparent;padding:0 2px;cursor:pointer;
+      font:600 11.5px/1 var(--f-head);color:#8A6818;white-space:nowrap;
+    }
+    .tc-selects{display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-top:2px}
+    .tc-selects.is-open{display:grid}
+
+    /* 2-col Compact Vertical Grid on Mobile (overrides ProjectCard horizontal mode) */
+    .tc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .tc-grid :global(.pcard){
+      flex-direction:column!important;align-items:stretch!important;
+      padding:0!important;gap:0!important;border-radius:14px!important;
+    }
+    .tc-grid :global(.pcard .ph){
+      width:100%!important;height:auto!important;flex:0 0 auto!important;
+      aspect-ratio:16/10!important;border-radius:0!important;
+    }
+    .tc-grid :global(.pcard .ph .badge){
+      display:inline-flex!important;left:6px!important;top:6px!important;
+      padding:2px 7px!important;font-size:9px!important;gap:3px!important;
+    }
+    .tc-grid :global(.pcard .ph .badge::before){width:5px!important;height:5px!important}
+    .tc-grid :global(.pcard .in){padding:8px!important;gap:0!important;justify-content:flex-start!important}
+    .tc-grid :global(.pc-type){display:block!important;font-size:9px!important}
+    .tc-grid :global(.pc-mstatus),.tc-grid :global(.pc-mmeta),.tc-grid :global(.pc-mfoot){display:none!important}
+    .tc-grid :global(.pcard .in h3){
+      font-size:12.5px!important;line-height:1.3!important;margin-top:2px!important;
+      -webkit-line-clamp:1!important;
+    }
+    .tc-grid :global(.pc-meta){display:block!important;font-size:10px!important;margin-top:2px!important}
+    .tc-grid :global(.pcard .two){
+      display:grid!important;grid-template-columns:1fr!important;gap:2px!important;
+      padding:6px 7px!important;margin:7px 0!important;border-radius:8px!important;
+    }
+    .tc-grid :global(.pcard .two > div){padding:0!important;border:0!important;display:flex;align-items:baseline;justify-content:space-between;gap:4px}
+    .tc-grid :global(.pcard .two span){font-size:8.5px!important;text-transform:none!important;letter-spacing:0!important}
+    .tc-grid :global(.pcard .two b){font-size:10.5px!important;margin:0!important}
+    .tc-grid :global(.pcard .ft){
+      display:flex!important;min-height:0!important;padding-top:6px!important;gap:4px!important;
+    }
+    .tc-grid :global(.pcard .ft .gate){display:none!important}
+    .tc-grid :global(.pc-chip){font-size:8.5px!important;padding:2px 5px!important}
+    .tc-grid :global(.pcard .ft .go){font-size:10px!important}
+  }
 </style>
