@@ -5,11 +5,11 @@ import CashFlowWidget from '@/components/cong-cu/CashFlowWidget.astro';
 import Icon from '@/components/chung/Icon.astro';
 import { routes } from '@/lib/routes';
 ---
-<BaseLayout title="Tính dòng tiền khi vay mua nhà" description="Nhập giá căn, tỷ lệ vay, tiền thuê. Xem dòng tiền từng năm, khoản trả khi hết ưu đãi lãi suất và thử sốc lãi suất.">
+<BaseLayout title="Tính dòng tiền khi vay mua nhà" description="Tính dòng tiền khi vay mua nhà cho thuê: mua cho thuê ngay, dự án đang xây HTLS 0%, đầu tư 5 năm chốt lời. Có sốc lãi suất, chi phí vận hành thực tế, so với gửi tiết kiệm.">
   <div class="wrap">
     <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Tính dòng tiền' }]} />
     <div class="tool-head">
-      <div><h1>Tính dòng tiền <span class="v">Bản 2.0</span></h1><p>Một căn, một khoản vay, một hợp đồng thuê. Xem dòng tiền cả kỳ vay, cả lúc hết ưu đãi lãi suất.</p></div>
+      <div><h1>Tính dòng tiền <span class="v">Bản 3.0</span></h1><p>Chọn kịch bản mua và loại hình, tôi nạp sẵn thông số thị trường. Xem dòng tiền cả kỳ vay, vách đá hết ưu đãi, lúc bán chốt lời và cách đưa dòng tiền âm về 0.</p></div>
       <div class="out-acts">
         <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
       </div>

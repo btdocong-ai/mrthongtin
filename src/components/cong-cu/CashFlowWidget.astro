@@ -1,92 +1,252 @@
 ---
 /**
- * Công cụ Tính dòng tiền (đầy đủ). Thanh trượt + ô nhập → 3 thẻ KPI, lời đọc kết quả, biểu đồ theo năm,
- * bảng lịch trả nợ, và khối "3 cách đưa dòng tiền về 0" khi âm. Mặc định lấy từ mục "Giả định Tính dòng tiền".
- * Trạng thái ghi lên URL (?gia=…) để chép đường dẫn gửi khách.
+ * Công cụ Tính dòng tiền Bản 3.0 (đặc tả "Tính dòng tiền v3.0", anh chốt 21/12/2026).
+ * Preset kép (Kịch bản × Loại hình) → ô nhập theo nhóm → 3 KPI, hộp "Tôi đọc kết quả" 4 ý,
+ * biểu đồ (có quy đổi lạm phát), so sánh HTLS, thoát hàng, bảng năm, khối giải pháp, ảnh tóm tắt 1080×1350.
+ * Mọi số đọc chung một mảng monthlyRecords (src/lib/cashflow-v3.ts). Trạng thái ghi lên URL.
+ * Giữ tên tham số URL cũ (gia, tyLeVay, tienThue, cachTra…) để các link sẵn có vẫn chạy.
  */
 import Icon from '@/components/chung/Icon.astro';
 import Avatar from '@/components/chung/Avatar.astro';
 import Signature from '@/components/chung/Signature.astro';
 import { settings, links } from '@/lib/site';
 import { routes } from '@/lib/routes';
+import {
+  PROPERTY_PRESETS,
+  SCENARIO_PRESETS,
+  applyPropertyPreset,
+  applyScenarioPreset,
+  type CashflowInput,
+} from '@/lib/cashflow-v3';
 
 const c = settings.cashflow;
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
-const defaults = {
-  gia: c.giaCan, tyLeVay: c.tyLeVay, laiUuDai: c.laiUuDai, thangUuDai: c.thangUuDai, laiThaNoi: c.laiThaNoi, soNam: c.soNam,
-  cachTra: 'goc-deu', tienThue: c.tienThue, soc: 0, thangTrong: c.thangTrong, chiPhiVanHanh: c.chiPhiVanHanh,
-  tangGiaThue: c.tangGiaThue, phiMua: c.phiMua, tinhThue: true,
+
+// Mặc định: giá căn từ CMS → loại hình Chung cư → kịch bản Mua cho thuê ngay → các giả định còn lại từ CMS
+let d: CashflowInput = {
+  scenarioPreset: 'secondary_rent_now',
+  propertyType: 'apartment',
+  propertyPrice: c.giaCan * 1e9,
+  bankValuationRatio: 95,
+  ltvOnPrice: c.tyLeVay,
+  buyFeeRate: c.phiMua,
+  maintenanceFundRate: 0,
+  capexFurniture: 0,
+  handoverMonths: 0,
+  fitoutAndLeaseUpMonths: 0,
+  gracePeriodMonths: 0,
+  earlyPaymentDiscountPct: 0,
+  promoRate: c.laiUuDai,
+  promoMonths: c.thangUuDai,
+  floatingRate: c.laiThaNoi,
+  loanYears: c.soNam,
+  repaymentMethod: 'equal_principal',
+  shockMode: 'flat_post_promo',
+  shockRateDelta: 0,
+  shockStartMonth: c.thangUuDai + 1,
+  shockDurationMonths: 24,
+  lumpSumPrepayments: [],
+  monthlyRent: c.tienThue * 1e6,
+  rentGrowthRate: c.tangGiaThue,
+  vacancyMonthsPerYear: c.thangTrong,
+  operatingCostPct: c.chiPhiVanHanh,
+  managementFeePerMonth: 1_800_000,
+  brokerRenewalMonths: 0.5,
+  avgLeaseYears: 1.5,
+  fireInsurancePct: 0.1,
+  rentalTaxEnabled: true,
+  rentalTaxThreshold: 1_000_000_000, // anh chốt 21/12/2026: ngưỡng chịu thuế cho thuê 1 tỷ/năm
+  otherAnnualRentalIncome: 0,
+  refitCycleYears: 7,
+  refitCostPct: 3.5,
+  inflationRate: 4,
+  showRealPurchasingPower: false,
+  exitYear: 5,
+  expectedAppreciationRate: 6,
+  sellCostPct: 3,
+  earlyRepaymentPenaltyPct: 1,
+  savingsBenchmarkRate: 6,
 };
-const sliders = [
-  { k: 'gia', label: 'Giá căn', min: 1, max: 20, step: 0.1 },
-  { k: 'tyLeVay', label: 'Vay ngân hàng', min: 0, max: 80, step: 5 },
-  { k: 'tienThue', label: 'Tiền thuê mỗi tháng', min: 0, max: 80, step: 0.5, hint: 'Tỷ suất cho thuê: <b data-o="ys"></b>/năm trên giá căn' },
-  { k: 'soc', label: 'Thử sốc lãi suất', min: 0, max: 5, step: 0.5, hint: 'Cộng thêm vào lãi sau ưu đãi để xem sức chịu đựng' },
+d = applyScenarioPreset(applyPropertyPreset(d, 'apartment'), 'secondary_rent_now');
+Object.assign(d, {
+  ltvOnPrice: c.tyLeVay,
+  promoRate: c.laiUuDai,
+  promoMonths: c.thangUuDai,
+  floatingRate: c.laiThaNoi,
+  loanYears: c.soNam,
+  monthlyRent: c.tienThue * 1e6,
+  vacancyMonthsPerYear: c.thangTrong,
+  operatingCostPct: c.chiPhiVanHanh,
+  rentGrowthRate: c.tangGiaThue,
+  buyFeeRate: c.phiMua,
+  shockStartMonth: c.thangUuDai + 1,
+});
+
+type F = { k: keyof CashflowInput; url?: string; label: string; u: string; step: number; scale?: number; min?: number; max?: number; hint?: string };
+const sl: Record<string, F> = {
+  price: { k: 'propertyPrice', url: 'gia', label: 'Giá căn', u: 'tỷ', step: 0.1, scale: 1e9, min: 1, max: 30 },
+  ltv: { k: 'ltvOnPrice', url: 'tyLeVay', label: 'Vay ngân hàng', u: '%', step: 5, min: 0, max: 80 },
+  rent: { k: 'monthlyRent', url: 'tienThue', label: 'Tiền thuê mỗi tháng', u: 'tr', step: 0.5, scale: 1e6, min: 0, max: 300 },
+  shock: { k: 'shockRateDelta', url: 'soc', label: 'Thử sốc lãi suất', u: 'điểm', step: 0.5, min: 0, max: 5 },
+};
+const basicNums: F[][] = [
+  [{ k: 'promoRate', url: 'laiUuDai', label: 'Lãi ưu đãi', u: '%/năm', step: 0.05 }, { k: 'promoMonths', url: 'thangUuDai', label: 'Số tháng ưu đãi', u: 'tháng', step: 1 }],
+  [{ k: 'floatingRate', url: 'laiThaNoi', label: 'Lãi sau ưu đãi', u: '%/năm', step: 0.05 }, { k: 'loanYears', url: 'soNam', label: 'Thời hạn vay', u: 'năm', step: 1, min: 1, max: 35 }],
 ];
-const nums = [
-  [{ k: 'laiUuDai', label: 'Lãi ưu đãi', u: '%/năm', step: 0.05 }, { k: 'thangUuDai', label: 'Số tháng ưu đãi', u: 'tháng', step: 1 }],
-  [{ k: 'laiThaNoi', label: 'Lãi sau ưu đãi', u: '%/năm', step: 0.05 }, { k: 'soNam', label: 'Thời hạn vay', u: 'năm', step: 1 }],
+const shockNums: F[] = [
+  { k: 'shockStartMonth', label: 'Sốc từ tháng', u: 'tháng', step: 1, min: 1 },
+  { k: 'shockDurationMonths', label: 'Kéo dài', u: 'tháng', step: 1, min: 1 },
 ];
-const adv = [
-  [{ k: 'thangTrong', label: 'Tháng trống mỗi năm', u: 'tháng', step: 1 }, { k: 'chiPhiVanHanh', label: 'Chi phí vận hành', u: '% tiền thuê', step: 1 }],
-  [{ k: 'tangGiaThue', label: 'Tăng giá thuê', u: '%/năm', step: 0.5 }, { k: 'phiMua', label: 'Phí khi mua', u: '% giá', step: 0.1 }],
+const groups: { id: string; title: string; sub: string; rows: F[][]; extra?: 'tax' | 'prepay' }[] = [
+  {
+    id: 'htls', title: 'Dự án đang xây, HTLS', sub: 'Bàn giao, ân hạn gốc, chiết khấu thanh toán sớm',
+    rows: [
+      [{ k: 'handoverMonths', label: 'Chờ bàn giao', u: 'tháng', step: 1 }, { k: 'fitoutAndLeaseUpMonths', label: 'Làm nội thất, tìm khách', u: 'tháng', step: 1 }],
+      [{ k: 'gracePeriodMonths', label: 'Ân hạn nợ gốc', u: 'tháng', step: 1 }, { k: 'earlyPaymentDiscountPct', label: 'Chiết khấu nếu trả sớm', u: '%', step: 0.5 }],
+      [{ k: 'maintenanceFundRate', label: 'Kinh phí bảo trì', u: '% giá', step: 0.5 }, { k: 'bankValuationRatio', label: 'Ngân hàng định giá', u: '% giá mua', step: 1 }],
+    ],
+  },
+  {
+    id: 'exit', title: 'Bán chốt lời và so với gửi tiết kiệm', sub: 'Năm bán, tăng giá kỳ vọng, chi phí bán, lạm phát',
+    rows: [
+      [{ k: 'exitYear', label: 'Bán sau', u: 'năm', step: 1, min: 1 }, { k: 'expectedAppreciationRate', label: 'Tăng giá kỳ vọng', u: '%/năm', step: 0.5 }],
+      [{ k: 'sellCostPct', label: 'Thuế, phí khi bán', u: '% giá bán', step: 0.5 }, { k: 'earlyRepaymentPenaltyPct', label: 'Phạt tất toán sớm', u: '% dư nợ', step: 0.5 }],
+      [{ k: 'savingsBenchmarkRate', label: 'Lãi gửi tiết kiệm', u: '%/năm', step: 0.1 }, { k: 'inflationRate', label: 'Lạm phát', u: '%/năm', step: 0.5 }],
+    ],
+  },
+  {
+    id: 'opex', title: 'Chi phí vận hành thực tế', sub: 'Tháng trống, phí quản lý, môi giới, bảo hiểm, thuế cho thuê',
+    rows: [
+      [{ k: 'vacancyMonthsPerYear', url: 'thangTrong', label: 'Tháng trống mỗi năm', u: 'tháng', step: 0.5 }, { k: 'operatingCostPct', url: 'chiPhiVanHanh', label: 'Sửa chữa, bảo trì', u: '% tiền thuê', step: 1 }],
+      [{ k: 'managementFeePerMonth', label: 'Phí quản lý lúc trống', u: 'tr/tháng', step: 0.1, scale: 1e6 }, { k: 'rentGrowthRate', url: 'tangGiaThue', label: 'Tăng giá thuê', u: '%/năm', step: 0.5 }],
+      [{ k: 'brokerRenewalMonths', label: 'Môi giới mỗi lần đổi khách', u: 'tháng thuê', step: 0.5 }, { k: 'avgLeaseYears', label: 'Đổi khách sau', u: 'năm', step: 0.5 }],
+      [{ k: 'fireInsurancePct', label: 'Bảo hiểm cháy nổ', u: '% giá/năm', step: 0.01 }],
+    ],
+    extra: 'tax',
+  },
+  {
+    id: 'capex', title: 'Vốn ban đầu và nội thất', sub: 'Phí mua, nội thất, làm mới định kỳ',
+    rows: [
+      [{ k: 'buyFeeRate', url: 'phiMua', label: 'Phí khi mua', u: '% giá', step: 0.1 }, { k: 'capexFurniture', label: 'Nội thất ban đầu', u: 'tr', step: 10, scale: 1e6 }],
+      [{ k: 'refitCycleYears', label: 'Làm mới nội thất sau', u: 'năm', step: 1 }, { k: 'refitCostPct', label: 'Chi phí làm mới', u: '% giá', step: 0.5 }],
+    ],
+  },
+  { id: 'prepay', title: 'Trả bớt gốc trước hạn', sub: 'Thêm các lần trả gốc lớn và phí phạt', rows: [], extra: 'prepay' },
 ];
+const taxNums: F[] = [
+  { k: 'rentalTaxThreshold', label: 'Ngưỡng chịu thuế', u: 'tr/năm', step: 10, scale: 1e6 },
+  { k: 'otherAnnualRentalIncome', label: 'Thu nhập cho thuê khác', u: 'tr/năm', step: 10, scale: 1e6 },
+];
+const urlMap: Record<string, string> = {};
+[...Object.values(sl), ...basicNums.flat(), ...groups.flatMap((g) => g.rows.flat())].forEach((f) => { if (f.url) urlMap[f.k] = f.url; });
+
+const scenarios = Object.entries(SCENARIO_PRESETS).map(([id, s]) => ({ id, label: s.label, subtitle: s.subtitle, sections: s.expandSections }));
+const properties = Object.entries(PROPERTY_PRESETS).map(([id, p]) => ({ id, label: p.label }));
+const propShort: Record<string, string> = { apartment: 'Chung cư', shophouse_townhouse: 'Liền kề / Shophouse', serviced_house: 'Nhà phố / CCMN' };
 ---
-<div data-cf data-defaults={JSON.stringify(defaults)} data-zalo={links.zalo}>
+<div class="cf3" data-cf data-defaults={JSON.stringify(d)} data-urlmap={JSON.stringify(urlMap)} data-scenarios={JSON.stringify(scenarios)} data-zalo={links.zalo} data-avatar={settings.author.avatar} data-author={JSON.stringify({ name: settings.author.fullName, title: settings.author.title })}>
+  <div class="cf3-presets" role="group" aria-label="Kịch bản và loại hình">
+    <div class="cf3-scn" role="group" aria-label="Kịch bản mua">
+      {scenarios.map((s) => (
+        <button type="button" class="cf3-scn-b" data-scn={s.id} aria-pressed="false"><b>{s.label}</b><span>{s.subtitle}</span></button>
+      ))}
+    </div>
+    <div class="cf3-prop" role="group" aria-label="Loại hình bất động sản">
+      <span class="cf3-prop-l">Loại hình</span>
+      {properties.map((p) => (
+        <button type="button" class="cf3-pill" data-prop={p.id} aria-pressed="false">{propShort[p.id]}</button>
+      ))}
+    </div>
+  </div>
+
 <div class="tool">
   <form class="bento inputs" onsubmit="return false" aria-label="Thông số căn và khoản vay">
     <h3>Thông số căn và khoản vay</h3>
-    {sliders.slice(0, 2).map((s) => (
+    {[sl.price, sl.ltv].map((s) => (
       <div class="ig sl"><div class="lab"><label for={`t-${s.k}`}>{s.label}</label><b class="num" data-o={`v-${s.k}`}></b></div>
-        <input id={`t-${s.k}`} type="range" min={s.min} max={s.max} step={s.step} data-k={s.k} /></div>
+        <input id={`t-${s.k}`} type="range" min={s.min} max={s.max} step={s.step} data-k={s.k} data-scale={s.scale ?? 1} /></div>
     ))}
-    {nums.map((row) => (
+    <small class="hint cf3-warn" data-o="ltv-note" hidden></small>
+    {basicNums.map((row) => (
       <div class="duo">{row.map((n) => (
-        <div class="ig"><div class="lab"><label for={`t-${n.k}`}>{n.label}</label></div><div class="u"><input class="inp" id={`t-${n.k}`} type="number" inputmode="decimal" step={n.step} min="0" data-k={n.k} /><em>{n.u}</em></div></div>
+        <div class="ig"><div class="lab"><label for={`t-${n.k}`}>{n.label}</label></div><div class="u"><input class="inp" id={`t-${n.k}`} type="number" inputmode="decimal" step={n.step} min={n.min ?? 0} max={n.max} data-k={n.k} data-scale={n.scale ?? 1} /><em>{n.u}</em></div></div>
       ))}</div>
     ))}
     <div class="ig"><span class="lab">Cách trả nợ</span>
       <div class="seg" role="group" aria-label="Cách trả nợ" style="width:100%">
-        <button type="button" aria-pressed="true" data-cach="goc-deu" style="flex:1">Gốc đều</button>
-        <button type="button" aria-pressed="false" data-cach="nien-kim" style="flex:1">Trả đều hằng tháng</button>
+        <button type="button" aria-pressed="true" data-cach="equal_principal" style="flex:1">Gốc đều</button>
+        <button type="button" aria-pressed="false" data-cach="annuity" style="flex:1">Trả đều hằng tháng</button>
       </div>
-      <small class="hint" data-o="cach-hint">Gốc đều: tháng đầu trả nhiều, giảm dần. Phổ biến ở ngân hàng Việt Nam.</small></div>
-    {sliders.slice(2).map((s) => (
-      <div class="ig sl"><div class="lab"><label for={`t-${s.k}`}>{s.label}</label><b class="num" data-o={`v-${s.k}`}></b></div>
-        <input id={`t-${s.k}`} type="range" min={s.min} max={s.max} step={s.step} data-k={s.k} />
-        {s.hint && <small class="hint" set:html={s.hint} />}</div>
+      <small class="hint" data-o="cach-hint"></small></div>
+    <div class="ig sl"><div class="lab"><label for={`t-${sl.rent.k}`}>{sl.rent.label}</label><b class="num" data-o={`v-${sl.rent.k}`}></b></div>
+      <input id={`t-${sl.rent.k}`} type="range" min={sl.rent.min} max={sl.rent.max} step={sl.rent.step} data-k={sl.rent.k} data-scale={sl.rent.scale} />
+      <small class="hint">Tỷ suất cho thuê gộp: <b data-o="ys"></b>/năm trên giá căn</small>
+      <small class="hint cf3-warn" data-o="ys-warn" hidden></small></div>
+    <div class="ig sl"><div class="lab"><label for={`t-${sl.shock.k}`}>{sl.shock.label}</label><b class="num" data-o={`v-${sl.shock.k}`}></b></div>
+      <input id={`t-${sl.shock.k}`} type="range" min={sl.shock.min} max={sl.shock.max} step={sl.shock.step} data-k={sl.shock.k} data-scale="1" />
+      <div class="seg cf3-seg-sm" role="group" aria-label="Kiểu sốc lãi suất" style="width:100%">
+        <button type="button" aria-pressed="true" data-shockmode="flat_post_promo" style="flex:1">Cộng phẳng sau ưu đãi</button>
+        <button type="button" aria-pressed="false" data-shockmode="cyclical_window" style="flex:1">Sốc theo chu kỳ</button>
+      </div>
+      <div class="duo" data-o="shock-win" hidden>{shockNums.map((n) => (
+        <div class="ig"><div class="lab"><label for={`t-${n.k}`}>{n.label}</label></div><div class="u"><input class="inp" id={`t-${n.k}`} type="number" inputmode="decimal" step={n.step} min={n.min ?? 0} data-k={n.k} data-scale="1" /><em>{n.u}</em></div></div>
+      ))}</div>
+      <small class="hint">Cộng thêm vào lãi sau ưu đãi để xem sức chịu đựng</small></div>
+
+    {groups.map((g) => (
+      <details class="adv cf3-grp" data-grp={g.id}><summary><span><b>{g.title}</b><small>{g.sub}</small></span><Icon name="chev" /></summary>
+        {g.rows.map((row) => (
+          <div class="duo">{row.map((n) => (
+            <div class="ig"><div class="lab"><label for={`t-${n.k}`}>{n.label}</label></div><div class="u"><input class="inp" id={`t-${n.k}`} type="number" inputmode="decimal" step={n.step} min={n.min ?? 0} data-k={n.k} data-scale={n.scale ?? 1} /><em>{n.u}</em></div></div>
+          ))}</div>
+        ))}
+        {g.extra === 'tax' && (
+          <>
+            <label class="sw" style="margin-top:16px"><span>Thuế cho thuê<small>GTGT 5% trên doanh thu căn này, TNCN 5% trên phần vượt ngưỡng</small></span><span class="tg"><input type="checkbox" data-k="rentalTaxEnabled" aria-label="Tính thuế cho thuê" /><i></i></span></label>
+            <div class="duo">{taxNums.map((n) => (
+              <div class="ig"><div class="lab"><label for={`t-${n.k}`}>{n.label}</label></div><div class="u"><input class="inp" id={`t-${n.k}`} type="number" inputmode="decimal" step={n.step} min="0" data-k={n.k} data-scale={n.scale} /><em>{n.u}</em></div></div>
+            ))}</div>
+          </>
+        )}
+        {g.extra === 'prepay' && (
+          <>
+            <div class="cf3-pp" data-o="pp"></div>
+            <button type="button" class="btn btn-line btn-sm" data-pp-add>+ Thêm lần trả bớt gốc</button>
+            <small class="hint">Ví dụ tháng 36 trả thêm 500 tr, phí phạt 1%.</small>
+          </>
+        )}
+      </details>
     ))}
-    <details class="adv"><summary>Giả định nâng cao <Icon name="chev" /></summary>
-      {adv.map((row) => (
-        <div class="duo">{row.map((n) => (
-          <div class="ig"><div class="lab"><label for={`t-${n.k}`}>{n.label}</label></div><div class="u"><input class="inp" id={`t-${n.k}`} type="number" inputmode="decimal" step={n.step} min="0" data-k={n.k} /><em>{n.u}</em></div></div>
-        ))}</div>
-      ))}
-      <label class="sw" style="margin-top:16px"><span>Thuế cho thuê 10%<small>Khi doanh thu cho thuê trên 100 triệu một năm</small></span><span class="tg"><input type="checkbox" data-k="tinhThue" aria-label="Tính thuế cho thuê" /><i></i></span></label>
-    </details>
   </form>
 
   <div class="out" aria-live="polite">
     <div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-      <div class="bento kpi hero-k" data-o="k1box"><span>Dòng tiền tháng đầu</span><b data-o="k1"></b><small data-o="k1s">Thuê ròng trừ khoản trả</small></div>
-      <div class="bento kpi"><span>Trả ngân hàng tháng đầu</span><b data-o="k2"></b><small data-o="k2s"></small></div>
-      <div class="bento kpi"><span>Tiền mặt cần có</span><b data-o="k4"></b><small data-o="k4s"></small></div>
+      <div class="bento kpi hero-k" data-o="k1box"><span data-o="k1l">Dòng tiền tháng đầu</span><b data-o="k1"></b><small data-o="k1s">Thuê ròng trừ khoản trả</small></div>
+      <div class="bento kpi"><span data-o="k2l">Trả ngân hàng tháng đầu</span><b data-o="k2"></b><small data-o="k2s"></small></div>
+      <div class="bento kpi"><span>Tiền mặt cần có</span><b data-o="k4"></b><small data-o="k4s"></small><small class="cf3-k4b" data-o="k4b"></small></div>
     </div>
-    <div class="bento expert-read"><span class="ico gold"><Icon name="bulb" /></span><div><b class="h">Tôi đọc kết quả</b><p data-o="read"></p></div></div>
+    <div class="bento expert-read"><span class="ico gold"><Icon name="bulb" /></span><div><b class="h">Tôi đọc kết quả</b><ul class="cf3-read" data-o="read"></ul></div></div>
 
-    <div class="bento chart-card"><div class="hd"><div><h3>Dòng tiền từng năm</h3><p>Cột là dòng tiền ròng của năm, đường vàng là luỹ kế.</p></div>
-      <div class="lg"><span><i style="background:#B42318"></i>Âm</span><span><i style="background:#15803D"></i>Dương</span><span><i class="ln" style="background:#C89B2B"></i>Luỹ kế</span></div></div>
+    <div class="bento chart-card"><div class="hd"><div><h3>Dòng tiền từng năm</h3><p data-o="chart-sub">Cột là dòng tiền ròng của năm, đường vàng là luỹ kế.</p></div>
+      <div class="cf3-chart-r">
+        <label class="cf3-real"><input type="checkbox" data-k="showRealPurchasingPower" /><span data-o="real-l">Quy đổi lạm phát</span></label>
+        <div class="lg"><span><i style="background:#B42318"></i>Âm</span><span><i style="background:#15803D"></i>Dương</span><span><i class="ln" style="background:#C89B2B"></i>Luỹ kế</span></div>
+      </div></div>
       <div data-o="chart"></div></div>
 
+    <div class="bento cf3-card" data-o="htls" hidden></div>
+    <div class="bento cf3-card" data-o="exit"></div>
+
     <div class="sched"><div class="sec-hl" style="margin-bottom:14px"><div><h3>Lịch trả nợ và dòng tiền theo năm</h3></div><span data-o="npos"></span></div>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Năm</th><th>Dư nợ cuối năm</th><th>Trả gốc</th><th>Trả lãi</th><th>Thuê ròng</th><th>Dòng tiền</th><th>Luỹ kế</th></tr></thead><tbody data-o="rows"></tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Năm</th><th>Dư nợ cuối năm</th><th>Trả gốc</th><th>Trả lãi</th><th>Thuê ròng</th><th>Chi một lần</th><th>Dòng tiền</th><th>Luỹ kế</th></tr></thead><tbody data-o="rows"></tbody></table></div>
       <div class="more-row"><button class="btn btn-line btn-sm" type="button" data-more-btn>Xem đủ các năm <Icon name="chev" /></button></div></div>
 
     <div class="out-acts">
       <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}><Icon name="share" />Gửi kết quả cho tôi qua Zalo</a>
+      <button class="btn btn-line" type="button" data-png><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" /></svg>Tải ảnh tóm tắt gửi người thân</button>
       <a class="btn btn-gold" href={`${routes.home()}#tu-van`}>Nhờ tôi tính theo số thật</a>
     </div>
-    <p class="disclaim">Kết quả chỉ để tham khảo, chưa gồm chiết khấu, ân hạn gốc, phí trả nợ trước hạn và biến động lãi suất thực tế. Lãi thả nổi thường bằng lãi tiết kiệm 12 tháng cộng biên độ 3,5–4,5 điểm, mỗi ngân hàng một khác.</p>
+    <p class="disclaim">Kết quả chỉ để tham khảo. Lãi thả nổi thường bằng lãi tiết kiệm 12 tháng cộng biên độ 3,5–4,5 điểm, mỗi ngân hàng một khác. Ngân hàng cho vay tối đa khoảng 80% giá trị định giá, không phải giá mua. Thuế cho thuê và ngưỡng chịu thuế tính theo ô nhập, anh chị kiểm tra lại theo quy định tại thời điểm khai thuế.</p>
   </div>
 </div>
   <div data-o="fix" class="cf-fix"></div>
@@ -95,148 +255,467 @@ const adv = [
 </div>
 
 <script>
-  import { simulate, fixOptions, fmtTr, fmtTyFromTr, fmtMoney, fmtNum, type CFInput } from '@/lib/cashflow';
+  import {
+    simulateCashflow, yearlyRows, calculateExitStrategy, compareEarlyDiscountVsHTLS, buildActionableSolutions, readResult, refMonthOf,
+    applyPropertyPreset, applyScenarioPreset, PROPERTY_PRESETS, SCENARIO_PRESETS,
+    fmtTrV, fmtTyV, fmtMoneyV, fmtPctV,
+    type CashflowInput, type ScenarioPresetId, type PropertyTypeId, type LumpSumPrepayment,
+  } from '@/lib/cashflow-v3';
 
   const root = document.querySelector<HTMLElement>('[data-cf]');
   if (root) {
-    const defaults = JSON.parse(root.dataset.defaults!) as CFInput;
+    const defaults = JSON.parse(root.dataset.defaults!) as CashflowInput;
+    const urlMap = JSON.parse(root.dataset.urlmap!) as Record<string, string>;
+    const scnList = JSON.parse(root.dataset.scenarios!) as { id: ScenarioPresetId; sections: string[] }[];
+    const author = JSON.parse(root.dataset.author!) as { name: string; title: string };
     const zalo = root.dataset.zalo!;
     const out = (k: string) => root.querySelector<HTMLElement>(`[data-o="${k}"]`)!;
-    const state: CFInput = { ...defaults };
-    // Đọc tham số từ URL
+    let state: CashflowInput = { ...defaults, lumpSumPrepayments: [] };
+    const vn = (x: number, dd = 1) => x.toLocaleString('vi-VN', { maximumFractionDigits: dd });
+
+    /* ---------- Đọc URL ---------- */
     const q = new URLSearchParams(location.search);
-    (Object.keys(defaults) as (keyof CFInput)[]).forEach((k) => {
-      const v = q.get(k);
+    const pName = (k: string) => urlMap[k] ?? k;
+    const scaleOf = (k: string) => Number(root.querySelector<HTMLInputElement>(`[data-k="${k}"]`)?.dataset.scale || 1);
+    const kb = q.get('kb') as ScenarioPresetId | null;
+    if (kb && kb in SCENARIO_PRESETS) state = applyScenarioPreset(state, kb);
+    const lh = q.get('lh') as PropertyTypeId | null;
+    if (lh && lh in PROPERTY_PRESETS) state = applyPropertyPreset(state, lh);
+    (Object.keys(defaults) as (keyof CashflowInput)[]).forEach((k) => {
+      if (k === 'scenarioPreset' || k === 'propertyType' || k === 'lumpSumPrepayments') return;
+      const v = q.get(pName(k));
       if (v === null) return;
-      if (k === 'cachTra') state.cachTra = v === 'nien-kim' ? 'nien-kim' : 'goc-deu';
-      else if (k === 'tinhThue') state.tinhThue = v !== '0';
-      else if (!Number.isNaN(Number(v))) (state as any)[k] = Number(v);
+      if (k === 'repaymentMethod') state.repaymentMethod = v === 'nien-kim' || v === 'annuity' ? 'annuity' : 'equal_principal';
+      else if (k === 'shockMode') state.shockMode = v === 'cyclical_window' ? 'cyclical_window' : 'flat_post_promo';
+      else if (typeof defaults[k] === 'boolean') (state as any)[k] = v !== '0';
+      else if (!Number.isNaN(Number(v))) (state as any)[k] = Number(v) * scaleOf(k);
     });
+    const ppq = q.get('pp');
+    if (ppq) state.lumpSumPrepayments = ppq.split('_').map((s) => s.split('-').map(Number)).filter((a) => a.length === 3 && a.every((x) => !Number.isNaN(x))).map(([month, amt, pen]) => ({ month, amount: amt * 1e6, penaltyRate: pen }));
+    // Link cũ "?cachTra=" vẫn chạy
+    const oldCach = q.get('cachTra');
+    if (oldCach) state.repaymentMethod = oldCach === 'nien-kim' ? 'annuity' : 'equal_principal';
+
     let showAll = false;
-    // Sự kiện GA4: tương tác công cụ (lần đầu ngay, sau đó gộp 1,5 giây một lần)
     let first = true; let tmr = 0;
     const trackCf = (field: string) => {
-      const send = () => (window as any).mrtTrack?.('cashflow_interact', { field, gia_ty: state.gia, ty_le_vay: state.tyLeVay, tien_thue: state.tienThue, cach_tra: state.cachTra, page_path: location.pathname });
+      const send = () => (window as any).mrtTrack?.('cashflow_interact', { field, kich_ban: state.scenarioPreset, loai_hinh: state.propertyType, gia_ty: state.propertyPrice / 1e9, ty_le_vay: state.ltvOnPrice, tien_thue: state.monthlyRent / 1e6, cach_tra: state.repaymentMethod, page_path: location.pathname });
       if (first) { first = false; send(); return; }
       clearTimeout(tmr); tmr = window.setTimeout(send, 1500);
     };
 
-    const inputs = root.querySelectorAll<HTMLInputElement>('[data-k]');
-    inputs.forEach((el) => {
-      const k = el.dataset.k as keyof CFInput;
+    /* ---------- Ô nhập ---------- */
+    const inputs = root.querySelectorAll<HTMLInputElement>('input[data-k]');
+    const syncInputs = () => inputs.forEach((el) => {
+      const k = el.dataset.k as keyof CashflowInput;
       if (el.type === 'checkbox') el.checked = Boolean(state[k]);
-      else el.value = String(state[k]);
-      el.addEventListener('input', () => {
-        (state as any)[k] = el.type === 'checkbox' ? el.checked : Number(el.value) || 0;
-        render();
-        trackCf(k);
-      });
+      else if (document.activeElement !== el) el.value = String(Math.round(((state[k] as number) / Number(el.dataset.scale || 1)) * 1000) / 1000);
     });
-    root.querySelectorAll<HTMLButtonElement>('[data-cach]').forEach((b) =>
-      b.addEventListener('click', () => { state.cachTra = b.dataset.cach as CFInput['cachTra']; render(); trackCf('cachTra'); }));
+    inputs.forEach((el) => el.addEventListener('input', () => {
+      const k = el.dataset.k as keyof CashflowInput;
+      (state as any)[k] = el.type === 'checkbox' ? el.checked : (Number(el.value) || 0) * Number(el.dataset.scale || 1);
+      if (k === 'promoMonths' && state.shockMode === 'flat_post_promo') state.shockStartMonth = state.promoMonths + 1;
+      render(); trackCf(k);
+    }));
+    root.querySelectorAll<HTMLButtonElement>('[data-cach]').forEach((b) => b.addEventListener('click', () => { state.repaymentMethod = b.dataset.cach as CashflowInput['repaymentMethod']; render(); trackCf('repaymentMethod'); }));
+    root.querySelectorAll<HTMLButtonElement>('[data-shockmode]').forEach((b) => b.addEventListener('click', () => {
+      state.shockMode = b.dataset.shockmode as CashflowInput['shockMode'];
+      if (state.shockMode === 'cyclical_window' && state.shockRateDelta === 0) state.shockRateDelta = 2;
+      syncInputs(); render(); trackCf('shockMode');
+    }));
+
+    /* ---------- Preset kép ---------- */
+    const openSections = (id: ScenarioPresetId) => {
+      const secs = scnList.find((s) => s.id === id)?.sections ?? [];
+      const grp = (g: string) => root.querySelector<HTMLDetailsElement>(`[data-grp="${g}"]`);
+      if (grp('htls')) grp('htls')!.open = secs.includes('primary_htls_compare');
+      if (grp('exit')) grp('exit')!.open = secs.includes('exit_strategy');
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-scn]').forEach((b) => b.addEventListener('click', () => {
+      state = applyScenarioPreset(state, b.dataset.scn as ScenarioPresetId);
+      openSections(state.scenarioPreset); syncInputs(); render(); trackCf('scenarioPreset');
+    }));
+    root.querySelectorAll<HTMLButtonElement>('[data-prop]').forEach((b) => b.addEventListener('click', () => {
+      state = applyPropertyPreset(state, b.dataset.prop as PropertyTypeId);
+      // Kịch bản HTLS giữ định giá 100% của chủ đầu tư
+      if (state.scenarioPreset === 'primary_htls') state.bankValuationRatio = SCENARIO_PRESETS.primary_htls.overrides.bankValuationRatio!;
+      syncInputs(); render(); trackCf('propertyType');
+    }));
+
+    /* ---------- Trả bớt gốc ---------- */
+    const ppBox = out('pp');
+    const drawPP = () => {
+      ppBox.innerHTML = state.lumpSumPrepayments.map((p, i) => `<div class="cf3-pp-row" data-i="${i}">
+        <label><span>Tháng</span><input class="inp" type="number" min="1" step="1" data-pp="month" value="${p.month}" /></label>
+        <label><span>Số tiền, tr</span><input class="inp" type="number" min="0" step="10" data-pp="amount" value="${Math.round(p.amount / 1e6)}" /></label>
+        <label><span>Phí phạt, %</span><input class="inp" type="number" min="0" max="5" step="0.5" data-pp="penaltyRate" value="${p.penaltyRate}" /></label>
+        <button type="button" class="cf3-pp-x" data-pp-del aria-label="Xoá lần trả này">×</button></div>`).join('');
+      ppBox.querySelectorAll<HTMLInputElement>('[data-pp]').forEach((el) => el.addEventListener('input', () => {
+        const i = Number(el.closest<HTMLElement>('[data-i]')!.dataset.i);
+        const key = el.dataset.pp as keyof LumpSumPrepayment;
+        state.lumpSumPrepayments[i][key] = (Number(el.value) || 0) * (key === 'amount' ? 1e6 : 1);
+        render(false); trackCf('lumpSumPrepayments');
+      }));
+      ppBox.querySelectorAll<HTMLButtonElement>('[data-pp-del]').forEach((b) => b.addEventListener('click', () => {
+        state.lumpSumPrepayments.splice(Number(b.closest<HTMLElement>('[data-i]')!.dataset.i), 1); drawPP(); render(false);
+      }));
+    };
+    root.querySelector('[data-pp-add]')?.addEventListener('click', () => {
+      const lastM = state.lumpSumPrepayments.at(-1)?.month ?? 24;
+      state.lumpSumPrepayments.push({ month: Math.min(lastM + 12, state.loanYears * 12), amount: 500e6, penaltyRate: 1 });
+      drawPP(); render(false);
+    });
+
     root.querySelector('[data-more-btn]')?.addEventListener('click', (e) => {
       showAll = !showAll;
       (e.currentTarget as HTMLElement).firstChild!.textContent = showAll ? 'Thu gọn ' : 'Xem đủ các năm ';
-      render();
+      render(false);
     });
 
-    const chart = (years: ReturnType<typeof simulate>['years']) => {
-      const W = 760, H = 260, P = { l: 52, r: 12, t: 14, b: 28 };
-      const vals = years.flatMap((y) => [y.dongTien, y.luyKe]);
+    /* ---------- Biểu đồ ---------- */
+    const chartSvg = (rows: ReturnType<typeof yearlyRows>, real: boolean) => {
+      const W = 760, H = 260, P = { l: 56, r: 12, t: 14, b: 28 };
+      const cum = rows.map((r) => (real ? r.realCumulative : r.cumulative));
+      const vals = [...rows.map((r) => r.totalNetCashflow), ...cum];
       const max = Math.max(0, ...vals), min = Math.min(0, ...vals);
       const span = max - min || 1;
       const y = (v: number) => P.t + ((max - v) / span) * (H - P.t - P.b);
-      const bw = (W - P.l - P.r) / years.length;
-      const bars = years.map((r, i) => {
-        const x = P.l + i * bw + bw * 0.18, top = y(Math.max(0, r.dongTien)), h = Math.abs(y(r.dongTien) - y(0));
-        return `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="2" fill="${r.dongTien >= 0 ? '#15803D' : '#B42318'}"><title>Năm ${r.year}: ${fmtMoney(r.dongTien, true)}</title></rect>`;
+      const bw = (W - P.l - P.r) / rows.length;
+      const bars = rows.map((r, i) => {
+        const x = P.l + i * bw + bw * 0.18, top = y(Math.max(0, r.totalNetCashflow)), h = Math.abs(y(r.totalNetCashflow) - y(0));
+        return `<rect x="${x.toFixed(1)}" y="${top.toFixed(1)}" width="${(bw * 0.64).toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="2" fill="${r.totalNetCashflow >= 0 ? '#15803D' : '#B42318'}"><title>Năm ${r.year}: ${fmtMoneyV(r.totalNetCashflow, true)}</title></rect>`;
       }).join('');
-      const line = years.map((r, i) => `${i ? 'L' : 'M'}${(P.l + i * bw + bw / 2).toFixed(1)} ${y(r.luyKe).toFixed(1)}`).join(' ');
-      const ticks = [max, (max + min) / 2, min].map((v) => `<text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end">${fmtTyFromTr(v)}</text><line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(15,23,42,.06)"/>`).join('');
-      const xl = years.filter((_, i) => i % 5 === 0 || i === years.length - 1).map((r) => `<text x="${P.l + (r.year - 1) * bw + bw / 2}" y="${H - 8}" text-anchor="middle">N${r.year}</text>`).join('');
+      const line = cum.map((v, i) => `${i ? 'L' : 'M'}${(P.l + i * bw + bw / 2).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+      const ticks = [max, (max + min) / 2, min].map((v) => `<text x="${P.l - 8}" y="${y(v) + 4}" text-anchor="end">${fmtTyV(v)}</text><line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(15,23,42,.06)"/>`).join('');
+      const xl = rows.filter((_, i) => i % 5 === 0 || i === rows.length - 1).map((r) => `<text x="${P.l + (r.year - 1) * bw + bw / 2}" y="${H - 8}" text-anchor="middle">N${r.year}</text>`).join('');
       return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ dòng tiền ròng từng năm và luỹ kế">${ticks}<line x1="${P.l}" x2="${W - P.r}" y1="${y(0)}" y2="${y(0)}" stroke="rgba(15,23,42,.25)"/>${bars}<path d="${line}" fill="none" stroke="#C89B2B" stroke-width="2.5"/>${xl}</svg>`;
     };
 
-    const fixBlock = () => {
-      const f = fixOptions(state);
-      if (f.now >= 0) {
-        return `<section class="fx-s2"><div class="fx-pos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4.5 4.5L19 7"/></svg><div><b>Dòng tiền ròng ${fmtTr(f.now, true)}/tháng</b><span>Tiền thuê đã đủ trả ngân hàng, anh chị còn dư để dự phòng lãi suất tăng.</span></div><button class="btn btn-line btn-sm" type="button" data-shock>Thử sốc lãi suất</button></div></section>`;
-      }
-      const lo = Math.min(f.now, -1) * 1.3, hi = Math.max(4, -lo / 2);
-      const pos = (v: number) => Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100));
-      const g = (after: number, ok: boolean) => {
-        const a = pos(f.now), b = pos(after);
-        return `<div class="fx-g"><div class="tr"><i class="z" style="left:${pos(0)}%"></i><i class="mv ${ok ? 'ok' : 'half'}" style="left:${a}%;width:${Math.max(0, b - a)}%"></i><i class="a" style="left:${a}%"></i><i class="b ${ok ? 'ok' : ''}" style="left:${b}%"></i></div><div class="lb"><span>${fmtTr(lo)}</span><span style="left:${pos(0)}%">0</span><span>${fmtTr(hi, true)}</span></div></div>`;
-      };
-      const cls = (v: number) => (v >= 0 ? 'pos' : 'neg');
+    /* ---------- Khối giải pháp ---------- */
+    const badgeCls = (b: string) => (/HIỆU QUẢ|KHÔNG CẦN|AN TOÀN|TỐI ƯU/.test(b) ? 'ok' : /CẦN THÊM|CẦN QUỸ/.test(b) ? 'mid' : 'warn');
+    const sentence = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
+    const zl = zalo.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
+    const fixBlock = (sol: ReturnType<typeof buildActionableSolutions>) => {
       const who = root.querySelector<HTMLTemplateElement>('[data-fx-who]')!.innerHTML;
-      // Nhãn theo kết quả thật: cách đưa dòng tiền lên cao nhất là 'Hiệu quả nhất'
-      const afters = [f.giamVay.after, f.keoDai.after, f.tangThue.after];
-      const bestI = afters.indexOf(Math.max(...afters));
-      const badges: [string, string][] = [bestI === 0 ? ['ok', 'Hiệu quả nhất'] : ['mid', 'Cần thêm vốn'], bestI === 1 ? ['ok', 'Hiệu quả nhất'] : ['warn', 'Ít tác dụng'], bestI === 2 ? ['ok', 'Hiệu quả nhất'] : ['mid', 'Khó làm']];
-      const card = (n: number, badge: [string, string], title: string, sub: string, after: number, facts: [string, string][], note: string, cta: string, href: string) =>
-        `<div class="fx-c ${badge[0]}"><div class="hd"><span class="no">${n}</span><span class="bd ${badge[0]}">${badge[1]}</span></div><h3>${title}</h3><p class="sub">${sub}</p>
-        <div class="fx-ba"><div><span>Trước</span><b class="neg">${fmtTr(f.now, true)}</b></div><span aria-hidden="true">→</span><div><span>Sau</span><b class="${cls(after)}">${fmtTr(after, true)}</b></div></div>
-        ${g(after, after >= 0)}<div class="fx-f">${facts.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><p class="fx-n">${note}</p><a class="go" href="${href}"${href.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>${cta} →</a></div>`;
-      return `<section class="fx"><div class="fx-h"><div class="l"><span class="fx-tag">Dòng tiền đang âm</span><h2>Anh chị đang phải bù <em>${fmtTr(-f.now)} mỗi tháng</em>.<br>Đây là 3 cách đưa về 0</h2><p>Tôi tính lại từng cách bằng đúng số của anh chị, kèm cái giá phải đánh đổi. Không có cách nào miễn phí.</p></div>${who}</div>
-      <div class="fx-3">
-      ${card(1, badges[0], 'Giảm tỷ lệ vay', `${state.tyLeVay}% xuống ${f.giamVay.ltv}%`, f.giamVay.after, [['Tiền mặt cần có', `${fmtTyFromTr(f.giamVay.tienMatTruoc)} → ${fmtTyFromTr(f.giamVay.tienMatSau)}`], ['Khoản trả tháng', `${fmtTr(f.giamVay.traTruoc)} → ${fmtTr(f.giamVay.traSau)}`]], `Cần thêm ${fmtMoney(f.giamVay.them)} tiền mặt.`, `Nhận phương án vay ${f.giamVay.ltv}%`, zalo)}
-      ${card(2, badges[1], 'Kéo dài kỳ hạn vay', `${state.soNam} năm lên 35 năm`, f.keoDai.after, [['Khoản trả tháng', `${fmtTr(f.giamVay.traTruoc)} → ${fmtTr(f.keoDai.traSau)}`], ['Tổng tiền lãi', `${fmtTyFromTr(f.keoDai.laiTruoc)} → ${fmtTyFromTr(f.keoDai.laiSau)}`]], `Tổng lãi tăng thêm ${fmtTyFromTr(f.keoDai.laiSau - f.keoDai.laiTruoc)}. Tôi không khuyên dùng một mình.`, 'Thử sốc lãi suất', '#t-soc')}
-      ${card(3, badges[2], 'Tăng tiền thuê', `${fmtNum(state.tienThue)} tr lên ${fmtNum(f.tangThue.rent)} tr mỗi tháng`, f.tangThue.after, [['Tỷ suất cho thuê', `${fmtNum(f.tangThue.ysTruoc, 2)}% → ${fmtNum(f.tangThue.ysSau, 2)}%`], ['Cách làm', 'Nội thất, thuê theo phòng']], 'Căn hộ Hà Nội hiếm khi đạt tỷ suất trên 8%. Chỉ hợp với căn góc, nội thất tốt hoặc cho thuê ngắn ngày.', 'Hỏi giá thuê thực tế', zalo)}
-      </div>
-      <div class="fx-combo"><div class="l"><span class="fx-pick">Phương án tôi hay đề xuất</span><h3>Kết hợp cách 1 và cách 3: vay ${f.ketHop.ltv}%, đầu tư nội thất để cho thuê ${fmtNum(f.ketHop.rent)} tr</h3>
-      <div class="fx-cn"><div><span>Dòng tiền ròng</span><b class="${cls(f.ketHop.dongTien)}">${fmtTr(f.ketHop.dongTien, true)}/tháng</b></div><div><span>Tiền mặt cần có</span><b>${fmtTyFromTr(f.ketHop.tienMat)}</b></div><div><span>Dương từ</span><b>${f.ketHop.namDuong ? `năm ${f.ketHop.namDuong}` : 'chưa dương'}</b></div></div></div>
-      <div class="r"><a class="btn btn-gold btn-lg btn-block" href="${zalo}"${zalo.startsWith('http') ? ' target="_blank" rel="noopener"' : ''}>Nhận phương án chi tiết qua Zalo</a><p>Tôi gửi bảng tính đầy đủ cho cả 3 cách và phương án kết hợp.</p></div></div></section>`;
+      if (sol.mode === 'POSITIVE') {
+        return `<section class="fx"><div class="fx-h"><div class="l"><span class="fx-tag cf3-tag-pos">Dòng tiền đang dương</span><h2>${sol.headline.replace(/^(Dòng tiền đang dương )(\+[^ ]+ tr\/tháng)/, '$1<em>$2</em>')}</h2><p>Dương chưa chắc đã hiệu quả. Tôi kiểm thêm ba điểm bằng đúng số của anh chị.</p></div>${who}</div>
+        <div class="fx-3">${sol.cards.map((cd, i) => `<div class="fx-c ${badgeCls(cd.badge)}"><div class="hd"><span class="no">${i + 1}</span><span class="bd ${badgeCls(cd.badge)}">${sentence(cd.badge)}</span></div><h3>${cd.title}</h3>
+          <div class="fx-ba"><div><span>Hiện tại</span><b>${cd.metricBefore}</b></div><span aria-hidden="true">→</span><div><span>Đối chiếu</span><b>${cd.metricAfter}</b></div></div><p class="fx-n">${cd.note}</p></div>`).join('')}</div></section>`;
+      }
+      const lo = Math.min(sol.currentCf, -1e6) * 1.3, hi = Math.max(4e6, -lo / 2);
+      const pos = (v: number) => Math.max(0, Math.min(100, ((v - lo) / (hi - lo)) * 100));
+      const g = (after: number) => {
+        const a = pos(sol.currentCf), b = pos(after), ok = after >= -1;
+        return `<div class="fx-g"><div class="tr"><i class="z" style="left:${pos(0)}%"></i><i class="mv ${ok ? 'ok' : 'half'}" style="left:${a}%;width:${Math.max(0, b - a)}%"></i><i class="a" style="left:${a}%"></i><i class="b ${ok ? 'ok' : ''}" style="left:${b}%"></i></div><div class="lb"><span>${fmtTrV(lo)}</span><span style="left:${pos(0)}%">0</span><span>${fmtTrV(hi, true)}</span></div></div>`;
+      };
+      const cta: Record<string, string> = {
+        reduce_ltv: `<a class="go" href="${zalo}"${zl}>Nhận phương án vay thấp hơn →</a>`,
+        switch_annuity: `<button type="button" class="go cf3-go" data-apply="annuity">Áp dụng trả đều →</button>`,
+        extend_term: `<button type="button" class="go cf3-go" data-apply="extend">Thử kỳ hạn dài hơn →</button>`,
+        increase_rent: `<a class="go" href="${zalo}"${zl}>Hỏi giá thuê thực tế →</a>`,
+      };
+      const combo = sol.recommendedCombo;
+      return `<section class="fx"><div class="fx-h"><div class="l"><span class="fx-tag">Dòng tiền đang âm</span><h2>Anh chị đang phải bù <em>${fmtTrV(-sol.currentCf)} mỗi tháng</em>.<br>Đây là các cách đưa về 0</h2><p>Tôi tính lại từng cách bằng đúng số của anh chị, kèm cái giá phải đánh đổi. Không có cách nào miễn phí.</p></div>${who}</div>
+      <div class="fx-3">${sol.cards.map((cd, i) => `<div class="fx-c ${badgeCls(cd.badge)}"><div class="hd"><span class="no">${i + 1}</span><span class="bd ${badgeCls(cd.badge)}">${sentence(cd.badge)}</span></div><h3>${cd.title}</h3><p class="sub">${cd.subtitle}</p>
+        <div class="fx-ba"><div><span>Trước</span><b class="neg">${fmtTrV(cd.before, true)}</b></div><span aria-hidden="true">→</span><div><span>Sau</span><b class="${cd.after >= -1 ? 'pos' : 'neg'}">${fmtTrV(cd.after, true)}</b></div></div>
+        ${g(cd.after)}<div class="fx-f">${cd.facts.map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><p class="fx-n">${cd.note}</p>${cta[cd.id] ?? ''}</div>`).join('')}</div>
+      <div class="fx-combo"><div class="l"><span class="fx-pick">Phương án tôi hay đề xuất</span><h3>${combo.title}</h3>
+      <div class="fx-cn"><div><span>Dòng tiền ròng</span><b class="${combo.monthlyCashflow >= 0 ? 'pos' : 'neg'}">${fmtTrV(combo.monthlyCashflow, true)}/tháng</b></div><div><span>Tiền mặt cần có</span><b>${fmtMoneyV(combo.totalCashNeeded)}</b></div><div><span>Dương từ</span><b>${combo.positiveFromYear ? `năm ${combo.positiveFromYear}` : 'chưa dương'}</b></div></div></div>
+      <div class="r"><a class="btn btn-gold btn-lg btn-block" href="${zalo}"${zl}>Nhận phương án chi tiết qua Zalo</a><p>Tôi gửi bảng tính đầy đủ cho từng cách và phương án kết hợp.</p></div></div></section>`;
     };
 
-    function render() {
-      const r = simulate(state);
-      out('v-gia').textContent = `${fmtNum(state.gia)} tỷ`;
-      out('v-tyLeVay').textContent = `${state.tyLeVay}% · ${fmtTyFromTr(r.vay)}`;
-      out('v-tienThue').textContent = `${fmtNum(state.tienThue)} tr`;
-      out('v-soc').textContent = `+${fmtNum(state.soc)} điểm`;
-      out('ys').textContent = `${fmtNum(r.tySuat, 2)}%`;
+    /* ---------- Render ---------- */
+    let last: { sim: ReturnType<typeof simulateCashflow>; ref: ReturnType<typeof refMonthOf>; read: string[]; rows: ReturnType<typeof yearlyRows> } | null = null;
+    function render(syncUrl = true) {
+      state.loanYears = Math.max(1, Math.min(35, Math.round(state.loanYears) || 1));
+      const sim = simulateCashflow(state);
+      const ex = calculateExitStrategy(state, sim);
+      const preset = PROPERTY_PRESETS[state.propertyType];
+      const sol = buildActionableSolutions(state, sim, ex, preset);
+      const read = readResult(state, sim, ex);
+      const rows = yearlyRows(sim);
+      const ref = refMonthOf(state, sim);
+      const pp = sim.postPromoMonth;
+      last = { sim, ref, read, rows };
+
+      // Preset
+      root!.querySelectorAll<HTMLButtonElement>('[data-scn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scn === state.scenarioPreset)));
+      root!.querySelectorAll<HTMLButtonElement>('[data-prop]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.prop === state.propertyType)));
+      // Nhãn thanh trượt
+      out('v-propertyPrice').textContent = `${vn(state.propertyPrice / 1e9, 2)} tỷ`;
+      out('v-ltvOnPrice').textContent = `${vn(state.ltvOnPrice)}% · ${fmtMoneyV(sim.actualLoan)}`;
+      out('v-monthlyRent').textContent = `${vn(state.monthlyRent / 1e6)} tr`;
+      out('v-shockRateDelta').textContent = `+${vn(state.shockRateDelta)} điểm`;
       root!.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((el) => {
         const p = ((Number(el.value) - Number(el.min)) / (Number(el.max) - Number(el.min))) * 100;
-        el.style.setProperty('--p', `${p}%`);
+        el.style.setProperty('--p', `${Math.max(0, Math.min(100, p))}%`);
       });
-      root!.querySelectorAll<HTMLButtonElement>('[data-cach]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cach === state.cachTra)));
-      out('cach-hint').textContent = state.cachTra === 'goc-deu'
-        ? 'Gốc đều: tháng đầu trả nhiều, giảm dần. Phổ biến ở ngân hàng Việt Nam.'
-        : 'Trả đều: khoản trả bằng nhau, tính lại khi lãi đổi. Tổng lãi cao hơn gốc đều.';
-      const t1 = r.thang1;
-      out('k1').textContent = fmtTr(t1.dongTien, true);
-      out('k1').className = t1.dongTien >= 0 ? 'pos' : 'neg';
-      out('k1box').classList.toggle('ok', t1.dongTien >= 0);
-      out('k2').textContent = fmtTr(t1.tra);
-      out('k2s').textContent = `Gốc ${fmtTr(t1.goc)} · lãi ${fmtTr(t1.lai)}` + (state.thangUuDai > 0 && state.thangUuDai < state.soNam * 12 ? ` · tháng ${state.thangUuDai + 1}: ${fmtTr(r.thangSauUuDai.tra)}` : '');
-      out('k4').textContent = fmtTyFromTr(r.tienMat);
-      out('k4s').textContent = `Vốn tự có cộng phí ${fmtNum(state.phiMua)}%`;
-      const cover = t1.tra > 0 ? Math.round((t1.thueRong / t1.tra) * 100) : 100;
-      const gap = r.thangSauUuDai.tra - t1.thueRong;
-      out('read').textContent =
-        `Tiền thuê bù được ${cover}% khoản trả tháng đầu. ` +
-        (r.thangSauUuDai.tang > 0.05 ? `Hết ${state.thangUuDai} tháng ưu đãi, khoản trả tăng ${fmtTr(r.thangSauUuDai.tang)}${gap > 0 ? `, nên mỗi tháng anh chị cần dư ra khoảng ${fmtTr(gap)} từ thu nhập khác` : ''}. ` : '') +
-        (r.namDuong ? `Dòng tiền chuyển dương từ năm ${r.namDuong}. ` : 'Dòng tiền chưa dương trong suốt kỳ vay. ') +
-        (t1.dongTien < 0 ? 'Muốn dương sớm hơn: giảm vay hoặc chọn căn thuê được giá cao hơn.' : 'Anh chị vẫn nên giữ quỹ dự phòng 12 tháng trả nợ.');
-      out('fix').innerHTML = fixBlock();
-      out('fix').querySelector('[data-shock]')?.addEventListener('click', () => { state.soc = 2; syncInputs(); render(); document.getElementById('t-soc')?.focus(); });
-      out('chart').innerHTML = chart(r.years);
-      out('npos').innerHTML = r.namDuong ? `<span class="chip-pos">Dương từ năm ${r.namDuong}</span>` : '<span class="chip-neg">Chưa dương</span>';
-      out('rows').innerHTML = r.years
-        .filter((y) => showAll || y.year <= 10 || y.year === r.namDuong)
-        .map((y) => `<tr${y.year === r.namDuong ? ' class="hl"' : ''}><td>Năm ${y.year}</td><td>${fmtTyFromTr(y.duNo)}</td><td>${fmtTr(y.goc)}</td><td>${fmtTr(y.lai)}</td><td>${fmtTr(y.thueRong)}</td><td class="${y.dongTien >= 0 ? 'pos' : 'neg'}">${fmtTr(y.dongTien, true)}</td><td class="${y.luyKe >= 0 ? 'pos' : 'neg'}">${fmtTyFromTr(y.luyKe, true)}</td></tr>`)
+      const ln = out('ltv-note');
+      ln.hidden = sim.valuationGapCash <= 0;
+      if (sim.valuationGapCash > 0) ln.textContent = `Ngân hàng định giá ${vn(state.bankValuationRatio)}% giá mua, chỉ cho vay tối đa ${fmtMoneyV(sim.maxBankLoan)} (${vn(state.bankValuationRatio * 0.8)}% giá). Phần vượt ${fmtMoneyV(sim.valuationGapCash)} anh chị phải trả bằng tiền mặt.`;
+      const ys = state.propertyPrice > 0 ? ((state.monthlyRent * 12) / state.propertyPrice) * 100 : 0;
+      out('ys').textContent = fmtPctV(ys, 2);
+      const yw = out('ys-warn');
+      yw.hidden = ys <= preset.realismWarningYieldPct;
+      yw.textContent = `Cao hơn mức thực tế của ${preset.label.toLowerCase()} (trên ${vn(preset.realismWarningYieldPct)}%/năm).`;
+      root!.querySelectorAll<HTMLButtonElement>('[data-cach]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cach === state.repaymentMethod)));
+      out('cach-hint').textContent = state.repaymentMethod === 'equal_principal' ? 'Gốc đều: tháng đầu trả nhiều, giảm dần. Phổ biến ở ngân hàng Việt Nam.' : 'Trả đều: khoản trả bằng nhau, tính lại khi lãi đổi. Tổng lãi cao hơn gốc đều.';
+      root!.querySelectorAll<HTMLButtonElement>('[data-shockmode]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.shockmode === state.shockMode)));
+      out('shock-win').hidden = state.shockMode !== 'cyclical_window';
+
+      // KPI
+      const refLabel = ref.month === 1 ? 'tháng đầu' : `tháng ${ref.month}`;
+      out('k1l').textContent = ref.month === 1 ? 'Dòng tiền tháng đầu' : `Dòng tiền tháng ${ref.month}`;
+      out('k1').textContent = fmtTrV(ref.operatingCashflow, true);
+      out('k1').className = ref.operatingCashflow >= 0 ? 'pos' : 'neg';
+      out('k1box').classList.toggle('ok', ref.operatingCashflow >= 0);
+      out('k1s').textContent = ref.month === 1 ? 'Thuê ròng trừ khoản trả' : `Tháng đầu có tiền thuê${state.handoverMonths > 0 ? ' sau ưu đãi' : ''}`;
+      out('k2l').textContent = `Trả ngân hàng ${refLabel}`;
+      out('k2').textContent = fmtTrV(ref.totalDebtService);
+      out('k2s').textContent = `Gốc ${fmtTrV(ref.principal)} · lãi ${fmtTrV(ref.interest)}` + (pp.month > ref.month ? ` · tháng ${pp.month}: ${fmtTrV(pp.totalDebtService)}` : '');
+      out('k4').textContent = fmtMoneyV(sim.totalInitialCash);
+      out('k4s').textContent = state.handoverMonths > 0
+        ? `Lúc ký ${fmtMoneyV(sim.upfrontCashT0)} · lúc nhận nhà ${fmtMoneyV(sim.handoverCashNeeded)}`
+        : `Vốn tự có, phí mua${state.capexFurniture > 0 ? ', nội thất' : ''}`;
+      out('k4b').textContent = `+ Quỹ đệm bù lỗ: ${fmtMoneyV(sim.maxCashBurn)} · Dự phòng 6 tháng trống: ${fmtMoneyV(sim.survivalFund6Months)}`;
+
+      // Tôi đọc kết quả
+      out('read').innerHTML = read.map((t) => `<li>${t.replace(/(\d[\d.,]*\s?(?:tr|tỷ|%)(?:\/(?:tháng|năm))?)/g, '<b>$1</b>')}</li>`).join('');
+
+      // Biểu đồ
+      out('real-l').textContent = `Quy đổi lạm phát ${vn(state.inflationRate)}%/năm`;
+      out('chart-sub').textContent = state.showRealPurchasingPower
+        ? 'Cột là dòng tiền ròng của năm, đường vàng là luỹ kế theo sức mua hôm nay.'
+        : 'Cột là dòng tiền ròng của năm, đường vàng là luỹ kế.';
+      out('chart').innerHTML = chartSvg(rows, state.showRealPurchasingPower);
+
+      // HTLS vs thanh toán sớm
+      const htlsBox = out('htls');
+      const showHtls = state.scenarioPreset === 'primary_htls' || state.earlyPaymentDiscountPct > 0;
+      htlsBox.hidden = !showHtls;
+      if (showHtls) {
+        const h = compareEarlyDiscountVsHTLS(state);
+        htlsBox.innerHTML = `<div class="cf3-ch"><h3>Thanh toán sớm hay vay HTLS 0%?</h3><span class="cf3-chip">${vn(state.promoMonths)} tháng HTLS</span></div>
+          <div class="cf3-facts"><div><span>Giá nếu thanh toán sớm</span><b>${fmtMoneyV(h.discountedPrice)}</b></div><div><span>Trả thêm để được HTLS</span><b>${fmtMoneyV(h.extraPricePaidForHTLS)}</b></div><div><span>Lãi ẩn của gói HTLS</span><b>${fmtPctV(h.impliedInterestRatePct)}/năm</b></div></div>
+          <p class="cf3-verdict">${h.verdict}</p>`;
+      }
+
+      // Thoát hàng
+      const beat = ex.beatSavingsBy >= 0;
+      out('exit').innerHTML = `<div class="cf3-ch"><h3>Nếu bán chốt lời sau ${ex.exitYear} năm</h3><span class="cf3-chip">Tăng giá ${fmtPctV(state.expectedAppreciationRate)}/năm</span></div>
+        <div class="cf3-facts cf3-facts-4"><div><span>Giá bán dự kiến</span><b>${fmtMoneyV(ex.futurePropertyValue)}</b><small>Trừ phí bán ${fmtMoneyV(ex.sellCosts)}</small></div><div><span>Tất toán ngân hàng</span><b>${fmtMoneyV(ex.remainingDebt + ex.earlyPayoffPenalty)}</b><small>${ex.earlyPayoffPenalty > 0 ? `Gồm phạt ${fmtMoneyV(ex.earlyPayoffPenalty)}` : 'Không phạt tất toán'}</small></div>
+        <div><span>Lãi ròng</span><b class="${ex.netProfit >= 0 ? 'pos' : 'neg'}">${fmtMoneyV(ex.netProfit, true)}</b><small>ROE ${fmtPctV(ex.annualizedRoePct)}/năm</small></div><div><span>So với gửi tiết kiệm</span><b class="${beat ? 'pos' : 'neg'}">${fmtMoneyV(ex.beatSavingsBy, true)}</b><small>Tiết kiệm lãi ${fmtMoneyV(ex.savingsProfit)}</small></div></div>
+        <p class="cf3-verdict">Cần tăng giá tối thiểu <b>${fmtPctV(ex.requiredAppreciationToBeatSavingsPct)}/năm</b> để thắng gửi tiết kiệm ${fmtPctV(state.savingsBenchmarkRate)}/năm. ${beat ? 'Với mức tăng giá anh chị nhập, căn này đang thắng.' : 'Với mức tăng giá anh chị nhập, gửi tiết kiệm đang lợi hơn.'}</p>`;
+
+      // Bảng năm
+      const fp = sim.firstPositiveYear;
+      out('npos').innerHTML = fp ? `<span class="chip-pos">Dương từ năm ${fp}</span>` : '<span class="chip-neg">Chưa dương</span>';
+      out('rows').innerHTML = rows
+        .filter((y) => showAll || y.year <= 10 || y.year === fp)
+        .map((y) => `<tr${y.year === fp ? ' class="hl"' : ''}><td>Năm ${y.year}</td><td>${fmtTyV(y.endBalance)}</td><td>${fmtTrV(y.principal)}</td><td>${fmtTrV(y.interest)}</td><td>${fmtTrV(y.netRent)}</td><td>${y.oneOff > 0 ? fmtMoneyV(-y.oneOff) : '–'}</td><td class="${y.totalNetCashflow >= 0 ? 'pos' : 'neg'}">${fmtMoneyV(y.totalNetCashflow, true)}</td><td class="${y.cumulative >= 0 ? 'pos' : 'neg'}">${fmtTyV(y.cumulative, true)}</td></tr>`)
         .join('');
-      // Ghi trạng thái lên URL để chia sẻ
+
+      // Khối giải pháp
+      out('fix').innerHTML = fixBlock(sol);
+      out('fix').querySelectorAll<HTMLButtonElement>('[data-apply]').forEach((b) => b.addEventListener('click', () => {
+        if (b.dataset.apply === 'annuity') state.repaymentMethod = 'annuity';
+        if (b.dataset.apply === 'extend') state.loanYears = Math.min(35, Math.max(state.loanYears + 10, 30));
+        syncInputs(); render(); root!.querySelector('.tool')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }));
+
+      if (syncUrl) writeUrl();
+    }
+
+    /* ---------- Ghi URL ---------- */
+    function writeUrl() {
       const p = new URLSearchParams();
-      (Object.keys(state) as (keyof CFInput)[]).forEach((k) => {
-        if (state[k] !== defaults[k]) p.set(k, typeof state[k] === 'boolean' ? (state[k] ? '1' : '0') : String(state[k]));
+      if (state.scenarioPreset !== defaults.scenarioPreset) p.set('kb', state.scenarioPreset);
+      if (state.propertyType !== defaults.propertyType) p.set('lh', state.propertyType);
+      // Giá trị so với mặc định sau khi áp preset đang chọn, để đường dẫn gọn
+      let base = { ...defaults } as CashflowInput;
+      if (state.scenarioPreset !== defaults.scenarioPreset) base = applyScenarioPreset(base, state.scenarioPreset);
+      if (state.propertyType !== defaults.propertyType) base = applyPropertyPreset(base, state.propertyType);
+      (Object.keys(state) as (keyof CashflowInput)[]).forEach((k) => {
+        if (k === 'scenarioPreset' || k === 'propertyType' || k === 'lumpSumPrepayments') return;
+        const v = state[k], b = base[k];
+        if (v === b) return;
+        if (k === 'repaymentMethod') { p.set('cachTra', v === 'annuity' ? 'nien-kim' : 'goc-deu'); return; }
+        if (typeof v === 'boolean') p.set(pName(k), v ? '1' : '0');
+        else if (typeof v === 'number') p.set(pName(k), String(Math.round((v / scaleOf(k)) * 1000) / 1000));
+        else p.set(pName(k), String(v));
       });
+      if (state.lumpSumPrepayments.length) p.set('pp', state.lumpSumPrepayments.map((x) => `${x.month}-${Math.round(x.amount / 1e6)}-${x.penaltyRate}`).join('_'));
       history.replaceState(null, '', location.pathname + (p.toString() ? `?${p}` : '') + location.hash);
     }
-    function syncInputs() {
-      inputs.forEach((el) => { const k = el.dataset.k as keyof CFInput; if (el.type === 'checkbox') el.checked = Boolean(state[k]); else el.value = String(state[k]); });
+
+    /* ---------- Ảnh tóm tắt 1080×1350 (vẽ bằng canvas, không cần thư viện) ---------- */
+    const wrap = (ctx: CanvasRenderingContext2D, text: string, maxW: number) => {
+      const words = text.split(' '); const lines: string[] = []; let cur = '';
+      for (const w of words) { const t = cur ? `${cur} ${w}` : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; }
+      if (cur) lines.push(cur);
+      return lines;
+    };
+    const rr = (ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) => { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); };
+    const loadImg = (src: string) => new Promise<HTMLImageElement | null>((res) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; });
+    async function exportPng(btn: HTMLButtonElement) {
+      if (!last) return;
+      const label0 = btn.lastChild!.textContent;
+      btn.lastChild!.textContent = 'Đang tạo ảnh…';
+      try {
+        await document.fonts.ready;
+        const { sim, ref, read, rows } = last;
+        const W = 1080, H = 1350, M = 60;
+        const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+        const ctx = cv.getContext('2d')!;
+        const HEAD = '"Plus Jakarta Sans", system-ui, sans-serif', BODY = '"Be Vietnam Pro", system-ui, sans-serif';
+        ctx.fillStyle = '#F8FAFC'; ctx.fillRect(0, 0, W, H);
+        // Đầu trang
+        ctx.fillStyle = '#0F172A'; ctx.fillRect(0, 0, W, 196);
+        ctx.fillStyle = '#E0B442'; ctx.font = `800 26px ${HEAD}`; ctx.fillText('MR THÔNG TIN · TÍNH DÒNG TIỀN', M, 62);
+        ctx.fillStyle = '#FFFFFF'; ctx.font = `800 46px ${HEAD}`; ctx.fillText(SCENARIO_PRESETS[state.scenarioPreset].label, M, 120);
+        ctx.fillStyle = '#94A3B8'; ctx.font = `500 26px ${BODY}`;
+        ctx.fillText(`${PROPERTY_PRESETS[state.propertyType].label} · Giá ${vn(state.propertyPrice / 1e9, 2)} tỷ · Vay ${vn(state.ltvOnPrice)}% · Thuê ${vn(state.monthlyRent / 1e6)} tr/tháng`, M, 164);
+        // 3 KPI
+        const kW = (W - M * 2 - 2 * 20) / 3, kY = 226, kH = 150;
+        const kpis: [string, string, string, boolean | null][] = [
+          [ref.month === 1 ? 'Dòng tiền tháng đầu' : `Dòng tiền tháng ${ref.month}`, fmtTrV(ref.operatingCashflow, true), 'Thuê ròng trừ khoản trả', ref.operatingCashflow >= 0],
+          [ref.month === 1 ? 'Trả ngân hàng tháng đầu' : `Trả ngân hàng tháng ${ref.month}`, fmtTrV(ref.totalDebtService), `Gốc ${fmtTrV(ref.principal)} · lãi ${fmtTrV(ref.interest)}`, null],
+          ['Tiền mặt cần có', fmtMoneyV(sim.totalInitialCash), `+ quỹ đệm ${fmtMoneyV(sim.maxCashBurn)}`, null],
+        ];
+        kpis.forEach(([l, v, s, okv], i) => {
+          const x = M + i * (kW + 20);
+          rr(ctx, x, kY, kW, kH, 22); ctx.fillStyle = okv === false ? '#FEF3F2' : okv ? '#ECFDF3' : '#FFFFFF'; ctx.fill();
+          ctx.strokeStyle = okv === false ? '#FDA29B' : 'rgba(15,23,42,.1)'; ctx.lineWidth = 2; ctx.stroke();
+          ctx.fillStyle = '#475569'; ctx.font = `600 22px ${BODY}`; ctx.fillText(l, x + 24, kY + 42);
+          ctx.fillStyle = okv === false ? '#B42318' : okv ? '#15803D' : '#0F172A'; ctx.font = `800 44px ${HEAD}`; ctx.fillText(v, x + 24, kY + 98);
+          ctx.fillStyle = '#64748B'; ctx.font = `500 19px ${BODY}`; ctx.fillText(wrap(ctx, s, kW - 40)[0], x + 24, kY + 130);
+        });
+        // Tôi đọc kết quả
+        let fs = 25; let lines: { t: string; first: boolean }[] = [];
+        const bx = M, bw = W - M * 2, tx = bx + 64, tw = bw - 64 - 32;
+        const layout = () => { ctx.font = `500 ${fs}px ${BODY}`; lines = read.flatMap((t) => wrap(ctx, t, tw).map((l, j) => ({ t: l, first: j === 0 }))); };
+        layout(); while (lines.length * (fs * 1.45) + read.length * 10 > 470 && fs > 19) { fs -= 1; layout(); }
+        const lh = fs * 1.45, rY = 410, rH = 76 + lines.length * lh + read.length * 10;
+        rr(ctx, bx, rY, bw, rH, 24); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = 'rgba(15,23,42,.1)'; ctx.stroke();
+        ctx.fillStyle = '#8A6A1C'; ctx.font = `800 22px ${HEAD}`; ctx.fillText('TÔI ĐỌC KẾT QUẢ', bx + 32, rY + 46);
+        let ly = rY + 46 + lh; ctx.font = `500 ${fs}px ${BODY}`;
+        lines.forEach((l) => {
+          if (l.first) { ly += 10; ctx.fillStyle = '#C89B2B'; ctx.beginPath(); ctx.arc(bx + 42, ly - fs * 0.35, 6, 0, Math.PI * 2); ctx.fill(); }
+          ctx.fillStyle = '#0F172A'; ctx.fillText(l.t, tx, ly); ly += lh;
+        });
+        // Biểu đồ
+        const cY = rY + rH + 30, cH = Math.max(170, 1170 - cY);
+        rr(ctx, bx, cY, bw, cH, 24); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = 'rgba(15,23,42,.1)'; ctx.stroke();
+        ctx.fillStyle = '#0F172A'; ctx.font = `800 24px ${HEAD}`; ctx.fillText(state.showRealPurchasingPower ? 'Dòng tiền từng năm · luỹ kế theo sức mua hôm nay' : 'Dòng tiền từng năm và luỹ kế', bx + 32, cY + 44);
+        const pl = bx + 32, pr = bx + bw - 32, pt = cY + 66, pb = cY + cH - 40;
+        const cum = rows.map((r) => (state.showRealPurchasingPower ? r.realCumulative : r.cumulative));
+        const vals = [...rows.map((r) => r.totalNetCashflow), ...cum];
+        const mx = Math.max(0, ...vals), mn = Math.min(0, ...vals), sp = mx - mn || 1;
+        const yy = (v: number) => pt + ((mx - v) / sp) * (pb - pt);
+        const bwc = (pr - pl) / rows.length;
+        ctx.strokeStyle = 'rgba(15,23,42,.25)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(pl, yy(0)); ctx.lineTo(pr, yy(0)); ctx.stroke();
+        rows.forEach((r, i) => { const top = yy(Math.max(0, r.totalNetCashflow)); const h = Math.max(1.5, Math.abs(yy(r.totalNetCashflow) - yy(0))); ctx.fillStyle = r.totalNetCashflow >= 0 ? '#15803D' : '#B42318'; ctx.fillRect(pl + i * bwc + bwc * 0.18, top, bwc * 0.64, h); });
+        ctx.strokeStyle = '#C89B2B'; ctx.lineWidth = 4; ctx.beginPath(); cum.forEach((v, i) => { const x = pl + i * bwc + bwc / 2; i ? ctx.lineTo(x, yy(v)) : ctx.moveTo(x, yy(v)); }); ctx.stroke();
+        ctx.fillStyle = '#64748B'; ctx.font = `500 18px ${BODY}`; ctx.textAlign = 'center';
+        rows.forEach((r, i) => { if (i % 5 === 0 || i === rows.length - 1) ctx.fillText(`N${r.year}`, pl + i * bwc + bwc / 2, cY + cH - 12); });
+        ctx.textAlign = 'right'; ctx.fillText(`Luỹ kế cuối kỳ ${fmtTyV(cum[cum.length - 1], true)}`, pr, cY + 44); ctx.textAlign = 'left';
+        // Thẻ chữ ký
+        const sY = 1196;
+        rr(ctx, M, sY, W - M * 2, 118, 24); ctx.fillStyle = '#0F172A'; ctx.fill();
+        const av = await loadImg(root!.dataset.avatar || '');
+        if (av) { ctx.save(); ctx.beginPath(); ctx.arc(M + 66, sY + 59, 40, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(av, M + 26, sY + 19, 80, 80); ctx.restore(); ctx.strokeStyle = '#E0B442'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(M + 66, sY + 59, 41, 0, Math.PI * 2); ctx.stroke(); }
+        ctx.fillStyle = '#FFFFFF'; ctx.font = `800 28px ${HEAD}`; ctx.fillText(author.name, M + 128, sY + 52);
+        ctx.fillStyle = '#94A3B8'; ctx.font = `500 21px ${BODY}`; ctx.fillText(`${author.title} · Thông thị trường, vững dòng tiền`, M + 128, sY + 86);
+        ctx.fillStyle = '#E0B442'; ctx.font = `800 24px ${HEAD}`; ctx.textAlign = 'right'; ctx.fillText('mrthongtin.com', W - M - 30, sY + 70); ctx.textAlign = 'left';
+        ctx.fillStyle = '#94A3B8'; ctx.font = `500 17px ${BODY}`; ctx.fillText('Số liệu tham khảo, tính theo thông số anh chị nhập trên công cụ.', M, 1340);
+        const blob: Blob | null = await new Promise((r) => cv.toBlob(r, 'image/png'));
+        if (!blob) throw new Error('blob');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob); a.download = 'tom-tat-dong-tien-mrthongtin.png';
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        (window as any).mrtTrack?.('cashflow_interact', { field: 'export_png', kich_ban: state.scenarioPreset, page_path: location.pathname });
+        btn.lastChild!.textContent = 'Đã tải ảnh';
+        setTimeout(() => { btn.lastChild!.textContent = label0; }, 2500);
+      } catch {
+        btn.lastChild!.textContent = label0;
+        alert('Trình duyệt chưa tạo được ảnh. Anh chị chụp màn hình giúp tôi nhé.');
+      }
     }
-    render();
+    root.querySelector<HTMLButtonElement>('[data-png]')?.addEventListener('click', (e) => exportPng(e.currentTarget as HTMLButtonElement));
+
+    openSections(state.scenarioPreset);
+    if (state.lumpSumPrepayments.length) root.querySelector<HTMLDetailsElement>('[data-grp="prepay"]')!.open = true;
+    syncInputs(); drawPP(); render(false);
   }
 </script>
+
+<style is:global>
+  /* Tính dòng tiền 3.0 */
+  .cf3-presets{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+  .cf3-scn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .cf3-scn-b{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px 18px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);cursor:pointer;color:var(--navy);min-height:44px;transition:border-color .15s,box-shadow .15s}
+  .cf3-scn-b b{font:800 16px/1.3 var(--f-head)}
+  .cf3-scn-b span{font-size:13.5px;line-height:1.45;color:var(--ink-2)}
+  .cf3-scn-b:hover{border-color:var(--gold)}
+  .cf3-scn-b[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
+  .cf3-scn-b[aria-pressed="true"] b{color:#fff}
+  .cf3-scn-b[aria-pressed="true"] span{color:#94A3B8}
+  .cf3-prop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .cf3-prop-l{font:700 13px/1 var(--f-head);color:var(--muted);margin-right:4px}
+  .cf3-pill{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px/1 var(--f-head);color:var(--ink-2);cursor:pointer}
+  .cf3-pill:hover{color:var(--navy);border-color:var(--gold)}
+  .cf3-pill[aria-pressed="true"]{background:var(--gold-tint);border-color:var(--gold);color:var(--navy)}
+  .cf3 .cf3-warn{color:#B42318}
+  .cf3 .cf3-seg-sm{margin-top:10px}
+  .cf3 .cf3-seg-sm button{font-size:13px}
+  .cf3 [data-o="shock-win"]{margin-top:10px}
+  .cf3-grp summary{align-items:center}
+  .cf3-grp summary>span{display:flex;flex-direction:column;gap:2px;text-align:left}
+  .cf3-grp summary small{font:500 12.5px/1.4 var(--f-body);color:var(--muted)}
+  .cf3-grp .duo{margin-top:12px}
+  .cf3-k4b{display:block;margin-top:4px;color:var(--gold-ink) !important;font-weight:600}
+  .cf3-read{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .cf3-read li{position:relative;padding-left:20px;font-size:15.5px;line-height:1.6}
+  .cf3-read li::before{content:"";position:absolute;left:2px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+  .cf3-read b{font-weight:700;color:var(--navy)}
+  .cf3-chart-r{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+  .cf3-real{display:inline-flex;align-items:center;gap:8px;font:600 13px/1.2 var(--f-head);color:var(--ink-2);cursor:pointer;min-height:32px}
+  .cf3-real input{width:18px;height:18px;accent-color:#C89B2B}
+  .cf3-card{padding:24px 26px}
+  .cf3-ch{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .cf3-chip{font:700 12.5px/1 var(--f-head);color:var(--gold-ink);background:var(--gold-tint);border-radius:999px;padding:7px 12px;white-space:nowrap}
+  .cf3-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+  .cf3-facts-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cf3-facts>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;min-width:0}
+  .cf3-facts span{font-size:13px;color:var(--muted)}
+  .cf3-facts b{font:800 19px/1.25 var(--f-head);color:var(--navy);font-variant-numeric:tabular-nums}
+  .cf3-facts b.pos{color:var(--pos)} .cf3-facts b.neg{color:var(--neg)}
+  .cf3-facts small{font-size:12.5px;color:var(--ink-2)}
+  .cf3-verdict{margin-top:14px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+  .cf3-verdict b{color:var(--navy)}
+  .cf3-pp{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+  .cf3-pp:empty{display:none}
+  .cf3-pp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 36px;gap:8px;align-items:end}
+  .cf3-pp-row label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--muted);min-width:0}
+  .cf3-pp-row .inp{width:100%;min-width:0}
+  .cf3-pp-x{width:36px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:20px;color:var(--muted);cursor:pointer}
+  .cf3 .cf3-go{background:none;border:0;padding:0;cursor:pointer;text-align:left;font:700 14px/1.3 var(--f-head)}
+  .cf3 .cf3-tag-pos{background:rgba(21,128,61,.18);color:#86EFAC}
+  .cf3 .out-acts{flex-wrap:wrap}
+  @media (max-width:760px){
+    .cf3-scn{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;scroll-snap-type:x mandatory}
+    .cf3-scn::-webkit-scrollbar{display:none}
+    .cf3-scn-b{flex:0 0 78%;scroll-snap-align:start;padding:14px 16px}
+    .cf3-prop{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    .cf3-prop::-webkit-scrollbar{display:none}
+    .cf3-pill{flex:none}
+    .cf3-prop-l{white-space:nowrap}
+    .cf3 .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important}
+    .cf3 .kpis>:first-child{grid-column:1/-1}
+    .cf3-facts,.cf3-facts-4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .cf3-card{padding:18px}
+    .cf3-chart-r{align-items:flex-start}
+    .cf3-read li{font-size:15px}
+  }
+</style>
