@@ -36,7 +36,7 @@ export const routes = {
   chuyenDe: (slug: string) => `/goc-nhin/chuyen-de/${slug}/`,
   baiViet: (slug: string, anchor?: string) => `/goc-nhin/${slug}/` + (anchor ? `#${anchor}` : ''),
   hub: (khu: KhuSlug, moc?: string) => `/hub/${khu}/` + (moc ? `#${moc}` : ''),
-  traCuu: (q?: { khu?: KhuSlug; tamTien?: string; mucDich?: MucDich; tinh?: string; chuDauTu?: string; loai?: string }) => {
+  traCuu: (q?: { khu?: KhuSlug; tamTien?: string; mucDich?: MucDich; tinh?: string; chuDauTu?: string; loai?: string; huong?: string }) => {
     const p = new URLSearchParams();
     if (q?.khu) p.set('khu', q.khu);
     if (q?.tinh) p.set('tinh', q.tinh);
@@ -44,6 +44,7 @@ export const routes = {
     if (q?.loai) p.set('loai', q.loai);
     if (q?.tamTien) p.set('tam-tien', q.tamTien);
     if (q?.mucDich) p.set('muc-dich', q.mucDich);
+    if (q?.huong) p.set('huong', q.huong); // mã hướng N,NE,E,SE,S,SW,W,NW (từ công cụ Hướng nhà theo tuổi)
     const s = p.toString();
     return '/tra-cuu-du-an/' + (s ? `?${s}` : '');
   },
@@ -52,9 +53,16 @@ export const routes = {
   baiPhanTich: (slug: string, anchor?: string) =>
     `/tra-cuu-du-an/bai-phan-tich/${slug}/` + (anchor ? `#${anchor}` : ''),
   khoCongCu: () => '/kho-cong-cu/',
+  /** Cụm Phong thủy và xây dựng */
+  huongNha: (q?: { nam?: number; gioi?: 'nam' | 'nu' }) => '/kho-cong-cu/huong-nha-theo-tuoi/' + (q?.nam ? `?nam=${q.nam}&gioi=${q.gioi ?? 'nam'}` : ''),
+  thuocLoBan: (mm?: number) => '/kho-cong-cu/thuoc-lo-ban/' + (mm ? `?mm=${mm}` : ''),
+  tuoiMuaNha: () => '/kho-cong-cu/nam-dep-lam-nha/',
+  duToanSuaNha: () => '/kho-cong-cu/du-toan-sua-nha/',
   /** Mở công cụ đầy đủ, có thể mang theo số (giá TỶ, thuê TRIỆU, lãi cố định → thangUuDai=0) */
-  tinhDongTien: (q?: { cachTra?: 'nien-kim' | 'goc-deu'; gia?: number; tyLeVay?: number; tienThue?: number; lai?: number; soNam?: number }) => {
+  tinhDongTien: (q?: { cachTra?: 'nien-kim' | 'goc-deu'; gia?: number; tyLeVay?: number; tienThue?: number; lai?: number; soNam?: number; kichBan?: string; loaiHinh?: string }) => {
     const p = new URLSearchParams();
+    if (q?.kichBan) p.set('kb', q.kichBan);
+    if (q?.loaiHinh) p.set('lh', q.loaiHinh);
     if (q?.gia != null) p.set('gia', String(q.gia));
     if (q?.tyLeVay != null) p.set('tyLeVay', String(q.tyLeVay));
     if (q?.tienThue != null) p.set('tienThue', String(q.tienThue));

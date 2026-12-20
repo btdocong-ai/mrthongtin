@@ -105,6 +105,38 @@ content:
           - { name: socLaiSuat, label: Mức sốc lãi suất gợi ý (điểm %), type: number }
           - { name: laiNhanh, label: Lãi cố định cho ô tính nhanh trang chủ (%/năm), type: number }
 
+  # ========== LỊCH SỬ GIÁ THEO QUÝ (Bản 2.1.0) ==========
+  # Chuỗi giá từng quý nằm ở src/data/lich-su-gia/series.json (sửa trực tiếp file). Ở đây sửa nguồn và mốc sự kiện.
+  - name: lich-su-gia
+    label: Lịch sử giá theo quý (nguồn số liệu, mốc sự kiện)
+    icon: ChartLineData01
+    type: file
+    path: src/data/lich-su-gia/meta.json
+    fields:
+      - { name: isSampleData, label: 'Đang là số liệu mẫu (bỏ tích khi đã có số thật, nhãn "Số liệu mẫu" sẽ ẩn)', type: boolean, default: true }
+      - { name: lastUpdatedQuarter, label: 'Dữ liệu đến quý (ví dụ Q4/2026)', type: string, required: true }
+      - { name: updatedAt, label: 'Ngày cập nhật (YYYY-MM-DD)', type: string, required: true, pattern: '^\d{4}-\d{2}-\d{2}$' }
+      - { name: methodologyNote, label: Phương pháp tính (hiện khi bấm nút ? ở chân bảng), type: text, required: true }
+      - name: events
+        label: Mốc sự kiện trên biểu đồ
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{fields.quarter} · {fields.shortLabel}' } }
+        fields:
+          - { name: id, label: 'Mã (không dấu, không trùng, ví dụ evt_cau_tu_lien)', type: string, required: true, pattern: '^[a-z0-9_]+$' }
+          - { name: quarter, label: 'Quý (dạng 2025-Q3)', type: string, required: true, pattern: '^\d{4}-Q[1-4]$' }
+          - { name: shortLabel, label: Nhãn ngắn, type: string, required: true }
+          - { name: detail, label: Mô tả khi rê chuột, type: text, required: true }
+          - name: impactZones
+            label: Khu chịu ảnh hưởng
+            type: select
+            required: true
+            options: { multiple: true, values: [{ value: all, label: Tất cả }, { value: hanoi_all, label: Cả Hà Nội }, { value: east, label: Khu Đông }, { value: west, label: Khu Tây }, { value: south, label: Khu Nam }, { value: north, label: Khu Bắc }, { value: inner_city, label: Nội đô }] }
+          - name: category
+            label: Nhóm
+            type: select
+            required: true
+            options: { values: [{ value: policy, label: Chính sách }, { value: infra, label: Hạ tầng }, { value: macro, label: Vĩ mô }, { value: supply, label: Nguồn cung }] }
+
   # ========== MENU ==========
   - name: navigation
     label: Menu (đầu trang, thanh tab điện thoại, menu 3 gạch, chân trang)

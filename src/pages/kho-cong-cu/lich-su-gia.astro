@@ -1,258 +1,211 @@
 ---
+/**
+ * Lịch sử giá theo quý · Bản 2.1.0 (đặc tả anh gửi 21/12/2026).
+ * Dữ liệu: src/data/lich-su-gia/series.json (chuỗi theo quý), meta.json (nguồn, mốc sự kiện, sửa trong CMS).
+ * Căn hộ 4 khu: quý nào Hub khu vực có (quarterlyPrices) thì dùng đúng số Hub, các quý cũ hơn nhân tỉ lệ để nối liền.
+ * Bộ tính: src/lib/price-history.ts (KPI, biểu đồ, bảng, "Tôi đọc chu kỳ" cùng một nguồn).
+ */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
 import { getCollection } from 'astro:content';
 import { routes, type KhuSlug } from '@/lib/routes';
-import { isMien } from '@/lib/labels';
 import { links } from '@/lib/site';
-import extraData from '@/data/cong-cu-gia.json';
+import seriesRaw from '@/data/lich-su-gia/series.json';
+import metaRaw from '@/data/lich-su-gia/meta.json';
+import type { QuarterPricePoint, ZoneId, PropertyTypeId } from '@/lib/price-history';
+import { ZONE_LABEL, TYPE_LABEL } from '@/lib/price-history';
 import './_tk.css';
 
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
-// Chỉ 4 khu Hà Nội có chuỗi giá theo quý (3 Hub miền không có, trước đây bị lấy nhầm số Khu Đông)
-const khuList = (await getCollection('khu-vuc'))
-  .filter((k) => !isMien(k.data.slug) && k.data.slug in extraData.quarterlyHistory.areas)
-  .sort((a, b) => a.data.order - b.data.order);
-const duAnList = await getCollection('du-an');
+const series = structuredClone(seriesRaw) as Record<string, QuarterPricePoint[]>;
 
-const qh = extraData.quarterlyHistory;
-const areaMap = qh.areas as Record<
-  string,
-  { 'can-ho': number[]; 'lien-ke': number[]; 'biet-thu': number[]; insight: string }
->;
+/** Khu trên công cụ ↔ slug Hub / tham số URL */
+const ZONE_SLUG: Record<ZoneId, string> = { east: 'khu-dong', west: 'khu-tay', south: 'khu-nam', north: 'khu-bac', inner_city: 'noi-do', hanoi_all: 'ha-noi' };
+const HUB_ZONES: ZoneId[] = ['east', 'west', 'south', 'north'];
 
-/** "Q1/26" (Hub) → "Q1/2026" (công cụ) */
-const toLongQ = (q: string) => q.replace(/^Q(\d)\/(\d{2})$/, 'Q$1/20$2');
-
-/**
- * Căn hộ: Hub là nguồn chuẩn (quarterlyPrices trong src/content/khu-vuc, sửa trong CMS).
- * Quý nào Hub có thì dùng đúng số của Hub; các quý cũ hơn giữ hình dạng chuỗi mẫu
- * nhưng nhân theo tỉ lệ để nối liền với quý đầu tiên của Hub (không bị gãy bậc).
- */
-function syncCanHo(base: number[], hub: { quarter: string; price: number }[]) {
-  const out = [...base];
-  const idxs = hub.map((h) => ({ i: qh.quarters.indexOf(toLongQ(h.quarter)), price: h.price })).filter((x) => x.i >= 0);
-  if (!idxs.length) return out;
-  const first = idxs.reduce((a, b) => (b.i < a.i ? b : a));
-  const ratio = base[first.i] ? first.price / base[first.i] : 1;
-  for (let i = 0; i < first.i; i++) out[i] = Math.round(base[i] * ratio * 10) / 10;
-  for (const x of idxs) out[x.i] = x.price;
-  return out;
+/* ---------- Đồng bộ căn hộ với Hub khu vực (nguồn chuẩn, sửa trong CMS) ---------- */
+const khuList = await getCollection('khu-vuc');
+const toKey = (q: string) => q.replace(/^Q(\d)\/(\d{2})$/, '20$2-Q$1'); // "Q1/26" → "2026-Q1"
+for (const z of HUB_ZONES) {
+  const hub = khuList.find((k) => k.data.slug === ZONE_SLUG[z])?.data.quarterlyPrices ?? [];
+  const all = series[`${z}__apartment__all__all`];
+  if (!all || !hub.length) continue;
+  const target = new Map(hub.map((h) => [toKey(h.quarter), h.price]));
+  const idxs = all.map((p, i) => (target.has(p.quarter) ? i : -1)).filter((i) => i >= 0);
+  if (!idxs.length) continue;
+  const first = idxs[0];
+  const firstRatio = target.get(all[first].quarter)! / all[first].median;
+  // Tỉ lệ từng quý áp cho cả 3 thị trường (Tất cả, Sơ cấp, Thứ cấp) để giữ đúng quan hệ giữa chúng
+  const ratios = all.map((p, i) => (target.has(p.quarter) ? target.get(p.quarter)! / p.median : i < first ? firstRatio : 1));
+  for (const seg of ['all', 'primary', 'secondary']) {
+    const s = series[`${z}__apartment__${seg}__all`];
+    if (!s) continue;
+    s.forEach((p, i) => {
+      const r = ratios[i];
+      const r1 = (x: number) => Math.round(x * 10) / 10;
+      p.median = seg === 'all' && target.has(p.quarter) ? target.get(p.quarter)! : r1(p.median * r);
+      p.p25 = r1(p.p25 * r);
+      p.p75 = r1(p.p75 * r);
+    });
+  }
 }
 
-/** Giá chào dự án mới trong kho: chỉ dự án thuần một loại hình để giá/m² không lẫn */
-const LOAI_MATCH: Record<'can-ho' | 'lien-ke' | 'biet-thu', { label: string; ok: (t: string[]) => boolean }> = {
-  // Chung cư có shophouse chân đế vẫn tính là căn hộ
-  'can-ho': { label: 'Chung cư', ok: (t) => t.includes('Chung cư') && t.every((x) => x === 'Chung cư' || x === 'Shophouse') },
-  'lien-ke': { label: 'Liền kề', ok: (t) => t.includes('Liền kề') && !t.includes('Chung cư') && !t.includes('Biệt thự') },
-  'biet-thu': { label: 'Biệt thự', ok: (t) => t.includes('Biệt thự') && !t.includes('Chung cư') && !t.includes('Liền kề') },
+/* ---------- Giá chào dự án mới trong kho Tra cứu dự án ---------- */
+const duAnList = await getCollection('du-an');
+const LOAI_MATCH: Record<PropertyTypeId, { label: string; ok: (t: string[]) => boolean }> = {
+  apartment: { label: 'Chung cư', ok: (t) => t.includes('Chung cư') && t.every((x) => x === 'Chung cư' || x === 'Shophouse') },
+  townhouse: { label: 'Liền kề', ok: (t) => t.includes('Liền kề') && !t.includes('Chung cư') && !t.includes('Biệt thự') },
+  villa: { label: 'Biệt thự', ok: (t) => t.includes('Biệt thự') && !t.includes('Chung cư') && !t.includes('Liền kề') },
+  shophouse: { label: 'Shophouse', ok: (t) => t.includes('Shophouse') && !t.includes('Chung cư') },
 };
-function projectStats(khu: string) {
-  const res: Record<string, unknown> = {};
-  for (const [key, m] of Object.entries(LOAI_MATCH)) {
+const projects: Record<string, unknown> = {};
+for (const z of HUB_ZONES) {
+  for (const [type, m] of Object.entries(LOAI_MATCH)) {
     const list = duAnList
-      .filter((p) => (typeof p.data.khu === 'string' ? p.data.khu : p.data.khu.id) === khu && p.data.pricePerM2 && m.ok(p.data.types))
+      .filter((p) => (typeof p.data.khu === 'string' ? p.data.khu : p.data.khu.id) === ZONE_SLUG[z] && p.data.pricePerM2 && m.ok(p.data.types))
       .map((p) => ({ name: p.data.name, href: routes.duAn(p.data.slug), m2: p.data.pricePerM2 as number }))
       .sort((a, b) => a.m2 - b.m2);
-    const vals = list.map((x) => x.m2);
-    const n = vals.length;
-    res[key] = n
-      ? {
-          n,
-          median: n % 2 ? vals[(n - 1) / 2] : Math.round(((vals[n / 2 - 1] + vals[n / 2]) / 2) * 10) / 10,
-          min: vals[0],
-          max: vals[n - 1],
-          list,
-          traCuu: routes.traCuu({ khu: khu as KhuSlug, loai: m.label }),
-        }
+    const v = list.map((x) => x.m2);
+    const n = v.length;
+    projects[`${z}__${type}`] = n
+      ? { n, median: n % 2 ? v[(n - 1) / 2] : Math.round(((v[n / 2 - 1] + v[n / 2]) / 2) * 10) / 10, min: v[0], max: v[n - 1], list, traCuu: routes.traCuu({ khu: ZONE_SLUG[z] as KhuSlug, loai: m.label }) }
       : null;
   }
-  return res;
 }
 
-const areasPayload = khuList.map((k) => {
-  const slug = k.data.slug;
-  const supp = areaMap[slug];
-  const shortName = k.data.name.replace(/^Khu\s+/i, '');
-  return {
-    slug,
-    name: k.data.name,
-    shortName,
-    series: {
-      'can-ho': syncCanHo(supp['can-ho'], k.data.quarterlyPrices),
-      'lien-ke': supp['lien-ke'],
-      'biet-thu': supp['biet-thu'],
-    },
-    insight: supp.insight,
-    hubHref: routes.hub(slug as KhuSlug),
-    projects: projectStats(slug),
-  };
-});
+const hubHref = Object.fromEntries(HUB_ZONES.map((z) => [z, routes.hub(ZONE_SLUG[z] as KhuSlug)]));
+const QUARTERS = Object.values(series)[0].map((p) => [p.quarter, p.label]);
+const LIQ_CODE = { hot: 2, balanced: 1, slow: 0 } as const;
+const packed = Object.fromEntries(Object.entries(series).map(([k, s]) => [k, s.map((p) => [p.median, p.p25, p.p75, LIQ_CODE[p.liquidity], p.volumeIndex, p.avgRentalYieldPct])]));
+const payload = { quarters: QUARTERS, packed, meta: metaRaw, projects, hubHref, zoneSlug: ZONE_SLUG, loaiTraCuu: Object.fromEntries(Object.entries(LOAI_MATCH).map(([k, v]) => [k, v.label])) };
 
-const clientPayload = {
-  quarters: qh.quarters,
-  hanoi: qh.hanoi,
-  areas: areasPayload,
-};
+const ZONES_UI: ZoneId[] = ['east', 'west', 'south', 'north', 'inner_city'];
+const TYPES_UI: PropertyTypeId[] = ['apartment', 'townhouse', 'villa', 'shophouse'];
+const COMPARE_UI: (ZoneId | 'none')[] = ['hanoi_all', 'east', 'west', 'south', 'north', 'inner_city', 'none'];
 ---
-<BaseLayout title="Lịch sử giá theo quý" description="Giá trung bình mỗi m² qua từng quý của từng khu tại Hà Nội, so sánh trực tiếp với mặt bằng chung cả thành phố.">
+<BaseLayout title="Lịch sử giá theo quý" description="Giá trung vị mỗi m² theo quý của từng khu Hà Nội: dải giá phổ biến, sơ cấp và thứ cấp, thanh khoản, mốc hạ tầng và chính sách, so sánh giữa các khu.">
   <div class="wrap">
     <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Lịch sử giá theo quý' }]} />
 
     <div class="tool-head">
       <div>
         <span class="tag">Bản đồ và định giá</span>
-        <h1 style="margin-top:12px">Lịch sử giá theo quý</h1>
-        <p>Giá trung bình mỗi m² qua từng quý của từng khu, so với cả Hà Nội.</p>
+        <h1 style="margin-top:12px">Lịch sử giá theo quý <span class="v">Bản 2.1.0</span></h1>
+        <p class="lsg-lede">Giá trung vị mỗi m² qua từng quý, dải giá phổ biến, thanh khoản và các mốc hạ tầng, chính sách. So sánh giữa các khu và với gửi tiết kiệm.</p>
       </div>
-      <div class="out-acts">
+      <div class="out-acts hide-m">
         <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
       </div>
     </div>
 
-    <!-- Desktop filters -->
-    <div class="tk-maptop">
-      <div class="ig">
-        <span class="lab">Khu vực</span>
-        <div class="tk-chips" role="group" aria-label="Khu vực" data-fg="khu">
-          {areasPayload.map((a, idx) => (
-            <button type="button" class="tk-chip" data-val={a.slug} aria-pressed={idx === 0 ? 'true' : 'false'}>{a.name}</button>
-          ))}
+    <!-- Bộ lọc gọn: mỗi nhóm là một thanh chọn. Máy tính 2 hàng (đối tượng · góc nhìn), điện thoại mỗi nhóm một dòng, nhãn bên trái -->
+    <div class="bento lsg-filters" data-lsg-filters>
+      <div class="lsg-frow">
+        <div class="lsg-fg lsg-fg-zone"><span class="lsg-fl" id="lsg-l-zone">Khu vực</span>
+          <div class="lsg-seg" role="group" aria-labelledby="lsg-l-zone" data-fg="zone">
+            {ZONES_UI.map((z) => <button type="button" data-val={z} aria-pressed={z === 'east' ? 'true' : 'false'} aria-label={ZONE_LABEL[z]}>{ZONE_LABEL[z].replace(/^Khu\s+/, '')}</button>)}
+          </div>
+        </div>
+        <div class="lsg-fg lsg-fg-type"><span class="lsg-fl" id="lsg-l-type">Loại hình</span>
+          <div class="lsg-seg" role="group" aria-labelledby="lsg-l-type" data-fg="type">
+            {TYPES_UI.map((t) => <button type="button" data-val={t} aria-pressed={t === 'apartment' ? 'true' : 'false'}>{TYPE_LABEL[t]}</button>)}
+          </div>
+        </div>
+        <div class="lsg-fg lsg-fg-seg"><span class="lsg-fl" id="lsg-l-seg">Thị trường</span>
+          <div class="lsg-seg" role="group" aria-labelledby="lsg-l-seg" data-fg="seg">
+            <button type="button" data-val="all" aria-pressed="true">Tất cả</button>
+            <button type="button" data-val="primary" aria-pressed="false">Sơ cấp</button>
+            <button type="button" data-val="secondary" aria-pressed="false">Thứ cấp</button>
+          </div>
         </div>
       </div>
-      <div class="ig">
-        <span class="lab">Loại hình</span>
-        <div class="tk-chips" role="group" aria-label="Loại hình" data-fg="loai">
-          <button type="button" class="tk-chip" data-val="can-ho" aria-pressed="true">Căn hộ</button>
-          <button type="button" class="tk-chip" data-val="lien-ke" aria-pressed="false">Liền kề</button>
-          <button type="button" class="tk-chip" data-val="biet-thu" aria-pressed="false">Biệt thự</button>
+      <div class="lsg-frow lsg-frow2">
+        <div class="lsg-fg lsg-fg-tf"><span class="lsg-fl" id="lsg-l-tf">Thời gian</span>
+          <div class="lsg-seg" role="group" aria-labelledby="lsg-l-tf" data-fg="tf">
+            <button type="button" data-val="1y" aria-pressed="false">1 năm</button>
+            <button type="button" data-val="3y" aria-pressed="true">3 năm</button>
+            <button type="button" data-val="5y" aria-pressed="false">5 năm</button>
+          </div>
         </div>
-      </div>
-      <div class="ig">
-        <span class="lab">Khoảng thời gian</span>
-        <div class="tk-chips" role="group" aria-label="Khoảng thời gian" data-fg="ky">
-          <button type="button" class="tk-chip" data-val="1" aria-pressed="false">1 năm</button>
-          <button type="button" class="tk-chip" data-val="3" aria-pressed="true">3 năm</button>
-          <button type="button" class="tk-chip" data-val="5" aria-pressed="false">5 năm</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mobile compact 3-row filter box -->
-    <div class="bento tk-filt">
-      <div class="tk-fr">
-        <span>Khu</span>
-        <div class="seg" role="group" aria-label="Khu" data-fg="khu">
-          {areasPayload.map((a, idx) => (
-            <button type="button" data-val={a.slug} aria-pressed={idx === 0 ? 'true' : 'false'}>{a.shortName}</button>
-          ))}
-        </div>
-      </div>
-      <div class="tk-fr">
-        <span>Loại hình</span>
-        <div class="seg" role="group" aria-label="Loại hình" data-fg="loai">
-          <button type="button" data-val="can-ho" aria-pressed="true">Căn hộ</button>
-          <button type="button" data-val="lien-ke" aria-pressed="false">Liền kề</button>
-          <button type="button" data-val="biet-thu" aria-pressed="false">Biệt thự</button>
-        </div>
-      </div>
-      <div class="tk-fr">
-        <span>Thời gian</span>
-        <div class="seg" role="group" aria-label="Thời gian" data-fg="ky">
-          <button type="button" data-val="1" aria-pressed="false">1 năm</button>
-          <button type="button" data-val="3" aria-pressed="true">3 năm</button>
-          <button type="button" data-val="5" aria-pressed="false">5 năm</button>
+        <div class="lsg-fg lsg-fg-cmp"><label class="lsg-fl" for="lsg-cmp">So với</label>
+          <div class="lsg-select"><select id="lsg-cmp" data-cmp>
+            {COMPARE_UI.map((z) => <option value={z} selected={z === 'hanoi_all'}>{z === 'none' ? 'Không so sánh' : ZONE_LABEL[z]}</option>)}
+          </select><Icon name="chev" /></div>
         </div>
       </div>
     </div>
-
     <div class="tk-lsg-stack">
-      <div class="tk-lsg-kpis">
-        <div class="bento kpi">
-          <span id="ls-k1-l">Giá trung bình quý 4/2026</span>
-          <b id="ls-k1-v">58 tr/m²</b>
-          <small id="ls-k1-s">Căn hộ Khu Đông</small>
-        </div>
-        <div class="bento kpi hero-k ok">
-          <span>Tăng trong 12 tháng</span>
-          <b class="pos" id="ls-k2-v">+12,6%</b>
-          <small id="ls-k2-s">So với quý 4/2025</small>
-        </div>
-        <div class="bento kpi">
-          <span id="ls-k3-l">Tăng trong 3 năm</span>
-          <b id="ls-k3-v">+38,1%</b>
-          <small id="ls-k3-s">Từ quý 1/2024</small>
-        </div>
-        <div class="bento kpi">
-          <span>So với cả Hà Nội</span>
-          <b id="ls-k4-v">−0,3%</b>
-          <small id="ls-k4-s">Đã gần bằng mặt bằng chung</small>
-        </div>
-      </div>
+      <div class="tk-lsg-kpis" id="lsg-kpis"></div>
 
-      <div class="bento tk-card">
-        <div class="tk-ch">
+      <!-- Biểu đồ -->
+      <div class="bento tk-card lsg-chart-card">
+        <div class="tk-ch lsg-ch">
           <div>
-            <h3>Giá trung bình mỗi m² theo quý</h3>
-            <p>Đơn vị: triệu đồng mỗi m²</p>
+            <h3 id="lsg-ch-title">Giá trung vị mỗi m² theo quý</h3>
+            <p id="lsg-ch-sub">Đơn vị: triệu đồng mỗi m²</p>
           </div>
-          <div class="lg">
-            <span><i style="background:#C89B2B"></i><span id="ls-lg-area">Khu Đông</span></span>
-            <span><i style="background:#0F172A"></i>Cả Hà Nội</span>
+          <div class="seg lsg-mode" role="group" aria-label="Cách hiển thị" data-fg="mode">
+            <button type="button" data-val="price_per_m2" aria-pressed="true">Giá tr/m²</button>
+            <button type="button" data-val="index_100" aria-pressed="false">Chỉ số 100</button>
           </div>
         </div>
-        <div class="tk-chart-wrap" id="ls-chart"></div>
+        <div class="lsg-tools" role="group" aria-label="Lớp hiển thị trên biểu đồ">
+          <button type="button" class="lsg-tg" data-tg="showPriceBand" aria-pressed="true"><i class="sw-band"></i>Dải giá P25–P75</button>
+          <button type="button" class="lsg-tg" data-tg="showEventMarkers" aria-pressed="true"><i class="sw-evt"></i>Mốc sự kiện</button>
+          <button type="button" class="lsg-tg" data-tg="showLiquidityBars" aria-pressed="true"><i class="sw-liq"></i>Thanh khoản</button>
+          <button type="button" class="lsg-tg" data-tg="adjustInflation" aria-pressed="false"><i class="sw-inf"></i>Trừ lạm phát 4%/năm</button>
+          <button type="button" class="lsg-tg" data-tg="benchmark" aria-pressed="false"><i class="sw-bm"></i>So với gửi tiết kiệm 6%</button>
+        </div>
+        <div class="lsg-legend" id="lsg-legend"></div>
+        <div class="lsg-chart" id="lsg-chart">
+          <div class="lsg-tip" id="lsg-tip" role="status" hidden></div>
+        </div>
+        <ol class="lsg-events" id="lsg-events"></ol>
       </div>
 
-      <!-- Desktop detailed quarterly breakdown table -->
+      <!-- Bảng từng quý: máy tính -->
       <div class="bento tk-card tk-lsg-desktop">
         <div class="tk-ch">
-          <div>
-            <h3>Số liệu từng quý</h3>
-            <p id="ls-tbl-sub">12 quý gần nhất, mới nhất ở trên. Thanh vàng là mức giá, cột cuối là chênh lệch với cả Hà Nội.</p>
-          </div>
-          <span class="tk-sample">Số liệu mẫu</span>
+          <div><h3>Số liệu từng quý</h3><p id="lsg-tbl-sub"></p></div>
         </div>
-        <div class="tk-qtiles" id="ls-qtiles"></div>
+        <div class="tk-qtiles" id="lsg-tiles"></div>
         <div class="tbl-wrap">
-          <table class="tbl tk-tbl tk-qt">
-            <thead>
-              <tr>
-                <th>Quý</th>
-                <th id="ls-th-area">Khu Đông, tr/m²</th>
-                <th>So với quý trước</th>
-                <th>So với cùng kỳ năm trước</th>
-                <th>Cả Hà Nội, tr/m²</th>
-                <th id="ls-th-gap">Khu Đông so với cả Hà Nội</th>
-              </tr>
-            </thead>
-            <tbody id="ls-tbody-d"></tbody>
+          <table class="tbl tk-tbl tk-qt lsg-tbl">
+            <thead id="lsg-thead"></thead>
+            <tbody id="lsg-tbody"></tbody>
           </table>
         </div>
+        <div class="lsg-src" data-src></div>
       </div>
 
-      <!-- Mobile compact table with sticky Quý column -->
+      <!-- Bảng từng quý: điện thoại -->
       <div class="tk-lsg-mobile">
+        <div class="tk-qtiles lsg-mtiles" id="lsg-mtiles"></div>
         <div class="bento tk-card">
-          <div class="tk-ch">
-            <div><h3>Số liệu từng quý</h3></div>
-            <span class="tk-sample">Số liệu mẫu</span>
-          </div>
+          <div class="tk-ch"><div><h3>Số liệu từng quý</h3></div></div>
           <div class="tbl-wrap tk-pinwrap">
-            <table class="tbl tk-tbl tk-pin">
-              <thead>
-                <tr>
-                  <th>Quý</th>
-                  <th id="ls-mth-area">Khu Đông</th>
-                  <th>So cùng kỳ</th>
-                  <th>Cả Hà Nội</th>
-                </tr>
-              </thead>
-              <tbody id="ls-tbody-m"></tbody>
+            <table class="tbl tk-tbl tk-pin lsg-mtbl">
+              <thead id="lsg-mthead"></thead>
+              <tbody id="lsg-mtbody"></tbody>
             </table>
           </div>
           <small class="hint tk-pinhint">Vuốt ngang để xem thêm cột, cột Quý luôn đứng yên ›</small>
+          <div class="lsg-src" data-src></div>
+        </div>
+      </div>
+
+      <!-- Tôi đọc chu kỳ + nối phễu -->
+      <div class="bento expert-read lsg-read">
+        <span class="ico gold"><Icon name="sparkle" /></span>
+        <div>
+          <b class="h">Tôi đọc chu kỳ</b>
+          <ul id="lsg-narr"></ul>
+          <div class="lsg-funnel">
+            <a class="btn btn-gold" id="lsg-to-cf" href={routes.tinhDongTien()}><Icon name="calc" /><span>Tính dòng tiền</span></a>
+            <a class="btn btn-line" id="lsg-to-pj" href={routes.traCuu()}><Icon name="search" /><span>Xem dự án</span></a>
+            <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>Nhận bảng giá chi tiết qua Zalo</a>
+          </div>
         </div>
       </div>
 
@@ -261,7 +214,7 @@ const clientPayload = {
         <div class="tk-ch">
           <div>
             <h3 id="ls-pj-h">Giá chào dự án mới trong kho</h3>
-            <p id="ls-pj-sub">Lấy từ Tra cứu dự án, tự cập nhật khi kho dự án đổi.</p>
+            <p>Lấy từ Tra cứu dự án, tự cập nhật khi kho dự án đổi.</p>
           </div>
           <a class="ls-pj-all" id="ls-pj-all" href={routes.traCuu()}>Xem trong Tra cứu →</a>
         </div>
@@ -270,22 +223,7 @@ const clientPayload = {
         <small class="hint" id="ls-pj-note"></small>
       </div>
 
-      <div class="bento expert-read">
-        <span class="ico gold"><Icon name="sparkle" /></span>
-        <div>
-          <b class="h">Tôi nhận định</b>
-          <p id="ls-insight"></p>
-        </div>
-      </div>
-
-      <div class="out-acts tk-out-acts">
-        <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
-          Nhận bảng giá chi tiết qua Zalo
-        </a>
-      </div>
-
-      <p class="disclaim">Giá trung bình từ giao dịch và giá chào bán thứ cấp, làm tròn. Căn hộ: các quý có trên Hub khu vực dùng đúng số của Hub, các quý cũ hơn là số liệu mẫu tham chiếu. Liền kề, biệt thự và đường cả Hà Nội là số liệu mẫu. Giá chào dự án mới là giá sơ cấp trong kho Tra cứu dự án, thường cao hơn giá thứ cấp.</p>
+      <p class="disclaim">Giá trung vị và dải P25–P75 theo phương pháp ở chân bảng. Căn hộ 4 khu: các quý có trên Hub khu vực dùng đúng số của Hub. Chỉ số 100 lấy quý đầu khung thời gian làm mốc. Trừ lạm phát quy đổi giá các quý cũ về sức mua của quý mới nhất. Đường gửi tiết kiệm giả định lãi 6%/năm, chưa trừ thuế. Giá chào dự án mới là giá sơ cấp của chủ đầu tư, chưa trừ chiết khấu.</p>
     </div>
 
     <section class="sec tk-more">
@@ -310,304 +248,490 @@ const clientPayload = {
       </div>
     </section>
   </div>
-  <script type="application/json" id="ls-data" set:html={JSON.stringify(clientPayload)} />
+  <script type="application/json" id="lsg-data" set:html={JSON.stringify(payload)} />
 </BaseLayout>
 
 <script>
-  type LoaiKey = 'can-ho' | 'lien-ke' | 'biet-thu';
-  type ProjStat = {
-    n: number;
-    median: number;
-    min: number;
-    max: number;
-    list: { name: string; href: string; m2: number }[];
-    traCuu: string;
-  } | null;
-  type AreaData = {
-    slug: string;
-    name: string;
-    shortName: string;
-    series: Record<LoaiKey, number[]>;
-    insight: string;
-    hubHref: string;
-    projects: Record<LoaiKey, ProjStat>;
+  import {
+    computePriceAnalytics, buildCycleNarrative, representativeUnit, seriesKey,
+    ZONE_LABEL, TYPE_LABEL, SEGMENT_LABEL, LIQ_LABEL,
+    fmtNum, fmtNum1, fmtPct, fmtPctAbs, fmtSignedTr,
+    type PriceHistoryState, type QuarterPricePoint, type MarketEvent, type DatasetMeta, type ZoneId, type PropertyTypeId, type MarketSegment, type TimeframeId, type PriceAnalytics,
+  } from '@/lib/price-history';
+  import { routes, type KhuSlug } from '@/lib/routes';
+  import { tamTienOf } from '@/lib/labels';
+
+  type Proj = { n: number; median: number; min: number; max: number; list: { name: string; href: string; m2: number }[]; traCuu: string } | null;
+  const DATA = JSON.parse(document.getElementById('lsg-data')!.textContent || '{}') as {
+    quarters: [string, string][];
+    packed: Record<string, number[][]>;
+    meta: DatasetMeta & { events: MarketEvent[] };
+    projects: Record<string, Proj>;
+    hubHref: Record<string, string>;
+    zoneSlug: Record<ZoneId, string>;
+    loaiTraCuu: Record<PropertyTypeId, string>;
   };
-  type Payload = {
-    quarters: string[];
-    hanoi: Record<LoaiKey, number[]>;
-    areas: AreaData[];
+  // Giải nén dữ liệu (xem phần đóng gói ở frontmatter)
+  const LIQ = ['slow', 'balanced', 'hot'] as const;
+  const SERIES: Record<string, QuarterPricePoint[]> = Object.fromEntries(Object.entries(DATA.packed).map(([k, s]) => [k, s.map((v, i) => ({ quarter: DATA.quarters[i][0], label: DATA.quarters[i][1], median: v[0], p25: v[1], p75: v[2], liquidity: LIQ[v[3]], volumeIndex: v[4], avgRentalYieldPct: v[5] }))]));
+  const $ = (id: string) => document.getElementById(id)!;
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Trạng thái + URL ---------- */
+  const DEF: PriceHistoryState = {
+    zone: 'east', propertyType: 'apartment', marketSegment: 'all', priceTier: 'all',
+    timeframe: '3y', compareZone: 'hanoi_all', displayMode: 'price_per_m2',
+    showPriceBand: true, showEventMarkers: true, showLiquidityBars: true,
+    adjustInflation: false, inflationRatePct: 4, benchmarkOverlay: 'none',
+  };
+  const st: PriceHistoryState = { ...DEF };
+  const slugToZone = Object.fromEntries(Object.entries(DATA.zoneSlug).map(([z, s]) => [s, z])) as Record<string, ZoneId>;
+  const TYPE_SLUG: Record<PropertyTypeId, string> = { apartment: 'can-ho', townhouse: 'lien-ke', villa: 'biet-thu', shophouse: 'shophouse' };
+  const slugToType = Object.fromEntries(Object.entries(TYPE_SLUG).map(([t, s]) => [s, t])) as Record<string, PropertyTypeId>;
+  const SEG_SLUG: Record<MarketSegment, string> = { all: 'tat-ca', primary: 'so-cap', secondary: 'thu-cap' };
+  const slugToSeg = Object.fromEntries(Object.entries(SEG_SLUG).map(([t, s]) => [s, t])) as Record<string, MarketSegment>;
+
+  const q = new URLSearchParams(location.search);
+  if (q.get('khu') && slugToZone[q.get('khu')!] && slugToZone[q.get('khu')!] !== 'hanoi_all') st.zone = slugToZone[q.get('khu')!];
+  if (q.get('loai') && slugToType[q.get('loai')!]) st.propertyType = slugToType[q.get('loai')!];
+  if (q.get('tt') && slugToSeg[q.get('tt')!]) st.marketSegment = slugToSeg[q.get('tt')!];
+  const ky = q.get('ky'); if (ky === '1' || ky === '3' || ky === '5') st.timeframe = `${ky}y` as TimeframeId;
+  const ss = q.get('ss'); if (ss === 'khong') st.compareZone = 'none'; else if (ss && slugToZone[ss]) st.compareZone = slugToZone[ss];
+  if (q.get('cd') === 'chi-so') st.displayMode = 'index_100';
+  if (q.get('dai') === '0') st.showPriceBand = false;
+  if (q.get('moc') === '0') st.showEventMarkers = false;
+  if (q.get('tk') === '0') st.showLiquidityBars = false;
+  if (q.get('lp') === '1') st.adjustInflation = true;
+  if (q.get('gtk') === '1') st.benchmarkOverlay = 'savings_6pct';
+  if (st.compareZone === st.zone) st.compareZone = 'hanoi_all';
+
+  const syncUrl = () => {
+    const u = new URL(location.href);
+    const set = (k: string, v: string | null) => (v === null ? u.searchParams.delete(k) : u.searchParams.set(k, v));
+    set('khu', DATA.zoneSlug[st.zone]);
+    set('loai', TYPE_SLUG[st.propertyType]);
+    set('tt', st.marketSegment === 'all' ? null : SEG_SLUG[st.marketSegment]);
+    set('ky', st.timeframe.replace('y', ''));
+    set('ss', st.compareZone === DEF.compareZone ? null : st.compareZone === 'none' ? 'khong' : DATA.zoneSlug[st.compareZone]);
+    set('cd', st.displayMode === 'index_100' ? 'chi-so' : null);
+    set('dai', st.showPriceBand ? null : '0');
+    set('moc', st.showEventMarkers ? null : '0');
+    set('tk', st.showLiquidityBars ? null : '0');
+    set('lp', st.adjustInflation ? '1' : null);
+    set('gtk', st.benchmarkOverlay === 'savings_6pct' ? '1' : null);
+    history.replaceState(null, '', u.toString());
   };
 
-  const DATA: Payload = JSON.parse(document.getElementById('ls-data')!.textContent || '{}');
-  const LOAI_LABEL: Record<LoaiKey, string> = { 'can-ho': 'Căn hộ', 'lien-ke': 'Liền kề', 'biet-thu': 'Biệt thự' };
-  const fmtN = (n: number, maxD = 1) => n.toLocaleString('vi-VN', { maximumFractionDigits: maxD });
-  const fmtPct = (n: number) => {
-    const r = Math.round(n * 10) / 10;
-    if (r === 0) return '0%';
-    return `${r > 0 ? '+' : '−'}${fmtN(Math.abs(r))}%`;
-  };
-  const qLabelLong = (q: string) => q.replace(/^Q(\d)\//, 'quý $1/');
-  const qLabelTitle = (q: string) => q.replace(/^Q(\d)\//, 'Quý $1/');
-  const qYear = (q: string) => Number(q.split('/')[1]);
+  /* ---------- Biểu đồ SVG ---------- */
+  type Row = PriceAnalytics['chartRows'][number];
+  // Khổ vẽ theo bề ngang thật của khung (điện thoại không bị thu nhỏ chữ)
+  let W = 760, H = 320, PL = 50;
+  const PR = 28, PT = 26, PB = 36;
+  const sizeChart = () => { W = Math.round(Math.max(300, Math.min(760, $('lsg-chart').clientWidth || 760))); H = W < 520 ? 260 : 320; PL = W < 520 ? 40 : 50; };
+  let lastRows: Row[] = [];
+  let lastA: PriceAnalytics | null = null;
+  let evNum = new Map<string, number>();
 
-  let curKhu = 'khu-dong';
-  let curLoai: LoaiKey = 'can-ho';
-  let curKy: 1 | 3 | 5 = 3;
+  function buildChart(a: PriceAnalytics) {
+    const rows = a.chartRows;
+    const [y0, y1] = a.yAxis.domain;
+    const n = rows.length;
+    const xAt = (i: number) => (n <= 1 ? PL : PL + ((W - PL - PR) * i) / (n - 1));
+    const yAt = (v: number) => PT + ((y1 - v) / (y1 - y0)) * (H - PT - PB);
+    const isIdx = st.displayMode === 'index_100';
+    const tickFmt = (v: number) => (a.yAxis.step < 1 ? fmtNum(v, 1) : fmtNum(v, 0));
+    const parts: string[] = [];
 
-  const params = new URLSearchParams(location.search);
-  const qKhu = params.get('khu');
-  if (qKhu && DATA.areas.some((a) => a.slug === qKhu)) curKhu = qKhu;
-  const qLoai = params.get('loai') as LoaiKey | null;
-  if (qLoai === 'can-ho' || qLoai === 'lien-ke' || qLoai === 'biet-thu') curLoai = qLoai;
-  const qKy = Number(params.get('ky'));
-  if (qKy === 1 || qKy === 3 || qKy === 5) curKy = qKy;
-
-  const syncFilterButtons = () => {
-    document.querySelectorAll<HTMLButtonElement>('[data-fg="khu"] button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === curKhu)));
-    document.querySelectorAll<HTMLButtonElement>('[data-fg="loai"] button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === curLoai)));
-    document.querySelectorAll<HTMLButtonElement>('[data-fg="ky"] button').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.val) === curKy)));
-  };
-
-  const buildSvgChart = (labels: string[], areaVals: number[], hnVals: number[]) => {
-    const W = 760, H = 280, pl = 52, pr = 14, pt = 16, pb = 34;
-    const all = [...areaVals, ...hnVals];
-    const minRaw = Math.min(...all);
-    const maxRaw = Math.max(...all);
-    const pad = Math.max(2, (maxRaw - minRaw) * 0.14);
-    const yMin = Math.floor(minRaw - pad);
-    const yMax = Math.ceil(maxRaw + pad);
-    const xAt = (i: number) => labels.length <= 1 ? pl : pl + ((W - pl - pr) * i) / (labels.length - 1);
-    const yAt = (v: number) => pt + ((yMax - v) / (yMax - yMin)) * (H - pt - pb);
-
-    const gridLines: string[] = [];
-    for (let g = 0; g <= 4; g++) {
-      const val = yMin + ((yMax - yMin) * g) / 4;
-      const y = yAt(val);
-      gridLines.push(`<line x1="${pl}" x2="${W - pr}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="rgba(15,23,42,.08)"/>`);
-      gridLines.push(`<text x="${pl - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end">${Math.round(val)}</text>`);
+    // Lưới + nhãn trục Y (bước chẵn)
+    for (const t of a.yAxis.ticks) {
+      const y = yAt(t).toFixed(1);
+      parts.push(`<line x1="${PL}" x2="${W - PR}" y1="${y}" y2="${y}" stroke="rgba(15,23,42,.08)"/><text x="${PL - 8}" y="${(+y + 4).toFixed(1)}" text-anchor="end">${tickFmt(t)}</text>`);
     }
-
-    const tickStep = labels.length <= 4 ? 1 : labels.length <= 12 ? 2 : 4;
-    const xTicks: string[] = [];
-    for (let i = 0; i < labels.length; i += tickStep) {
-      xTicks.push(`<text x="${xAt(i).toFixed(1)}" y="270" text-anchor="middle">${labels[i]}</text>`);
+    // Cột thanh khoản mờ ở đáy
+    if (st.showLiquidityBars) {
+      const bw = Math.max(6, Math.min(26, ((W - PL - PR) / Math.max(1, n - 1)) * 0.55));
+      const maxH = (H - PT - PB) * 0.22;
+      rows.forEach((r, i) => {
+        const h = (r.volumeIndex / 100) * maxH;
+        const c = r.liquidity === 'hot' ? '#15803D' : r.liquidity === 'slow' ? '#B42318' : '#64748B';
+        parts.push(`<rect x="${(xAt(i) - bw / 2).toFixed(1)}" y="${(H - PB - h).toFixed(1)}" width="${bw.toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${c}" opacity=".16"/>`);
+      });
     }
-    if ((labels.length - 1) % tickStep !== 0) {
-      const last = labels.length - 1;
-      xTicks.push(`<text x="${xAt(last).toFixed(1)}" y="270" text-anchor="end">${labels[last]}</text>`);
+    // Mốc sự kiện
+    if (st.showEventMarkers) {
+      rows.forEach((r, i) => {
+        if (!r.events.length) return;
+        const x = xAt(i).toFixed(1);
+        parts.push(`<line x1="${x}" x2="${x}" y1="${PT - 6}" y2="${H - PB}" stroke="#475569" stroke-dasharray="3 4" opacity=".45"/>`);
+        const num = r.events.map((e) => evNum.get(e.id)).join(',');
+        const wB = 10 + num.length * 6.5;
+        parts.push(`<g class="lsg-evmk"><rect x="${(+x - wB / 2).toFixed(1)}" y="${PT - 22}" width="${wB.toFixed(1)}" height="16" rx="8" fill="#0F172A"/><text x="${x}" y="${PT - 10.5}" text-anchor="middle" fill="#fff" style="fill:#fff;font-size:10.5px">${num}</text></g>`);
+      });
     }
+    // Dải P25–P75
+    if (st.showPriceBand) {
+      const top = rows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(r.chartP75).toFixed(1)}`);
+      const bot = rows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(r.chartP25).toFixed(1)}`).reverse();
+      parts.push(`<polygon points="${[...top, ...bot].join(' ')}" fill="#C89B2B" opacity=".14"/>`);
+    }
+    // Gửi tiết kiệm 6%
+    if (rows[0].chartBenchmark !== null) {
+      parts.push(`<polyline points="${rows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(r.chartBenchmark!).toFixed(1)}`).join(' ')}" fill="none" stroke="#15803D" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>`);
+    }
+    // Đường so sánh
+    const cmpPts = rows.map((r, i) => (r.chartCompare !== null ? [xAt(i), yAt(r.chartCompare)] : null));
+    if (cmpPts.some(Boolean)) {
+      parts.push(`<polyline points="${cmpPts.filter(Boolean).map((p) => `${p![0].toFixed(1)},${p![1].toFixed(1)}`).join(' ')}" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-dasharray="6 6" stroke-linejoin="round"/>`);
+      cmpPts.forEach((p) => p && parts.push(`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="#0F172A"/>`));
+    }
+    // Đường chính + chấm ở mọi quý
+    parts.push(`<polyline points="${rows.map((r, i) => `${xAt(i).toFixed(1)},${yAt(r.chartMain).toFixed(1)}`).join(' ')}" fill="none" stroke="#C89B2B" stroke-width="2.8" stroke-linejoin="round"/>`);
+    rows.forEach((r, i) => parts.push(`<circle cx="${xAt(i).toFixed(1)}" cy="${yAt(r.chartMain).toFixed(1)}" r="${i === n - 1 ? 5 : 3.6}" fill="#fff" stroke="#C89B2B" stroke-width="${i === n - 1 ? 2.8 : 2.2}"/>`));
+    // Nhãn trục X
+    const narrow = W < 520;
+    const step = n <= 4 ? 1 : n <= 6 ? (narrow ? 2 : 1) : n <= 12 ? (narrow ? 4 : 2) : narrow ? 8 : 4;
+    for (let i = n - 1; i >= 0; i -= step) parts.push(`<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle">${rows[i].label}</text>`);
+    // Vạch dò + vùng rê chuột từng quý
+    parts.push(`<line id="lsg-guide" x1="0" x2="0" y1="${PT}" y2="${H - PB}" stroke="#0F172A" opacity="0" stroke-width="1"/>`);
+    const colW = n <= 1 ? W - PL - PR : (W - PL - PR) / (n - 1);
+    rows.forEach((_, i) => parts.push(`<rect class="lsg-hit" data-i="${i}" x="${(xAt(i) - colW / 2).toFixed(1)}" y="${PT - 24}" width="${colW.toFixed(1)}" height="${H - PT - PB + 24}" fill="transparent"/>`));
 
-    const ptsArea = areaVals.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
-    const ptsHn = hnVals.map((v, i) => `${xAt(i).toFixed(1)},${yAt(v).toFixed(1)}`).join(' ');
-    const lastI = labels.length - 1;
+    return `<svg class="ch lsg-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ ${isIdx ? 'chỉ số giá' : 'giá trung vị'} theo quý, ${esc(ZONE_LABEL[st.zone])}">${parts.join('')}</svg>`;
+  }
 
-    return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Biểu đồ lịch sử giá theo quý">
-      ${gridLines.join('')}
-      ${xTicks.join('')}
-      <polyline points="${ptsArea}" fill="none" stroke="#C89B2B" stroke-width="2.6" stroke-linejoin="round"/>
-      <circle cx="${xAt(lastI).toFixed(1)}" cy="${yAt(areaVals[lastI]).toFixed(1)}" r="4.5" fill="#fff" stroke="#C89B2B" stroke-width="2.5"/>
-      <polyline points="${ptsHn}" fill="none" stroke="#0F172A" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="6 6"/>
-      <circle cx="${xAt(lastI).toFixed(1)}" cy="${yAt(hnVals[lastI]).toFixed(1)}" r="4.5" fill="#fff" stroke="#0F172A" stroke-width="2.5"/>
-    </svg>`;
+  const cmpLabel = () => (st.compareZone === 'none' ? null : ZONE_LABEL[st.compareZone]);
+  const unitOf = () => (st.displayMode === 'index_100' ? '' : ' tr/m²');
+
+  function showTip(i: number) {
+    const r = lastRows[i];
+    if (!r) return;
+    const tip = $('lsg-tip');
+    const svg = document.querySelector<SVGSVGElement>('.lsg-svg')!;
+    const n = lastRows.length;
+    const xv = n <= 1 ? PL : PL + ((W - PL - PR) * i) / (n - 1);
+    const guide = document.getElementById('lsg-guide');
+    guide?.setAttribute('x1', String(xv)); guide?.setAttribute('x2', String(xv)); guide?.setAttribute('opacity', '.25');
+    const c = cmpLabel();
+    tip.innerHTML = `<b>${r.label}</b>
+      <div><span>Trung vị</span><b>${fmtNum1(r.median)} tr/m²</b></div>
+      <div><span>Phổ biến P25–P75</span><b>${fmtNum(r.p25)}–${fmtNum(r.p75)} tr</b></div>
+      <div><span>So cùng kỳ</span><b class="${(r.yoyPct ?? 0) >= 0 ? 'pos' : 'neg'}">${fmtPct(r.yoyPct)}</b></div>
+      ${c && r.spreadAbs !== null ? `<div><span>So với ${esc(c)}</span><b>${fmtSignedTr(r.spreadAbs)} (${fmtPct(r.spreadPct)})</b></div>` : ''}
+      ${st.displayMode === 'index_100' ? `<div><span>Chỉ số</span><b>${fmtNum1(r.chartMain)}</b></div>` : ''}
+      <div><span>Thanh khoản</span><b>${liqPill(r.liquidity)}</b></div>
+      ${r.events.map((e) => `<p class="ev">${evNum.get(e.id)}. ${esc(e.shortLabel)}</p>`).join('')}`;
+    tip.hidden = false;
+    const wrap = $('lsg-chart').getBoundingClientRect();
+    const box = svg.getBoundingClientRect();
+    const px = box.left - wrap.left + (xv / W) * box.width;
+    const tw = tip.offsetWidth;
+    const left = px + 14 + tw > wrap.width ? px - 14 - tw : px + 14;
+    tip.style.left = `${Math.max(0, left)}px`;
+  }
+  function hideTip() {
+    $('lsg-tip').hidden = true;
+    document.getElementById('lsg-guide')?.setAttribute('opacity', '0');
+  }
+
+  /* ---------- Vẽ toàn trang ---------- */
+  function kpi(label: string, value: string, sub: string, cls = '') {
+    return `<div class="bento kpi ${cls}"><span>${label}</span><b>${value}</b><small>${sub}</small></div>`;
+  }
+  const chip = (v: number | null) => {
+    if (v === null) return '–';
+    const c = v > 0.05 ? 'up' : v < -0.05 ? 'dn' : 'flat';
+    return `<span class="tk-dchip ${c}">${fmtPct(v)}</span>`;
   };
+  const liqPill = (l: QuarterPricePoint['liquidity']) => `<i class="lsg-liq liq-${l}">${LIQ_LABEL[l]}</i>`;
+  const qTitle = (label: string) => label.replace(/^Q(\d)\//, 'Quý $1/');
 
-  const render = (syncUrl = false) => {
-    syncFilterButtons();
-    const area = DATA.areas.find((a) => a.slug === curKhu) || DATA.areas[0];
-    const fullArea = area.series[curLoai];
-    const fullHn = DATA.hanoi[curLoai];
-    const fullQ = DATA.quarters;
-    const total = fullQ.length;
-    const count = Math.min(total, curKy * 4);
-    const startIdx = total - count;
-
-    const labels = fullQ.slice(startIdx);
-    const areaVals = fullArea.slice(startIdx);
-    const hnVals = fullHn.slice(startIdx);
-
-    const lastIdx = total - 1;
-    const latestQ = fullQ[lastIdx];
-    const latestArea = fullArea[lastIdx];
-    const latestHn = fullHn[lastIdx];
-    const yoyIdx = Math.max(0, lastIdx - 4);
-    const yoyPct = ((latestArea - fullArea[yoyIdx]) / fullArea[yoyIdx]) * 100;
-    const periodPct = ((latestArea - areaVals[0]) / areaVals[0]) * 100;
-    const vsHnPct = ((latestArea - latestHn) / latestHn) * 100;
-
-    // KPIs
-    document.getElementById('ls-k1-l')!.textContent = `Giá trung bình ${qLabelLong(latestQ)}`;
-    document.getElementById('ls-k1-v')!.textContent = `${fmtN(latestArea)} tr/m²`;
-    document.getElementById('ls-k1-s')!.textContent = `${LOAI_LABEL[curLoai]} ${area.name}`;
-
-    const k2 = document.getElementById('ls-k2-v')!;
-    k2.textContent = fmtPct(yoyPct);
-    k2.className = yoyPct >= 0 ? 'pos' : 'neg';
-    document.getElementById('ls-k2-s')!.textContent = `So với ${qLabelLong(fullQ[yoyIdx])}`;
-
-    document.getElementById('ls-k3-l')!.textContent = `Tăng trong ${curKy} năm`;
-    document.getElementById('ls-k3-v')!.textContent = fmtPct(periodPct);
-    document.getElementById('ls-k3-s')!.textContent = `Từ ${qLabelLong(labels[0])}`;
-
-    document.getElementById('ls-k4-v')!.textContent = fmtPct(vsHnPct);
-    const absGap = Math.abs(vsHnPct);
-    document.getElementById('ls-k4-s')!.textContent = absGap < 1.5 ? 'Đã gần bằng mặt bằng chung' : vsHnPct > 0 ? `Cao hơn mặt bằng chung` : `Thấp hơn mặt bằng chung`;
-
-    // Legend & headers
-    document.getElementById('ls-lg-area')!.textContent = area.name;
-    document.getElementById('ls-tbl-sub')!.textContent = `${count} quý gần nhất, mới nhất ở trên. Thanh vàng là mức giá, cột cuối là chênh lệch với cả Hà Nội.`;
-    document.getElementById('ls-th-area')!.textContent = `${area.name}, tr/m²`;
-    document.getElementById('ls-th-gap')!.textContent = `${area.name} so với cả Hà Nội`;
-    document.getElementById('ls-mth-area')!.textContent = area.name;
-
-    // Chart
-    document.getElementById('ls-chart')!.innerHTML = buildSvgChart(labels, areaVals, hnVals);
-
-    // Rows in chronological order first to compute QoQ, YoY, peak/slowest
-    const items = labels.map((q, idx) => {
-      const gi = startIdx + idx;
-      const val = fullArea[gi];
-      const hn = fullHn[gi];
-      const qoq = gi > 0 ? ((val - fullArea[gi - 1]) / fullArea[gi - 1]) * 100 : null;
-      const yoy = gi >= 4 ? ((val - fullArea[gi - 4]) / fullArea[gi - 4]) * 100 : null;
-      const gap = val - hn;
-      return { q, year: qYear(q), val, hn, qoq, yoy, gap };
+  function render(push = true) {
+    // Nút lọc
+    const press = (fg: string, val: string) => document.querySelectorAll<HTMLButtonElement>(`[data-fg="${fg}"] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === val)));
+    press('zone', st.zone); press('type', st.propertyType); press('seg', st.marketSegment); press('tf', st.timeframe); press('mode', st.displayMode);
+    const sel = document.querySelector<HTMLSelectElement>('[data-cmp]')!;
+    [...sel.options].forEach((o) => (o.disabled = o.value === st.zone));
+    sel.value = st.compareZone;
+    // Gửi tiết kiệm chỉ bật ở Chỉ số 100 hoặc khung 3–5 năm
+    const bmOk = st.displayMode === 'index_100' || st.timeframe !== '1y';
+    if (!bmOk) st.benchmarkOverlay = 'none';
+    document.querySelectorAll<HTMLButtonElement>('[data-tg]').forEach((b) => {
+      const k = b.dataset.tg!;
+      const on = k === 'benchmark' ? st.benchmarkOverlay === 'savings_6pct' : Boolean((st as any)[k]);
+      b.setAttribute('aria-pressed', String(on));
+      if (k === 'benchmark') { b.disabled = !bmOk; b.title = bmOk ? '' : 'Chọn khung 3 hoặc 5 năm, hoặc Chỉ số 100'; }
     });
 
-    const withQoq = items.filter((it) => it.qoq !== null);
-    const maxItem = withQoq.reduce((a, b) => ((b.qoq ?? -999) > (a.qoq ?? -999) ? b : a), withQoq[0]);
-    const minItem = withQoq.reduce((a, b) => ((b.qoq ?? 999) < (a.qoq ?? 999) ? b : a), withQoq[0]);
-    const avgQoq = withQoq.reduce((s, it) => s + (it.qoq ?? 0), 0) / Math.max(1, withQoq.length);
+    const key = seriesKey(st.zone, st.propertyType, st.marketSegment);
+    const full = SERIES[key];
+    const cmpFull = st.compareZone === 'none' ? null : SERIES[seriesKey(st.compareZone, st.propertyType, st.marketSegment)] ?? null;
+    if (!full) return;
+    const a = computePriceAnalytics(full, cmpFull, DATA.meta.events, st);
+    lastA = a; lastRows = a.chartRows;
+    // Đánh số mốc sự kiện theo thứ tự thời gian trong khung
+    evNum = new Map();
+    let k = 0;
+    a.chartRows.forEach((r) => r.events.forEach((e) => evNum.set(e.id, ++k)));
 
-    const firstGap = items[0].gap;
-    const lastGap = items[items.length - 1].gap;
-    const fmtTrSigned = (n: number) => (Math.abs(n) < 0.05 ? '0 tr' : `${n > 0 ? '+' : '−'}${fmtN(Math.abs(n))} tr`);
-    const gapDirection = Math.abs(lastGap) < Math.abs(firstGap) ? 'Thu hẹp' : 'Nới rộng';
+    const zl = ZONE_LABEL[st.zone];
+    const subject = `${TYPE_LABEL[st.propertyType]} ${zl}${st.marketSegment === 'all' ? '' : `, ${SEGMENT_LABEL[st.marketSegment].toLowerCase()}`}`;
+    const c = cmpLabel();
+    const K = a.kpis;
 
-    document.getElementById('ls-qtiles')!.innerHTML = [
-      `<div><span>Quý tăng mạnh nhất</span><b>${qLabelTitle(maxItem.q)}</b><small><span class="tk-dchip ${maxItem.qoq! >= 0 ? 'up' : 'dn'}">${fmtPct(maxItem.qoq!)}</span> so với quý trước</small></div>`,
-      `<div><span>Quý tăng chậm nhất</span><b>${qLabelTitle(minItem.q)}</b><small><span class="tk-dchip ${minItem.qoq! >= 0 ? 'up' : 'dn'}">${fmtPct(minItem.qoq!)}</span> so với quý trước</small></div>`,
-      `<div><span>Khoảng cách với cả Hà Nội</span><b>${fmtTrSigned(firstGap)} → ${fmtTrSigned(lastGap)}</b><small>${gapDirection} từ ${qLabelLong(items[0].q)} đến nay</small></div>`,
-      `<div><span>Bình quân mỗi quý</span><b>${fmtPct(avgQoq)}</b><small>${count} quý gần nhất, ${area.name}</small></div>`,
+    // 4 thẻ KPI
+    const k4 = c && K.spreadPct !== null && K.spreadAbs !== null
+      ? kpi(`So với ${esc(c)}`, fmtPct(K.spreadPct), `${K.spreadAbs >= 0 ? 'Cao hơn' : 'Thấp hơn'} ${fmtNum1(Math.abs(K.spreadAbs))} tr/m², ${K.spreadTrend === 'widening' ? 'đang nới rộng' : K.spreadTrend === 'narrowing' ? 'đang thu hẹp' : 'ổn định'}`)
+      : kpi('Tỷ suất cho thuê', `${fmtNum(K.latestRentalYieldPct, 2)}%/năm`, `${K.yieldDelta1Y >= 0 ? '+' : '−'}${fmtNum(Math.abs(K.yieldDelta1Y), 2)} điểm so với năm trước`);
+    $('lsg-kpis').innerHTML = [
+      kpi(`Giá trung vị ${K.latestLabel}`, `${fmtNum1(K.latestMedian)} tr/m²`, `Phổ biến ${fmtNum(K.latestBand[0], 0)}–${fmtNum(K.latestBand[1], 0)} tr/m² · ${esc(subject)}`),
+      kpi('So với cùng kỳ năm trước', `<span class="${(K.yoyPct ?? 0) >= 0 ? 'pos' : 'neg'}">${fmtPct(K.yoyPct)}</span>`, K.yoyFromLabel ? `So với ${K.yoyFromLabel}` : 'Chưa đủ 5 quý dữ liệu', 'hero-k ok'),
+      kpi(K.periodMetricTitle, `<span class="${K.periodChangePct >= 0 ? 'pos' : 'neg'}">${fmtPct(K.periodChangePct)}</span>`, K.periodSubtitle),
+      k4,
     ].join('');
 
-    // Bar scaling
-    const minVal = Math.min(...areaVals);
-    const maxVal = Math.max(...areaVals);
-    const maxAbsGap = Math.max(1, ...items.map((it) => Math.abs(it.gap)));
+    // Tiêu đề biểu đồ + chú giải
+    const isIdx = st.displayMode === 'index_100';
+    $('lsg-ch-title').textContent = isIdx ? 'Chỉ số giá theo quý (quý đầu khung = 100)' : 'Giá trung vị mỗi m² theo quý';
+    $('lsg-ch-sub').textContent = `${isIdx ? 'Chỉ số, quý đầu khung = 100' : 'Đơn vị: triệu đồng mỗi m²'}${st.adjustInflation ? `, đã quy đổi về sức mua ${K.latestLabel} (lạm phát ${st.inflationRatePct}%/năm)` : ''}`;
+    $('lsg-legend').innerHTML = [
+      `<span><i class="lg-main"></i>${esc(subject)}</span>`,
+      c ? `<span><i class="lg-cmp"></i>${esc(c)}</span>` : '',
+      st.showPriceBand ? `<span><i class="lg-band"></i>Dải P25–P75</span>` : '',
+      st.benchmarkOverlay === 'savings_6pct' ? `<span><i class="lg-bm"></i>Gửi tiết kiệm 6%/năm</span>` : '',
+      st.showLiquidityBars ? `<span><i class="lg-liq"></i>Thanh khoản (cột mờ)</span>` : '',
+    ].join('');
+    const chartEl = $('lsg-chart');
+    chartEl.querySelector('svg')?.remove();
+    sizeChart();
+    chartEl.insertAdjacentHTML('afterbegin', buildChart(a));
+    hideTip();
+    chartEl.querySelectorAll<SVGRectElement>('.lsg-hit').forEach((h) => {
+      const i = Number(h.dataset.i);
+      h.addEventListener('pointerenter', () => showTip(i));
+      h.addEventListener('pointerdown', () => showTip(i));
+    });
+    // Danh sách mốc sự kiện (cho điện thoại, không rê chuột được)
+    const evs = st.showEventMarkers ? a.chartRows.flatMap((r) => r.events.map((e) => ({ e, label: r.label }))) : [];
+    $('lsg-events').innerHTML = evs.map(({ e, label }) => `<li><span class="n">${evNum.get(e.id)}</span><span><b>${label} · ${esc(e.shortLabel)}</b><small>${esc(e.detail)}</small></span></li>`).join('');
+    $('lsg-events').hidden = !evs.length;
 
-    // Group by year descending (newest first)
-    const yearsDesc = [...new Set(items.map((it) => it.year))].sort((a, b) => b - a);
-    const yearAvg = (yr: number) => {
-      const list = items.filter((it) => it.year === yr);
-      return list.reduce((s, it) => s + it.val, 0) / list.length;
-    };
+    // Ô tóm tắt trên bảng
+    const T = a.tableInsights;
+    const rowsAsc = a.chartRows;
+    const tiles: string[] = [];
+    if (T.showPeakTroughBadges) {
+      const mx = rowsAsc.find((r) => r.quarter === T.maxQoqQuarter)!;
+      const mn = rowsAsc.find((r) => r.quarter === T.minQoqQuarter)!;
+      tiles.push(`<div><span>Quý tăng mạnh nhất</span><b>${qTitle(mx.label)}</b><small>${chip(mx.qoqPct)} so với quý trước</small></div>`);
+      tiles.push(`<div><span>Quý tăng chậm nhất</span><b>${qTitle(mn.label)}</b><small>${chip(mn.qoqPct)} so với quý trước</small></div>`);
+    } else {
+      tiles.push(`<div><span>Tốc độ kép (CAGR)</span><b>${fmtPctAbs(K.cagrPct)}/năm</b><small>Nhịp tăng đều, chênh giữa các quý dưới 1,5 điểm %</small></div>`);
+      tiles.push(`<div><span>Tỷ suất cho thuê bình quân</span><b>${fmtNum(K.latestRentalYieldPct, 2)}%/năm</b><small>${K.latestLabel}, ${K.yieldDelta1Y >= 0 ? '+' : '−'}${fmtNum(Math.abs(K.yieldDelta1Y), 2)} điểm so với năm trước</small></div>`);
+    }
+    tiles.push(c && K.spreadStartAbs !== null && K.spreadAbs !== null
+      ? `<div><span>Khoảng cách với ${esc(c)}</span><b>${fmtSignedTr(K.spreadStartAbs)} → ${fmtSignedTr(K.spreadAbs)}</b><small>${K.spreadTrend === 'widening' ? 'Nới rộng' : K.spreadTrend === 'narrowing' ? 'Thu hẹp' : 'Ổn định'} từ ${rowsAsc[0].label} đến nay</small></div>`
+      : `<div><span>Thanh khoản ${K.latestLabel}</span><b>${LIQ_LABEL[K.latestLiquidity]}</b><small>Theo số mẫu giao dịch ghi nhận</small></div>`);
+    tiles.push(`<div><span>Bình quân mỗi quý</span><b>${fmtPct(T.avgQoqPct)}</b><small>${rowsAsc.length} quý gần nhất</small></div>`);
+    $('lsg-tiles').innerHTML = tiles.join('');
+    $('lsg-mtiles').innerHTML = tiles.slice(0, 2).join('');
 
-    const chip = (v: number | null) => {
-      if (v === null) return '–';
-      const cls = v > 0.05 ? 'up' : v < -0.05 ? 'dn' : 'flat';
-      return `<span class="tk-dchip ${cls}">${fmtPct(v)}</span>`;
-    };
-
-    let dHtml = '';
-    for (const yr of yearsDesc) {
-      const avg = yearAvg(yr);
-      const prevYearExists = yearsDesc.includes(yr - 1);
-      const prevAvg = prevYearExists ? yearAvg(yr - 1) : null;
-      const yrPct = prevAvg ? ((avg - prevAvg) / prevAvg) * 100 : null;
-      dHtml += `<tr class="tk-yr-row"><td colspan="6"><b>Năm ${yr}</b><span>Bình quân ${fmtN(avg)} tr/m²${yrPct !== null ? ` · cả năm ${chip(yrPct)} so với ${yr - 1}` : ''}</span></td></tr>`;
-
-      const rows = items.filter((it) => it.year === yr).reverse();
-      for (const r of rows) {
-        const isLatest = r.q === latestQ;
-        const barW = maxVal > minVal ? 12 + ((r.val - minVal) / (maxVal - minVal)) * 84 : 50;
-        const lW = r.gap < 0 ? Math.min(100, (Math.abs(r.gap) / maxAbsGap) * 100) : 0;
-        const rW = r.gap > 0 ? Math.min(100, (Math.abs(r.gap) / maxAbsGap) * 100) : 0;
-        const tag =
-          r.q === maxItem.q
-            ? ' <em class="tk-qtag up">Tăng mạnh nhất</em>'
-            : r.q === minItem.q
-              ? ' <em class="tk-qtag">Chậm nhất</em>'
-              : '';
-        const gCls = r.gap > 0.05 ? 'pos' : r.gap < -0.05 ? 'neg' : '';
-        dHtml += `<tr class="${isLatest ? 'hl' : ''}">
-          <td><b>${qLabelTitle(r.q)}</b>${tag}</td>
-          <td><div class="tk-lvl"><b class="num">${fmtN(r.val)}</b><i><s style="width:${barW.toFixed(0)}%"></s></i></div></td>
-          <td>${chip(r.qoq)}</td>
-          <td>${chip(r.yoy)}</td>
-          <td class="num">${fmtN(r.hn)}</td>
-          <td><div class="tk-gap"><i class="l"><s style="width:${lW.toFixed(0)}%"></s></i><i class="r"><s style="width:${rW.toFixed(0)}%"></s></i><b class="num ${gCls}">${fmtTrSigned(r.gap)}</b></div></td>
+    // Bảng máy tính
+    $('lsg-tbl-sub').textContent = `${rowsAsc.length} quý gần nhất, mới nhất ở trên. Dòng phụ dưới giá là dải phổ biến P25–P75.`;
+    $('lsg-thead').innerHTML = `<tr><th>Quý</th><th>Trung vị, tr/m²</th><th>So với quý trước</th><th>So với cùng kỳ</th><th>Thanh khoản</th>${c ? `<th>${esc(c)}, tr/m²</th><th>Chênh lệch với ${esc(c)}</th>` : ''}</tr>`;
+    const maxGap = Math.max(1, ...rowsAsc.map((r) => Math.abs(r.spreadAbs ?? 0)));
+    const years = [...new Set(a.tableRows.map((r) => r.quarter.slice(0, 4)))];
+    const ncol = c ? 7 : 5;
+    let html = '';
+    for (const y of years) {
+      const ys = a.tableRows.filter((r) => r.quarter.startsWith(y));
+      const avg = ys.reduce((s, r) => s + r.median, 0) / ys.length;
+      html += `<tr class="tk-yr-row"><td colspan="${ncol}"><b>Năm ${y}</b><span>Trung vị bình quân ${fmtNum1(avg)} tr/m²</span></td></tr>`;
+      for (const r of ys) {
+        const tag = r.quarter === T.maxQoqQuarter ? ' <em class="tk-qtag up">Tăng mạnh nhất</em>' : r.quarter === T.minQoqQuarter ? ' <em class="tk-qtag">Chậm nhất</em>' : '';
+        const g = r.spreadAbs ?? 0;
+        const lW = g < 0 ? Math.min(100, (Math.abs(g) / maxGap) * 100) : 0;
+        const rW = g > 0 ? Math.min(100, (g / maxGap) * 100) : 0;
+        html += `<tr class="${r.quarter === K.latestLabel.replace(/^Q(\d)\/(\d{4})$/, '$2-Q$1') ? 'hl' : ''}">
+          <td><b>${qTitle(r.label)}</b>${tag}</td>
+          <td><b class="num">${fmtNum1(r.median)} tr</b><small class="lsg-band">${fmtNum(r.p25, 0)}–${fmtNum(r.p75, 0)} tr</small></td>
+          <td>${chip(r.qoqPct)}</td><td>${chip(r.yoyPct)}</td><td>${liqPill(r.liquidity)}</td>
+          ${c ? `<td class="num">${r.compareMedian !== null ? fmtNum1(r.compareMedian) : '–'}</td><td>${r.spreadAbs !== null ? `<div class="tk-gap"><i class="l"><s style="width:${lW.toFixed(0)}%"></s></i><i class="r"><s style="width:${rW.toFixed(0)}%"></s></i><b class="num ${g > 0.05 ? 'pos' : g < -0.05 ? 'neg' : ''}">${fmtSignedTr(g)}</b></div>` : '–'}</td>` : ''}
         </tr>`;
       }
     }
-    document.getElementById('ls-tbody-d')!.innerHTML = dHtml;
+    $('lsg-tbody').innerHTML = html;
 
-    // Mobile compact table (up to 8 newest quarters)
-    const mRows = [...items].reverse().slice(0, 8);
-    document.getElementById('ls-tbody-m')!.innerHTML = mRows
-      .map((r) => `<tr class="${r.q === latestQ ? 'hl' : ''}"><td>${r.q}</td><td class="num">${fmtN(r.val)} tr</td><td>${r.yoy !== null ? fmtPct(r.yoy) : '–'}</td><td class="num">${fmtN(r.hn)} tr</td></tr>`)
-      .join('');
+    // Bảng điện thoại
+    $('lsg-mthead').innerHTML = `<tr><th>Quý</th><th>Trung vị</th><th>So cùng kỳ</th><th>Thanh khoản</th>${c ? `<th>${esc(c)}</th>` : ''}</tr>`;
+    $('lsg-mtbody').innerHTML = a.tableRows.slice(0, 8).map((r, i) => `<tr class="${i === 0 ? 'hl' : ''}"><td>${r.label}</td><td class="num">${fmtNum1(r.median)} tr<small class="lsg-band">${fmtNum(r.p25, 0)}–${fmtNum(r.p75, 0)}</small></td><td>${fmtPct(r.yoyPct)}</td><td>${liqPill(r.liquidity)}</td>${c ? `<td class="num">${r.compareMedian !== null ? `${fmtNum1(r.compareMedian)} tr` : '–'}</td>` : ''}</tr>`).join('');
 
-    document.getElementById('ls-insight')!.textContent = area.insight;
-    (document.getElementById('ls-sib-hub') as HTMLAnchorElement).href = area.hubHref;
+    // Nhãn nguồn dữ liệu
+    const M = DATA.meta;
+    document.querySelectorAll<HTMLElement>('[data-src]').forEach((el, i) => {
+      el.innerHTML = `${M.isSampleData ? '<span class="tk-sample">Số liệu mẫu</span>' : ''}<span>Dữ liệu đến ${esc(M.lastUpdatedQuarter)} · Phương pháp tính trung vị (Median)</span><button type="button" class="lsg-q" aria-expanded="false" aria-controls="lsg-note-${i}" aria-label="Xem phương pháp tính">?</button><p class="lsg-note" id="lsg-note-${i}" hidden>${esc(M.methodologyNote)} Cập nhật ${esc(M.updatedAt.split('-').reverse().join('/'))}.</p>`;
+      el.querySelector('button')!.addEventListener('click', (e) => {
+        const b = e.currentTarget as HTMLButtonElement;
+        const p = el.querySelector<HTMLElement>('.lsg-note')!;
+        p.hidden = !p.hidden; b.setAttribute('aria-expanded', String(!p.hidden));
+      });
+    });
 
-    // Giá chào dự án mới (kho Tra cứu dự án)
-    const ps = area.projects[curLoai];
-    const loaiTxt = LOAI_LABEL[curLoai].toLowerCase();
-    document.getElementById('ls-pj-h')!.textContent = `Giá chào dự án ${loaiTxt} mới, ${area.name}`;
-    const allA = document.getElementById('ls-pj-all') as HTMLAnchorElement;
-    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    // Tôi đọc chu kỳ + nối phễu
+    $('lsg-narr').innerHTML = buildCycleNarrative(a, subject, c).map((s) => `<li>${s}</li>`).join('');
+    const u = representativeUnit(a, st.propertyType);
+    const cf = $('lsg-to-cf') as HTMLAnchorElement;
+    cf.href = routes.tinhDongTien({
+      gia: u.priceTy, tienThue: u.rentTr,
+      kichBan: st.marketSegment === 'primary' ? 'primary_htls' : 'secondary_rent_now',
+      loaiHinh: st.propertyType === 'apartment' ? 'apartment' : 'shophouse_townhouse',
+    });
+    cf.querySelector('span')!.textContent = `Tính dòng tiền căn ${u.area} m² giá ${fmtNum(u.priceTy)} tỷ`;
+    const pj = $('lsg-to-pj') as HTMLAnchorElement;
+    const khu = ['east', 'west', 'south', 'north'].includes(st.zone) ? (DATA.zoneSlug[st.zone] as KhuSlug) : undefined;
+    pj.href = routes.traCuu({ khu, loai: DATA.loaiTraCuu[st.propertyType], tamTien: tamTienOf(u.priceTy) });
+    pj.querySelector('span')!.textContent = `Xem dự án quanh vùng ${fmtNum(K.latestBand[0], 0)}–${fmtNum(K.latestBand[1], 0)} tr/m²`;
+
+    // Giá chào dự án mới
+    const ps = DATA.projects[`${st.zone}__${st.propertyType}`] ?? null;
+    const loaiTxt = TYPE_LABEL[st.propertyType].toLowerCase();
+    $('ls-pj-h').textContent = `Giá chào dự án ${loaiTxt} mới, ${zl}`;
+    const allA = $('ls-pj-all') as HTMLAnchorElement;
     if (ps) {
-      allA.hidden = false;
-      allA.href = ps.traCuu;
-      const gapPct = ((ps.median - latestArea) / latestArea) * 100;
-      document.getElementById('ls-pj-kpis')!.innerHTML = [
-        `<div><span>Trung vị giá chào</span><b>${fmtN(ps.median)} tr/m²</b><small>${fmtPct(gapPct)} so với giá TB ${qLabelLong(latestQ)}</small></div>`,
-        `<div><span>Khoảng giá</span><b>${fmtN(ps.min)}–${fmtN(ps.max)}</b><small>tr/m², thấp nhất đến cao nhất</small></div>`,
-        `<div><span>Số dự án</span><b>${ps.n} dự án</b><small>${curLoai === 'can-ho' ? 'chung cư, kể cả có shophouse chân đế' : `chỉ tính dự án thuần ${loaiTxt}`}</small></div>`,
+      allA.hidden = false; allA.href = ps.traCuu;
+      const gapPct = ((ps.median - K.latestMedian) / K.latestMedian) * 100;
+      $('ls-pj-kpis').innerHTML = [
+        `<div><span>Trung vị giá chào</span><b>${fmtNum(ps.median)} tr/m²</b><small>${fmtPct(gapPct)} so với trung vị ${K.latestLabel}</small></div>`,
+        `<div><span>Khoảng giá</span><b>${fmtNum(ps.min)}–${fmtNum(ps.max)}</b><small>tr/m², thấp nhất đến cao nhất</small></div>`,
+        `<div><span>Số dự án</span><b>${ps.n} dự án</b><small>${st.propertyType === 'apartment' ? 'chung cư, kể cả có shophouse chân đế' : `chỉ tính dự án thuần ${loaiTxt}`}</small></div>`,
       ].join('');
-      document.getElementById('ls-pj-list')!.innerHTML = ps.list
-        .map((p) => `<li><a href="${esc(p.href)}">${esc(p.name)}</a><b class="num">${fmtN(p.m2)} tr/m²</b></li>`)
-        .join('');
-      document.getElementById('ls-pj-note')!.textContent = 'Giá chào sơ cấp của chủ đầu tư, chưa trừ chiết khấu. Dùng để so với giá thứ cấp ở biểu đồ phía trên.';
+      $('ls-pj-list').innerHTML = ps.list.map((p) => `<li><a href="${esc(p.href)}">${esc(p.name)}</a><b class="num">${fmtNum(p.m2)} tr/m²</b></li>`).join('');
+      $('ls-pj-note').textContent = 'Giá chào sơ cấp của chủ đầu tư, chưa trừ chiết khấu.';
     } else {
       allA.hidden = true;
-      document.getElementById('ls-pj-kpis')!.innerHTML = '';
-      document.getElementById('ls-pj-list')!.innerHTML = '';
-      document.getElementById('ls-pj-note')!.textContent = `Kho dự án chưa có dự án thuần ${loaiTxt} có giá/m² ở ${area.name}.`;
+      $('ls-pj-kpis').innerHTML = ''; $('ls-pj-list').innerHTML = '';
+      $('ls-pj-note').textContent = st.zone === 'inner_city' ? 'Kho dự án chưa tách riêng dự án Nội đô.' : `Kho dự án chưa có dự án thuần ${loaiTxt} có giá/m² ở ${zl}.`;
     }
+    const hub = DATA.hubHref[st.zone];
+    if (hub) ($('ls-sib-hub') as HTMLAnchorElement).href = hub;
 
-    if (syncUrl) {
-      const u = new URL(location.href);
-      u.searchParams.set('khu', curKhu);
-      u.searchParams.set('loai', curLoai);
-      u.searchParams.set('ky', String(curKy));
-      history.replaceState(null, '', u.toString());
-    }
+    if (push) syncUrl();
+  }
+
+  /* ---------- Sự kiện ---------- */
+  let tracked = false;
+  const track = (field: string) => {
+    (window as any).mrtTrack?.('price_history_interact', { field, zone: st.zone, type: st.propertyType, seg: st.marketSegment, tf: st.timeframe, page_path: location.pathname });
+    tracked = true;
   };
+  const bind = (fg: string, apply: (v: string) => void) =>
+    document.querySelectorAll<HTMLButtonElement>(`[data-fg="${fg}"] button`).forEach((b) => b.addEventListener('click', () => { apply(b.dataset.val!); render(); track(fg); }));
+  bind('zone', (v) => { st.zone = v as ZoneId; if (st.compareZone === st.zone) st.compareZone = 'hanoi_all'; });
+  bind('type', (v) => (st.propertyType = v as PropertyTypeId));
+  bind('seg', (v) => (st.marketSegment = v as MarketSegment));
+  bind('tf', (v) => (st.timeframe = v as TimeframeId));
+  bind('mode', (v) => (st.displayMode = v as PriceHistoryState['displayMode']));
+  document.querySelector<HTMLSelectElement>('[data-cmp]')!.addEventListener('change', (e) => { st.compareZone = (e.target as HTMLSelectElement).value as ZoneId | 'none'; render(); track('compare'); });
+  document.querySelectorAll<HTMLButtonElement>('[data-tg]').forEach((b) => b.addEventListener('click', () => {
+    const k = b.dataset.tg!;
+    if (k === 'benchmark') st.benchmarkOverlay = st.benchmarkOverlay === 'none' ? 'savings_6pct' : 'none';
+    else (st as any)[k] = !(st as any)[k];
+    render(); track(k);
+  }));
+  $('lsg-chart').addEventListener('pointerleave', (e) => { if ((e as PointerEvent).pointerType === 'mouse') hideTip(); });
+  document.addEventListener('pointerdown', (e) => { if (!(e.target as Element).closest('#lsg-chart')) hideTip(); });
 
-  document.querySelectorAll<HTMLButtonElement>('[data-fg="khu"] button').forEach((b) =>
-    b.addEventListener('click', () => { curKhu = b.dataset.val!; render(true); })
-  );
-  document.querySelectorAll<HTMLButtonElement>('[data-fg="loai"] button').forEach((b) =>
-    b.addEventListener('click', () => { curLoai = b.dataset.val as LoaiKey; render(true); })
-  );
-  document.querySelectorAll<HTMLButtonElement>('[data-fg="ky"] button').forEach((b) =>
-    b.addEventListener('click', () => { curKy = Number(b.dataset.val) as 1 | 3 | 5; render(true); })
-  );
-
-  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
   document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
     b.addEventListener('click', async () => {
-      render(true);
+      syncUrl();
       try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
       catch { prompt('Chép đường dẫn này:', location.href); }
-    })
-  );
+    }));
+  void tracked; void calm;
 
+  // Vẽ lại khi đổi khổ màn hình (xoay ngang, kéo cửa sổ)
+  let rz = 0, lastW = 0;
+  addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(() => { const w = $('lsg-chart').clientWidth; if (Math.abs(w - lastW) > 20) { lastW = w; render(false); } }, 150); });
   render(false);
+  lastW = $('lsg-chart').clientWidth;
 </script>
 
 <style is:global>
+  .lsg-lede{max-width:760px}
+  /* Bộ lọc gọn: thanh chọn (segmented) */
+  .lsg-filters{padding:14px 18px;margin-bottom:20px;display:flex;flex-direction:column;gap:12px}
+  .lsg-frow{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:flex-end}
+  .lsg-fg{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .lsg-fg-zone{flex:5 1 360px} .lsg-fg-type{flex:4 1 330px} .lsg-fg-seg{flex:3 1 230px}
+  .lsg-fg-tf{flex:0 1 300px} .lsg-fg-cmp{flex:0 1 240px}
+  .lsg-fl{font:700 11.5px/1.2 var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .lsg-seg{display:flex;gap:2px;padding:3px;border-radius:999px;background:#EEF2F6;min-width:0}
+  .lsg-seg button{flex:1 1 0;min-width:0;min-height:40px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:600 14px/1.1 var(--f-head);white-space:nowrap;cursor:pointer;transition:background .15s,color .15s}
+  .lsg-seg button:hover{color:var(--navy);background:rgba(255,255,255,.6)}
+  .lsg-seg button[aria-pressed="true"]{background:var(--navy);color:#fff;box-shadow:0 2px 6px rgba(15,23,42,.18)}
+  .lsg-seg button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+  .lsg-select{position:relative;display:flex;align-items:center}
+  .lsg-select select{appearance:none;-webkit-appearance:none;width:100%;height:46px;padding:0 38px 0 16px;border:0;border-radius:999px;background:#EEF2F6;font:600 14px/1 var(--f-head);color:var(--navy);cursor:pointer}
+  .lsg-select select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .lsg-select svg{position:absolute;right:14px;width:16px;height:16px;pointer-events:none;color:var(--ink-2)}
+  @media (prefers-reduced-motion:reduce){.lsg-seg button{transition:none}}  /* KPI */
+  #lsg-kpis .kpi b span{font:inherit;letter-spacing:inherit;display:inline}
+  #lsg-kpis .kpi b .pos{color:var(--pos)} #lsg-kpis .kpi b .neg{color:var(--neg)}
+  /* Biểu đồ */
+  .lsg-ch{align-items:flex-start;gap:12px}
+  .lsg-mode{flex:none}
+  .lsg-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .lsg-tg{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font:600 13px/1.2 var(--f-head);cursor:pointer}
+  .lsg-tg[aria-pressed="true"]{border-color:var(--navy);color:var(--navy);background:var(--bg)}
+  .lsg-tg:disabled{opacity:.45;cursor:not-allowed}
+  .lsg-tg:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .lsg-tg i{width:14px;height:10px;border-radius:3px;flex:none}
+  .lsg-tg[aria-pressed="false"] i{opacity:.35}
+  .sw-band{background:rgba(200,155,43,.35)} .sw-evt{background:#0F172A;border-radius:50%!important;width:10px!important}
+  .sw-liq{background:rgba(100,116,139,.45)} .sw-inf{background:linear-gradient(90deg,#C89B2B,#E0B442)} .sw-bm{background:repeating-linear-gradient(90deg,#15803D 0 3px,transparent 3px 6px)}
+  .lsg-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:13px;color:var(--ink-2)}
+  .lsg-legend span{display:inline-flex;align-items:center;gap:7px}
+  .lsg-legend i{display:inline-block;width:18px;height:3px;border-radius:2px}
+  .lsg-legend .lg-main{background:#C89B2B;height:3px}
+  .lsg-legend .lg-cmp{background:repeating-linear-gradient(90deg,#0F172A 0 5px,transparent 5px 9px)}
+  .lsg-legend .lg-band{height:10px;background:rgba(200,155,43,.22)}
+  .lsg-legend .lg-bm{background:repeating-linear-gradient(90deg,#15803D 0 3px,transparent 3px 6px)}
+  .lsg-legend .lg-liq{height:10px;width:8px;background:rgba(100,116,139,.3)}
+  .lsg-chart{position:relative;margin-top:8px}
+  .lsg-chart .lsg-svg{width:100%;height:auto;display:block;touch-action:pan-y}
+  .lsg-chart .lsg-svg text{font:600 11.5px/1 var(--f-head);fill:var(--muted)}
+  .lsg-tip{position:absolute;top:8px;z-index:3;min-width:200px;max-width:260px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 12px 28px rgba(15,23,42,.14);font-size:12.5px;pointer-events:none}
+  .lsg-tip>b{display:block;font:700 13.5px/1.3 var(--f-head);color:var(--navy);margin-bottom:6px}
+  .lsg-tip div{display:flex;justify-content:space-between;gap:12px;padding:2px 0;color:var(--ink-2)}
+  .lsg-tip div b{color:var(--navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .lsg-tip b.pos{color:var(--pos)} .lsg-tip b.neg{color:var(--neg)}
+  .lsg-tip .ev{margin:6px 0 0;padding-top:6px;border-top:1px solid var(--line);color:var(--navy);font-weight:600}
+  .lsg-events{list-style:none;margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 24px}
+  .lsg-events li{display:flex;gap:10px;align-items:flex-start;min-width:0}
+  .lsg-events .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font:700 11px/22px var(--f-head);text-align:center}
+  .lsg-events b{display:block;font:700 13.5px/1.35 var(--f-head);color:var(--navy)}
+  .lsg-events small{display:block;font-size:12.5px;line-height:1.45;color:var(--muted)}
+  /* Thanh khoản */
+  .lsg-liq{display:inline-block;text-transform:none;letter-spacing:0;padding:3px 9px;border-radius:999px;font:700 12px/1.2 var(--f-head);font-style:normal;white-space:nowrap}
+  .lsg-liq.liq-hot{background:var(--pos-bg,#DCFCE7);color:var(--pos)}
+  .lsg-liq.liq-balanced{background:var(--track,#EEF2F6);color:var(--ink-2)}
+  .lsg-liq.liq-slow{background:var(--neg-bg,#FEE4E2);color:var(--neg)}
+  /* Bảng */
+  .lsg-tbl td{vertical-align:middle}
+  .lsg-band{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:2px;font-variant-numeric:tabular-nums}
+  .lsg-src{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;color:var(--muted)}
+  .lsg-q{width:24px;height:24px;border-radius:50%;border:1px solid var(--line-2,#CBD5E1);background:#fff;color:var(--navy);font:700 12px/1 var(--f-head);cursor:pointer;position:relative}
+  .lsg-q::after{content:"";position:absolute;inset:-10px}
+  .lsg-q:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .lsg-note{flex-basis:100%;margin:2px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);color:var(--ink-2);line-height:1.55}
+  /* Đọc chu kỳ */
+  .lsg-read{grid-template-columns:auto minmax(0,1fr)}
+  .lsg-read>div{min-width:0}
+  .lsg-read ul{margin:6px 0 0;padding-left:18px;display:grid;gap:8px;line-height:1.6;color:var(--ink-2)}
+  .lsg-read ul b{color:var(--navy)}
+  .lsg-funnel{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .lsg-funnel .btn{height:auto;min-height:44px;padding-top:10px;padding-bottom:10px;white-space:normal;text-align:center;line-height:1.3}
+  .lsg-funnel .btn svg{width:18px;height:18px;flex:none}
   /* Giá chào dự án mới (nội dung sinh bằng JS nên để global, giới hạn trong .ls-proj) */
   .ls-proj .tk-ch{align-items:flex-start}
   .ls-pj-all{flex:none;font:600 14px/1.3 var(--f-head);color:var(--navy);text-decoration:underline;text-underline-offset:3px;padding:6px 0}
@@ -625,6 +749,25 @@ const clientPayload = {
   .ls-pj-list b{flex:none;font-weight:600;color:var(--ink-2)}
   .ls-proj .hint{display:block;margin-top:12px;color:var(--muted);font-size:13px}
   @media (max-width:760px){
+    .lsg-filters{padding:10px 12px;gap:8px}
+    .lsg-frow{flex-direction:column;align-items:stretch;gap:8px}
+    .lsg-fg{flex:none!important;flex-direction:row;align-items:center;gap:8px}
+    .lsg-fl{flex:none;width:66px;font:600 12px/1.25 var(--f-head);letter-spacing:0;text-transform:none;color:var(--ink-2)}
+    .lsg-seg,.lsg-select{flex:1 1 auto;min-width:0}
+    .lsg-seg button{flex:1 1 auto;min-height:40px;padding:0 6px;font-size:13px}
+    .lsg-select select{height:46px;font-size:13.5px}
+    .lsg-ch{flex-direction:column}
+    .lsg-tools{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px -16px 0;padding:0 16px}
+    .lsg-tools::-webkit-scrollbar{display:none}
+    .lsg-tg{flex:none;min-height:40px}
+    .lsg-chart{margin-left:-6px;margin-right:-6px}
+    .lsg-chart .lsg-svg text{font-size:11px}
+    .lsg-tip{min-width:180px;max-width:220px}
+    .lsg-events{grid-template-columns:minmax(0,1fr)}
+    .lsg-mtiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    .lsg-funnel .btn{width:100%;justify-content:center}
+    .lsg-read{grid-template-columns:minmax(0,1fr);padding:18px 16px}
+    .lsg-read>.ico{display:none}
     .ls-proj .tk-ch{flex-direction:column;gap:4px}
     .ls-pj-kpis{grid-template-columns:minmax(0,1fr)}
     .ls-pj-list{grid-template-columns:minmax(0,1fr)}

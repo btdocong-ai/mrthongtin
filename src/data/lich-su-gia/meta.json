@@ -1,0 +1,40 @@
+{
+  "isSampleData": true,
+  "lastUpdatedQuarter": "Q4/2026",
+  "updatedAt": "2026-12-21",
+  "methodologyNote": "Giá trung vị (Median) và dải giá phổ biến (P25–P75) tổng hợp từ bảng hàng chủ đầu tư (sơ cấp) và giao dịch chuyển nhượng thực tế đã lọc tin ảo (thứ cấp). Căn hộ 4 khu: các quý có trên Hub khu vực dùng đúng số của Hub. Hiện là số liệu mẫu để minh hoạ cách đọc chu kỳ.",
+  "events": [
+    {
+      "id": "evt_land_law",
+      "quarter": "2024-Q3",
+      "shortLabel": "Luật Đất đai mới",
+      "detail": "Luật Đất đai, Luật Nhà ở và Luật Kinh doanh BĐS 2023 có hiệu lực sớm từ 01/08/2024.",
+      "impactZones": ["all"],
+      "category": "policy"
+    },
+    {
+      "id": "evt_metro_nhon",
+      "quarter": "2024-Q3",
+      "shortLabel": "Metro Nhổn – Ga HN chạy đoạn trên cao",
+      "detail": "Tuyến metro số 3 vận hành đoạn trên cao Nhổn – Cầu Giấy, hỗ trợ cầu thuê dọc trục phía Tây.",
+      "impactZones": ["west"],
+      "category": "infra"
+    },
+    {
+      "id": "evt_east_bridge",
+      "quarter": "2025-Q3",
+      "shortLabel": "Khởi công cầu Trần Hưng Đạo",
+      "detail": "Cầu Trần Hưng Đạo khởi công, rút ngắn kết nối Long Biên, Gia Lâm với nội đô.",
+      "impactZones": ["east", "hanoi_all"],
+      "category": "infra"
+    },
+    {
+      "id": "evt_east_infra",
+      "quarter": "2025-Q4",
+      "shortLabel": "Hạ tầng cầu kết nối",
+      "detail": "Đẩy mạnh tiến độ các cây cầu vượt sông Hồng và vành đai kết nối khu Đông.",
+      "impactZones": ["east", "hanoi_all"],
+      "category": "infra"
+    }
+  ]
+}
