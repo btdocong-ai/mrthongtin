@@ -1,0 +1,175 @@
+---
+/**
+ * Khối "Hub khu vực" trang chủ (thiết kế chốt 20/12/2026, gói hub-khu-vuc-claude-code).
+ * - < 768px: hàng chip cuộn ngang + 1 thẻ khu; vuốt ngang trên thẻ (> 40px) để chuyển khu, bấm thì mở link.
+ * - ≥ 768px: hàng thẻ ngang 3 thẻ (768–1023px: 2 thẻ), nút tròn trượt phải/trái.
+ * Dữ liệu: collection khu-vuc, khu nào có ô `homeHub` thì hiện, xếp theo `order`. Thêm/bớt khu chỉ cần sửa dữ liệu (CMS).
+ */
+import { getKhuList } from '@/lib/data';
+import { routes, type KhuSlug } from '@/lib/routes';
+
+const ARROW = { dong: 'M6 12h12M13 7l5 5-5 5', tay: 'M18 12H6M11 7l-5 5 5 5', nam: 'M12 6v12M7 13l5 5 5-5', bac: 'M12 18V6M7 11l5-5 5 5' } as const;
+const hubs = (await getKhuList())
+  .filter((k) => k.data.homeHub)
+  .map((k) => {
+    const h = k.data.homeHub!;
+    return { short: k.data.name, label: `Hub ${k.data.name}`, title: h.title, desc: h.desc, color: h.color, soft: h.soft, arrow: ARROW[h.direction], href: routes.hub(k.data.slug as KhuSlug) };
+  });
+// Chấm màu trên chip đang chọn (nền navy): khu màu navy thì chấm trắng cho thấy
+const dotOn = (c: string) => (c.toUpperCase() === '#0F172A' ? '#FFFFFF' : c);
+---
+{hubs.length > 0 && (
+  <div class="hkv" data-hkv aria-label="Hub khu vực">
+    {/* ===== Mobile ===== */}
+    <div class="hkv-m">
+      <div class="hkv-chips" role="tablist" aria-label="Chọn khu vực" data-chips>
+        {hubs.map((h, i) => (
+          <button type="button" role="tab" class="hkv-chip hkv-tap" data-i={i} aria-selected={i === 0 ? 'true' : 'false'} style={`--dot:${h.color};--dot-on:${dotOn(h.color)}`}>
+            <span class="hkv-dot" aria-hidden="true"></span>{h.short}
+          </button>
+        ))}
+      </div>
+      <div class="hkv-stage" data-stage>
+        {hubs.map((h, i) => (
+          <a class="hkv-card hkv-tap" href={h.href} draggable="false" hidden={i !== 0}>
+            <div class="hkv-top">
+              <span class="hkv-label" style={`background:${h.color}`}>{h.label}</span>
+              <span class="hkv-dir" style={`background:${h.soft}`}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d={h.arrow} /></svg></span>
+            </div>
+            <h3>{h.title}</h3>
+            <p>{h.desc}</p>
+          </a>
+        ))}
+      </div>
+      <div class="hkv-dots" aria-hidden="true" data-dots>
+        {hubs.map((_, i) => <span class:list={[{ on: i === 0 }]}></span>)}
+      </div>
+    </div>
+
+    {/* ===== Web ===== */}
+    <div class="hkv-w">
+      <div class="hkv-row" data-row>
+        {hubs.map((h) => (
+          <a class="hkv-card hkv-tap" href={h.href}>
+            <div class="hkv-top">
+              <span class="hkv-label" style={`background:${h.color}`}>{h.label}</span>
+              <span class="hkv-dir" style={`background:${h.soft}`}><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d={h.arrow} /></svg></span>
+            </div>
+            <h3>{h.title}</h3>
+            <p>{h.desc}</p>
+          </a>
+        ))}
+      </div>
+      <button type="button" class="hkv-nav prev hkv-tap" data-prev aria-label="Xem khu trước" hidden>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
+      </button>
+      <button type="button" class="hkv-nav next hkv-tap" data-next aria-label="Xem các khu khác">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg>
+      </button>
+    </div>
+  </div>
+)}
+
+<style>
+  .hkv{--navy:#0F172A;--gold:#C89B2B;--slate:#475569;--line:#E2E8F0;
+    --head:'Plus Jakarta Sans',system-ui,sans-serif;--body:'Be Vietnam Pro',system-ui,sans-serif;
+    color:var(--navy);font-family:var(--body)}
+  .hkv-tap:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+  /* Thẻ dùng chung */
+  .hkv-card{display:flex;flex-direction:column;gap:10px;background:#fff;border:1px solid var(--line);border-radius:22px;
+    box-shadow:0 10px 26px rgba(15,23,42,.07);padding:20px;color:var(--navy);text-decoration:none}
+  .hkv-card[hidden]{display:none}
+  .hkv-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .hkv-label{padding:6px 11px;border-radius:9px;color:#fff;font-size:11px;line-height:1.5;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+  .hkv-dir{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .hkv-card h3{margin:0;font-family:var(--head);font-weight:800;font-size:20px;line-height:1.3;letter-spacing:-.01em;color:var(--navy)}
+  .hkv-card p{margin:0;font-size:15px;line-height:1.55;color:var(--slate)}
+
+  /* ===== Mobile (< 768px) ===== */
+  .hkv-m{display:flex;flex-direction:column;gap:14px}
+  .hkv-chips{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:0 48px 0 16px;position:relative;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    -webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+  .hkv-chips::-webkit-scrollbar{display:none}
+  .hkv-chip{flex:none;height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;
+    box-shadow:0 4px 12px rgba(15,23,42,.05);color:var(--slate);font:inherit;font-size:15px;font-weight:600;
+    display:flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap}
+  .hkv-dot{width:8px;height:8px;border-radius:50%;background:var(--dot)}
+  .hkv-chip[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .hkv-chip[aria-selected="true"] .hkv-dot{background:var(--dot-on)}
+  .hkv-stage{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .hkv-dots{display:flex;justify-content:center;align-items:center;gap:6px;height:8px}
+  .hkv-dots span{width:6px;height:6px;border-radius:3px;background:#CBD5E1;transition:width .2s}
+  .hkv-dots span.on{width:18px;background:var(--gold)}
+
+  /* ===== Web (>= 768px) ===== */
+  .hkv-w{display:none;position:relative}
+  .hkv-row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 2px 16px}
+  .hkv-row::-webkit-scrollbar{display:none}
+  .hkv-row .hkv-card{flex:0 0 calc((100% - 40px) / 3);scroll-snap-align:start;padding:28px;gap:12px;transition:transform .2s,box-shadow .2s}
+  .hkv-row .hkv-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(15,23,42,.10)}
+  .hkv-row .hkv-card h3{font-size:22px}
+  .hkv-row .hkv-card p{font-size:16px}
+  .hkv-nav{position:absolute;top:calc(50% - 30px);width:48px;height:48px;padding:0;border-radius:50%;border:1px solid var(--line);background:#fff;
+    box-shadow:0 8px 20px rgba(15,23,42,.12);display:flex;align-items:center;justify-content:center;cursor:pointer}
+  .hkv-nav.next{right:-14px}
+  .hkv-nav.prev{left:-14px}
+  .hkv-nav[hidden]{display:none}
+
+  @media (min-width:768px){ .hkv-m{display:none} .hkv-w{display:block} }
+  @media (min-width:768px) and (max-width:1023px){ .hkv-row .hkv-card{flex-basis:calc((100% - 20px) / 2)} }
+  @media (prefers-reduced-motion:reduce){ .hkv-row{scroll-behavior:auto} .hkv-row .hkv-card,.hkv-dots span{transition:none} .hkv-row .hkv-card:hover{transform:none} }
+</style>
+
+<script>
+  const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-hkv]').forEach((root) => {
+    /* ---------- Mobile: chip + 1 thẻ + vuốt ---------- */
+    const chipBar = root.querySelector<HTMLElement>('[data-chips]')!;
+    const chips = [...chipBar.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    const cards = [...stage.querySelectorAll<HTMLAnchorElement>('a')];
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dots] span')];
+    let cur = 0;
+
+    const show = (i: number) => {
+      cur = Math.max(0, Math.min(cards.length - 1, i));
+      cards.forEach((c, k) => (c.hidden = k !== cur));
+      chips.forEach((b, k) => b.setAttribute('aria-selected', String(k === cur)));
+      dots.forEach((d, k) => d.classList.toggle('on', k === cur));
+      const el = chips[cur];
+      chipBar.scrollTo({ left: el.offsetLeft - (chipBar.clientWidth - el.offsetWidth) / 2, behavior: calm() ? 'auto' : 'smooth' });
+    };
+    chips.forEach((b, k) => b.addEventListener('click', () => show(k)));
+
+    // Vuốt ngang trên thẻ để chuyển khu; bấm (không vuốt) thì mở link của khu.
+    let x0: number | null = null, swiped = false;
+    stage.addEventListener('pointerdown', (e) => { x0 = e.clientX; swiped = false; });
+    stage.addEventListener('pointercancel', () => { x0 = null; });
+    stage.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      x0 = null;
+      if (Math.abs(dx) > 40) { swiped = true; show(cur + (dx < 0 ? 1 : -1)); }
+    });
+    stage.addEventListener('click', (e) => { if (swiped) { e.preventDefault(); swiped = false; } });
+
+    /* ---------- Web: hàng thẻ + nút trượt ---------- */
+    const row = root.querySelector<HTMLElement>('[data-row]')!;
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const step = () => { const c = row.querySelector<HTMLElement>('a'); return c ? c.offsetWidth + 20 : row.clientWidth; };
+    const syncNav = () => {
+      const max = row.scrollWidth - row.clientWidth - 2;
+      prev.hidden = row.scrollLeft <= 2;
+      next.hidden = row.scrollLeft >= max;
+    };
+    next.addEventListener('click', () => row.scrollBy({ left: step(), behavior: calm() ? 'auto' : 'smooth' }));
+    prev.addEventListener('click', () => row.scrollBy({ left: -step(), behavior: calm() ? 'auto' : 'smooth' }));
+    row.addEventListener('scroll', syncNav, { passive: true });
+    window.addEventListener('resize', syncNav);
+    syncNav();
+  });
+</script>

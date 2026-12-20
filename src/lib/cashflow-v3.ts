@@ -766,6 +766,106 @@ export function readResult(input: CashflowInput, sim: SimResult, exitStats: Exit
   return out;
 }
 
+/** Số liệu cấu hình chung trong CMS (mục Giả định Tính dòng tiền, settings.cashflow) */
+export interface CashflowSettings {
+  giaCan: number; tyLeVay: number; laiUuDai: number; thangUuDai: number; laiThaNoi: number; soNam: number;
+  tienThue: number; thangTrong: number; chiPhiVanHanh: number; tangGiaThue: number; phiMua: number;
+}
+
+/**
+ * Bộ số mặc định DÙNG CHUNG cho công cụ đầy đủ, ô Tính nhanh và dòng tiền trang dự án:
+ * giá căn từ CMS → loại hình Chung cư → kịch bản Mua cho thuê ngay → các giả định còn lại từ CMS.
+ */
+export function defaultInputFromSettings(c: CashflowSettings): CashflowInput {
+  let d: CashflowInput = {
+    scenarioPreset: 'secondary_rent_now',
+    propertyType: 'apartment',
+    propertyPrice: c.giaCan * 1e9,
+    bankValuationRatio: 95,
+    ltvOnPrice: c.tyLeVay,
+    buyFeeRate: c.phiMua,
+    maintenanceFundRate: 0,
+    capexFurniture: 0,
+    handoverMonths: 0,
+    fitoutAndLeaseUpMonths: 0,
+    gracePeriodMonths: 0,
+    earlyPaymentDiscountPct: 0,
+    promoRate: c.laiUuDai,
+    promoMonths: c.thangUuDai,
+    floatingRate: c.laiThaNoi,
+    loanYears: c.soNam,
+    repaymentMethod: 'equal_principal',
+    shockMode: 'flat_post_promo',
+    shockRateDelta: 0,
+    shockStartMonth: c.thangUuDai + 1,
+    shockDurationMonths: 24,
+    lumpSumPrepayments: [],
+    monthlyRent: c.tienThue * 1e6,
+    rentGrowthRate: c.tangGiaThue,
+    vacancyMonthsPerYear: c.thangTrong,
+    operatingCostPct: c.chiPhiVanHanh,
+    managementFeePerMonth: 1_800_000,
+    brokerRenewalMonths: 0.5,
+    avgLeaseYears: 1.5,
+    fireInsurancePct: 0.1,
+    rentalTaxEnabled: true,
+    rentalTaxThreshold: 1_000_000_000, // anh chốt 21/12/2026: ngưỡng chịu thuế cho thuê 1 tỷ/năm
+    otherAnnualRentalIncome: 0,
+    refitCycleYears: 7,
+    refitCostPct: 3.5,
+    inflationRate: 4,
+    showRealPurchasingPower: false,
+    exitYear: 5,
+    expectedAppreciationRate: 6,
+    sellCostPct: 3,
+    earlyRepaymentPenaltyPct: 1,
+    savingsBenchmarkRate: 6,
+  };
+  d = applyScenarioPreset(applyPropertyPreset(d, 'apartment'), 'secondary_rent_now');
+  Object.assign(d, {
+    ltvOnPrice: c.tyLeVay,
+    promoRate: c.laiUuDai,
+    promoMonths: c.thangUuDai,
+    floatingRate: c.laiThaNoi,
+    loanYears: c.soNam,
+    monthlyRent: c.tienThue * 1e6,
+    vacancyMonthsPerYear: c.thangTrong,
+    operatingCostPct: c.chiPhiVanHanh,
+    rentGrowthRate: c.tangGiaThue,
+    buyFeeRate: c.phiMua,
+    shockStartMonth: c.thangUuDai + 1,
+  });
+  return d;
+}
+
+/**
+ * Tính nhanh 1 căn (ô Tính nhanh trang chủ, thẻ dòng tiền trang dự án, quiz): lãi cố định, trả đều,
+ * mọi giả định khác lấy y như công cụ đầy đủ. Đầu vào: giá TỶ, thuê TRIỆU/tháng. Kết quả tính bằng TRIỆU.
+ * Mở công cụ đầy đủ với ?gia=&tyLeVay=&tienThue=&laiUuDai=&laiThaNoi=&thangUuDai=0&soNam=&cachTra=nien-kim sẽ ra đúng số này.
+ */
+export function quickCashflow(c: CashflowSettings, giaTy: number, ltv: number, lai: number, soNam: number, thueTr: number) {
+  const input: CashflowInput = {
+    ...defaultInputFromSettings(c),
+    propertyPrice: giaTy * 1e9,
+    ltvOnPrice: ltv,
+    monthlyRent: thueTr * 1e6,
+    promoRate: lai,
+    floatingRate: lai,
+    promoMonths: 0,
+    shockStartMonth: 1,
+    loanYears: Math.max(1, Math.min(35, Math.round(soNam))),
+    repaymentMethod: 'annuity',
+  };
+  const sim = simulateCashflow(input);
+  const m1 = sim.firstRentMonth;
+  return {
+    tra: m1.totalDebtService / 1e6,
+    thueRong: m1.netRent / 1e6,
+    dongTien: m1.operatingCashflow / 1e6,
+    vay: sim.actualLoan / 1e6,
+    namDuong: sim.firstPositiveYear,
+  };
+}
 /* ===== Định dạng ===== */
 export const fmtTrV = (vnd: number, sign = false) =>
   `${sign ? (vnd >= 0 ? '+' : '−') : vnd < 0 ? '−' : ''}${(Math.abs(vnd) / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr`;

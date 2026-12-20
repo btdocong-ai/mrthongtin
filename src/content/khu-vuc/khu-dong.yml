@@ -21,6 +21,12 @@ stats:
     value: 2,4–2,8%/năm
     note: Trung bình HN (Q3–Q4/2026)
 statsNote: Số liệu thị trường tổng hợp đến T12/2026
+homeHub:
+  title: "Khu Đông: Hạ tầng đi trước, giá đi sau"
+  desc: "Khu Đông vẫn là nơi hạ tầng chạy thật nhiều nhất, nhưng giá đã đi trước một nhịp."
+  color: "#C89B2B"
+  soft: "#FBF3E0"
+  direction: dong
 mapStyle: khu-dong
 capitalTiers:
   - tamTien: duoi-4

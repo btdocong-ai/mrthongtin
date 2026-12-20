@@ -5,7 +5,7 @@
  */
 import '@/styles/project-module.css';
 import { routes, type KhuSlug } from '@/lib/routes';
-import { links } from '@/lib/site';
+import { links, settings } from '@/lib/site';
 import { unitRow, projectCashflow, type DuAn, type HaTang, type KhuVuc, type BaiPhanTich } from '@/lib/data';
 import { HA_TANG_STATUS } from '@/lib/labels';
 import { fmtNum, fmtTr } from '@/lib/cashflow';
@@ -454,7 +454,7 @@ const initPayload = {
           </div>
         )}
         <div class="pm-cta-row" style="margin-top:14px">
-          <a class="pm-btn pm-btn-outline" href={routes.tinhDongTien()}>Mở công cụ tính dòng tiền đầy đủ</a>
+          <a class="pm-btn pm-btn-outline" href={d.rentPerMonth && cf50.gia ? routes.tinhDongTien({ gia: cf50.gia, tyLeVay: 50, tienThue: cf50.thue, cachTra: 'nien-kim', lai: settings.cashflow.laiNhanh, soNam: settings.cashflow.soNam }) : routes.tinhDongTien()}>Mở công cụ tính dòng tiền đầy đủ</a>
         </div>
       </div>
     )}

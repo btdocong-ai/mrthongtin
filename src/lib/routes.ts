@@ -52,8 +52,18 @@ export const routes = {
   baiPhanTich: (slug: string, anchor?: string) =>
     `/tra-cuu-du-an/bai-phan-tich/${slug}/` + (anchor ? `#${anchor}` : ''),
   khoCongCu: () => '/kho-cong-cu/',
-  tinhDongTien: (q?: { cachTra?: 'nien-kim' | 'goc-deu' }) =>
-    '/kho-cong-cu/tinh-dong-tien/' + (q?.cachTra ? `?cachTra=${q.cachTra}` : ''),
+  /** Mở công cụ đầy đủ, có thể mang theo số (giá TỶ, thuê TRIỆU, lãi cố định → thangUuDai=0) */
+  tinhDongTien: (q?: { cachTra?: 'nien-kim' | 'goc-deu'; gia?: number; tyLeVay?: number; tienThue?: number; lai?: number; soNam?: number }) => {
+    const p = new URLSearchParams();
+    if (q?.gia != null) p.set('gia', String(q.gia));
+    if (q?.tyLeVay != null) p.set('tyLeVay', String(q.tyLeVay));
+    if (q?.tienThue != null) p.set('tienThue', String(q.tienThue));
+    if (q?.cachTra) p.set('cachTra', q.cachTra);
+    if (q?.lai != null) { p.set('laiUuDai', String(q.lai)); p.set('laiThaNoi', String(q.lai)); p.set('thangUuDai', '0'); }
+    if (q?.soNam != null) p.set('soNam', String(q.soNam));
+    const s = p.toString();
+    return '/kho-cong-cu/tinh-dong-tien/' + (s ? `?${s}` : '');
+  },
   heThongGiaoDien: () => '/he-thong-giao-dien/',
   mienTru: () => '/mien-tru-trach-nhiem/',
   baoMat: () => '/chinh-sach-bao-mat/',

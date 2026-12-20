@@ -4,10 +4,11 @@
  * - Desktop (≥1024px): trái 7 cột = 3 thanh trượt + ô Lãi suất/Kỳ hạn + 4 nút lãi nhanh + ghi chú;
  *   phải 5 cột = thẻ KPI dòng tiền, 3 thanh so sánh vay 40/50/60%, kết luận, nút Mở công cụ đầy đủ.
  * - Mobile (<1024px): thẻ KPI lên đầu, ẩn mốc min/max, thanh so sánh và kết luận để gọn ~1 màn hình.
- * Công thức: Vay = Giá × tỷ lệ vay; Thuê ròng = Thuê × 0,75; Trả NH = PMT(lãi tháng, số tháng, tiền vay);
- * Dòng tiền ròng = Thuê ròng − Trả NH. Công cụ đầy đủ (/kho-cong-cu/tinh-dong-tien/) tính chi tiết hơn.
+ * Công thức: bộ tính 3.0 (quickCashflow trong src/lib/cashflow-v3.ts), lãi cố định, trả đều, mọi giả định khác y như công cụ đầy đủ.
+ * Bấm Mở công cụ đầy đủ sẽ ra đúng con số đang thấy ở đây.
  */
 import { settings } from '@/lib/site';
+import type { CashflowSettings } from '@/lib/cashflow-v3';
 import { routes } from '@/lib/routes';
 
 const c = settings.cashflow;
@@ -20,7 +21,7 @@ const sliders = [
   { k: 'thue', label: 'Tiền thuê mỗi tháng', min: 0, max: 60, step: 0.5, value: 28, lo: '0 tr', hi: '60 tr' },
 ];
 ---
-<div class="cfq rounded-3xl bg-white border border-slate-200/80 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12" data-cfq data-full-base={routes.tinhDongTien()}>
+<div class="cfq rounded-3xl bg-white border border-slate-200/80 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12" data-cfq data-full-base={routes.tinhDongTien()} data-cf-settings={JSON.stringify(c satisfies CashflowSettings)}>
   {/* ===== Cột nhập ===== */}
   <div class="lg:col-span-7 order-2 lg:order-1 p-3 lg:p-7 space-y-2.5 lg:space-y-5">
     {sliders.map((s) => (
@@ -41,7 +42,7 @@ const sliders = [
       </div>
       <div class="flex flex-col gap-1">
         <label for={`${uid}-nam`} class="text-[13px] lg:text-sm font-semibold text-slate-600">Kỳ hạn (năm)</label>
-        <input id={`${uid}-nam`} class="cfq-in" type="number" inputmode="numeric" min="1" max="40" step="1" value={c.soNam} data-q="nam" />
+        <input id={`${uid}-nam`} class="cfq-in" type="number" inputmode="numeric" min="1" max="35" step="1" value={c.soNam} data-q="nam" />
       </div>
     </div>
 
@@ -51,7 +52,7 @@ const sliders = [
       ))}
     </div>
 
-    <p class="text-[11px] tracking-tight lg:tracking-normal lg:text-xs leading-snug text-slate-500" data-note>*Thuê ròng ~75% giá thuê (đã trừ thuế, phí &amp; 1 tháng trống).<span class="hidden lg:inline"> Trả ngân hàng tính đều hằng tháng (gốc + lãi). Kết quả để tham khảo.</span></p>
+    <p class="text-[11px] tracking-tight lg:tracking-normal lg:text-xs leading-snug text-slate-500" data-note>*Thuê ròng đã trừ tháng trống, sửa chữa, môi giới, bảo hiểm, thuế (như công cụ đầy đủ).<span class="hidden lg:inline"> Trả ngân hàng tính đều hằng tháng (gốc + lãi). Kết quả để tham khảo.</span></p>
   </div>
 
   {/* ===== Cột kết quả ===== */}
@@ -102,13 +103,8 @@ const sliders = [
 
 <script>
   import { fmtTr, fmtNum } from '@/lib/cashflow';
+  import { quickCashflow, type CashflowSettings } from '@/lib/cashflow-v3';
 
-  // Trả đều hằng tháng (PMT). von: triệu đồng; laiNam: %/năm; soNam: năm.
-  const pmt = (von: number, laiNam: number, soNam: number) => {
-    const r = laiNam / 100 / 12, n = Math.max(1, Math.round(soNam * 12));
-    return r === 0 ? von / n : (von * r) / (1 - Math.pow(1 + r, -n));
-  };
-  const THUE_RONG = 0.75;
   const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
   // Lớp màu thẻ KPI (viết đủ để Tailwind tạo class)
   const POS = ['bg-emerald-50/90', 'border-emerald-200'], NEG = ['bg-rose-50/90', 'border-rose-200'];
@@ -121,17 +117,18 @@ const sliders = [
     const full = root.querySelector<HTMLAnchorElement>('[data-full]')!;
     let tracked = false;
 
+    const cfs = JSON.parse(root.dataset.cfSettings!) as CashflowSettings;
+    // Bộ tính 3.0: đúng giả định của công cụ đầy đủ (tháng trống, sửa chữa, môi giới, bảo hiểm, thuế)
     const tinh = (gia: number, vay: number, thue: number, lai: number, nam: number) => {
-      const tra = pmt(gia * 1000 * (vay / 100), lai, nam);
-      const rong = thue * THUE_RONG;
-      return { tra, rong, cf: rong - tra };
+      const r = quickCashflow(cfs, gia, vay, lai, nam, thue);
+      return { tra: r.tra, rong: r.thueRong, cf: r.dongTien, vay: r.vay };
     };
 
     const run = () => {
       const gia = Number(q('gia').value), vay = Number(q('vay').value), thue = Number(q('thue').value);
       // Ô nhập: để trống / ngoài khoảng thì tính theo giá trị gần nhất hợp lệ
       const lai = clamp(Number(q('lai').value) || 0, 0, 25);
-      const nam = clamp(Number(q('nam').value) || 1, 1, 40);
+      const nam = clamp(Number(q('nam').value) || 1, 1, 35);
       root.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((el) =>
         el.style.setProperty('--p', `${((Number(el.value) - Number(el.min)) / (Number(el.max) - Number(el.min))) * 100}%`));
       chips.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.lai) === lai)));
@@ -139,7 +136,7 @@ const sliders = [
       const r = tinh(gia, vay, thue, lai, nam);
       const duong = r.cf >= 0;
       v('gia').textContent = `${fmtNum(gia)} tỷ`;
-      v('vay').textContent = `${vay}% · ${fmtNum((gia * vay) / 100, 2)} tỷ`;
+      v('vay').textContent = `${vay}% · ${fmtNum(r.vay / 1000, 2)} tỷ`;
       v('thue').textContent = `${fmtNum(thue)} tr`;
       v('tra').textContent = fmtTr(r.tra);
       v('rong').textContent = fmtTr(r.rong);

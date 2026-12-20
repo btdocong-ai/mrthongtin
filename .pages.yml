@@ -309,6 +309,18 @@ content:
           - { name: value, label: Giá trị, type: string, required: true }
           - { name: note, label: Ghi chú, type: string }
       - { name: statsNote, label: 'Chú thích dưới 4 chỉ số (ví dụ: Số liệu thị trường tổng hợp đến T12/2026)', type: string }
+      - name: homeHub
+        label: Thẻ khu ở khối Hub khu vực trang chủ (bỏ trống thì không hiện)
+        type: object
+        fields:
+          - { name: title, label: Tiêu đề thẻ, type: string, required: true }
+          - { name: desc, label: Mô tả ngắn, type: text, required: true }
+          - { name: color, label: 'Màu nhãn (ví dụ #C89B2B)', type: string }
+          - { name: soft, label: 'Màu nền vòng mũi tên (ví dụ #FBF3E0)', type: string }
+          - name: direction
+            label: Hướng mũi tên
+            type: select
+            options: { values: [{ value: dong, label: Đông (sang phải) }, { value: tay, label: Tây (sang trái) }, { value: nam, label: Nam (xuống) }, { value: bac, label: Bắc (lên) }] }
       - name: mapStyle
         label: Kiểu sơ đồ
         type: select

@@ -2,7 +2,7 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { routes, type KhuSlug } from './routes';
 import settings from '@/data/settings.json';
-import { quick } from './cashflow';
+import { quickCashflow } from './cashflow-v3';
 import { isExcludedSlug } from './timeline-data';
 
 export type DuAn = CollectionEntry<'du-an'>;
@@ -38,13 +38,17 @@ export async function resolveMany<C extends 'du-an' | 'ha-tang' | 'khu-vuc' | 'g
   return out.filter(Boolean) as CollectionEntry<C>[];
 }
 
-/** Dòng tiền căn mẫu của dự án ở 2 mức vay (trang chủ, thẻ kết quả). */
+/**
+ * Dòng tiền căn mẫu của dự án ở 1 mức vay (trang dự án, bài phân tích, quiz trang chủ).
+ * Dùng bộ tính 3.0 với đúng giả định của công cụ Tính dòng tiền đầy đủ (lãi nhanh cố định, trả đều).
+ * Đơn vị: tiền tháng TRIỆU, tienMat TRIỆU (vốn tự có, chưa gồm phí).
+ */
 export function projectCashflow(p: DuAn, ltv: number) {
   const gia = p.data.sampleUnitPrice ?? p.data.priceFrom ?? 0;
   const thue = p.data.rentPerMonth ?? 0;
   const c = settings.cashflow;
-  const r = quick(gia, ltv, c.laiNhanh, c.soNam, thue, { thangTrong: c.thangTrong, chiPhiVanHanh: c.chiPhiVanHanh, tangGiaThue: c.tangGiaThue, tinhThue: true });
-  return { gia, thue, dongTien: r.thang1.dongTien, tra: r.thang1.tra, tienMat: gia * 1000 * (1 - ltv / 100), namDuong: r.namDuong };
+  const r = quickCashflow(c, gia, ltv, c.laiNhanh, c.soNam, thue);
+  return { gia, thue, dongTien: r.dongTien, tra: r.tra, thueRong: r.thueRong, tienMat: gia * 1000 * (1 - ltv / 100), namDuong: r.namDuong };
 }
 
 /** Lộ trình đọc 5 bước dựa trên một dự án: Hồ sơ → So sánh → Hub → Bài toán tiền → Nhận định. */

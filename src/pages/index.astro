@@ -6,13 +6,13 @@ import Icon from '@/components/chung/Icon.astro';
 import DatLichTuVan from '@/components/chung/DatLichTuVan.astro';
 import HomeQuiz from '@/components/home/HomeQuiz.astro';
 import CashFlowQuick from '@/components/cong-cu/CashFlowQuick.astro';
-import { routes, type KhuSlug } from '@/lib/routes';
+import HubKhuVuc from '@/components/home/HubKhuVuc.astro';
+import { routes } from '@/lib/routes';
 import { settings, links } from '@/lib/site';
-import { getGocNhinList, getKhuList } from '@/lib/data';
+import { getGocNhinList } from '@/lib/data';
 import { TAM_TIEN_LABEL } from '@/lib/labels';
 
 const posts = await getGocNhinList();
-const khu = await getKhuList();
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 const reads = posts.slice(0, 6);
 ---
@@ -42,16 +42,7 @@ const reads = posts.slice(0, 6);
   </div></section>
 
   <section class="h3-sec"><div class="wrap">
-    <div class="pa-paths">
-      {khu.slice(0, 3).map((k) => (
-        <a class="bento pa-path" href={routes.hub(k.data.slug as KhuSlug)}>
-          <span class="eyebrow">Hub {k.data.name}</span>
-          <h3>{k.data.titleLead} {k.data.titleEm}</h3>
-          <p>{k.data.expert?.quote ?? k.data.lede}</p>
-          <span class="go">Xem hạ tầng và dự án <Icon name="arrow" /></span>
-        </a>
-      ))}
-    </div>
+    <HubKhuVuc />
   </div></section>
 
   <section class="h3-sec" id="tinh-nhanh"><div class="wrap">

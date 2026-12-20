@@ -21,6 +21,12 @@ stats:
     value: 2,4–2,8%/năm
     note: Trung bình HN (Q3–Q4/2026)
 statsNote: Số liệu thị trường tổng hợp đến T12/2026
+homeHub:
+  title: "Khu Bắc: Kỳ vọng lớn, cần nhìn tiến độ thật trước khi xuống tiền"
+  desc: "Đông Anh, Mê Linh và Sóc Sơn. Làn sóng đầu tư công quy mô lớn và các đại đô thị đa mục tiêu."
+  color: "#475569"
+  soft: "#EDF0F4"
+  direction: bac
 mapStyle: khu-dong
 capitalTiers:
   - tamTien: duoi-4

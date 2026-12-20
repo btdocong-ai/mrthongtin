@@ -19,68 +19,12 @@ import {
   type CashflowInput,
 } from '@/lib/cashflow-v3';
 
+import { defaultInputFromSettings } from '@/lib/cashflow-v3';
 const c = settings.cashflow;
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 
-// Mặc định: giá căn từ CMS → loại hình Chung cư → kịch bản Mua cho thuê ngay → các giả định còn lại từ CMS
-let d: CashflowInput = {
-  scenarioPreset: 'secondary_rent_now',
-  propertyType: 'apartment',
-  propertyPrice: c.giaCan * 1e9,
-  bankValuationRatio: 95,
-  ltvOnPrice: c.tyLeVay,
-  buyFeeRate: c.phiMua,
-  maintenanceFundRate: 0,
-  capexFurniture: 0,
-  handoverMonths: 0,
-  fitoutAndLeaseUpMonths: 0,
-  gracePeriodMonths: 0,
-  earlyPaymentDiscountPct: 0,
-  promoRate: c.laiUuDai,
-  promoMonths: c.thangUuDai,
-  floatingRate: c.laiThaNoi,
-  loanYears: c.soNam,
-  repaymentMethod: 'equal_principal',
-  shockMode: 'flat_post_promo',
-  shockRateDelta: 0,
-  shockStartMonth: c.thangUuDai + 1,
-  shockDurationMonths: 24,
-  lumpSumPrepayments: [],
-  monthlyRent: c.tienThue * 1e6,
-  rentGrowthRate: c.tangGiaThue,
-  vacancyMonthsPerYear: c.thangTrong,
-  operatingCostPct: c.chiPhiVanHanh,
-  managementFeePerMonth: 1_800_000,
-  brokerRenewalMonths: 0.5,
-  avgLeaseYears: 1.5,
-  fireInsurancePct: 0.1,
-  rentalTaxEnabled: true,
-  rentalTaxThreshold: 1_000_000_000, // anh chốt 21/12/2026: ngưỡng chịu thuế cho thuê 1 tỷ/năm
-  otherAnnualRentalIncome: 0,
-  refitCycleYears: 7,
-  refitCostPct: 3.5,
-  inflationRate: 4,
-  showRealPurchasingPower: false,
-  exitYear: 5,
-  expectedAppreciationRate: 6,
-  sellCostPct: 3,
-  earlyRepaymentPenaltyPct: 1,
-  savingsBenchmarkRate: 6,
-};
-d = applyScenarioPreset(applyPropertyPreset(d, 'apartment'), 'secondary_rent_now');
-Object.assign(d, {
-  ltvOnPrice: c.tyLeVay,
-  promoRate: c.laiUuDai,
-  promoMonths: c.thangUuDai,
-  floatingRate: c.laiThaNoi,
-  loanYears: c.soNam,
-  monthlyRent: c.tienThue * 1e6,
-  vacancyMonthsPerYear: c.thangTrong,
-  operatingCostPct: c.chiPhiVanHanh,
-  rentGrowthRate: c.tangGiaThue,
-  buyFeeRate: c.phiMua,
-  shockStartMonth: c.thangUuDai + 1,
-});
+// Mặc định dùng chung với ô Tính nhanh và trang dự án (src/lib/cashflow-v3.ts)
+const d = defaultInputFromSettings(c);
 
 type F = { k: keyof CashflowInput; url?: string; label: string; u: string; step: number; scale?: number; min?: number; max?: number; hint?: string };
 const sl: Record<string, F> = {

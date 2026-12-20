@@ -21,6 +21,12 @@ stats:
     value: 2,4–2,8%/năm
     note: Trung bình HN (Q3–Q4/2026)
 statsNote: Số liệu thị trường tổng hợp đến T12/2026
+homeHub:
+  title: "Khu Nam: Giá còn mềm, hạ tầng đang mở"
+  desc: "Hoàng Mai, Thanh Trì và Thường Tín. Khu dân cư hiện hữu đông, căn hộ cho thuê nhanh, đất xa hơn chờ đường mới."
+  color: "#B4472B"
+  soft: "#F7E8E3"
+  direction: nam
 mapStyle: khu-nam
 capitalTiers:
   - tamTien: duoi-4

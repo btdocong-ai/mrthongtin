@@ -21,6 +21,12 @@ stats:
     value: 2,4–2,8%/năm
     note: Trung bình HN (Q3–Q4/2026)
 statsNote: Số liệu thị trường tổng hợp đến T12/2026
+homeHub:
+  title: "Khu Tây: Hạ tầng đã có, giá đã ở mức cao"
+  desc: "Nam Từ Liêm, Hà Đông và Hoài Đức. Metro và Đại lộ Thăng Long đã chạy, cầu người thuê là dân văn phòng."
+  color: "#0F172A"
+  soft: "#E6EBF2"
+  direction: tay
 mapStyle: khu-dong
 capitalTiers:
   - tamTien: duoi-4
