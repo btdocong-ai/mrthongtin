@@ -1,23 +1,30 @@
 ---
 slug: cara-365
-name: "Cara 365"
+name: Cara 365
 khu: mien-trung
-district: "Cam Ranh"
-province: "Khánh Hòa"
-address: "Khu vực Bãi Dài, phường Cam Nghĩa, thành phố Cam Ranh, tỉnh Khánh Hoà"
-developer: "Đang cập nhật"
-types: ["Chung cư"]
+district: Cam Ranh
+province: Khánh Hòa
+address: Bãi Dài, TP. Cam Ranh, Khánh Hòa (thuộc siêu đô thị CaraWorld 800 ha)
+developer: KN Holdings (Cam Ranh)
+types:
+  - Liền kề
+  - Biệt thự
+  - Shophouse
 status: sap
-scale: "8 toà"
-area: ""
+priceFrom: 7.2
+priceTo: 10.5
+pricePerM2: 76.5
+handover: Dự kiến bàn giao 2027
+scale: Phân khu thấp tầng/thương mại trong đại đô thị CaraWorld 800 ha
+area: 800 ha
 density: ""
-legal: "Sở hữu đến năm 2085"
+legal: Sổ hồng lâu dài
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/cara-365.webp
     label: Phối cảnh tổng thể
-    alt: "Phối cảnh tổng thể dự án Cara 365, Cam Ranh, Khánh Hòa"
-updated: 2026-12-19
+    alt: Phối cảnh tổng thể dự án Cara 365, Cam Ranh, Khánh Hòa
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -28,3 +35,19 @@ Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và
 Chủ đầu tư giới thiệu dự án là “Tổ hợp căn hộ du lịch giải trí âm nhạc All-In-One thế hệ mới tại Cara World Cam Ranh”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | Phân khu thấp tầng/thương mại trong đại đô thị CaraWorld 800 ha |
+| **Cơ cấu diện tích** | Nhà phố: 108–120m² (dự kiến) |
+| **Đơn giá tham chiếu** | 65 – 88 tr/m² (Rumor dự kiến) |
+| **Tổng tiền dự kiến** | Nhà phố: 7,2 – 10,5 tỷ (dự kiến) |
+| **Loại giá** | Rumor dự kiến |
+| **Biến động giá (2–5 năm)** | Chưa mở bán |
+| **Xu hướng giá hiện tại** | Đang chờ thông tin mở bán |
+| **Tiện ích nổi bật** | Sân Golf KN Golf Links 27 hố, 38 đại tiện ích CaraWorld, bãi biển Bãi Dài 4,7 km |
+| **Môi trường sống** | Nghỉ dưỡng biển cao cấp sở hữu lâu dài |
+| **Ban quản lý & Phí dịch vụ** | KN Holdings / Quốc tế |
+| **Kết nối đi lại** | Liền kề sân bay quốc tế Cam Ranh (5 phút) |

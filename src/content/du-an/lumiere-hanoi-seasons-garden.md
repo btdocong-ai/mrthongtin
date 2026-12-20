@@ -1,25 +1,29 @@
 ---
 slug: lumiere-hanoi-seasons-garden
-name: "Lumière Hanoi Seasons Garden"
+name: Lumière Hanoi Seasons Garden
 khu: khu-tay
-district: "Thanh Xuân"
+district: Thanh Xuân
 province: Hà Nội
-address: "Đường Nguyễn Trãi, Thanh Xuân, Hà Nội"
-developer: "Masterise Homes"
-types: ["Chung cư"]
+address: KĐT Vinhomes Smart City, Nam Từ Liêm, Hà Nội
+developer: Masterise Homes
+types:
+  - Chung cư
 status: mo
-priceFrom: 6.5
-priceTo: 30.1
-scale: ""
-area: "82.820 m2"
+priceFrom: 2.9
+priceTo: 12.5
+pricePerM2: 103.5
+handover: Dự kiến bàn giao 2027–2028
+scale: Phân khu cao tầng dòng Lumière (gồm 2–4 tòa cao 38–39 tầng, mật độ thấp)
+area: 82.820 m2
 density: ""
-legal: ""
+legal: Sổ hồng lâu dài
+serviceFee: 23500
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/lumiere-hanoi-seasons-garden.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án Lumière Hanoi Seasons Garden"
-updated: 2026-12-19
+    alt: Phối cảnh dự án Lumière Hanoi Seasons Garden
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +34,19 @@ Giá chào bán đang từ khoảng 6,5 tỷ đến 30,1 tỷ một căn, tuỳ 
 Chủ đầu tư giới thiệu dự án là “Masterise cao xà lá - mảnh vườn nuôi dưỡng giá trị thời gian trân quý”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | Phân khu cao tầng dòng Lumière (gồm 2–4 tòa cao 38–39 tầng, mật độ thấp) |
+| **Cơ cấu diện tích** | Studio: 30–35m²; 1PN+: 45–50m²; 2PN: 62–75m²; 3PN: 88–112m² |
+| **Đơn giá tham chiếu** | 92 – 115 tr/m² (+10% tham chiếu) |
+| **Tổng tiền dự kiến** | Studio: 2,9 – 3,8 tỷ; 1PN+: 4,2 – 5,5 tỷ; 2PN: 5,8 – 8,2 tỷ; 3PN: 8,5 – 12,5 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp) |
+| **Biến động giá (2–5 năm)** | Dự án mới 2025–2026 (lấy giá hiện tại) |
+| **Xu hướng giá hiện tại** | Đang mở bán phân khúc cao cấp nhất Smart City |
+| **Tiện ích nổi bật** | Bàn giao tiêu chuẩn Lumière (kính Low-E, sảnh 5 sao, bể bơi 4 mùa, vườn 4 mùa), thừa hưởng công viên Central Park & Vincom Smart City |
+| **Môi trường sống** | Mảng xanh nhiều, riêng tư, chất lượng sống cao nhất khu vực Smart City |
+| **Ban quản lý & Phí dịch vụ** | Masterise Property Management (Phí DV ~22.000–25.000đ/m²) |
+| **Kết nối đi lại** | Mặt Đại lộ Thăng Long, kết nối Lê Trọng Tấn, đường Lê Quang Đạo kéo dài; 10 phút tới Mỹ Đình |

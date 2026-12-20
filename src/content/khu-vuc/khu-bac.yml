@@ -25,7 +25,7 @@ capitalTiers:
   - tamTien: duoi-4
     title: Căn hộ 1–2 phòng ngủ
     desc: Giá vào thấp, cho thuê chuyên gia khu công nghiệp.
-    projects: [du-an-mau-dong-anh]
+    projects: []
   - tamTien: 4-8
     title: Liền kề nhỏ
     desc: Giữ tiền 5 năm, đón cầu Tứ Liên.
@@ -35,8 +35,12 @@ capitalTiers:
     desc: Chỉ khi vốn tự có trên 70%, thanh khoản chậm.
     projects: []
 quarterlyPrices:
-  - { quarter: Q1/26, price: 43 }
-  - { quarter: Q2/26, price: 45 }
-  - { quarter: Q3/26, price: 46.5 }
-  - { quarter: Q4/26, price: 48 }
+  - quarter: Q1/26
+    price: 43
+  - quarter: Q2/26
+    price: 45
+  - quarter: Q3/26
+    price: 46.5
+  - quarter: Q4/26
+    price: 48
 sample: true

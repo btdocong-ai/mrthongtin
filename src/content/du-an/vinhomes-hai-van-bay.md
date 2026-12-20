@@ -1,25 +1,30 @@
 ---
 slug: vinhomes-hai-van-bay
-name: "Vinhomes Hải Vân Bay"
+name: Vinhomes Hải Vân Bay
 khu: mien-trung
-district: "Liên Chiểu"
-province: "Đà Nẵng"
-address: "Vịnh Nam Chơn (Làng Vân), Phường Hòa Hiệp Bắc, Quận Liên Chiểu, TP. Đà Nẵng."
-developer: "Vinhomes"
-types: ["Thấp tầng"]
+district: Liên Chiểu
+province: Đà Nẵng
+address: Làng Vân, P. Hòa Hiệp Bắc, Q. Liên Chiểu, TP. Đà Nẵng
+developer: Vinhomes (Vingroup)
+types:
+  - Chung cư
+  - Biệt thự
+  - Shophouse
 status: mo
-priceFrom: 5.3
-priceTo: 157.7
-scale: ""
-area: ""
+priceFrom: 8.5
+priceTo: 58
+pricePerM2: 125
+handover: Dự kiến bàn giao từ 2027–2029
+scale: ~512 ha (Siêu dự án Làng Vân dưới chân đèo Hải Vân); gồm biệt thự biển, shophouse, tổ hợp giải trí VinWonders
+area: ~512 ha
 density: ""
-legal: ""
+legal: Sở hữu lâu dài / TMDV (tùy phân khu)
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/vinhomes-hai-van-bay.webp
     label: Phối cảnh tổng thể
-    alt: "Phối cảnh tổng thể dự án Vinhomes Hải Vân Bay, Liên Chiểu, Đà Nẵng"
-updated: 2026-12-19
+    alt: Phối cảnh tổng thể dự án Vinhomes Hải Vân Bay, Liên Chiểu, Đà Nẵng
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +35,19 @@ Giá chào bán đang từ khoảng 5,3 tỷ đến 157,7 tỷ một căn, tuỳ
 Chủ đầu tư giới thiệu dự án là “Thiên Hạ Đệ Nhất Hùng Quan”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | ~512 ha (Siêu dự án Làng Vân dưới chân đèo Hải Vân); gồm biệt thự biển, shophouse, tổ hợp giải trí VinWonders |
+| **Cơ cấu diện tích** | LK/SH: 80–120m²; Biệt thự: 200–400m² (dự kiến) |
+| **Đơn giá tham chiếu** | 95 – 155 tr/m² (+10% tham chiếu) |
+| **Tổng tiền dự kiến** | SH: 8,5 – 17 tỷ; Biệt thự biển: 22 – 58 tỷ |
+| **Loại giá** | Đang bán / Rumor GĐ1 |
+| **Biến động giá (2–5 năm)** | Siêu dự án mới triển khai tại Tây Bắc Đà Nẵng |
+| **Xu hướng giá hiện tại** | Tâm điểm đón sóng Cảng Liên Chiểu & Khu thương mại tự do Đà Nẵng |
+| **Tiện ích nổi bật** | Vịnh biển riêng biệt lập, VinWonders, bến du thuyền quốc tế, sân golf, resort 5 sao |
+| **Môi trường sống** | Cảnh quan tựa đèo Hải Vân hướng vịnh Nam Chơn tuyệt đẹp |
+| **Ban quản lý & Phí dịch vụ** | Vinhomes |
+| **Kết nối đi lại** | Sát Cảng Liên Chiểu, hầm Hải Vân; 20 phút vào trung tâm Đà Nẵng |

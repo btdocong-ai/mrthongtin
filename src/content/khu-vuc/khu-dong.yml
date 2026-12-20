@@ -25,24 +25,36 @@ capitalTiers:
   - tamTien: duoi-4
     title: Căn hộ 1–2 phòng ngủ
     desc: Mua ở hoặc cho thuê, ưu tiên gần trục cầu đã thông xe.
-    projects: [vinhomes-ocean-park, du-an-mau-tu-son]
+    projects:
+      - vinhomes-ocean-park
   - tamTien: 4-8
     title: Căn hộ lớn, liền kề nhỏ
     desc: Giữ tài sản 3–5 năm, đón Vành đai 4 và cầu Trần Hưng Đạo.
-    projects: [alumi-alluvia-city, ecopark]
+    projects:
+      - alumi-alluvia-city
+      - ecopark
   - tamTien: tren-8
     title: Liền kề, biệt thự, shophouse
     desc: Dòng tiền kinh doanh, cần vốn tự có trên 50%.
-    projects: [ecopark]
+    projects:
+      - ecopark
 quarterlyPrices:
-  - { quarter: Q1/25, price: 52 }
-  - { quarter: Q2/25, price: 53.5 }
-  - { quarter: Q3/25, price: 55 }
-  - { quarter: Q4/25, price: 56 }
-  - { quarter: Q1/26, price: 57.5 }
-  - { quarter: Q2/26, price: 59 }
-  - { quarter: Q3/26, price: 60.5 }
-  - { quarter: Q4/26, price: 62 }
+  - quarter: Q1/25
+    price: 52
+  - quarter: Q2/25
+    price: 53.5
+  - quarter: Q3/25
+    price: 55
+  - quarter: Q4/25
+    price: 56
+  - quarter: Q1/26
+    price: 57.5
+  - quarter: Q2/26
+    price: 59
+  - quarter: Q3/26
+    price: 60.5
+  - quarter: Q4/26
+    price: 62
 expert:
   quote: Khu Đông vẫn là nơi hạ tầng chạy thật nhiều nhất, nhưng giá đã đi trước một nhịp.
   points:

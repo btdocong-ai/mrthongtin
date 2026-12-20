@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumière SpringBay · Phân tích dự án | Mr Thông tin (mrthongtin.vn)</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Safely apply Tailwind brand tokens
+    try {
+      if (typeof tailwind !== 'undefined') {
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                navy: '#0F172A',
+                gold: '#C89B2B',
+                goldHover: '#B48720',
+                goldLight: '#E0B442',
+                goldBg: '#FDF8EC',
+                warmTint: '#FDF9EE',
+                slateText: '#475569',
+                mist: '#F8FAFC',
+                line: '#E2E8F0',
+              },
+              fontFamily: {
+                display: ['"Plus Jakarta Sans"', '"Be Vietnam Pro"', 'sans-serif'],
+                sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+              },
+              boxShadow: {
+                subtle: '0 2px 10px -2px rgba(15, 23, 42, 0.06)',
+                card: '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+                device: '0 25px 50px -12px rgba(15, 23, 42, 0.25)',
+              },
+            },
+          },
+        };
+      }
+    } catch (e) {
+      console.warn('Tailwind config fallback active', e);
+    }
+  </script>
+
+  <style>
+    :root {
+      --navy: #0F172A;
+      --gold: #C89B2B;
+      --gold-light: #E0B442;
+      --warm-tint: #FDF9EE;
+      --slate: #475569;
+      --mist: #F8FAFC;
+      --line: #E2E8F0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: #F1F5F9;
+      color: var(--navy);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-display {
+      font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+    }
+
+    /* Hide scrollbar for clean horizontal tab bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Desktop vs Mobile Comparison Layout Switcher */
+    .compare-mobile-view {
+      display: none;
+    }
+    .compare-desktop-view {
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .compare-desktop-view {
+        display: none !important;
+      }
+      .compare-mobile-view {
+        display: block !important;
+      }
+    }
+
+    /* Simulated Mobile Preview Mode (390px) */
+    #preview-stage.is-mobile-preview {
+      max-width: 390px !important;
+      margin-left: auto;
+      margin-right: auto;
+      border-radius: 32px;
+      border: 6px solid #0F172A;
+      box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25);
+      background-color: #F8FAFC;
+      overflow-x: hidden;
+      overflow-y: auto;
+      max-height: 820px;
+      padding: 12px !important;
+    }
+
+    #preview-stage.is-mobile-preview .compare-desktop-view {
+      display: none !important;
+    }
+    #preview-stage.is-mobile-preview .compare-mobile-view {
+      display: block !important;
+    }
+    #preview-stage.is-mobile-preview .resp-summary-grid,
+    #preview-stage.is-mobile-preview .resp-two-col,
+    #preview-stage.is-mobile-preview .resp-unit-grid,
+    #preview-stage.is-mobile-preview .resp-living-grid {
+      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+      gap: 0.75rem !important;
+    }
+    #preview-stage.is-mobile-preview .resp-summary-grid > div {
+      padding-left: 0 !important;
+      padding-top: 0.75rem !important;
+      border-left: none !important;
+      border-top: 1px solid #E2E8F0;
+    }
+    #preview-stage.is-mobile-preview .resp-summary-grid > div:first-child {
+      padding-top: 0 !important;
+      border-top: none !important;
+    }
+    #preview-stage.is-mobile-preview .resp-kpi-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      gap: 0.75rem !important;
+    }
+    #preview-stage.is-mobile-preview .resp-pad {
+      padding: 1rem !important;
+    }
+    #preview-stage.is-mobile-preview .resp-cta-row {
+      flex-direction: column !important;
+      align-items: stretch !important;
+    }
+    #preview-stage.is-mobile-preview .resp-cta-row button {
+      width: 100% !important;
+      justify-content: center !important;
+    }
+    #preview-stage.is-mobile-preview .resp-trend-flex {
+      flex-direction: column !important;
+      align-items: stretch !important;
+    }
+    #preview-stage.is-mobile-preview .resp-trend-arrow {
+      transform: rotate(90deg);
+      align-self: center;
+    }
+
+    /* Custom Range Slider */
+    input[type="range"].brand-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 6px;
+      border-radius: 999px;
+      background: #CBD5E1;
+      outline: none;
+    }
+    input[type="range"].brand-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #C89B2B;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen pb-14">
+
+  <!-- ===================================================================== -->
+  <!-- TOP BRAND HEADER + VIEWPORT PREVIEW TOGGLE                            -->
+  <!-- ===================================================================== -->
+  <header class="bg-white border-b border-line sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity: Refined MT Logo + Mr Thông tin -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-navy flex items-center justify-center shrink-0 shadow-subtle">
+          <svg viewBox="0 0 64 64" class="w-7 h-7" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo MT">
+            <!-- Bold architectural M roof with flat sharp cuts -->
+            <path d="M10 50V26L21 15L32 26L43 15L54 26V50H46V29.5L43 26.5L32 37.5L21 26.5L18 29.5V50H10Z" fill="#FFFFFF"/>
+            <!-- Bold T aligned to M baseline in Brand Gold -->
+            <path d="M22 35H42V41.5H35.5V50H28.5V41.5H22V35Z" fill="#C89B2B"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-display text-base sm:text-lg tracking-tight">
+            <span class="font-semibold text-navy">Mr </span><span class="font-extrabold text-gold">Thông</span><span class="font-semibold text-navy"> tin</span>
+          </div>
+          <div class="text-[11px] font-medium text-slateText">
+            mrthongtin.vn · Đúng dữ liệu. Trúng tài sản.
+          </div>
+        </div>
+      </div>
+
+      <!-- Desktop / Mobile 390px Switcher -->
+      <div class="inline-flex items-center bg-mist border border-line rounded-xl p-1 gap-1">
+        <button
+          id="btn-view-desktop"
+          type="button"
+          onclick="setViewportMode('desktop')"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all bg-navy text-white shadow-subtle"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Desktop</span>
+        </button>
+        <button
+          id="btn-view-mobile"
+          type="button"
+          onclick="setViewportMode('mobile')"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all text-slateText hover:text-navy"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <span>Mobile (390px)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN PREVIEW STAGE                                                    -->
+  <!-- ===================================================================== -->
+  <main class="px-3 sm:px-6 pt-5">
+    <div id="preview-stage" class="max-w-5xl mx-auto transition-all duration-300">
+
+      <!-- Project Context Banner -->
+      <div class="bg-navy text-white rounded-2xl p-4 sm:p-5 mb-4 shadow-card flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-goldLight mb-1">
+            <span class="w-2 h-2 rounded-full bg-goldLight inline-block"></span>
+            Hồ sơ phân tích dự án · Vinhomes Ocean Park 2
+          </div>
+          <h1 class="font-display text-xl sm:text-2xl font-extrabold tracking-tight">
+            Lumière SpringBay
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-0.5">
+            Chủ đầu tư: Masterise Homes · Trực diện Công viên sóng Royal Wave Park 18 ha
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-goldLight">
+            Cập nhật dữ liệu: 2026
+          </span>
+        </div>
+      </div>
+
+      <!-- Sticky 5-Tab Pill Navigation -->
+      <div class="sticky top-16 z-30 mb-5">
+        <div class="bg-white/95 backdrop-blur-md border border-line rounded-2xl p-1.5 shadow-card">
+          <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar" role="tablist" aria-label="Thông tin dự án">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="overview"
+              onclick="switchTab('overview')"
+              class="tab-btn flex-shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slateText hover:text-navy hover:bg-mist"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+              <span>Tổng quan và Pháp lý</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-tab="pricing"
+              onclick="switchTab('pricing')"
+              class="tab-btn flex-shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-navy text-white shadow-subtle"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+              <span>Bảng giá và Dòng tiền</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="proscons"
+              onclick="switchTab('proscons')"
+              class="tab-btn flex-shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slateText hover:text-navy hover:bg-mist"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+              <span>Ưu, nhược điểm</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="progress"
+              onclick="switchTab('progress')"
+              class="tab-btn flex-shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slateText hover:text-navy hover:bg-mist"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span>Tiến độ thực địa</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="faq"
+              onclick="switchTab('faq')"
+              class="tab-btn flex-shrink-0 flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slateText hover:text-navy hover:bg-mist"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+              <span>Có nên mua giai đoạn này?</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 1: TỔNG QUAN VÀ PHÁP LÝ (100% Dữ liệu chính xác từ bảng gốc)       -->
+      <!-- ===================================================================== -->
+      <section id="panel-overview" class="tab-panel hidden space-y-5">
+
+        <!-- KPI Bento Row -->
+        <div class="resp-kpi-grid grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="bg-white border border-line rounded-2xl p-4 shadow-subtle">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slateText">Quy mô chi tiết</div>
+            <div class="font-display text-xl sm:text-2xl font-extrabold text-navy mt-1">3,2 ha</div>
+            <div class="text-xs text-slateText mt-1">4 tòa cao 27 tầng (~1.800 căn)</div>
+          </div>
+
+          <div class="bg-white border border-line rounded-2xl p-4 shadow-subtle">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slateText">Mật độ xây dựng</div>
+            <div class="font-display text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1">~20%</div>
+            <div class="text-xs text-slateText mt-1">Mật độ thoáng nhất OCP2</div>
+          </div>
+
+          <div class="bg-white border border-gold/40 rounded-2xl p-4 shadow-subtle bg-warmTint/40">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slateText">Đơn giá tham chiếu</div>
+            <div class="font-display text-xl sm:text-2xl font-extrabold text-gold mt-1">78–98 tr/m²</div>
+            <div class="text-xs text-slateText mt-1">Đã tính biên độ +10% tham chiếu</div>
+          </div>
+
+          <div class="bg-white border border-line rounded-2xl p-4 shadow-subtle">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slateText">Trạng thái bán</div>
+            <div class="font-display text-lg sm:text-xl font-extrabold text-navy mt-1">Đang bán</div>
+            <div class="text-xs text-slateText mt-1">Sơ cấp &amp; Chuyển nhượng</div>
+          </div>
+        </div>
+
+        <!-- Cơ cấu diện tích & Tổng tiền dự kiến -->
+        <div class="bg-white border border-line rounded-2xl p-5 sm:p-6 shadow-card resp-pad">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-widest text-gold">Cơ cấu sản phẩm</div>
+              <h2 class="font-display text-lg sm:text-xl font-extrabold text-navy">Diện tích &amp; Tổng tiền dự kiến</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-mist border border-line text-xs font-semibold text-slateText">
+              4 loại hình căn hộ
+            </span>
+          </div>
+
+          <div class="resp-unit-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="rounded-2xl border border-line bg-mist/60 p-4 hover:border-gold/50 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slateText">Studio</span>
+                <span class="px-2 py-0.5 rounded-md bg-white border border-line text-[11px] font-bold text-navy">32–35 m²</span>
+              </div>
+              <div class="font-display text-lg font-extrabold text-gold mt-2.5">2,6 – 3,3 tỷ</div>
+              <div class="text-[11px] text-slateText mt-1">Phù hợp đầu tư cho thuê / người độc thân</div>
+            </div>
+
+            <div class="rounded-2xl border border-line bg-mist/60 p-4 hover:border-gold/50 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slateText">1PN / 1PN+</span>
+                <span class="px-2 py-0.5 rounded-md bg-white border border-line text-[11px] font-bold text-navy">42–46 m²</span>
+              </div>
+              <div class="font-display text-lg font-extrabold text-gold mt-2.5">3,2 – 4,3 tỷ</div>
+              <div class="text-[11px] text-slateText mt-1">Không gian linh hoạt cho gia đình trẻ</div>
+            </div>
+
+            <div class="rounded-2xl border border-gold/40 bg-warmTint p-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-navy">2PN / 2PN+</span>
+                <span class="px-2 py-0.5 rounded-md bg-white border border-gold/30 text-[11px] font-bold text-navy">61–73 m²</span>
+              </div>
+              <div class="font-display text-lg font-extrabold text-gold mt-2.5">4,8 – 6,8 tỷ</div>
+              <div class="text-[11px] text-slateText mt-1">Thanh khoản cao, nhu cầu ở thực lớn</div>
+            </div>
+
+            <div class="rounded-2xl border border-line bg-mist/60 p-4 hover:border-gold/50 transition-colors">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slateText">3PN</span>
+                <span class="px-2 py-0.5 rounded-md bg-white border border-line text-[11px] font-bold text-navy">85–110 m²</span>
+              </div>
+              <div class="font-display text-lg font-extrabold text-gold mt-2.5">6,8 – 10,2 tỷ</div>
+              <div class="text-[11px] text-slateText mt-1">Căn góc diện tích lớn, tầm view biển sóng</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Biến động giá & Xu hướng hiện tại -->
+        <div class="bg-white border border-line rounded-2xl p-5 sm:p-6 shadow-card resp-pad">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-widest text-gold">Diễn biến thị trường (2–5 năm)</div>
+              <h2 class="font-display text-lg sm:text-xl font-extrabold text-navy">Biến động giá &amp; Xu hướng hiện tại</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-xs font-bold text-amber-800">
+              Điều chỉnh nhẹ trên thị trường chuyển nhượng
+            </span>
+          </div>
+
+          <div class="resp-trend-flex flex items-center gap-4 bg-mist rounded-2xl p-4 border border-line">
+            <div class="flex-1 bg-white rounded-xl p-3.5 border border-line">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slateText">Mở bán Q3/2024</div>
+              <div class="font-display text-xl font-extrabold text-navy mt-1">75 – 92 tr/m²</div>
+              <div class="text-xs text-slateText mt-0.5">Mặt bằng giá sơ cấp giai đoạn đầu</div>
+            </div>
+
+            <div class="resp-trend-arrow w-9 h-9 rounded-full bg-navy text-goldLight flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </div>
+
+            <div class="flex-1 bg-warmTint rounded-xl p-3.5 border border-gold/35">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-gold">Thị trường 2026</div>
+              <div class="font-display text-xl font-extrabold text-navy mt-1">72 – 90 tr/m²</div>
+              <div class="text-xs text-slateText mt-0.5">Chuyển nhượng có căn cắt lỗ / chiết khấu <strong>500tr – 1,5 tỷ</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tiện ích, Môi trường sống & Vận hành -->
+        <div class="resp-living-grid grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white border border-line rounded-2xl p-5 shadow-card resp-pad">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-gold mb-1">Tiện ích nổi bật</div>
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-navy mb-2">48 tiện ích đặc quyền</h3>
+            <p class="text-sm text-slateText leading-relaxed">
+              Sở hữu bể bơi ngoài trời <strong>900 m²</strong>, công viên nội khu <strong>2 ha</strong> và vị trí đối diện trực tiếp <strong>Công viên sóng Royal Wave Park 18 ha</strong>.
+            </p>
+          </div>
+
+          <div class="bg-white border border-line rounded-2xl p-5 shadow-card resp-pad">
+            <div class="text-[11px] font-bold uppercase tracking-widest text-gold mb-1">Môi trường sống &amp; Quản lý</div>
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-navy mb-2">Vận hành chuẩn Masterise</h3>
+            <ul class="space-y-2 text-sm text-slateText">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span>
+                <span>Mật độ thoáng nhất OCP2, <strong>2 hầm đỗ xe liên thông rộng rãi</strong>, tầm nhìn trực diện biển tạo sóng.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold mt-2 shrink-0"></span>
+                <span><strong>Ban quản lý:</strong> Masterise Property Management (Phí dịch vụ dự kiến ~23.000 đ/m²/tháng).</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 2: BẢNG GIÁ VÀ DÒNG TIỀN (DEFAULT ACTIVE - SO SÁNH & TÀI CHÍNH)   -->
+      <!-- ===================================================================== -->
+      <section id="panel-pricing" class="tab-panel space-y-5">
+
+        <!-- 1. Top Quick Summary Strip -->
+        <div class="bg-white border border-line rounded-2xl p-4 sm:p-5 shadow-subtle">
+          <div class="resp-summary-grid grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 sm:divide-x divide-line">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-goldBg border border-gold/25 flex items-center justify-center text-gold shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+              </div>
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slateText">Đơn giá tham chiếu</div>
+                <div class="font-display text-base sm:text-lg font-extrabold text-gold">78 – 98 tr/m²</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 sm:pl-4">
+              <div class="w-10 h-10 rounded-xl bg-mist border border-line flex items-center justify-center text-navy shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+              </div>
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slateText">Tổng tiền dự kiến</div>
+                <div class="font-display text-base sm:text-lg font-extrabold text-navy">2,6 – 10,2 tỷ</div>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 sm:pl-4">
+              <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 flex items-center justify-center text-emerald-600 shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+              </div>
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slateText">Loại giao dịch</div>
+                <div class="font-display text-sm sm:text-base font-bold text-navy">Sơ cấp &amp; Chuyển nhượng</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Section: TẦNG 2 · ĐẶT LÊN BÀN CÂN (Project Comparison Card) -->
+        <div class="bg-white border border-gold/40 rounded-[22px] p-4 sm:p-7 shadow-card resp-pad">
+          <!-- Eyebrow -->
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-5 h-[2px] bg-gold rounded-full inline-block"></span>
+            <span class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.12em] text-slateText">
+              TẦNG 2 · ĐẶT LÊN BÀN CÂN
+            </span>
+          </div>
+
+          <!-- Dynamic Heading -->
+          <h2 id="compare-dynamic-heading" class="font-display text-xl sm:text-2xl font-extrabold text-navy leading-snug tracking-tight mb-4">
+            Với căn 2PN / 2PN+ (4,8 – 6,8 tỷ), Lumière SpringBay chênh gì so với Lumière Ocean Crest và The Sunrise Bay?
+          </h2>
+
+          <!-- Quick Apartment Type Pill Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-line">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-semibold text-slateText mr-1">Chọn loại căn hộ:</span>
+              <div id="unit-pills-top" class="inline-flex flex-wrap gap-1.5"></div>
+            </div>
+            <span class="text-[11px] font-semibold text-gold bg-goldBg px-2.5 py-1 rounded-full border border-gold/25">
+              Tối đa 3 dự án cùng lúc
+            </span>
+          </div>
+
+          <!-- DESKTOP VIEW: Crisp 4-Column Editorial Table -->
+          <div class="compare-desktop-view rounded-2xl border border-line overflow-hidden">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr id="compare-desktop-thead" class="border-b border-line bg-mist/60"></tr>
+              </thead>
+              <tbody id="compare-desktop-tbody" class="divide-y divide-line text-sm"></tbody>
+            </table>
+          </div>
+
+          <!-- MOBILE VIEW (<=640px or 390px Preview): Zero-Clipping Stacked 3-Column Layout -->
+          <div class="compare-mobile-view rounded-2xl border border-line overflow-hidden bg-white">
+            <div id="compare-mobile-header" class="grid grid-cols-3 border-b border-line bg-mist/90 sticky top-0 z-10"></div>
+            <div id="compare-mobile-body" class="divide-y divide-line"></div>
+          </div>
+
+          <!-- Action Buttons Row -->
+          <div class="resp-cta-row flex flex-wrap items-center gap-3 mt-6 pt-1">
+            <button
+              type="button"
+              onclick="openCompareModal()"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-navy/25 bg-white hover:bg-mist text-navy text-xs sm:text-sm font-bold transition-all shadow-subtle"
+            >
+              <svg class="w-4 h-4 text-gold shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+              <span>Chọn dự án so sánh</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="openFinanceModal()"
+              class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-all shadow-subtle"
+            >
+              <svg class="w-4 h-4 text-goldLight shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+              <span>Phương án tài chính chi tiết</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 3: ƯU, NHƯỢC ĐIỂM                                                 -->
+      <!-- ===================================================================== -->
+      <section id="panel-proscons" class="tab-panel hidden space-y-5">
+        <div class="resp-two-col grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Ưu điểm -->
+          <div class="bg-white border border-emerald-200/80 rounded-2xl p-5 sm:p-6 shadow-card resp-pad">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Điểm cộng rõ rệt</div>
+                <h2 class="font-display text-lg font-extrabold text-navy">Ưu điểm nổi bật</h2>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm text-slateText leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                <span><strong>Mật độ xây dựng ~20% thoáng nhất OCP2</strong>, đối diện trực diện Công viên sóng Royal Wave Park 18 ha.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                <span><strong>2 hầm đỗ xe liên thông</strong> rộng rãi, giải quyết triệt để bài toán thiếu chỗ gửi xe tại các đại đô thị.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                <span>Tiêu chuẩn bàn giao &amp; vận hành cao cấp từ <strong>Masterise Homes</strong>, cộng đồng cư dân chọn lọc.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                <span>Thị trường chuyển nhượng 2026 đang có nhiều căn chiết khấu tốt (500tr–1,5 tỷ), tạo biên độ giá hợp lý cho người mua ở thực.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Nhược điểm -->
+          <div class="bg-white border border-rose-200/80 rounded-2xl p-5 sm:p-6 shadow-card resp-pad">
+            <div class="flex items-center gap-2.5 mb-4">
+              <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Cần cân nhắc kỹ</div>
+                <h2 class="font-display text-lg font-extrabold text-navy">Nhược điểm &amp; Rủi ro</h2>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm text-slateText leading-relaxed">
+              <li class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+                <span><strong>Khoảng cách vào phố cổ 35–45 phút</strong> giờ cao điểm, đòi hỏi phương tiện cá nhân hoặc làm việc khu vực phía Đông.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+                <span><strong>Đơn giá thuộc nhóm cao tại khu Đông</strong> (78–98 tr/m²), khó tạo sóng tăng giá nhanh trong ngắn hạn.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+                <span>Nguồn cung căn hộ kế cận tại OCP2 &amp; OCP3 vẫn lớn, cạnh tranh trực tiếp về tỷ suất cho thuê giai đoạn đầu bàn giao.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500 mt-2 shrink-0"></span>
+                <span>Phí dịch vụ cao cấp (~23.000 đ/m²/tháng), cần tính vào chi phí vận hành hàng tháng nếu mua để ở.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 4: TIẾN ĐỘ THỰC ĐỊA                                               -->
+      <!-- ===================================================================== -->
+      <section id="panel-progress" class="tab-panel hidden space-y-5">
+        <div class="bg-white border border-line rounded-2xl p-5 sm:p-7 shadow-card resp-pad">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-5 h-[2px] bg-gold rounded-full inline-block"></span>
+            <span class="text-xs font-bold uppercase tracking-widest text-slateText">NHẬT KÝ CÔNG TRƯỜNG</span>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl font-extrabold text-navy mb-6">
+            Tiến độ triển khai thực tế Lumière SpringBay
+          </h2>
+
+          <div class="relative border-l-2 border-line ml-3 space-y-6 pl-6">
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-emerald-500 border-4 border-white shadow"></span>
+              <div class="text-xs font-bold text-emerald-600 uppercase">Q3 / 2024 · Đã hoàn thành</div>
+              <div class="font-display text-base font-bold text-navy mt-0.5">Khởi công &amp; Mở bán giai đoạn đầu</div>
+              <p class="text-sm text-slateText mt-1">Hoàn thiện cọc móng, 2 tầng hầm liên thông rộng rãi và ra mắt quỹ căn 4 tòa Z1, Z2, L1, L2.</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-emerald-500 border-4 border-white shadow"></span>
+              <div class="text-xs font-bold text-emerald-600 uppercase">2025 · Đã hoàn thành</div>
+              <div class="font-display text-base font-bold text-navy mt-0.5">Thi công kết cấu phần thân</div>
+              <p class="text-sm text-slateText mt-1">Các tòa tháp thi công đúng tiến độ, cất nóc lần lượt và triển khai hạ tầng cảnh quan nội khu 2 ha.</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-gold border-4 border-white shadow"></span>
+              <div class="text-xs font-bold text-gold uppercase">2026 · Đang triển khai</div>
+              <div class="font-display text-base font-bold text-navy mt-0.5">Hoàn thiện mặt ngoài kính Low-E &amp; Nội thất</div>
+              <p class="text-sm text-slateText mt-1">Lắp đặt hệ kính mặt ngoài, hoàn thiện sảnh lễ tân, bể bơi 900m² và hệ thống 48 tiện ích đặc quyền.</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1 w-4 h-4 rounded-full bg-slate-300 border-4 border-white shadow"></span>
+              <div class="text-xs font-bold text-slateText uppercase">Dự kiến 2027 · Mục tiêu</div>
+              <div class="font-display text-base font-bold text-navy mt-0.5">Nghiệm thu &amp; Bàn giao căn hộ</div>
+              <p class="text-sm text-slateText mt-1">Bàn giao chính thức cho cư dân dưới sự quản lý vận hành của Masterise Property Management.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- TAB 5: CÓ NÊN MUA GIAI ĐOẠN NÀY? (ĐÚNG CHUẨN MẪU ẢNH ANH GỬI)         -->
+      <!-- ===================================================================== -->
+      <section id="panel-faq" class="tab-panel hidden space-y-5">
+        <div class="bg-white border border-slate-200/80 rounded-2xl p-6 md:p-8 shadow-card resp-pad">
+          <!-- Eyebrow -->
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-5 h-[2px] bg-gold rounded-full inline-block"></span>
+            <span class="text-xs font-bold uppercase tracking-[0.1em] text-slateText">
+              MỤC 5 · CÓ NÊN MUA GIAI ĐOẠN NÀY?
+            </span>
+          </div>
+
+          <!-- Heading -->
+          <h2 class="font-display text-2xl sm:text-[28px] font-extrabold text-navy tracking-tight pb-5 border-b border-line">
+            Câu hỏi khách hay hỏi tôi về Lumière Springbay
+          </h2>
+
+          <!-- Accordion List -->
+          <div class="divide-y divide-line" id="faq-accordion">
+            <!-- FAQ 1 (Open by default) -->
+            <div class="faq-item py-5">
+              <button
+                type="button"
+                onclick="toggleFaq(this)"
+                aria-expanded="true"
+                class="w-full flex items-start gap-2.5 text-left group"
+              >
+                <span class="faq-arrow text-navy text-xs mt-1.5 shrink-0">▼</span>
+                <span class="font-display text-base sm:text-[17px] font-bold text-navy group-hover:text-gold transition-colors">
+                  Giá Lumière Springbay bao nhiêu?
+                </span>
+              </button>
+              <div class="faq-content mt-3 pl-5 text-sm sm:text-[15px] text-slateText leading-relaxed">
+                Giá chào bán đang từ khoảng 2,6–10,2 tỷ một căn, tuỳ loại căn, tầng và hướng. Giá thay đổi theo từng đợt mở bán, anh chị nhắn Zalo để nhận bảng giá mới nhất.
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="faq-item py-5">
+              <button
+                type="button"
+                onclick="toggleFaq(this)"
+                aria-expanded="false"
+                class="w-full flex items-start gap-2.5 text-left group"
+              >
+                <span class="faq-arrow text-navy text-xs mt-1.5 shrink-0">▶</span>
+                <span class="font-display text-base sm:text-[17px] font-bold text-navy group-hover:text-gold transition-colors">
+                  Pháp lý Lumière Springbay thế nào?
+                </span>
+              </button>
+              <div class="faq-content hidden mt-3 pl-5 text-sm sm:text-[15px] text-slateText leading-relaxed">
+                Dự án sở hữu lâu dài đối với người Việt Nam và 50 năm đối với người nước ngoài. Khách hàng ký Hợp đồng mua bán trực tiếp với chủ đầu tư Masterise Homes, đầy đủ giấy phép xây dựng và hồ sơ pháp lý khu đô thị OCP2.
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="faq-item py-5">
+              <button
+                type="button"
+                onclick="toggleFaq(this)"
+                aria-expanded="false"
+                class="w-full flex items-start gap-2.5 text-left group"
+              >
+                <span class="faq-arrow text-navy text-xs mt-1.5 shrink-0">▶</span>
+                <span class="font-display text-base sm:text-[17px] font-bold text-navy group-hover:text-gold transition-colors">
+                  Lumière Springbay nằm ở đâu?
+                </span>
+              </button>
+              <div class="faq-content hidden mt-3 pl-5 text-sm sm:text-[15px] text-slateText leading-relaxed">
+                Dự án toạ lạc tại trung tâm đại đô thị Vinhomes Ocean Park 2 (Văn Giang, Hưng Yên), sở hữu vị trí trực diện Công viên sóng Royal Wave Park 18 ha và kết nối nhanh ra cao tốc Hà Nội – Hải Phòng.
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="faq-item py-5">
+              <button
+                type="button"
+                onclick="toggleFaq(this)"
+                aria-expanded="false"
+                class="w-full flex items-start gap-2.5 text-left group"
+              >
+                <span class="faq-arrow text-navy text-xs mt-1.5 shrink-0">▶</span>
+                <span class="font-display text-base sm:text-[17px] font-bold text-navy group-hover:text-gold transition-colors">
+                  Có nên mua Lumière Springbay giai đoạn này?
+                </span>
+              </button>
+              <div class="faq-content hidden mt-3 pl-5 text-sm sm:text-[15px] text-slateText leading-relaxed">
+                Phù hợp nếu anh chị ưu tiên môi trường sống thoáng nhất OCP2, tiêu chuẩn bàn giao Masterise và săn được căn chuyển nhượng chiết khấu tốt (500tr–1,5 tỷ so với giá đỉnh). Nếu đầu tư lướt sóng ngắn hạn thì cần cân nhắc kỹ dòng tiền vì nguồn cung khu Đông vẫn dồi dào.
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Left-Aligned Gold CTA Button -->
+          <div class="mt-6 pt-2">
+            <button
+              type="button"
+              onclick="showZaloToast()"
+              class="inline-flex items-center justify-center bg-gold hover:bg-goldHover text-white font-semibold text-sm sm:text-base px-7 py-3.5 rounded-full transition-colors shadow-subtle"
+            >
+              Hỏi anh qua Zalo
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CHỌN DỰ ÁN SO SÁNH (TỐI ĐA 3 DỰ ÁN)                          -->
+  <!-- ===================================================================== -->
+  <div id="compare-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-navy/50 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl border border-line shadow-device overflow-hidden max-h-[88vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between">
+        <div>
+          <h3 class="font-display text-base sm:text-lg font-extrabold text-navy">Chọn dự án so sánh</h3>
+          <p id="compare-modal-counter" class="text-xs font-semibold text-gold mt-0.5">Đã chọn 3/3 dự án (tối đa 3)</p>
+        </div>
+        <button type="button" onclick="closeCompareModal()" class="w-8 h-8 rounded-full bg-mist hover:bg-slate-200 flex items-center justify-center text-slateText">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div id="compare-modal-list" class="p-4 sm:p-5 space-y-2.5 overflow-y-auto"></div>
+
+      <div class="px-5 py-4 border-t border-line bg-mist/60 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeCompareModal()" class="px-5 py-2.5 rounded-full bg-navy hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition-colors">
+          Áp dụng so sánh
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PHƯƠNG ÁN TÀI CHÍNH CHI TIẾT                                 -->
+  <!-- ===================================================================== -->
+  <div id="finance-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-navy/50 backdrop-blur-sm p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl border border-line shadow-device overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 sm:px-6 py-4 border-b border-line flex items-center justify-between bg-navy text-white">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-goldLight">Lumière SpringBay · Mr Thông tin</div>
+          <h3 class="font-display text-base sm:text-lg font-extrabold mt-0.5">Phương án tài chính chi tiết</h3>
+        </div>
+        <button type="button" onclick="closeFinanceModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 overflow-y-auto">
+        <!-- Step 1: Unit Type & Price -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-slateText">1. Chọn loại căn hộ</label>
+            <span id="fin-price-display" class="font-display text-lg font-extrabold text-gold">5,80 tỷ</span>
+          </div>
+          <div id="fin-unit-pills" class="flex flex-wrap gap-1.5 mb-3.5"></div>
+          <div class="bg-mist rounded-xl p-3.5 border border-line">
+            <div class="flex justify-between text-[11px] font-semibold text-slateText mb-1.5">
+              <span>Điều chỉnh giá căn hộ dự kiến</span>
+              <span id="fin-slider-range">4,8 – 6,8 tỷ</span>
+            </div>
+            <input id="fin-price-slider" type="range" step="0.1" class="brand-slider w-full" oninput="updateFinanceCalc()" />
+          </div>
+        </div>
+
+        <!-- Step 2: Payment Plan -->
+        <div>
+          <label class="text-xs font-bold uppercase tracking-wider text-slateText block mb-2">2. Phương thức thanh toán</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" onclick="setFinancePlan('loan')" data-plan="loan" class="fin-plan-btn px-3 py-2.5 rounded-xl border text-left transition-all bg-navy text-white border-navy">
+              <div class="text-xs font-bold">Vay ngân hàng 70%</div>
+              <div class="text-[11px] opacity-80">HTLS 0% trong 24 tháng</div>
+            </button>
+            <button type="button" onclick="setFinancePlan('early')" data-plan="early" class="fin-plan-btn px-3 py-2.5 rounded-xl border text-left transition-all bg-mist text-navy border-line hover:border-navy">
+              <div class="text-xs font-bold">Thanh toán sớm</div>
+              <div class="text-[11px] text-slateText">Chiết khấu dự kiến ~12%</div>
+            </button>
+            <button type="button" onclick="setFinancePlan('schedule')" data-plan="schedule" class="fin-plan-btn px-3 py-2.5 rounded-xl border text-left transition-all bg-mist text-navy border-line hover:border-navy">
+              <div class="text-xs font-bold">Theo tiến độ chuẩn</div>
+              <div class="text-[11px] text-slateText">Chiết khấu dự kiến ~4%</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Loan Sliders -->
+        <div id="fin-loan-controls" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-mist rounded-xl p-3.5 border border-line">
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-navy mb-1">
+              <span>Thời hạn vay</span>
+              <span id="fin-term-val" class="text-gold font-bold">20 năm</span>
+            </div>
+            <input id="fin-term-slider" type="range" min="10" max="35" step="5" value="20" class="brand-slider w-full" oninput="updateFinanceCalc()" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-navy mb-1">
+              <span>Lãi suất sau HTLS</span>
+              <span id="fin-rate-val" class="text-gold font-bold">9,5%/năm</span>
+            </div>
+            <input id="fin-rate-slider" type="range" min="8" max="12" step="0.5" value="9.5" class="brand-slider w-full" oninput="updateFinanceCalc()" />
+          </div>
+        </div>
+
+        <!-- Output Breakdown -->
+        <div class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-2xl bg-warmTint border border-gold/30 p-3.5">
+              <div id="fin-out-1-label" class="text-[11px] font-semibold text-slateText">Vốn tự có ban đầu (30%)</div>
+              <div id="fin-out-1-val" class="font-display text-xl font-extrabold text-gold mt-1">1,74 tỷ</div>
+            </div>
+            <div class="rounded-2xl bg-mist border border-line p-3.5">
+              <div id="fin-out-2-label" class="text-[11px] font-semibold text-slateText">Số tiền vay (70%)</div>
+              <div id="fin-out-2-val" class="font-display text-xl font-extrabold text-navy mt-1">4,06 tỷ</div>
+            </div>
+            <div class="rounded-2xl bg-navy text-white p-3.5">
+              <div id="fin-out-3-label" class="text-[11px] font-semibold text-slate-300">Gốc + Lãi/tháng (sau HTLS)</div>
+              <div id="fin-out-3-val" class="font-display text-xl font-extrabold text-goldLight mt-1">~37,8 tr</div>
+            </div>
+          </div>
+
+          <div class="bg-mist border border-line rounded-xl p-3.5">
+            <div class="flex items-center justify-between text-[11px] font-semibold mb-2">
+              <span class="flex items-center gap-1.5 text-navy">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold inline-block"></span>
+                <span id="fin-bar-equity-label">Vốn tự có: 30%</span>
+              </span>
+              <span class="flex items-center gap-1.5 text-navy">
+                <span class="w-2.5 h-2.5 rounded-full bg-navy inline-block"></span>
+                <span id="fin-bar-loan-label">Vốn vay: 70%</span>
+              </span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-navy overflow-hidden flex">
+              <div id="fin-bar-equity" class="h-full bg-gold transition-all duration-300" style="width: 30%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-5 sm:px-6 py-3.5 border-t border-line bg-mist/60 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] text-slateText">*Số liệu ước tính tham khảo theo chính sách 2026</span>
+        <button type="button" onclick="closeFinanceModal(); showZaloToast();" class="px-5 py-2.5 rounded-full bg-gold hover:bg-goldHover text-white text-xs font-bold transition-colors">
+          Nhận bảng tính Excel qua Zalo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- In-app Zalo Notification Toast -->
+  <div id="zalo-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-xs bg-navy text-white px-4 py-3.5 rounded-2xl shadow-device border border-gold/30 flex items-center gap-3">
+    <div class="w-9 h-9 rounded-full bg-gold text-white flex items-center justify-center shrink-0 font-display font-extrabold text-xs">
+      Zalo
+    </div>
+    <div class="text-xs leading-snug">
+      <div class="font-bold text-goldLight">Kết nối Mr Thông tin</div>
+      <div class="text-slate-200 mt-0.5">Đang mở Zalo nhận bảng giá &amp; dòng tiền chi tiết Lumière SpringBay...</div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA: PROJECTS & UNIT TYPES
+    // =========================================================================
+    const UNIT_TYPES = [
+      { key: 'studio', label: 'Studio', short: 'Studio', min: 2.6, max: 3.3, def: 2.95 },
+      { key: '1pn', label: '1PN / 1PN+', short: '1PN+', min: 3.2, max: 4.3, def: 3.75 },
+      { key: '2pn', label: '2PN / 2PN+', short: '2PN', min: 4.8, max: 6.8, def: 5.8 },
+      { key: '3pn', label: '3PN', short: '3PN', min: 6.8, max: 10.2, def: 8.5 },
+    ];
+
+    const PROJECTS = [
+      {
+        id: 'springbay',
+        name: 'Lumière SpringBay',
+        shortName: 'Lumière SpringBay',
+        fixed: true,
+        location: 'Đang xem',
+        locationFull: 'OCP2 · Văn Giang',
+        priceFrom: '2,6 tỷ',
+        avgPrice: '88 tr',
+        serviceFee: '23.000 đ',
+        oldQuarter: '35–45 phút',
+        threeDoors: 'Chưa chấm',
+        units: {
+          studio: '2,6–3,3 tỷ',
+          '1pn': '3,2–4,3 tỷ',
+          '2pn': '4,8–6,8 tỷ',
+          '3pn': '6,8–10,2 tỷ',
+        },
+      },
+      {
+        id: 'oceancrest',
+        name: 'Lumière Ocean Crest',
+        shortName: 'Lumière Ocean Crest',
+        location: 'Văn Giang',
+        locationFull: 'Văn Giang',
+        priceFrom: '2,6 tỷ',
+        avgPrice: '93,5 tr',
+        serviceFee: '23.500 đ',
+        oldQuarter: '35–45 phút',
+        threeDoors: 'Chưa chấm',
+        units: {
+          studio: '2,6–3,2 tỷ',
+          '1pn': '3,4–4,5 tỷ',
+          '2pn': '5,2–7,1 tỷ',
+          '3pn': '7,4–10,8 tỷ',
+        },
+      },
+      {
+        id: 'sunrisebay',
+        name: 'The Sunrise Bay',
+        shortName: 'The Sunrise Bay',
+        location: 'Hạ Long',
+        locationFull: 'Hạ Long',
+        priceFrom: '2,6 tỷ',
+        avgPrice: '100 tr',
+        serviceFee: '25.000 đ',
+        oldQuarter: '—',
+        threeDoors: 'Chưa chấm',
+        units: {
+          studio: '2,6–3,4 tỷ',
+          '1pn': '3,6–4,8 tỷ',
+          '2pn': '5,5–7,5 tỷ',
+          '3pn': '7,8–11,5 tỷ',
+        },
+      },
+      {
+        id: 'trinity',
+        name: 'Masteri Trinity Square',
+        shortName: 'Masteri Trinity Sq.',
+        location: 'OCP2 · Văn Giang',
+        locationFull: 'OCP2 · Văn Giang',
+        priceFrom: '2,4 tỷ',
+        avgPrice: '79 tr',
+        serviceFee: '22.000 đ',
+        oldQuarter: '35–45 phút',
+        threeDoors: '8.2/10',
+        units: {
+          studio: '2,4–2,9 tỷ',
+          '1pn': '3,0–3,9 tỷ',
+          '2pn': '4,3–6,0 tỷ',
+          '3pn': '6,2–8,9 tỷ',
+        },
+      },
+      {
+        id: 'waterfront',
+        name: 'Masteri Waterfront',
+        shortName: 'Masteri Waterfront',
+        location: 'OCP1 · Gia Lâm',
+        locationFull: 'OCP1 · Gia Lâm',
+        priceFrom: '2,5 tỷ',
+        avgPrice: '82 tr',
+        serviceFee: '21.000 đ',
+        oldQuarter: '25–35 phút',
+        threeDoors: '8.5/10',
+        units: {
+          studio: '2,5–3,0 tỷ',
+          '1pn': '3,1–4,1 tỷ',
+          '2pn': '4,6–6,3 tỷ',
+          '3pn': '6,5–9,4 tỷ',
+        },
+      },
+      {
+        id: 'orientpearl',
+        name: 'Lumière Orient Pearl',
+        shortName: 'Lumière Orient Pearl',
+        location: 'OCP1 · Gia Lâm',
+        locationFull: 'OCP1 · Gia Lâm',
+        priceFrom: '2,9 tỷ',
+        avgPrice: '96 tr',
+        serviceFee: '24.000 đ',
+        oldQuarter: '25–35 phút',
+        threeDoors: 'Chưa chấm',
+        units: {
+          studio: '2,9–3,6 tỷ',
+          '1pn': '3,8–4,9 tỷ',
+          '2pn': '5,6–7,6 tỷ',
+          '3pn': '8,0–11,8 tỷ',
+        },
+      },
+    ];
+
+    let selectedUnitKey = '2pn';
+    let comparedIds = ['springbay', 'oceancrest', 'sunrisebay'];
+    let financePlan = 'loan';
+    let toastTimer = null;
+
+    // =========================================================================
+    // TAB & VIEWPORT CONTROLS
+    // =========================================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach((panel) => {
+        panel.classList.add('hidden');
+      });
+      const activePanel = document.getElementById('panel-' + tabId);
+      if (activePanel) activePanel.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-tab') === tabId;
+        btn.setAttribute('aria-selected', isTarget ? 'true' : 'false');
+        if (isTarget) {
+          btn.classList.add('bg-navy', 'text-white', 'shadow-subtle');
+          btn.classList.remove('text-slateText', 'hover:text-navy', 'hover:bg-mist');
+        } else {
+          btn.classList.remove('bg-navy', 'text-white', 'shadow-subtle');
+          btn.classList.add('text-slateText', 'hover:text-navy', 'hover:bg-mist');
+        }
+      });
+    }
+
+    function setViewportMode(mode) {
+      const stage = document.getElementById('preview-stage');
+      const btnDesktop = document.getElementById('btn-view-desktop');
+      const btnMobile = document.getElementById('btn-view-mobile');
+      if (!stage) return;
+
+      if (mode === 'mobile') {
+        stage.classList.add('is-mobile-preview');
+        btnMobile.classList.add('bg-navy', 'text-white', 'shadow-subtle');
+        btnMobile.classList.remove('text-slateText', 'hover:text-navy');
+        btnDesktop.classList.remove('bg-navy', 'text-white', 'shadow-subtle');
+        btnDesktop.classList.add('text-slateText', 'hover:text-navy');
+      } else {
+        stage.classList.remove('is-mobile-preview');
+        btnDesktop.classList.add('bg-navy', 'text-white', 'shadow-subtle');
+        btnDesktop.classList.remove('text-slateText', 'hover:text-navy');
+        btnMobile.classList.remove('bg-navy', 'text-white', 'shadow-subtle');
+        btnMobile.classList.add('text-slateText', 'hover:text-navy');
+      }
+    }
+
+    // =========================================================================
+    // COMPARISON TABLE RENDERER (DESKTOP + ZERO-CLIPPING MOBILE 3-COL)
+    // =========================================================================
+    function setSelectedUnit(unitKey) {
+      selectedUnitKey = unitKey;
+      renderComparison();
+    }
+
+    function renderComparison() {
+      try {
+        const activeProjects = comparedIds
+          .map((id) => PROJECTS.find((p) => p.id === id))
+          .filter(Boolean);
+        const unitObj = UNIT_TYPES.find((u) => u.key === selectedUnitKey) || UNIT_TYPES[2];
+        const springbayPrice = activeProjects[0].units[selectedUnitKey];
+
+        // 1. Dynamic Heading
+        const otherNames = activeProjects.slice(1).map((p) => p.name);
+        const othersText =
+          otherNames.length === 2
+            ? otherNames[0] + ' và ' + otherNames[1]
+            : otherNames.length === 1
+            ? otherNames[0]
+            : 'các dự án cùng phân khúc';
+
+        const headingEl = document.getElementById('compare-dynamic-heading');
+        if (headingEl) {
+          headingEl.textContent =
+            'Với căn ' +
+            unitObj.label +
+            ' (' +
+            springbayPrice +
+            '), Lumière SpringBay chênh gì so với ' +
+            othersText +
+            '?';
+        }
+
+        // 2. Unit Pills Top
+        const pillsTop = document.getElementById('unit-pills-top');
+        if (pillsTop) {
+          pillsTop.innerHTML = UNIT_TYPES.map((u) => {
+            const active = u.key === selectedUnitKey;
+            return (
+              '<button type="button" onclick="setSelectedUnit(\'' +
+              u.key +
+              '\')" class="px-3 py-1 rounded-full text-xs font-bold border transition-all ' +
+              (active
+                ? 'bg-navy text-white border-navy shadow-subtle'
+                : 'bg-mist text-slateText border-line hover:border-navy hover:text-navy') +
+              '">' +
+              u.label +
+              '</button>'
+            );
+          }).join('');
+        }
+
+        const metrics = [
+          { label: 'Vị trí', key: 'location' },
+          { label: 'Giá từ', key: 'priceFrom' },
+          { label: 'Giá trung bình/m²', key: 'avgPrice' },
+          { label: 'Loại căn đang chọn', key: 'unitPrice', isUnitSelector: true },
+          { label: 'Phí dịch vụ/m²/tháng', key: 'serviceFee' },
+          { label: 'Đến phố cổ giờ cao điểm', key: 'oldQuarter' },
+          { label: 'Ba cửa (pháp lý · hạ tầng · dòng tiền)', key: 'threeDoors' },
+        ];
+
+        // 3. Desktop Table
+        const thead = document.getElementById('compare-desktop-thead');
+        if (thead) {
+          thead.innerHTML =
+            '<th class="py-3.5 px-4 text-xs font-bold uppercase tracking-wider text-slateText w-[26%]">CHỈ SỐ</th>' +
+            activeProjects
+              .map(
+                (p, idx) =>
+                  '<th class="py-3.5 px-4 text-xs font-extrabold uppercase tracking-wider text-right ' +
+                  (idx === 0 ? 'bg-warmTint text-navy' : 'text-slateText') +
+                  '">' +
+                  p.name +
+                  '</th>'
+              )
+              .join('');
+        }
+
+        const tbody = document.getElementById('compare-desktop-tbody');
+        if (tbody) {
+          tbody.innerHTML = metrics
+            .map((m) => {
+              const labelHtml = m.isUnitSelector
+                ? '<div class="flex flex-col gap-1.5"><span class="font-semibold text-navy">Chọn loại căn hộ</span><select onchange="setSelectedUnit(this.value)" class="w-fit text-xs font-bold text-navy bg-mist border border-gold/50 rounded-lg px-2.5 py-1.5 outline-none focus:border-gold cursor-pointer">' +
+                  UNIT_TYPES.map(
+                    (u) =>
+                      '<option value="' +
+                      u.key +
+                      '" ' +
+                      (u.key === selectedUnitKey ? 'selected' : '') +
+                      '>Căn ' +
+                      u.label +
+                      '</option>'
+                  ).join('') +
+                  '</select></div>'
+                : '<span class="font-medium text-navy">' + m.label + '</span>';
+
+              const cellsHtml = activeProjects
+                .map((p, idx) => {
+                  const val = m.isUnitSelector ? p.units[selectedUnitKey] : p[m.key];
+                  const isHighlight = idx === 0;
+                  return (
+                    '<td class="py-3.5 px-4 text-right align-middle ' +
+                    (isHighlight ? 'bg-warmTint font-bold text-navy' : 'text-navy font-medium') +
+                    ' ' +
+                    (m.isUnitSelector ? (isHighlight ? 'text-gold font-extrabold' : 'font-bold') : '') +
+                    '">' +
+                    val +
+                    '</td>'
+                  );
+                })
+                .join('');
+
+              return (
+                '<tr class="hover:bg-mist/30 transition-colors"><td class="py-3.5 px-4 align-middle">' +
+                labelHtml +
+                '</td>' +
+                cellsHtml +
+                '</tr>'
+              );
+            })
+            .join('');
+        }
+
+        // 4. Mobile Zero-Clipping 3-Column Stacked View
+        const colCountClass = activeProjects.length === 2 ? 'grid-cols-2' : 'grid-cols-3';
+        const mobileHeader = document.getElementById('compare-mobile-header');
+        if (mobileHeader) {
+          mobileHeader.className = 'grid ' + colCountClass + ' border-b border-line bg-mist/90 sticky top-0 z-10';
+          mobileHeader.innerHTML = activeProjects
+            .map(
+              (p, idx) =>
+                '<div class="p-2.5 text-center ' +
+                (idx === 0 ? 'bg-warmTint border-r border-gold/25' : idx === 1 ? 'border-r border-line' : '') +
+                '"><div class="text-[11px] font-extrabold leading-tight ' +
+                (idx === 0 ? 'text-navy' : 'text-slateText') +
+                '">' +
+                p.shortName +
+                '</div>' +
+                (idx === 0
+                  ? '<span class="inline-block mt-1 px-1.5 py-0.5 rounded bg-gold/15 text-gold text-[9px] font-bold uppercase">Đang xem</span>'
+                  : '') +
+                '</div>'
+            )
+            .join('');
+        }
+
+        const mobileBody = document.getElementById('compare-mobile-body');
+        if (mobileBody) {
+          mobileBody.innerHTML = metrics
+            .map((m) => {
+              const unitPillsMobile = m.isUnitSelector
+                ? '<div class="flex flex-wrap gap-1 mt-1.5">' +
+                  UNIT_TYPES.map(
+                    (u) =>
+                      '<button type="button" onclick="setSelectedUnit(\'' +
+                      u.key +
+                      '\')" class="px-2 py-0.5 rounded-md text-[10px] font-bold border ' +
+                      (u.key === selectedUnitKey
+                        ? 'bg-navy text-white border-navy'
+                        : 'bg-white text-slateText border-line') +
+                      '">' +
+                      u.short +
+                      '</button>'
+                  ).join('') +
+                  '</div>'
+                : '';
+
+              return (
+                '<div class="bg-white"><div class="px-3 py-2 bg-mist/60 border-b border-line/70"><div class="text-[11px] font-bold uppercase tracking-wider text-slateText">' +
+                m.label +
+                '</div>' +
+                unitPillsMobile +
+                '</div><div class="grid ' +
+                colCountClass +
+                '">' +
+                activeProjects
+                  .map((p, idx) => {
+                    const val = m.isUnitSelector ? p.units[selectedUnitKey] : p[m.key];
+                    return (
+                      '<div class="p-2.5 text-center flex items-center justify-center ' +
+                      (idx === 0 ? 'bg-warmTint border-r border-gold/25' : idx === 1 ? 'border-r border-line/70' : '') +
+                      '"><span class="text-xs leading-snug ' +
+                      (m.isUnitSelector
+                        ? idx === 0
+                          ? 'font-extrabold text-gold'
+                          : 'font-bold text-navy'
+                        : idx === 0
+                        ? 'font-bold text-navy'
+                        : 'font-medium text-navy') +
+                      '">' +
+                      val +
+                      '</span></div>'
+                    );
+                  })
+                  .join('') +
+                '</div></div>'
+              );
+            })
+            .join('');
+        }
+      } catch (err) {
+        console.error('Comparison render error:', err);
+      }
+    }
+
+    // =========================================================================
+    // MODAL 1: SELECT COMPARISON PROJECTS (MAX 3)
+    // =========================================================================
+    function openCompareModal() {
+      renderCompareModalList();
+      const modal = document.getElementById('compare-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCompareModal() {
+      const modal = document.getElementById('compare-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleCompareProject(projectId) {
+      if (projectId === 'springbay') return;
+      const exists = comparedIds.includes(projectId);
+      if (exists) {
+        if (comparedIds.length > 2) {
+          comparedIds = comparedIds.filter((id) => id !== projectId);
+        }
+      } else if (comparedIds.length < 3) {
+        comparedIds.push(projectId);
+      }
+      renderCompareModalList();
+      renderComparison();
+    }
+
+    function renderCompareModalList() {
+      const counter = document.getElementById('compare-modal-counter');
+      if (counter) {
+        counter.textContent = 'Đã chọn ' + comparedIds.length + '/3 dự án (tối đa 3)';
+      }
+
+      const listEl = document.getElementById('compare-modal-list');
+      if (!listEl) return;
+
+      listEl.innerHTML = PROJECTS.map((p) => {
+        const isSelected = comparedIds.includes(p.id);
+        const isFixed = Boolean(p.fixed);
+        const isDisabled = !isSelected && comparedIds.length >= 3;
+
+        return (
+          '<button type="button" onclick="toggleCompareProject(\'' +
+          p.id +
+          '\')" ' +
+          (isFixed || isDisabled ? 'disabled' : '') +
+          ' class="w-full flex items-center justify-between p-3.5 rounded-2xl border text-left transition-all ' +
+          (isFixed
+            ? 'bg-warmTint border-gold/40 cursor-default'
+            : isSelected
+            ? 'bg-navy/5 border-navy'
+            : isDisabled
+            ? 'bg-mist/50 border-line opacity-50 cursor-not-allowed'
+            : 'bg-white border-line hover:border-navy/40') +
+          '"><div><div class="flex items-center gap-2"><span class="font-display text-sm font-bold text-navy">' +
+          p.name +
+          '</span>' +
+          (isFixed
+            ? '<span class="px-2 py-0.5 rounded-md bg-gold/15 text-gold text-[10px] font-bold">Mặc định</span>'
+            : '') +
+          '</div><div class="text-xs text-slateText mt-0.5">' +
+          p.locationFull +
+          ' · Giá TB ' +
+          p.avgPrice +
+          '/m²</div></div><div class="w-5 h-5 rounded-full flex items-center justify-center border ' +
+          (isSelected ? 'bg-navy border-navy text-white' : 'border-slate-300 bg-white') +
+          '">' +
+          (isSelected
+            ? '<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>'
+            : '') +
+          '</div></button>'
+        );
+      }).join('');
+    }
+
+    // =========================================================================
+    // MODAL 2: FINANCIAL CASHFLOW CALCULATOR
+    // =========================================================================
+    function openFinanceModal() {
+      renderFinanceUnitPills();
+      syncFinanceSliderWithUnit(selectedUnitKey);
+      const modal = document.getElementById('finance-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFinanceModal() {
+      const modal = document.getElementById('finance-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderFinanceUnitPills() {
+      const container = document.getElementById('fin-unit-pills');
+      if (!container) return;
+      container.innerHTML = UNIT_TYPES.map((u) => {
+        const active = u.key === selectedUnitKey;
+        return (
+          '<button type="button" onclick="selectFinanceUnit(\'' +
+          u.key +
+          '\')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition-all ' +
+          (active ? 'bg-navy text-white border-navy' : 'bg-mist text-slateText border-line hover:border-navy') +
+          '">' +
+          u.label +
+          '</button>'
+        );
+      }).join('');
+    }
+
+    function selectFinanceUnit(unitKey) {
+      selectedUnitKey = unitKey;
+      renderComparison();
+      renderFinanceUnitPills();
+      syncFinanceSliderWithUnit(unitKey);
+    }
+
+    function syncFinanceSliderWithUnit(unitKey) {
+      const u = UNIT_TYPES.find((item) => item.key === unitKey) || UNIT_TYPES[2];
+      const slider = document.getElementById('fin-price-slider');
+      slider.min = u.min;
+      slider.max = u.max;
+      slider.value = u.def;
+      document.getElementById('fin-slider-range').textContent =
+        u.min.toFixed(1).replace('.', ',') + ' – ' + u.max.toFixed(1).replace('.', ',') + ' tỷ';
+      updateFinanceCalc();
+    }
+
+    function setFinancePlan(plan) {
+      financePlan = plan;
+      document.querySelectorAll('.fin-plan-btn').forEach((btn) => {
+        const isTarget = btn.getAttribute('data-plan') === plan;
+        if (isTarget) {
+          btn.classList.add('bg-navy', 'text-white', 'border-navy');
+          btn.classList.remove('bg-mist', 'text-navy', 'border-line');
+        } else {
+          btn.classList.remove('bg-navy', 'text-white', 'border-navy');
+          btn.classList.add('bg-mist', 'text-navy', 'border-line');
+        }
+      });
+      document.getElementById('fin-loan-controls').classList.toggle('hidden', plan !== 'loan');
+      updateFinanceCalc();
+    }
+
+    function updateFinanceCalc() {
+      const price = parseFloat(document.getElementById('fin-price-slider').value);
+      const termYears = parseInt(document.getElementById('fin-term-slider').value, 10);
+      const annualRate = parseFloat(document.getElementById('fin-rate-slider').value);
+
+      document.getElementById('fin-price-display').textContent = price.toFixed(2).replace('.', ',') + ' tỷ';
+      document.getElementById('fin-term-val').textContent = termYears + ' năm';
+      document.getElementById('fin-rate-val').textContent = annualRate.toFixed(1).replace('.', ',') + '%/năm';
+
+      if (financePlan === 'loan') {
+        const equity = price * 0.3;
+        const loan = price * 0.7;
+        const monthlyRate = annualRate / 100 / 12;
+        const n = termYears * 12;
+        const monthlyPayM =
+          loan * 1000 * ((monthlyRate * Math.pow(1 + monthlyRate, n)) / (Math.pow(1 + monthlyRate, n) - 1));
+
+        document.getElementById('fin-out-1-label').textContent = 'Vốn tự có ban đầu (30%)';
+        document.getElementById('fin-out-1-val').textContent = equity.toFixed(2).replace('.', ',') + ' tỷ';
+        document.getElementById('fin-out-2-label').textContent = 'Số tiền vay (70%)';
+        document.getElementById('fin-out-2-val').textContent = loan.toFixed(2).replace('.', ',') + ' tỷ';
+        document.getElementById('fin-out-3-label').textContent = 'Gốc + Lãi/tháng (sau HTLS)';
+        document.getElementById('fin-out-3-val').textContent = '~' + monthlyPayM.toFixed(1).replace('.', ',') + ' tr';
+
+        document.getElementById('fin-bar-equity').style.width = '30%';
+        document.getElementById('fin-bar-equity-label').textContent = 'Vốn tự có: 30%';
+        document.getElementById('fin-bar-loan-label').textContent = 'Vốn vay: 70%';
+      } else if (financePlan === 'early') {
+        const discount = price * 0.12;
+        const netPrice = price - discount;
+        document.getElementById('fin-out-1-label').textContent = 'Giá sau chiết khấu (~12%)';
+        document.getElementById('fin-out-1-val').textContent = netPrice.toFixed(2).replace('.', ',') + ' tỷ';
+        document.getElementById('fin-out-2-label').textContent = 'Tiết kiệm dự kiến';
+        document.getElementById('fin-out-2-val').textContent = '-' + discount.toFixed(2).replace('.', ',') + ' tỷ';
+        document.getElementById('fin-out-3-label').textContent = 'Áp lực vay ngân hàng';
+        document.getElementById('fin-out-3-val').textContent = '0 đ';
+
+        document.getElementById('fin-bar-equity').style.width = '100%';
+        document.getElementById('fin-bar-equity-label').textContent = 'Vốn tự có: 100%';
+        document.getElementById('fin-bar-loan-label').textContent = 'Vốn vay: 0%';
+      } else {
+        const discount = price * 0.04;
+        const netPrice = price - discount;
+        const perQuarter = netPrice * 0.1;
+        document.getElementById('fin-out-1-label').textContent = 'Giá sau chiết khấu (~4%)';
+        document.getElementById('fin-out-1-val').textContent = netPrice.toFixed(2).replace('.', ',') + ' tỷ';
+        document.getElementById('fin-out-2-label').textContent = 'Tiết kiệm dự kiến';
+        document.getElementById('fin-out-2-val').textContent = '-' + discount.toFixed(2).replace('.', ',') + ' tỷ';
+        document.getElementById('fin-out-3-label').textContent = 'Đóng mỗi đợt (~10%/quý)';
+        document.getElementById('fin-out-3-val').textContent = '~' + (perQuarter * 1000).toFixed(0) + ' tr';
+
+        document.getElementById('fin-bar-equity').style.width = '100%';
+        document.getElementById('fin-bar-equity-label').textContent = 'Thanh toán theo tiến độ: 100%';
+        document.getElementById('fin-bar-loan-label').textContent = 'Vốn vay: 0%';
+      }
+    }
+
+    // =========================================================================
+    // TAB 5: FAQ ACCORDION & ZALO TOAST
+    // =========================================================================
+    function toggleFaq(btn) {
+      const item = btn.closest('.faq-item');
+      const content = item.querySelector('.faq-content');
+      const arrow = btn.querySelector('.faq-arrow');
+      const isOpen = !content.classList.contains('hidden');
+
+      if (isOpen) {
+        content.classList.add('hidden');
+        arrow.textContent = '▶';
+        btn.setAttribute('aria-expanded', 'false');
+      } else {
+        content.classList.remove('hidden');
+        arrow.textContent = '▼';
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    function showZaloToast() {
+      const toast = document.getElementById('zalo-toast');
+      if (!toast) return;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3500);
+    }
+
+    // Close modals when clicking backdrop
+    document.getElementById('compare-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeCompareModal();
+    });
+    document.getElementById('finance-modal').addEventListener('click', function (e) {
+      if (e.target === this) closeFinanceModal();
+    });
+
+    // Safe Initial Render
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', renderComparison);
+    } else {
+      renderComparison();
+    }
+  </script>
+</body>
+</html>

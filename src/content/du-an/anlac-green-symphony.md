@@ -1,25 +1,32 @@
 ---
 slug: anlac-green-symphony
-name: "Anlac Green Symphony"
+name: Anlac Green Symphony
 khu: khu-tay
-district: "Hoài Đức"
+district: Hoài Đức
 province: Hà Nội
-address: "Xuân Đồng, Khu đô thị Vân Canh, Sơn Đồng, Hà Nội"
-developer: "Đang cập nhật"
-types: ["Thấp tầng"]
+address: Vân Canh, Hoài Đức, Hà Nội (giáp Nam Từ Liêm)
+developer: Tập đoàn An Lạc
+types:
+  - Chung cư
+  - Liền kề
+  - Biệt thự
+  - Shophouse
 status: mo
-priceFrom: 24.9
-priceTo: 40.8
-scale: "1.059 căn biệt thự, 21 tòa cao tầng"
-area: "75 ha"
-density: "25,4%"
-legal: "Lâu dài"
+priceFrom: 4.4
+priceTo: 75
+pricePerM2: 72.5
+handover: ""
+scale: ~75 ha; ~1.200 căn thấp tầng & 20 tòa cao tầng quy hoạch; mật độ XD ~25%
+area: ~75 ha
+density: ~25%
+legal: Sổ hồng lâu dài
+serviceFee: 16000
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/anlac-green-symphony.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án Anlac Green Symphony"
-updated: 2026-12-19
+    alt: Phối cảnh dự án Anlac Green Symphony
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +37,19 @@ Giá chào bán đang từ khoảng 24,9 tỷ đến 40,8 tỷ một căn, tuỳ
 Chủ đầu tư giới thiệu dự án là “An Lạc Green Symphony - Giai điệu xanh, sống an lành”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | ~75 ha; ~1.200 căn thấp tầng & 20 tòa cao tầng quy hoạch; mật độ XD ~25% |
+| **Cơ cấu diện tích** | CC: 66–95m²; LK/SH: 85–135m²; BT: 180–350m² |
+| **Đơn giá tham chiếu** | CC: 65 – 80 tr/m² · Thấp tầng: 175 – 245 tr/m² (+10%) |
+| **Tổng tiền dự kiến** | CC 2PN: 4,4–5,8 tỷ; 3PN: 6,0–7,6 tỷ; LK/SH: 16–30 tỷ; BT: 32–75 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp & Chuyển nhượng) |
+| **Biến động giá (2–5 năm)** | 2021: LK 95–120 tr/m² → 2024: 145–180 tr/m² → 2026: 165–225 tr/m² (+75%) |
+| **Xu hướng giá hiện tại** | Tăng tốt theo tiến độ Vành đai 3.5 & Hoài Đức lên quận |
+| **Tiện ích nổi bật** | Công viên Âm nhạc, hồ điều hòa, trường học quốc tế, bể bơi, clubhouse, đại lộ Ánh Trăng 58m |
+| **Môi trường sống** | Quy hoạch bán cổ điển đẹp, mật độ cây xanh lớn, yên tĩnh |
+| **Ban quản lý & Phí dịch vụ** | CBRE Việt Nam (Phí DV ~14.000–18.000đ/m²) |
+| **Kết nối đi lại** | Sát Vành đai 3.5, đường Trịnh Văn Bô kéo dài; 10 phút tới Mỹ Đình |

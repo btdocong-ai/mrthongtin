@@ -1,25 +1,30 @@
 ---
 slug: sunshine-river-park
-name: "Sunshine River Park"
+name: Sunshine River Park
 khu: khu-bac
-district: "Tây Hồ"
+district: Tây Hồ
 province: Hà Nội
-address: "Phường Phú Thượng, TP. Hà Nội"
-developer: "Sunshine Group"
-types: ["Chung cư"]
+address: P. Phú Thượng, Q. Tây Hồ, Hà Nội (cạnh Cầu Nhật Tân)
+developer: Sunshine Group
+types:
+  - Chung cư
+  - Biệt thự
 status: mo
-priceFrom: 8.1
-priceTo: 12.4
-scale: "1.4ha"
-area: "1,4ha"
-density: ""
-legal: "Lâu dài"
+priceFrom: 8
+priceTo: 17
+pricePerM2: 127.5
+handover: Dự kiến bàn giao 2027–2028
+scale: ~1,5 ha; 2 tòa tháp cao 30–35 tầng (căn hộ cao cấp & Sky Villa); mật độ XD ~35%
+area: ~1,5 ha
+density: ~35%
+legal: Sổ hồng lâu dài
+serviceFee: 22500
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/sunshine-river-park.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án Sunshine River Park"
-updated: 2026-12-19
+    alt: Phối cảnh dự án Sunshine River Park
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +35,19 @@ Giá chào bán đang từ khoảng 8,1 tỷ đến 12,4 tỷ một căn, tuỳ 
 Chủ đầu tư giới thiệu dự án là “Vị thế mới bên dòng thịnh vượng”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | ~1,5 ha; 2 tòa tháp cao 30–35 tầng (căn hộ cao cấp & Sky Villa); mật độ XD ~35% |
+| **Cơ cấu diện tích** | 2PN: 72–85m²; 3PN: 95–120m² |
+| **Đơn giá tham chiếu** | 110 – 145 tr/m² (+10% tham chiếu) |
+| **Tổng tiền dự kiến** | 2PN: 8,0 – 12,0 tỷ; 3PN: 10,8 – 17,0 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp) |
+| **Biến động giá (2–5 năm)** | Mở bán 2025–2026 (lấy giá hiện tại) |
+| **Xu hướng giá hiện tại** | Hưởng lợi trực tiếp mặt bằng giá Tây Hồ |
+| **Tiện ích nổi bật** | View trực diện sông Hồng & Cầu Nhật Tân, bể bơi vô cực, vườn trên không, ứng dụng Smart Living, gần Lotte Mall West Lake |
+| **Môi trường sống** | Cận giang thoáng mát, vị trí đắc địa quận Tây Hồ |
+| **Ban quản lý & Phí dịch vụ** | Sunshine Service / Quốc tế (Phí DV dự kiến 20.000–25.000đ/m²) |
+| **Kết nối đi lại** | Mặt đường An Dương Vương – Võ Chí Công; 3 phút tới Lotte Mall, 15 phút ra Nội Bài |

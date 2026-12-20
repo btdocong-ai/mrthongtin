@@ -4,21 +4,34 @@ name: The Manor Central Park
 khu: khu-nam
 district: Hoàng Mai
 province: Hà Nội
-developer: Bitexco
-types: [Liền kề, Shophouse, Chung cư]
+address: Đường Nguyễn Xiển (Vành đai 3), P. Đại Kim, Hoàng Mai & Thanh Liệt, Thanh Trì, Hà Nội
+developer: Bitexco Group
+types:
+  - Liền kề
+  - Biệt thự
+  - Shophouse
 status: giao
-priceFrom: 4.8
-pricePerM2: 72
+priceFrom: 22
+priceTo: 140
+pricePerM2: 335
 handover: Đã bàn giao
-area: 46 ha
-density: 30%
-legal: Có sổ hồng
+scale: 89,7 ha; 1.066 căn thấp tầng (nhà phố, liền kề, biệt thự) & 17 tòa cao tầng quy hoạch; mật độ XD thấp ~20,8%
+area: 89,7 ha
+density: ~20,8%
+legal: Sổ hồng lâu dài
 score: 7.6
-gates: { phapLy: 5, haTang: 4, dongTien: 3 }
+gates:
+  phapLy: 5
+  haTang: 4
+  dongTien: 3
 units:
-  - { type: 2PN, area: 72, pricePerM2: 72 }
-  - { type: 3PN, area: 95, pricePerM2: 70 }
-serviceFee: 18000
+  - type: 2PN
+    area: 72
+    pricePerM2: 72
+  - type: 3PN
+    area: 95
+    pricePerM2: 70
+serviceFee: 20000
 commuteMinutes: 30
 sampleUnitPrice: 5.2
 rentPerMonth: 26
@@ -27,15 +40,36 @@ pros:
 cons:
   - Giá đã cao so với mặt bằng Khu Nam.
 progress:
-  - { label: Bàn giao, percent: 100 }
+  - label: Bàn giao
+    percent: 100
 progressNote: Đã vận hành.
 verdict:
   quote: Hợp người mua ở cần công viên lớn. Đầu tư thì tỷ suất thấp vì giá đã cao.
   conclusion: nen-mua-o
   updated: 2026-11-28
-infra: [vanh-dai-3-5, cau-ngoc-hoi]
-compare: [sola-park-smart-city]
-updated: 2026-11-28
+infra:
+  - vanh-dai-3-5
+  - cau-ngoc-hoi
+compare:
+  - sola-park-smart-city
+updated: 2026-12-20
 sample: true
 ---
+
 The Manor Central Park ở Hoàng Mai, đã bàn giao, gần Vành đai 3.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | 89,7 ha; 1.066 căn thấp tầng (nhà phố, liền kề, biệt thự) & 17 tòa cao tầng quy hoạch; mật độ XD thấp ~20,8% |
+| **Cơ cấu diện tích** | Shophouse/LK: 75–99m² (xây 4–5 tầng); Biệt thự SL: 160–200m²; Biệt thự ĐL: 250–450m² |
+| **Đơn giá tham chiếu** | 280 – 390 tr/m² (đã tính biên độ +10% tham chiếu) |
+| **Tổng tiền dự kiến** | Shophouse/LK 75–99m²: 22 – 36 tỷ; Biệt thự SL: 45 – 70 tỷ; Biệt thự ĐL: 75 – 140+ tỷ |
+| **Loại giá** | Đang bán (Chuyển nhượng) |
+| **Biến động giá (2–5 năm)** | 2021: 190–230 tr/m² → 2023: 240–290 tr/m² → 2026: 260–360 tr/m² (+50% sau 5 năm) |
+| **Xu hướng giá hiện tại** | Tăng bền vững (hàng thấp tầng nội đô khan hiếm) |
+| **Tiện ích nổi bật** | Công viên trung tâm 6,6 ha, 5 công viên ngón tay, phố đi bộ phong cách 36 phố phường, trường học quốc tế Dwight School Hanoi; kế cận Công viên Chu Văn An 100 ha |
+| **Môi trường sống** | Khu đô thị mở quy hoạch kiểu mẫu bậc nhất phía Nam, không gian xanh rộng lớn, cộng đồng cư dân tinh hoa |
+| **Ban quản lý & Phí dịch vụ** | Savills / Bitexco (Phí DV ~18.000–22.000đ/m²) |
+| **Kết nối đi lại** | Mặt tiền Vành đai 3 (Nguyễn Xiển) & trục Chu Văn An – Xa La; 15–20 phút tới Trung Hòa – Nhân Chính & trung tâm HN |

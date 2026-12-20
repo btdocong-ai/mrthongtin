@@ -1,25 +1,28 @@
 ---
 slug: imperia-holiday-ha-long
-name: "Imperia Holiday Hạ Long – The Bayside"
+name: Imperia Holiday Hạ Long – The Bayside
 khu: mien-bac
-district: "Hạ Long"
-province: "Quảng Ninh"
-address: "Đường Hoàng Quốc Việt, phường Bãi Cháy, TP Hạ Long, Quảng Ninh"
-developer: "MIK Group"
-types: ["Chung cư"]
+district: Hạ Long
+province: Quảng Ninh
+address: KĐT Halong Marina, Bãi Cháy, TP. Hạ Long, Quảng Ninh
+developer: MIK Group
+types:
+  - Chung cư
 status: mo
-priceFrom: 2.3
-priceTo: 7.7
-scale: "1,6 ha"
+priceFrom: 1.8
+priceTo: 5.6
+pricePerM2: 65
+handover: Dự kiến bàn giao 2027–2028
+scale: Tổ hợp căn hộ cao tầng nghỉ dưỡng view vịnh (dự kiến 2–4 tòa tháp)
 area: ""
-density: "38%"
-legal: "Lâu dài"
+density: 38%
+legal: Sở hữu lâu dài / TMDV (tùy tòa)
 progressNote: "Tiến độ theo chủ đầu tư: Đang thi công."
 gallery:
   - image: https://img.mrthongtin.com/du-an/imperia-holiday-ha-long.webp
     label: Phối cảnh tổng thể
-    alt: "Phối cảnh tổng thể dự án Imperia Holiday Hạ Long – The Bayside, Hạ Long, Quảng Ninh"
-updated: 2026-12-19
+    alt: Phối cảnh tổng thể dự án Imperia Holiday Hạ Long – The Bayside, Hạ Long, Quảng Ninh
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +33,19 @@ Giá chào bán đang từ khoảng 2,3 tỷ đến 7,7 tỷ một căn, tuỳ l
 Chủ đầu tư giới thiệu dự án là “Khi chuẩn sống nghỉ dưỡng không còn là kỳ vọng, mà trở thành hiện thực mỗi ngày”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | Tổ hợp căn hộ cao tầng nghỉ dưỡng view vịnh (dự kiến 2–4 tòa tháp) |
+| **Cơ cấu diện tích** | Studio: 30–35m²; 1PN+: 45–52m²; 2PN: 65–78m² |
+| **Đơn giá tham chiếu** | 56 – 74 tr/m² (+10% tham chiếu) |
+| **Tổng tiền dự kiến** | Studio: 1,8 – 2,5 tỷ; 1PN+: 2,6 – 3,7 tỷ; 2PN: 3,8 – 5,6 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp) |
+| **Biến động giá (2–5 năm)** | Dự án mở bán 2025–2026 (lấy giá hiện tại) |
+| **Xu hướng giá hiện tại** | Đang mở bán |
+| **Tiện ích nổi bật** | Bể bơi resort, sky bar view vịnh, gym, thừa hưởng toàn bộ tiện ích Halong Marina & Lotte Mart |
+| **Môi trường sống** | View biển thoáng đãng, phù hợp nghỉ dưỡng & cho thuê |
+| **Ban quản lý & Phí dịch vụ** | Đơn vị vận hành chuẩn MIK |
+| **Kết nối đi lại** | Trục Hoàng Quốc Việt, kết nối cao tốc Hạ Long – Hải Phòng – Hà Nội |

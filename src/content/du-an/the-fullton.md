@@ -1,25 +1,30 @@
 ---
 slug: the-fullton
-name: "The Fullton"
+name: The Fullton
 khu: khu-dong
-district: "Văn Giang"
+district: Văn Giang
 province: Hưng Yên
-address: "Nghĩa Trụ, Văn Giang, Hưng Yên"
-developer: "CapitaLand"
-types: ["Thấp tầng"]
+address: KĐT Vinhomes Ocean Park 3, Văn Giang, Hưng Yên
+developer: CapitaLand Development (Việt Nam)
+types:
+  - Liền kề
+  - Biệt thự
 status: mo
-priceFrom: 16.6
-priceTo: 92.9
-scale: "25ha"
-area: "25ha"
-density: "10%"
-legal: "Sở hữu lâu dài"
+priceFrom: 20
+priceTo: 75
+pricePerM2: 195
+handover: Dự kiến bàn giao giai đoạn 1 từ 2026–2027
+scale: ~25 ha; 692 căn thấp tầng compound khép kín (Townhouse, Tứ lập, Song lập, Đơn lập); mật độ XD ~18–20%
+area: ~25 ha
+density: ~18–20%
+legal: Sổ hồng lâu dài
+serviceFee: 22500
 progressNote: "Tiến độ theo chủ đầu tư: Đang xây dựng."
 gallery:
   - image: https://img.mrthongtin.com/du-an/the-fullton.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án The Fullton"
-updated: 2026-12-19
+    alt: Phối cảnh dự án The Fullton
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +35,19 @@ Giá chào bán đang từ khoảng 16,6 tỷ đến 92,9 tỷ một căn, tuỳ
 Chủ đầu tư giới thiệu dự án là “Lưu dấu tinh hoa”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | ~25 ha; 692 căn thấp tầng compound khép kín (Townhouse, Tứ lập, Song lập, Đơn lập); mật độ XD ~18–20% |
+| **Cơ cấu diện tích** | Townhouse: 115–150m²; Biệt thự: 180–350m² |
+| **Đơn giá tham chiếu** | 165 – 225 tr/m² (đã tính biên độ +10% tham chiếu) |
+| **Tổng tiền dự kiến** | Townhouse: 20 – 32 tỷ; Biệt thự: 32 – 75 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp) |
+| **Biến động giá (2–5 năm)** | Mở bán 2025–2026 (lấy giá hiện tại) |
+| **Xu hướng giá hiện tại** | Tăng nhẹ, hút khách yêu thích thương hiệu CapitaLand |
+| **Tiện ích nổi bật** | Công viên trung tâm 1,9 ha, Clubhouse đẳng cấp thiết kế Singapore, bể bơi 50m, sân pickleball, an ninh compound 24/7 |
+| **Môi trường sống** | Khu thấp tầng khép kín siêu thoáng, chuẩn thiết kế xanh Singapore |
+| **Ban quản lý & Phí dịch vụ** | CapitaLand / Đơn vị quản lý quốc tế (Phí DV dự kiến 20.000–25.000đ/m²) |
+| **Kết nối đi lại** | Vị trí cửa ngõ OCP3, sát Cao tốc HN–HP và Vành đai 3.5 |

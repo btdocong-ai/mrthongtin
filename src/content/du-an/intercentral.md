@@ -1,23 +1,31 @@
 ---
 slug: intercentral
-name: "Intercentral"
+name: Intercentral
 khu: khu-bac
-district: "Đông Anh"
+district: Đông Anh
 province: Hà Nội
-address: "Đại lộ Võ Văn Kiệt, xã Vĩnh Thanh (huyện Đông Anh cũ), Hà Nội"
-developer: "Đang cập nhật"
-types: ["Chung cư"]
+address: Xã Vĩnh Thanh, H. Đông Anh, Hà Nội (gần Vành đai 3)
+developer: Tập đoàn Hateco Group
+types:
+  - Chung cư
+  - Liền kề
+  - Biệt thự
+  - Shophouse
 status: sap
-scale: ""
-area: "43,89ha"
-density: "27%"
-legal: "Lâu dài"
+priceFrom: 4.5
+priceTo: 48
+pricePerM2: 120.5
+handover: Dự kiến bàn giao 2029–2030
+scale: 43,88 ha (vốn 25.000 tỷ; 7,2 ha mặt nước, 4 ha công viên); 10 tòa tháp cao 45–60 tầng + 472 Townhouse & 98 Liền kề/SH
+area: 43,88 ha
+density: 27%
+legal: Sổ hồng lâu dài (khởi công 08/10/2026)
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/intercentral.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án Intercentral"
-updated: 2026-12-19
+    alt: Phối cảnh dự án Intercentral
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -28,3 +36,19 @@ Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và
 Chủ đầu tư giới thiệu dự án là “Khu đô thị T.O.D biểu tượng tại trung tâm kinh tế quốc tế Hà Nội”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | 43,88 ha (vốn 25.000 tỷ; 7,2 ha mặt nước, 4 ha công viên); 10 tòa tháp cao 45–60 tầng + 472 Townhouse & 98 Liền kề/SH |
+| **Cơ cấu diện tích** | CC: 45–150m² (1PN–4PN); Townhouse: 60–72–80m² (MT 5m); Liền kề: 160m² (MT 8m); Shophouse: 120–160m² |
+| **Đơn giá tham chiếu** | CC: 90 – 151 tr/m² (Rumor T12/2026) · Thấp tầng: 220 – 320 tr/m² (dự kiến) |
+| **Tổng tiền dự kiến** | CC 1PN–3PN: 4,5 – 16 tỷ; Townhouse 60–80m²: 14 – 24 tỷ; SH/LK 120–160m²: 28 – 48 tỷ (dự kiến) |
+| **Loại giá** | Rumor dự kiến |
+| **Biến động giá (2–5 năm)** | Khởi công T10/2026; bảng giá rumor T12/2026 gây chú ý ở mức 90–151 tr/m² |
+| **Xu hướng giá hiện tại** | Đang chờ thông tin chính thức |
+| **Tiện ích nổi bật** | TTTM, văn phòng, tiện ích đô thị hiện đại |
+| **Môi trường sống** | Khu vực đô thị mới Đông Anh |
+| **Ban quản lý & Phí dịch vụ** | Chưa công bố |
+| **Kết nối đi lại** | Kết nối trục Nhật Tân – Nội Bài & Cầu Tứ Liên |

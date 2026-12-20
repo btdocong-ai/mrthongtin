@@ -1,25 +1,30 @@
 ---
 slug: rivea-hanoi
-name: "Rivea Hanoi"
+name: Rivea Hanoi
 khu: khu-nam
-district: "Hoàng Mai"
+district: Hoàng Mai
 province: Hà Nội
-address: "Khu Đồng Quan, Phường Vĩnh Hưng, Hà Nội"
-developer: "Tân Á Đại Thành"
-types: ["Chung cư"]
+address: Khu vực Hoàng Mai (trục Vĩnh Hưng / Lĩnh Nam / ven sông), Hà Nội
+developer: Cần đối chiếu CĐT chính xác trên bảng hàng
+types:
+  - Chung cư
+  - Shophouse
 status: mo
-priceFrom: 4.5
-priceTo: 26.8
-scale: "29.853 m2"
-area: "29.853 m2"
+priceFrom: 3.6
+priceTo: 10.8
+pricePerM2: 87
+handover: Dự kiến bàn giao 2027–2028
+scale: Tổ hợp căn hộ cao tầng & thương mại (cần đối chiếu số tòa & mật độ chi tiết trên bảng hàng)
+area: 29.853 m2
 density: ""
-legal: "Sở hữu lâu dài"
+legal: Sổ hồng lâu dài
+serviceFee: 16500
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/rivea-hanoi.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án Rivea Hanoi"
-updated: 2026-12-19
+    alt: Phối cảnh dự án Rivea Hanoi
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +35,19 @@ Giá chào bán đang từ khoảng 4,5 tỷ đến 26,8 tỷ một căn, tuỳ 
 Chủ đầu tư giới thiệu dự án là “Khởi nguyên dòng chảy tinh hoa”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | Tổ hợp căn hộ cao tầng & thương mại (cần đối chiếu số tòa & mật độ chi tiết trên bảng hàng) |
+| **Cơ cấu diện tích** | 1PN+: 45–52m²; 2PN: 65–78m²; 3PN: 90–115m² (tham chiếu) |
+| **Đơn giá tham chiếu** | 78 – 96 tr/m² (đã tính biên độ +10% tham chiếu) |
+| **Tổng tiền dự kiến** | 1PN+: 3,6 – 4,8 tỷ; 2PN: 5,2 – 7,3 tỷ; 3PN: 7,2 – 10,8 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp) |
+| **Biến động giá (2–5 năm)** | Dự án mới 2025–2026 (lấy giá hiện tại) |
+| **Xu hướng giá hiện tại** | Đang mở bán |
+| **Tiện ích nổi bật** | Bể bơi, gym, cảnh quan nội khu, hưởng lợi lớn từ trục Lĩnh Nam – Tam Trinh mở rộng |
+| **Môi trường sống** | Khu vực nội đô Hoàng Mai, gần Times City và trung tâm quận Hai Bà Trưng |
+| **Ban quản lý & Phí dịch vụ** | Đơn vị vận hành chuyên nghiệp (Phí DV dự kiến 15.000–18.000đ/m²) |
+| **Kết nối đi lại** | Kết nối Vĩnh Hưng, Lĩnh Nam, Tam Trinh, Cầu Vĩnh Tuy; 15 phút tới Hồ Hoàn Kiếm |

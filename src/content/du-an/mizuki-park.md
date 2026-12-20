@@ -1,25 +1,31 @@
 ---
 slug: mizuki-park
-name: "Mizuki Park"
+name: Mizuki Park
 khu: mien-nam
-district: "Bình Chánh"
-province: "TP.HCM"
-address: "Khu đô thị Mizuki Park, Đường số 1, xã Bình Hưng, huyện Bình Chánh, Tp. Hồ Chí Minh"
-developer: "Đang cập nhật"
-types: ["Chung cư"]
+district: Bình Chánh
+province: TP.HCM
+address: Đại lộ Nguyễn Văn Linh, H. Bình Chánh, TP.HCM
+developer: Nam Long Group & Hankyu Hanshin – Nishi Nippon (Nhật Bản)
+types:
+  - Chung cư
+  - Liền kề
+  - Biệt thự
 status: mo
-priceFrom: 4.2
-priceTo: 8.3
-scale: ""
-area: "26 hecta"
-density: "29%"
-legal: "Lâu dài"
+priceFrom: 3
+priceTo: 65
+pricePerM2: 57.5
+handover: Đã bàn giao phần lớn 2019–2025
+scale: 26 ha (17.000 m² kênh đào & 103.000 m² cây xanh); ~4.677 căn hộ Flora & 170 căn nhà phố/biệt thự Valora
+area: 26 ha
+density: 29%
+legal: Sổ hồng lâu dài
+serviceFee: 13000
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/mizuki-park.webp
     label: Phối cảnh tổng thể
-    alt: "Phối cảnh tổng thể dự án Mizuki Park, Bình Chánh, TP.HCM"
-updated: 2026-12-19
+    alt: Phối cảnh tổng thể dự án Mizuki Park, Bình Chánh, TP.HCM
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +36,19 @@ Giá chào bán đang từ khoảng 4,2 tỷ đến 8,3 tỷ một căn, tuỳ l
 Chủ đầu tư giới thiệu dự án là “Tiên phong kiến tạo mô hình khu đô thị tích hợp”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | 26 ha (17.000 m² kênh đào & 103.000 m² cây xanh); ~4.677 căn hộ Flora & 170 căn nhà phố/biệt thự Valora |
+| **Cơ cấu diện tích** | CC 2PN: 58–78m²; 3PN: 85–111m²; Biệt thự: 200–350m² |
+| **Đơn giá tham chiếu** | CC: 50 – 65 tr/m² · Biệt thự: 145 – 210 tr/m² (+10%) |
+| **Tổng tiền dự kiến** | CC 2PN: 3,0 – 4,8 tỷ; 3PN: 4,5 – 6,8 tỷ; Biệt thự: 30 – 65 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp & Chuyển nhượng) |
+| **Biến động giá (2–5 năm)** | 2021: CC 36–42 tr/m² → 2026: 46–58 tr/m² (+35% sau 5 năm) |
+| **Xu hướng giá hiện tại** | Tăng ổn định, tỷ lệ lấp đầy ở thực trên 90% |
+| **Tiện ích nổi bật** | Kênh đào nhân tạo 17.000m², đảo Nhật Bản, bến thuyền, quảng trường Event Park, trường tiểu học nội khu |
+| **Môi trường sống** | Khu đô thị chuẩn Nhật cực kỳ xanh, yên bình, rất hợp gia đình ở thực |
+| **Ban quản lý & Phí dịch vụ** | Anabuki (Phí DV CC ~12.000–14.000đ/m²) |
+| **Kết nối đi lại** | Mặt đại lộ Nguyễn Văn Linh; 10 phút tới Phú Mỹ Hưng (Q7), 20 phút tới Quận 1 |

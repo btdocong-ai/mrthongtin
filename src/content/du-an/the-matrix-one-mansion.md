@@ -1,24 +1,28 @@
 ---
 slug: the-matrix-one-mansion
-name: "The Matrix One Mansion"
+name: The Matrix One Mansion
 khu: khu-tay
-district: "Nam Từ Liêm"
+district: Nam Từ Liêm
 province: Hà Nội
-address: "Đường Lê Quang Đạo, thuộc phường Từ Liêm, Hà Nội"
-developer: "MIK Group"
-types: ["Thấp tầng"]
+address: Đường Lê Quang Đạo, P. Mễ Trì, Q. Nam Từ Liêm, Hà Nội
+developer: MIK Group
+types:
+  - Biệt thự
 status: sap
-priceFrom: 98.7
-scale: ""
-area: ""
+priceFrom: 75
+priceTo: 180
+pricePerM2: 415
+handover: Dự kiến bàn giao 2027–2028
+scale: Phân khu thấp tầng giới hạn trong tổ hợp The Matrix One (~39,8 ha); số lượng căn cực hiếm
+area: ~39,8 ha
 density: ""
-legal: "Sở hữu lâu dài"
+legal: Sổ hồng lâu dài
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/the-matrix-one-mansion.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án The Matrix One Mansion"
-updated: 2026-12-19
+    alt: Phối cảnh dự án The Matrix One Mansion
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -29,3 +33,19 @@ Giá chào bán đang từ khoảng 98,7 tỷ một căn, tuỳ loại căn và 
 Chủ đầu tư giới thiệu dự án là “Tuyển tập dinh thự giữa lòng đô thị”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | Phân khu thấp tầng giới hạn trong tổ hợp The Matrix One (~39,8 ha); số lượng căn cực hiếm |
+| **Cơ cấu diện tích** | Diện tích đất: 200–400m² (dự kiến) |
+| **Đơn giá tham chiếu** | 350 – 480 tr/m² (Rumor dự kiến) |
+| **Tổng tiền dự kiến** | Biệt thự: 75 – 180+ tỷ (dự kiến) |
+| **Loại giá** | Rumor dự kiến |
+| **Biến động giá (2–5 năm)** | Chưa mở bán (hàng sưu tầm lõi Mỹ Đình) |
+| **Xu hướng giá hiện tại** | Đang gom quan tâm phân khúc siêu sang |
+| **Tiện ích nổi bật** | Đối diện trực tiếp Công viên Mễ Trì 14 ha, an ninh compound khép kín 24/7, đặc quyền tiện ích The Matrix One |
+| **Môi trường sống** | Cực kỳ riêng tư ngay lõi hành chính – ngoại giao Mỹ Đình |
+| **Ban quản lý & Phí dịch vụ** | Đơn vị vận hành quốc tế 5 sao |
+| **Kết nối đi lại** | Ngã tư Lê Quang Đạo – Mễ Trì; 3 phút tới SVĐ Mỹ Đình & Bộ Ngoại giao |

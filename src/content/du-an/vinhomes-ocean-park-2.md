@@ -1,25 +1,31 @@
 ---
 slug: vinhomes-ocean-park-2
-name: "Vinhomes Ocean Park 2"
+name: Vinhomes Ocean Park 2
 khu: khu-dong
-district: "Văn Giang"
+district: Văn Giang
 province: Hưng Yên
-address: "Văn Giang, Hưng Yên"
-developer: "Vinhomes"
-types: ["Thấp tầng"]
+address: Huyện Văn Giang, Hưng Yên
+developer: Vinhomes
+types:
+  - Liền kề
+  - Biệt thự
+  - Shophouse
 status: mo
-priceFrom: 13.3
-priceTo: 97.4
-scale: "Biệt thự đơn lập, song lập, liền kề, shophouse thương mại, chưng cư, Tổ hợp khách sạn 5 sao và Văn phòng cao cấp"
-area: "458000000"
-density: "30%"
-legal: "Sở hữu lâu dài hoặc 50 năm"
+priceFrom: 6
+priceTo: 45
+pricePerM2: 155
+handover: Đã bàn giao từ 2023
+scale: 458 ha; 8 phân khu thấp tầng (~12.800 căn); mật độ XD ~20%
+area: 458 ha
+density: ~20%
+legal: Sổ hồng lâu dài (trừ một số lô TMDV)
+serviceFee: 13500
 progressNote: "Tiến độ theo chủ đầu tư: Đã hoàn thiện."
 gallery:
   - image: https://img.mrthongtin.com/du-an/vinhomes-ocean-park-2.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án Vinhomes Ocean Park 2"
-updated: 2026-12-19
+    alt: Phối cảnh dự án Vinhomes Ocean Park 2
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +36,19 @@ Giá chào bán đang từ khoảng 13,3 tỷ đến 97,4 tỷ một căn, tuỳ
 Chủ đầu tư giới thiệu dự án là “Vinhomes Ocean Park 2 - “Quận ăn, quận chơi” của Thành phố điểm đến Ocean City”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | 458 ha; 8 phân khu thấp tầng (~12.800 căn); mật độ XD ~20% |
+| **Cơ cấu diện tích** | Liền kề: 48–75m²; Shophouse: 70–120m²; Biệt thự: 120–300m² |
+| **Đơn giá tham chiếu** | 125 – 185 tr/m² (đã tính biên độ +10% tham chiếu; căn HOT từ 115 tr/m²) |
+| **Tổng tiền dự kiến** | Liền kề 48–65m²: 6,0 – 9,5 tỷ; LK/SH 70–98m²: 9,5 – 16 tỷ; Biệt thự: 17 – 45+ tỷ |
+| **Loại giá** | Đang bán (Chuyển nhượng & Quỹ CĐT) |
+| **Biến động giá (2–5 năm)** | 2022 (mở bán): 140–170 tr/m² → 2023–2024: 110–135 tr/m² → 2026: 120–165 tr/m² (hồi phục tốt) |
+| **Xu hướng giá hiện tại** | Đang hồi phục & tăng nhẹ theo mật độ về ở |
+| **Tiện ích nổi bật** | Biển tạo sóng Royal Wave Park 18 ha, Quảng trường Kinh Đô Ánh Sáng, Công viên Empire Park, Vincom Mega Mall, Vinmec Health Resort, Vinschool |
+| **Môi trường sống** | Hạ tầng đại đô thị hoàn chỉnh, mật độ cư dân về ở tăng nhanh, nhiều phân khu yên tĩnh (Đảo Dừa, Ngọc Trai) |
+| **Ban quản lý & Phí dịch vụ** | Vinhomes (Phí QL ~12.000–15.000đ/m²) |
+| **Kết nối đi lại** | Mặt Cao tốc HN–HP và Vành đai 3.5; VinBus miễn phí nội khu & kết nối Hà Nội |

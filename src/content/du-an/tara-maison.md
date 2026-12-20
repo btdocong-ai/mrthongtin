@@ -1,25 +1,30 @@
 ---
 slug: tara-maison
-name: "Tara Maison"
+name: Tara Maison
 khu: khu-tay
-district: "Nam Từ Liêm"
+district: Nam Từ Liêm
 province: Hà Nội
-address: "Đình Thôn, Mỹ Đình, phường Từ Liêm, Hà Nội"
-developer: "Đang cập nhật"
-types: ["Chung cư"]
+address: Khu vực phía Tây Hà Nội
+developer: Cần đối chiếu CĐT trên bảng hàng
+types:
+  - Liền kề
+  - Biệt thự
+  - Shophouse
 status: mo
-priceFrom: 3.9
-priceTo: 16.5
-scale: "27 tầng"
-area: "3.02 ha"
+priceFrom: 14
+priceTo: 55
+pricePerM2: 197.5
+handover: Dự kiến bàn giao 2027
+scale: Khu nhà ở thấp tầng / biệt thự (cần đối chiếu quy mô chi tiết)
+area: 3.02 ha
 density: ""
-legal: "Sở hữu lâu dài"
+legal: Sổ hồng lâu dài
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/tara-maison.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án Tara Maison"
-updated: 2026-12-19
+    alt: Phối cảnh dự án Tara Maison
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +35,19 @@ Giá chào bán đang từ khoảng 3,9 tỷ đến 16,5 tỷ một căn, tuỳ 
 Chủ đầu tư giới thiệu dự án là “Di sản giữa lòng Mỹ Đình”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | Khu nhà ở thấp tầng / biệt thự (cần đối chiếu quy mô chi tiết) |
+| **Cơ cấu diện tích** | LK/SH: 80–120m²; BT: 180–260m² (tham chiếu) |
+| **Đơn giá tham chiếu** | 165 – 230 tr/m² (tham chiếu +10%) |
+| **Tổng tiền dự kiến** | LK/SH: 14 – 25 tỷ; BT: 30 – 55 tỷ |
+| **Loại giá** | Đang bán (Cần đối chiếu bảng hàng) |
+| **Biến động giá (2–5 năm)** | Cần đối chiếu biểu đồ BĐS |
+| **Xu hướng giá hiện tại** | Đang mở bán |
+| **Tiện ích nổi bật** | Cảnh quan nội khu, clubhouse, an ninh khép kín |
+| **Môi trường sống** | Yên tĩnh, riêng tư |
+| **Ban quản lý & Phí dịch vụ** | BQL chuyên nghiệp |
+| **Kết nối đi lại** | Kết nối trục phía Tây Hà Nội |

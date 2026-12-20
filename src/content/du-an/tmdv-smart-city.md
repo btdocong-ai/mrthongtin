@@ -1,23 +1,29 @@
 ---
 slug: tmdv-smart-city
-name: "TMDV Smart City"
+name: TMDV Smart City
 khu: khu-tay
-district: "Nam Từ Liêm"
+district: Nam Từ Liêm
 province: Hà Nội
-address: "Vinhomes Smart City - Tây Mỗ - Nam Từ Liêm"
-developer: "Vinhomes"
-types: ["Shophouse"]
+address: KĐT Vinhomes Smart City, Nam Từ Liêm, Hà Nội
+developer: Vinhomes
+types:
+  - Shophouse
 status: het
-scale: ""
-area: ""
+priceFrom: 10
+priceTo: 26
+pricePerM2: 175
+handover: Đã bàn giao & vận hành
+scale: Các dãy shop thương mại dịch vụ trong đại đô thị 280 ha (xây 4–5 tầng)
+area: 280 ha
 density: ""
-legal: "50 năm"
+legal: TMDV 50 năm
+serviceFee: 15000
 progressNote: "Tiến độ theo chủ đầu tư: Đã hoàn thiện."
 gallery:
   - image: https://img.mrthongtin.com/du-an/tmdv-smart-city.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án TMDV Smart City"
-updated: 2026-12-19
+    alt: Phối cảnh dự án TMDV Smart City
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -28,3 +34,19 @@ Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và
 Chủ đầu tư giới thiệu dự án là “Phong cách độc bản - trải nghiệm tinh hoa”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | Các dãy shop thương mại dịch vụ trong đại đô thị 280 ha (xây 4–5 tầng) |
+| **Cơ cấu diện tích** | Diện tích đất: 60–140m² |
+| **Đơn giá tham chiếu** | 140 – 210 tr/m² (+10% tham chiếu) |
+| **Tổng tiền dự kiến** | Shop TMDV: 10 – 26 tỷ |
+| **Loại giá** | Đang bán (Chuyển nhượng) |
+| **Biến động giá (2–5 năm)** | 2022–2026: tăng ~25–30%, tỷ lệ lấp đầy cho thuê cao |
+| **Xu hướng giá hiện tại** | Ổn định, dòng tiền cho thuê tốt |
+| **Tiện ích nổi bật** | Đón trực tiếp tệp 80.000+ cư dân Vinhomes Smart City, gần Vincom Mega Mall & vườn Nhật |
+| **Môi trường sống** | Kinh doanh sầm uất F&B, giáo dục, phòng khám, văn phòng |
+| **Ban quản lý & Phí dịch vụ** | Vinhomes (Phí QL ~15.000đ/m²) |
+| **Kết nối đi lại** | Mặt Đại lộ Thăng Long & Lê Trọng Tấn |

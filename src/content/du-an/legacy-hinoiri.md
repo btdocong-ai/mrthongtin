@@ -1,25 +1,29 @@
 ---
 slug: legacy-hinoiri
-name: "Legacy Hinoiri"
+name: Legacy Hinoiri
 khu: khu-tay
-district: "Thạch Thất"
+district: Thạch Thất
 province: Hà Nội
-address: "Ô đất CT01, thuộc dự án Khu biệt thự ven suối Con Gái, Xã Hoà Lạc, Hà Nội"
-developer: "Đang cập nhật"
-types: ["Chung cư"]
+address: Khu vực phía Tây Hà Nội (Hòa Lạc / Quốc Oai)
+developer: Cần đối chiếu CĐT (phong cách Nhật Bản, khu vực Hòa Lạc / Tây HN)
+types:
+  - Chung cư
+  - Thấp tầng
 status: mo
-priceFrom: 3.9
-priceTo: 5.7
-scale: ""
+priceFrom: 2.1
+priceTo: 4.4
+pricePerM2: 52.5
+handover: Dự kiến bàn giao 2027
+scale: Tổ hợp căn hộ / khu dân cư phong cách Nhật (cần đối chiếu quy mô chi tiết)
 area: ""
 density: ""
-legal: ""
+legal: Sổ hồng lâu dài
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/legacy-hinoiri.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án Legacy Hinoiri"
-updated: 2026-12-19
+    alt: Phối cảnh dự án Legacy Hinoiri
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +34,19 @@ Giá chào bán đang từ khoảng 3,9 tỷ đến 5,7 tỷ một căn, tuỳ l
 Chủ đầu tư giới thiệu dự án là “Chất sống tinh tế vị thế tiên phong”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | Tổ hợp căn hộ / khu dân cư phong cách Nhật (cần đối chiếu quy mô chi tiết) |
+| **Cơ cấu diện tích** | 1PN+: 45–52m²; 2PN: 62–75m² (tham chiếu) |
+| **Đơn giá tham chiếu** | 45 – 60 tr/m² (tham chiếu +10%) |
+| **Tổng tiền dự kiến** | 1PN+: 2,1 – 3,0 tỷ; 2PN: 2,9 – 4,4 tỷ |
+| **Loại giá** | Đang bán (Cần đối chiếu bảng hàng) |
+| **Biến động giá (2–5 năm)** | Cần đối chiếu biểu đồ BĐS |
+| **Xu hướng giá hiện tại** | Đang mở bán |
+| **Tiện ích nổi bật** | Vườn Nhật, khoáng nóng/onsen nội khu, gym, khu thương mại |
+| **Môi trường sống** | Yên tĩnh, tối giản kiểu Nhật |
+| **Ban quản lý & Phí dịch vụ** | BQL chuẩn Nhật |
+| **Kết nối đi lại** | Kết nối Đại lộ Thăng Long & Metro số 5 tương lai |

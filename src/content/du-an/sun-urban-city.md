@@ -1,25 +1,29 @@
 ---
 slug: sun-urban-city
-name: "Sun Urban City"
+name: Sun Urban City
 khu: mien-bac
-district: "Phủ Lý"
-province: "Ninh Bình"
-address: "Phường Lam Hạ, TP Phủ Lý, Tỉnh Hà Nam (Ninh Bình)"
-developer: "Sun Group"
-types: ["Chung cư"]
+district: Phủ Lý
+province: Ninh Bình
+address: P. Lam Hạ, TP. Phủ Lý, Hà Nam
+developer: Sun Group
+types:
+  - Chung cư
 status: mo
 priceFrom: 1.3
-priceTo: 3.6
-scale: "420ha"
-area: ""
-density: "18%"
-legal: "Sở hữu lâu dài"
+priceTo: 3.2
+pricePerM2: 48.5
+handover: Dự kiến bàn giao 2026
+scale: Thuộc đại đô thị 420 ha; 8 tòa căn hộ Art Residence cao 9 tầng (~2.200 căn) thiết kế trần cao 4,5m làm được tầng lửng
+area: 420 ha
+density: 18%
+legal: Sổ hồng lâu dài
+serviceFee: 13500
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/sun-urban-city.webp
     label: Phối cảnh tổng thể
-    alt: "Phối cảnh tổng thể dự án Sun Urban City, Phủ Lý, Ninh Bình"
-updated: 2026-12-19
+    alt: Phối cảnh tổng thể dự án Sun Urban City, Phủ Lý, Ninh Bình
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +34,19 @@ Giá chào bán đang từ khoảng 1,3 tỷ đến 3,6 tỷ một căn, tuỳ l
 Chủ đầu tư giới thiệu dự án là “Đô thị nghỉ dưỡng phía Nam Hà Nội”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | Thuộc đại đô thị 420 ha; 8 tòa căn hộ Art Residence cao 9 tầng (~2.200 căn) thiết kế trần cao 4,5m làm được tầng lửng |
+| **Cơ cấu diện tích** | Studio: 29–32m²; 1PN+1: 45m²; 2PN: 55–58m² (cộng thêm diện tích tầng lửng) |
+| **Đơn giá tham chiếu** | 42 – 55 tr/m² (+10% tham chiếu) |
+| **Tổng tiền dự kiến** | Studio: 1,3 – 1,7 tỷ; 1PN+1: 1,9 – 2,4 tỷ; 2PN: 2,4 – 3,2 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp) |
+| **Biến động giá (2–5 năm)** | Mở bán Q3/2024: 35–42 tr/m² → 2026: 40–50 tr/m² (+15%) |
+| **Xu hướng giá hiện tại** | Thanh khoản cực tốt nhờ tổng giá mềm & thiết kế độc đáo |
+| **Tiện ích nổi bật** | Thừa hưởng 5 đại công viên & Công viên nước Sun World Hà Nam, gần BV Bạch Mai & Việt Đức CS2 |
+| **Môi trường sống** | Không gian xanh rộng lớn, phù hợp mua ở thực, nghỉ dưỡng cuối tuần hoặc cho thuê |
+| **Ban quản lý & Phí dịch vụ** | Sun Property Management (Phí DV dự kiến 12.000–15.000đ/m²) |
+| **Kết nối đi lại** | 45 phút từ trung tâm Hà Nội qua cao tốc Pháp Vân – Cầu Giẽ – nút giao Phú Thứ |

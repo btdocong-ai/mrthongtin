@@ -1,25 +1,29 @@
 ---
 slug: flamingo-heritage-onsen-resort
-name: "Flamingo Heritage Onsen & Resort"
+name: Flamingo Heritage Onsen & Resort
 khu: mien-bac
-district: "Sơn Dương"
-province: "Tuyên Quang"
-address: "Tân Trào, Sơn Dương, tỉnh Tuyên Quang."
-developer: "Flamingo Holdings"
-types: ["Thấp tầng"]
+district: Sơn Dương
+province: Tuyên Quang
+address: Xã Tân Trào, H. Sơn Dương, Tuyên Quang
+developer: Flamingo Holdings
+types:
+  - Biệt thự
+  - Shophouse
 status: mo
-priceFrom: 3.4
-priceTo: 8.5
-scale: ""
-area: "25ha"
+priceFrom: 4.2
+priceTo: 16
+pricePerM2: 56.5
+handover: Đang bàn giao 2025–2026
+scale: ~25 ha; hơn 330 căn shophouse & biệt thự nghỉ dưỡng khoáng nóng; mật độ XD thấp
+area: ~25 ha
 density: ""
-legal: ""
+legal: Sổ hồng lâu dài / TMDV
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/flamingo-heritage-onsen-resort.webp
     label: Phối cảnh tổng thể
-    alt: "Phối cảnh tổng thể dự án Flamingo Heritage Onsen & Resort, Sơn Dương, Tuyên Quang"
-updated: 2026-12-19
+    alt: Phối cảnh tổng thể dự án Flamingo Heritage Onsen & Resort, Sơn Dương, Tuyên Quang
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +34,19 @@ Giá chào bán đang từ khoảng 3,4 tỷ đến 8,5 tỷ một căn, tuỳ l
 Chủ đầu tư giới thiệu dự án là “Resort dưỡng xuân giữa thung lũng bốn mùa hoa”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | ~25 ha; hơn 330 căn shophouse & biệt thự nghỉ dưỡng khoáng nóng; mật độ XD thấp |
+| **Cơ cấu diện tích** | Shophouse: 90–120m²; Biệt thự: 180–250m² |
+| **Đơn giá tham chiếu** | 45 – 68 tr/m² (+10% tham chiếu) |
+| **Tổng tiền dự kiến** | Shophouse: 4,2 – 7,5 tỷ; Biệt thự: 8,5 – 16 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp) |
+| **Biến động giá (2–5 năm)** | 2024–2026: 42–62 tr/m² |
+| **Xu hướng giá hiện tại** | Đi ngang, hướng tới du lịch nghỉ dưỡng & văn hóa |
+| **Tiện ích nổi bật** | Trung tâm khoáng nóng Onsen chuẩn Nhật, công viên nghệ thuật, bến thuyền sông Phó Đáy, gần khu di tích Tân Trào |
+| **Môi trường sống** | Sinh thái núi rừng trong lành |
+| **Ban quản lý & Phí dịch vụ** | Flamingo Hospitality |
+| **Kết nối đi lại** | Kết nối cao tốc Tuyên Quang – Phú Thọ – Nội Bài – Lào Cai |

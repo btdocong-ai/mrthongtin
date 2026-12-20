@@ -1,25 +1,30 @@
 ---
 slug: selavia-phu-quoc
-name: "Selavia Phú Quốc"
+name: Selavia Phú Quốc
 khu: mien-nam
-district: "Phú Quốc"
-province: "An Giang"
-address: "KĐT Selavia Phú Quốc, Nguyễn Văn Cừ, Tổ 11, Suối Lớn, Dương Tơ, Phú Quốc, Kiên Giang"
-developer: "Đang cập nhật"
-types: ["Chung cư"]
+district: Phú Quốc
+province: An Giang
+address: Vịnh Đầm, xã Dương Tơ, TP. Phú Quốc, Kiên Giang
+developer: TTC Phú Quốc (TTC Land)
+types:
+  - Chung cư
+  - Biệt thự
+  - Shophouse
 status: mo
-priceFrom: 1.8
-priceTo: 10.6
-scale: "290 ha"
-area: "290ha"
-density: "23.5%"
-legal: "Sở hữu lâu dài"
+priceFrom: 14
+priceTo: 22
+pricePerM2: 105
+handover: Đã bàn giao shophouse GĐ1
+scale: 290 ha (gồm đảo nhân tạo hình hoa sen 167 ha); 99 căn shophouse Selashine & phân khu biệt thự biển
+area: 290 ha
+density: 23.5%
+legal: TMDV 70 năm
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/selavia-phu-quoc.webp
     label: Phối cảnh tổng thể
-    alt: "Phối cảnh tổng thể dự án Selavia Phú Quốc, Phú Quốc, An Giang"
-updated: 2026-12-19
+    alt: Phối cảnh tổng thể dự án Selavia Phú Quốc, Phú Quốc, An Giang
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +35,19 @@ Giá chào bán đang từ khoảng 1,8 tỷ đến 10,6 tỷ một căn, tuỳ 
 Chủ đầu tư giới thiệu dự án là “Sen vàng nơi đảo ngọc”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | 290 ha (gồm đảo nhân tạo hình hoa sen 167 ha); 99 căn shophouse Selashine & phân khu biệt thự biển |
+| **Cơ cấu diện tích** | Shophouse: 160–192m² (4 tầng) |
+| **Đơn giá tham chiếu** | 85 – 125 tr/m² (+10% tham chiếu) |
+| **Tổng tiền dự kiến** | Shophouse: 14 – 22 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp) |
+| **Biến động giá (2–5 năm)** | 2022–2026: ổn định |
+| **Xu hướng giá hiện tại** | Đi ngang, đón sóng hạ tầng Nam Phú Quốc |
+| **Tiện ích nổi bật** | Đảo nhân tạo hình hoa sen, bãi biển riêng, hồ bơi vô cực, quảng trường ánh sáng, nhà hát con sò |
+| **Môi trường sống** | Cảnh quan vịnh biển thoáng đẹp |
+| **Ban quản lý & Phí dịch vụ** | TTC Hospitality |
+| **Kết nối đi lại** | Mặt Tỉnh lộ 46; 15 phút tới sân bay Phú Quốc |

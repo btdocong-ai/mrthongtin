@@ -1,25 +1,28 @@
 ---
 slug: thanh-xuan-valley
-name: "Thanh Xuân Valley"
+name: Thanh Xuân Valley
 khu: mien-bac
-district: "Phúc Yên"
-province: "Phú Thọ"
-address: "xã Ngọc Thanh, TP. Phúc Yên, tỉnh Vĩnh Phúc"
-developer: "BIM Land"
-types: ["Thấp tầng"]
+district: Phúc Yên
+province: Phú Thọ
+address: Xã Ngọc Thanh, TP. Phúc Yên, Vĩnh Phúc (cạnh hồ Đại Lải)
+developer: BIM Land (BIM Group)
+types:
+  - Biệt thự
 status: mo
-priceFrom: 12.9
-priceTo: 48.1
-scale: ""
-area: ""
-density: "15%"
-legal: "Sở hữu lâu dài"
+priceFrom: 20
+priceTo: 65
+pricePerM2: 120
+handover: Dự kiến bàn giao từng phân khu 2026–2028
+scale: ~170 ha (gồm 80 ha rừng thông nguyên sinh 50 năm tuổi); ~400+ căn biệt thự thung lũng & tổ hợp khách sạn InterContinental
+area: ~170 ha
+density: 15%
+legal: Sở hữu lâu dài / TMDV
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/thanh-xuan-valley.webp
     label: Phối cảnh tổng thể
-    alt: "Phối cảnh tổng thể dự án Thanh Xuân Valley, Phúc Yên, Phú Thọ"
-updated: 2026-12-19
+    alt: Phối cảnh tổng thể dự án Thanh Xuân Valley, Phúc Yên, Phú Thọ
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +33,19 @@ Giá chào bán đang từ khoảng 12,9 tỷ đến 48,1 tỷ một căn, tuỳ
 Chủ đầu tư giới thiệu dự án là “Miền an trú giữa thung lũng thông reo”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | ~170 ha (gồm 80 ha rừng thông nguyên sinh 50 năm tuổi); ~400+ căn biệt thự thung lũng & tổ hợp khách sạn InterContinental |
+| **Cơ cấu diện tích** | Diện tích đất: 200–600m² |
+| **Đơn giá tham chiếu** | 95 – 145 tr/m² (+10% tham chiếu) |
+| **Tổng tiền dự kiến** | Biệt thự: 20 – 65+ tỷ |
+| **Loại giá** | Đang bán (Sơ cấp) |
+| **Biến động giá (2–5 năm)** | 2024–2026: 85–130 tr/m² (tăng ~10% theo tiến độ Country Club) |
+| **Xu hướng giá hiện tại** | Hút giới thượng lưu Hà Nội mua second-home |
+| **Tiện ích nổi bật** | Country Club rộng 1,7 ha lớn nhất Việt Nam, khách sạn InterContinental Thanh Xuan Valley Resort, 80 ha rừng thông, 8 hồ nước tự nhiên |
+| **Môi trường sống** | Khí hậu mát mẻ quanh năm (thấp hơn HN 2–3°C), tuyệt đối riêng tư |
+| **Ban quản lý & Phí dịch vụ** | InterContinental (IHG Hotels & Resorts) |
+| **Kết nối đi lại** | 45 phút từ trung tâm Hà Nội, 25 phút từ sân bay Nội Bài |

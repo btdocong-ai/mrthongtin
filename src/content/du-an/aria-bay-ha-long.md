@@ -1,25 +1,28 @@
 ---
 slug: aria-bay-ha-long
-name: "Aria Bay Hạ Long"
+name: Aria Bay Hạ Long
 khu: mien-bac
-district: "Hạ Long"
-province: "Quảng Ninh"
-address: "Thuộc KĐT Halong Marina, P. Hùng Thắng - TP. Hạ Long - T. Quảng Ninh"
-developer: "BIM Land"
-types: ["Chung cư"]
+district: Hạ Long
+province: Quảng Ninh
+address: KĐT Halong Marina, Bãi Cháy, TP. Hạ Long, Quảng Ninh
+developer: BIM Land (BIM Group)
+types:
+  - Chung cư
 status: mo
-priceFrom: 2.1
-priceTo: 11.8
-scale: "19.611,99 m2"
-area: "19.611,99 m2"
-density: "50%"
-legal: "Sở hữu lâu dài"
+priceFrom: 1.9
+priceTo: 6
+pricePerM2: 68
+handover: Dự kiến bàn giao 2027–2028
+scale: Tổ hợp căn hộ nghỉ dưỡng & thương mại ven vịnh (2 tòa tháp cao tầng tại bán đảo Halong Marina)
+area: 19.611,99 m2
+density: 50%
+legal: Sở hữu lâu dài / TMDV (tùy tòa)
 progressNote: "Tiến độ theo chủ đầu tư: Đang thực hiện."
 gallery:
   - image: https://img.mrthongtin.com/du-an/aria-bay-ha-long.webp
     label: Phối cảnh tổng thể
-    alt: "Phối cảnh tổng thể dự án Aria Bay Hạ Long, Hạ Long, Quảng Ninh"
-updated: 2026-12-19
+    alt: Phối cảnh tổng thể dự án Aria Bay Hạ Long, Hạ Long, Quảng Ninh
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +33,19 @@ Giá chào bán đang từ khoảng 2,1 tỷ đến 11,8 tỷ một căn, tuỳ 
 Chủ đầu tư giới thiệu dự án là “Định nghĩa không gian sống thời thượng”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | Tổ hợp căn hộ nghỉ dưỡng & thương mại ven vịnh (2 tòa tháp cao tầng tại bán đảo Halong Marina) |
+| **Cơ cấu diện tích** | Studio: 32–38m²; 1PN: 48–55m²; 2PN: 68–80m² |
+| **Đơn giá tham chiếu** | 58 – 78 tr/m² (+10% tham chiếu) |
+| **Tổng tiền dự kiến** | Studio: 1,9 – 2,8 tỷ; 1PN: 2,8 – 4,1 tỷ; 2PN: 4,0 – 6,0 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp) |
+| **Biến động giá (2–5 năm)** | Mở bán 2025–2026 (lấy giá hiện tại) |
+| **Xu hướng giá hiện tại** | Hút khách đầu tư cho thuê du lịch Hạ Long |
+| **Tiện ích nổi bật** | View trực diện Vịnh Hạ Long, bãi biển riêng Marina Bay, quảng trường biển, gần Lotte Mart & Sailing Club |
+| **Môi trường sống** | Môi trường biển trong lành, sôi động du lịch 4 mùa |
+| **Ban quản lý & Phí dịch vụ** | Đơn vị vận hành quốc tế |
+| **Kết nối đi lại** | Mặt đường Hoàng Quốc Việt; 10 phút tới trung tâm Bãi Cháy & Sun World |

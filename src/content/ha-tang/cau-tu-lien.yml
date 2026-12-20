@@ -1,9 +1,9 @@
 slug: cau-tu-lien
-name: "Cầu Tứ Liên"
+name: Cầu Tứ Liên
 khu: khu-bac
 status: dang-lam
-desc: "Nối Tây Hồ với Đông Anh, đòn bẩy lớn nhất của Khu Bắc."
+desc: Nối Tây Hồ với Đông Anh, đòn bẩy lớn nhất của Khu Bắc.
 year: "2028"
 order: 1
-projects: [du-an-mau-dong-anh]
+projects: []
 sample: true

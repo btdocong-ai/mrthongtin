@@ -4,22 +4,38 @@ name: Vinhomes Ocean Park
 khu: khu-dong
 district: Gia Lâm
 province: Hà Nội
-developer: "Vinhomes"
-types: [Chung cư, Shophouse]
+address: Huyện Gia Lâm, Hà Nội
+developer: Vinhomes
+types:
+  - Chung cư
+  - Liền kề
+  - Biệt thự
+  - Shophouse
 status: het
-priceFrom: 3.2
-pricePerM2: 55
-handover: Đã bàn giao
-area: "423.6 ha"
-density: "19.2%"
-legal: "Sổ đỏ lâu dài"
+priceFrom: 1.7
+priceTo: 80
+pricePerM2: 70.5
+handover: Đã bàn giao & vận hành 2020–2025
+scale: 420 ha; 66 tòa chung cư & ~2.300 căn thấp tầng; mật độ XD ~19%
+area: 420 ha
+density: ~19%
+legal: Sổ hồng lâu dài
 score: 8.3
-gates: { phapLy: 5, haTang: 5, dongTien: 4 }
+gates:
+  phapLy: 5
+  haTang: 5
+  dongTien: 4
 units:
-  - { type: Studio, area: 30, pricePerM2: 60 }
-  - { type: 2PN, area: 70, pricePerM2: 55 }
-  - { type: 3PN, area: 90, pricePerM2: 53 }
-serviceFee: 15000
+  - type: Studio
+    area: 30
+    pricePerM2: 60
+  - type: 2PN
+    area: 70
+    pricePerM2: 55
+  - type: 3PN
+    area: 90
+    pricePerM2: 53
+serviceFee: 12500
 commuteMinutes: 40
 sampleUnitPrice: 5
 rentPerMonth: 26
@@ -30,23 +46,47 @@ cons:
   - Nguồn cung cho thuê lớn, cạnh tranh giá thuê.
   - Giờ cao điểm ra trung tâm 40 phút.
 progress:
-  - { label: Bàn giao căn hộ, percent: 100 }
-  - { label: Tiện ích nội khu, percent: 95 }
+  - label: Bàn giao căn hộ
+    percent: 100
+  - label: Tiện ích nội khu
+    percent: 95
 progressNote: Đã vận hành. Tôi đi xem ngày 05/12/2026.
 siteVisit: 2026-12-05
 verdict:
   quote: Dòng tiền cho thuê dễ nhất khu Đông. Vay 50% thì dương ngay năm đầu.
   conclusion: nen-mua-o
   updated: 2026-12-05
-infra: [cau-vinh-tuy-2, cau-tran-hung-dao]
-compare: [alumi-alluvia-city, ecopark]
+infra:
+  - cau-vinh-tuy-2
+  - cau-tran-hung-dao
+compare:
+  - alumi-alluvia-city
+  - ecopark
 gallery:
-  - { image: Https://img.mrthongtin.com/du-an/vinhomes-ocean-park.webp, label: Phối cảnh tổng }
-  - { image: "", label: Căn mẫu }
-  - { image: "", label: Hồ điều hoà }
-address: "Khu Đô Thị Vinhomes Ocean Park 1, Gia Lâm, Hà Nội"
-scale: "66 tòa căn hộ & 3.500 căn nhà ở thấp tầng"
-updated: 2026-12-19
+  - image: Https://img.mrthongtin.com/du-an/vinhomes-ocean-park.webp
+    label: Phối cảnh tổng
+  - image: ""
+    label: Căn mẫu
+  - image: ""
+    label: Hồ điều hoà
+updated: 2026-12-20
 sample: true
 ---
+
 Vinhomes Ocean Park ở Gia Lâm đã bàn giao, có sổ hồng, cư dân đông.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | 420 ha; 66 tòa chung cư & ~2.300 căn thấp tầng; mật độ XD ~19% |
+| **Cơ cấu diện tích** | CC Studio: 28–33m²; 1PN+: 43–48m²; 2PN: 55–70m²; 3PN: 75–98m²; Thấp tầng: 70–350m² |
+| **Đơn giá tham chiếu** | CC: 58 – 83 tr/m² · Thấp tầng: 210 – 350 tr/m² (đã tính biên độ +10% tham chiếu) |
+| **Tổng tiền dự kiến** | CC Studio: 1,7–2,4 tỷ; 1PN+: 2,5–3,6 tỷ; 2PN: 3,3–5,2 tỷ; 3PN: 4,8–7,5 tỷ; Thấp tầng: 18–80+ tỷ |
+| **Loại giá** | Đang bán (Chuyển nhượng) |
+| **Biến động giá (2–5 năm)** | 2021: CC 32–40 tr/m² → 2023: 42–52 tr/m² → 2026: 55–76 tr/m² (+80% sau 5 năm) |
+| **Xu hướng giá hiện tại** | Tăng ổn định, thanh khoản số 1 Khu Đông |
+| **Tiện ích nổi bật** | Hồ Ngọc Trai 24,5 ha, Biển hồ nước mặn 6,1 ha, ĐH VinUni, Vincom Mega Mall, hệ thống Vinschool, TechnoPark Tower, 60.000+ cư dân |
+| **Môi trường sống** | Đại đô thị đã sống thật 100%, đầy đủ mọi dịch vụ, không khí thoáng rộng, dễ cho thuê |
+| **Ban quản lý & Phí dịch vụ** | Vinhomes (Phí DV CC: 8.800–16.500đ/m² tùy phân khu; Gửi ô tô 1,25 tr/tháng) |
+| **Kết nối đi lại** | Cửa ngõ phía Đông HN; sát Cao tốc HN–HP, QL5, Lý Thánh Tông; 15–20 phút tới Cầu Vĩnh Tuy; quy hoạch ga Metro số 8 |

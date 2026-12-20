@@ -1,25 +1,28 @@
 ---
 slug: metropoli5
-name: "Metropoli5"
+name: Metropoli5
 khu: khu-tay
-district: "Hoài Đức"
+district: Hoài Đức
 province: Hà Nội
-address: "Khu đô thị Nam An Khánh, Xã An Khánh, Thành phố Hà Nội"
-developer: "Đang cập nhật"
-types: ["Chung cư"]
+address: Khu vực Nam An Khánh / Hoài Đức, Hà Nội (cạnh Đại lộ Thăng Long)
+developer: Cần đối chiếu CĐT trên bảng hàng
+types:
+  - Chung cư
 status: mo
-priceFrom: 7.3
-priceTo: 9.3
-scale: ""
-area: "~23.872 m²"
+priceFrom: 3.2
+priceTo: 8.6
+pricePerM2: 76
+handover: Dự kiến bàn giao 2027–2028
+scale: Tổ hợp cao tầng & thương mại (cần đối chiếu số tòa & mật độ)
+area: ~23.872 m²
 density: ""
-legal: "Sở hữu lâu dài"
+legal: Sổ hồng lâu dài
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/metropoli5.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án Metropoli5"
-updated: 2026-12-19
+    alt: Phối cảnh dự án Metropoli5
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +33,19 @@ Giá chào bán đang từ khoảng 7,3 tỷ đến 9,3 tỷ một căn, tuỳ l
 Chủ đầu tư giới thiệu dự án là “Vision to Reality - Hiện thực hoá tầm nhìn”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | Tổ hợp cao tầng & thương mại (cần đối chiếu số tòa & mật độ) |
+| **Cơ cấu diện tích** | 1PN+: 45–50m²; 2PN: 65–76m²; 3PN: 88–105m² (tham chiếu) |
+| **Đơn giá tham chiếu** | 68 – 84 tr/m² (tham chiếu +10%) |
+| **Tổng tiền dự kiến** | 1PN+: 3,2 – 4,1 tỷ; 2PN: 4,5 – 6,2 tỷ; 3PN: 6,2 – 8,6 tỷ |
+| **Loại giá** | Đang bán (Cần đối chiếu bảng hàng) |
+| **Biến động giá (2–5 năm)** | Cần đối chiếu biểu đồ BĐS |
+| **Xu hướng giá hiện tại** | Đang mở bán |
+| **Tiện ích nổi bật** | TTTM khối đế, bể bơi, gym, công viên nội khu, kết nối tiện ích Nam An Khánh |
+| **Môi trường sống** | Đô thị hiện đại, năng động |
+| **Ban quản lý & Phí dịch vụ** | BQL chuyên nghiệp |
+| **Kết nối đi lại** | Mặt Đại lộ Thăng Long & Vành đai 3.5; hưởng lợi tuyến Metro số 5 |

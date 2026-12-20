@@ -1,25 +1,31 @@
 ---
 slug: palm-city
-name: "Palm City"
+name: Palm City
 khu: mien-nam
-district: "Thủ Đức"
-province: "TP.HCM"
-address: "Đường Song Hành Cao Tốc, Phường Bình Trưng, Thành phố Hồ Chí Minh."
-developer: "Hướng Việt Properties"
-types: ["Chung cư"]
+district: Thủ Đức
+province: TP.HCM
+address: Đường Song Hành Cao tốc, P. An Phú, TP. Thủ Đức, TP.HCM
+developer: Keppel Land, Tiến Phước & Trần Thái
+types:
+  - Chung cư
+  - Liền kề
+  - Biệt thự
 status: mo
-priceFrom: 5.5
-priceTo: 76.7
-scale: "30.2ha"
-area: "4 tòa, 620 căn hộ, 4,2ha công viên ven sông, 5 thang máy/ sàn, 4-6 căn/ sàn, đậu xe 1:1"
-density: "33%"
-legal: "Sở hữu lâu dài đối với người Việt Nam, 50 năm đối với người nước ngoài"
+priceFrom: 5.6
+priceTo: 32
+pricePerM2: 82
+handover: GĐ1–2 đã bàn giao
+scale: 30,2 ha (2,7 km bờ sông Giồng Ông Tố); gồm Palm Residence (135 căn thấp tầng), Palm Heights (816 căn hộ) & các phân khu mới
+area: 30,2 ha
+density: 33%
+legal: Sổ hồng lâu dài
+serviceFee: 17000
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/palm-city.webp
     label: Phối cảnh tổng thể
-    alt: "Phối cảnh tổng thể dự án Palm City, Thủ Đức, TP.HCM"
-updated: 2026-12-19
+    alt: Phối cảnh tổng thể dự án Palm City, Thủ Đức, TP.HCM
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +36,19 @@ Giá chào bán đang từ khoảng 5,5 tỷ đến 76,7 tỷ một căn, tuỳ 
 Chủ đầu tư giới thiệu dự án là “Đô thị nghỉ dưỡng giữa lòng thành phố”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | 30,2 ha (2,7 km bờ sông Giồng Ông Tố); gồm Palm Residence (135 căn thấp tầng), Palm Heights (816 căn hộ) & các phân khu mới |
+| **Cơ cấu diện tích** | CC 2PN: 76–85m²; 3PN: 105–123m²; Nhà phố: 100–130m² |
+| **Đơn giá tham chiếu** | CC: 72 – 92 tr/m² · Thấp tầng: 195 – 260 tr/m² (+10%) |
+| **Tổng tiền dự kiến** | CC 2PN: 5,6 – 7,6 tỷ; 3PN: 7,8 – 11 tỷ; Nhà phố: 22 – 32 tỷ |
+| **Loại giá** | Đang bán (Chuyển nhượng & Sơ cấp phân khu mới) |
+| **Biến động giá (2–5 năm)** | 2021: CC 50–58 tr/m² → 2026: 66–84 tr/m² (+40% sau 5 năm) |
+| **Xu hướng giá hiện tại** | Tăng bền vững, cộng đồng cư dân văn minh |
+| **Tiện ích nổi bật** | Trường quốc tế Mỹ TAS ngay nội khu, bệnh viện quốc tế, công viên ven sông, bể bơi resort chuẩn Keppel |
+| **Môi trường sống** | Yên tĩnh, xanh mát, liền kề The Global City |
+| **Ban quản lý & Phí dịch vụ** | Savills / Keppel (Phí DV ~16.000–18.000đ/m²) |
+| **Kết nối đi lại** | Mặt đường Song Hành Cao tốc TP.HCM – Long Thành; 10 phút tới Thủ Thiêm |

@@ -1,25 +1,31 @@
 ---
 slug: vinhomes-ocean-park-3
-name: "Vinhomes Ocean Park 3"
+name: Vinhomes Ocean Park 3
 khu: khu-dong
-district: "Văn Lâm"
+district: Văn Lâm
 province: Hưng Yên
-address: "Văn Lâm, Hưng Yên"
-developer: "Vinhomes"
-types: ["Thấp tầng"]
+address: Văn Giang & Văn Lâm, Hưng Yên (đối diện OCP2 qua Vành đai 3.5)
+developer: Vinhomes
+types:
+  - Liền kề
+  - Biệt thự
+  - Shophouse
 status: mo
-priceFrom: 14.1
-priceTo: 52.7
-scale: "phân khu Phố Biển, phân khu Thời Đại, phân khu Vịnh Tây, phân khu Đảo Ngọc, phân khu Vịnh Xanh, phân khu Ánh Dương, phân khu Hải Đăng, phân khu Vịnh Thiên Đường"
-area: "294 ha"
-density: "10 tòa căn hộ chung cư và 8.458 căn nhà ở thấp tầng"
-legal: "lâu dài hoặc 50 năm"
+priceFrom: 7
+priceTo: 42
+pricePerM2: 162.5
+handover: Đã bàn giao từ 2024
+scale: 294 ha; 8 phân khu thấp tầng (~8.400 căn); mật độ XD ~19–20%
+area: 294 ha
+density: ~19–20%
+legal: Sổ hồng lâu dài
+serviceFee: 13500
 progressNote: "Tiến độ theo chủ đầu tư: Đang thi công."
 gallery:
   - image: https://img.mrthongtin.com/du-an/vinhomes-ocean-park-3.webp
     label: Phối cảnh
-    alt: "Phối cảnh dự án Vinhomes Ocean Park 3"
-updated: 2026-12-19
+    alt: Phối cảnh dự án Vinhomes Ocean Park 3
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +36,19 @@ Giá chào bán đang từ khoảng 14,1 tỷ đến 52,7 tỷ một căn, tuỳ
 Chủ đầu tư giới thiệu dự án là “Vinhomes Ocean Park 3 - “Quận nghỉ dưỡng” của Thành phố điểm đến Ocean City”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | 294 ha; 8 phân khu thấp tầng (~8.400 căn); mật độ XD ~19–20% |
+| **Cơ cấu diện tích** | Liền kề: 52–80m²; Shophouse: 75–120m²; Biệt thự: 120–250m² |
+| **Đơn giá tham chiếu** | 130 – 195 tr/m² (đã tính biên độ +10% tham chiếu) |
+| **Tổng tiền dự kiến** | Liền kề 52–75m²: 7,0 – 11,5 tỷ; SH 80–120m²: 12 – 20 tỷ; Biệt thự: 18 – 42+ tỷ |
+| **Loại giá** | Đang bán (Chuyển nhượng & Quỹ CĐT) |
+| **Biến động giá (2–5 năm)** | 2023 (mở bán): 135–160 tr/m² → 2024: 120–145 tr/m² → 2026: 125–175 tr/m² (+10% từ đáy) |
+| **Xu hướng giá hiện tại** | Tăng nhẹ, thanh khoản tốt ở phân khu Thời Đại, Phố Biển |
+| **Tiện ích nổi bật** | Vịnh Biển Bốn Mùa Paradise Bay 12,3 ha (bể bơi nước mặn trong nhà & ngoài trời), Grand World Hà Nội (Venice & K-Town), Vincom Mega Mall |
+| **Môi trường sống** | Sầm uất du lịch cuối tuần tại Grand World, các phân khu ở (Vịnh Xanh, Đảo Ngọc) tách biệt yên tĩnh |
+| **Ban quản lý & Phí dịch vụ** | Vinhomes (Phí QL ~12.000–15.000đ/m²) |
+| **Kết nối đi lại** | Kẹp giữa QL5A và Cao tốc HN–HP, bám trục Vành đai 3.5 |

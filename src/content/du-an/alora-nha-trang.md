@@ -1,25 +1,28 @@
 ---
 slug: alora-nha-trang
-name: "Alora Nha Trang – Libera Nha Trang"
+name: Alora Nha Trang – Libera Nha Trang
 khu: mien-trung
-district: "Nha Trang"
-province: "Khánh Hòa"
-address: "Bãi tiên, đường Phạm Văn Đồng, P. Nha Trang, T. Khánh Hoà"
-developer: "KDI Holdings"
-types: ["Chung cư"]
+district: Nha Trang
+province: Khánh Hòa
+address: Bãi Tiên, P. Vĩnh Hòa, TP. Nha Trang, Khánh Hòa
+developer: KDI Holdings
+types:
+  - Chung cư
 status: mo
-priceFrom: 1.9
-priceTo: 9.1
-scale: "1268 căn"
-area: "8543 m2"
+priceFrom: 1.4
+priceTo: 4.6
+pricePerM2: 60
+handover: Dự kiến bàn giao 2026–2027
+scale: Thuộc tổ hợp Libera Nha Trang 44 ha; tòa tháp căn hộ biển Flex Home (cao ~28–30 tầng)
+area: 44 ha
 density: ""
-legal: "Lâu dài"
+legal: TMDV 50 năm
 progressNote: ""
 gallery:
   - image: https://img.mrthongtin.com/du-an/alora-nha-trang.webp
     label: Phối cảnh tổng thể
-    alt: "Phối cảnh tổng thể dự án Alora Nha Trang – Libera Nha Trang, Nha Trang, Khánh Hòa"
-updated: 2026-12-19
+    alt: Phối cảnh tổng thể dự án Alora Nha Trang – Libera Nha Trang, Nha Trang, Khánh Hòa
+updated: 2026-12-20
 source: salepro
 ---
 
@@ -30,3 +33,19 @@ Giá chào bán đang từ khoảng 1,9 tỷ đến 9,1 tỷ một căn, tuỳ l
 Chủ đầu tư giới thiệu dự án là “Nơi Nha Trang bừng sáng khi mặt trời lặn”.
 
 Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
+
+### Thông số chi tiết & Phân tích tham chiếu
+
+| Hạng mục | Thông tin chi tiết |
+| :--- | :--- |
+| **Quy mô chi tiết** | Thuộc tổ hợp Libera Nha Trang 44 ha; tòa tháp căn hộ biển Flex Home (cao ~28–30 tầng) |
+| **Cơ cấu diện tích** | Studio: 27–32m²; 1PN+: 45–50m²; 2PN: 62–70m² |
+| **Đơn giá tham chiếu** | 52 – 68 tr/m² (+10% tham chiếu) |
+| **Tổng tiền dự kiến** | Studio: 1,4 – 2,1 tỷ; 1PN+: 2,3 – 3,3 tỷ; 2PN: 3,2 – 4,6 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp) |
+| **Biến động giá (2–5 năm)** | Mở bán 2024–2026: 45–60 tr/m² (thanh khoản tốt nhờ tổng giá mềm) |
+| **Xu hướng giá hiện tại** | Ổn định, dễ khai thác du lịch |
+| **Tiện ích nổi bật** | 3 bãi biển riêng nội khu, Nhà hát Đó, công viên san hô Vạn San Đảo, phố đi bộ Downtown |
+| **Môi trường sống** | View trực diện Vịnh Nha Trang, không khí biển trong lành |
+| **Ban quản lý & Phí dịch vụ** | Meliá / Asahi Japan / Gran Meliá |
+| **Kết nối đi lại** | Mặt đại lộ Phạm Văn Đồng; 10 phút vào trung tâm Nha Trang |

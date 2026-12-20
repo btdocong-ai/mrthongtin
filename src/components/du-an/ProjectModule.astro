@@ -1,0 +1,1367 @@
+---
+/**
+ * Module 5 Tab & 2 Modal chi tiết dự án · Mr Thông tin (mrthongtin.vn)
+ * Nhận dữ liệu động từ CMS/Markdown của từng dự án, không hardcode mẫu.
+ */
+import '@/styles/project-module.css';
+import { routes, type KhuSlug } from '@/lib/routes';
+import { links } from '@/lib/site';
+import { unitRow, projectCashflow, type DuAn, type HaTang, type KhuVuc, type BaiPhanTich } from '@/lib/data';
+import { HA_TANG_STATUS } from '@/lib/labels';
+import { fmtNum, fmtTr } from '@/lib/cashflow';
+import { UNIT_TYPE_DEFS, type ProjectModuleData, type CompareProjectDTO } from '@/lib/project-module';
+
+interface Props {
+  project: DuAn;
+  moduleData: ProjectModuleData;
+  initialCompare: CompareProjectDTO[];
+  khu?: KhuVuc;
+  infra: HaTang[];
+  faq: { q: string; a: string }[];
+  cmpArticle?: BaiPhanTich;
+}
+
+const { project, moduleData: m, initialCompare, khu, infra, faq, cmpArticle } = Astro.props;
+const d = project.data;
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+const hubHref = routes.hub(d.khu.id as KhuSlug);
+const coBan = !d.gates;
+const rows = d.units.map(unitRow);
+const cf65 = projectCashflow(project, 65);
+const cf50 = projectCashflow(project, 50);
+
+const defaultUnitDef = UNIT_TYPE_DEFS.find((u) => u.key === m.defaultUnitKey) ?? UNIT_TYPE_DEFS[2];
+const currentPriceLabel = m.unitPrices[m.defaultUnitKey] !== '—' ? m.unitPrices[m.defaultUnitKey] : m.priceRangeMain;
+const otherNames = initialCompare.slice(1).map((x) => x.name);
+const othersText =
+  otherNames.length === 2
+    ? `${otherNames[0]} và ${otherNames[1]}`
+    : otherNames.length === 1
+    ? otherNames[0]
+    : 'các dự án cùng phân khúc';
+
+const colCountClass = initialCompare.length === 2 ? 'is-2col' : '';
+const initPayload = {
+  currentSlug: d.slug,
+  currentName: d.name,
+  currentKhu: d.khu.id,
+  currentPriceRange: m.priceRangeMain,
+  defaultUnitKey: m.defaultUnitKey,
+  unitDefs: UNIT_TYPE_DEFS,
+  sliderRanges: m.sliderRanges,
+  initialCompare,
+};
+---
+
+<div class="pm-root" data-pm-root>
+  <!-- Sticky 5-Tab Pill Navigation -->
+  <div class="pm-tabs-wrap">
+    <div class="pm-tabs-bar">
+      <nav class="pm-tabs-nav" role="tablist" aria-label="Thông tin chi tiết dự án">
+        <button type="button" role="tab" aria-selected="false" data-pm-tab="overview" class="pm-tab-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
+          <span>Tổng quan và Pháp lý</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="true" data-pm-tab="pricing" class="pm-tab-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+          <span>Bảng giá và Dòng tiền</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-pm-tab="proscons" class="pm-tab-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></svg>
+          <span>Ưu, nhược điểm</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-pm-tab="progress" class="pm-tab-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Tiến độ thực địa</span>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-pm-tab="faq" class="pm-tab-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>
+          <span>Có nên mua giai đoạn này?</span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 1: TỔNG QUAN VÀ PHÁP LÝ                                           -->
+  <!-- ===================================================================== -->
+  <section id="tong-quan" data-pm-panel="overview" class="pm-panel" hidden>
+    <!-- 4 KPI Bento Row -->
+    <div class="pm-kpi-grid">
+      <div class="pm-kpi">
+        <div class="pm-kpi-label">Quy mô</div>
+        <div class="pm-kpi-val">{m.scaleMain}</div>
+        <div class="pm-kpi-sub">{m.scaleSub}</div>
+      </div>
+
+      <div class="pm-kpi is-emerald">
+        <div class="pm-kpi-label">Mật độ xây dựng</div>
+        <div class="pm-kpi-val">{m.densityValue}</div>
+        <div class="pm-kpi-sub">{m.densitySub}</div>
+      </div>
+
+      <div class="pm-kpi is-gold">
+        <div class="pm-kpi-label">Đơn giá tham chiếu</div>
+        <div class="pm-kpi-val">{m.unitPriceMain}</div>
+        <div class="pm-kpi-sub">{m.unitPriceSub}</div>
+      </div>
+
+      <div class="pm-kpi">
+        <div class="pm-kpi-label">Trạng thái bán</div>
+        <div class="pm-kpi-val">{m.statusMain}</div>
+        <div class="pm-kpi-sub">{m.statusSub}</div>
+      </div>
+    </div>
+
+    <!-- Cơ cấu diện tích & Tổng tiền dự kiến -->
+    <div class="pm-card">
+      <div class="pm-card-head">
+        <div>
+          <div class="pm-eyebrow-plain">Cơ cấu sản phẩm</div>
+          <h2 class="pm-h2" style="margin-top:4px">Diện tích &amp; Tổng tiền dự kiến</h2>
+        </div>
+        <span class="pm-pill-muted">{m.productBadge}</span>
+      </div>
+
+      <div class="pm-unit-grid">
+        {m.productCards.map((card) => (
+          <div class:list={['pm-unit-card', { 'is-hl': card.highlight }]}>
+            <div class="pm-unit-top">
+              <span class="pm-unit-type">{card.label}</span>
+              <span class="pm-unit-area">{card.areaBadge}</span>
+            </div>
+            <div class="pm-unit-price">{card.priceText}</div>
+            <div class="pm-unit-note">{card.note}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Biến động giá & Xu hướng hiện tại -->
+    <div class="pm-card">
+      <div class="pm-card-head">
+        <div>
+          <div class="pm-eyebrow-plain">Diễn biến thị trường (2–5 năm)</div>
+          <h2 class="pm-h2" style="margin-top:4px">Biến động giá &amp; Xu hướng hiện tại</h2>
+        </div>
+        <span class="pm-pill-amber">{m.historyBadge}</span>
+      </div>
+
+      {m.historyNodes.length > 0 ? (
+        <div class="pm-trend-box">
+          {m.historyNodes.map((node, idx) => (
+            <>
+              {idx > 0 && (
+                <div class="pm-trend-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </div>
+              )}
+              <div class:list={['pm-trend-node', { 'is-hl': node.highlight }]}>
+                <div class="pm-trend-period">{node.period}</div>
+                <div class="pm-trend-price">{node.price}</div>
+                <div class="pm-trend-note">{node.note}</div>
+              </div>
+            </>
+          ))}
+        </div>
+      ) : (
+        <p class="pm-body-text">—</p>
+      )}
+    </div>
+
+    <!-- 2 cột Tiện ích nổi bật & Môi trường sống / Ban quản lý -->
+    <div class="pm-two-col">
+      <div class="pm-card">
+        <div class="pm-eyebrow-plain">Tiện ích nổi bật</div>
+        <h3 class="pm-living-title">Hệ tiện ích &amp; Không gian</h3>
+        <p class="pm-body-text">{m.amenitiesText || '—'}</p>
+        {m.connectivityText && (
+          <div class="pm-meta-strip">
+            <div><b>Kết nối đi lại:</b> {m.connectivityText}</div>
+          </div>
+        )}
+      </div>
+
+      <div class="pm-card">
+        <div class="pm-eyebrow-plain">Môi trường sống &amp; Quản lý</div>
+        <h3 class="pm-living-title">Vận hành &amp; Pháp lý</h3>
+        <ul class="pm-bullet-list">
+          {m.livingText && (
+            <li><span class="pm-dot"></span><span>{m.livingText}</span></li>
+          )}
+          <li><span class="pm-dot"></span><span><b>Ban quản lý &amp; Phí dịch vụ:</b> {m.managementText || '—'}</span></li>
+          <li><span class="pm-dot"></span><span><b>Pháp lý:</b> {m.legalText}</span></li>
+          <li><span class="pm-dot"></span><span><b>Mốc bàn giao:</b> {m.handoverText}</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Nội dung giới thiệu tay & ghi chú hồ sơ -->
+    <div class="pm-card">
+      <div class="pm-eyebrow-plain" style="margin-bottom:8px">Ghi chú tổng quan · {d.name}</div>
+      <div class="pm-intro-note">
+        {m.introParagraphs.length > 0 ? (
+          m.introParagraphs.map((para) => <p>{para}</p>)
+        ) : (
+          <p>{d.address || `${d.district}, ${d.province}`} · Chủ đầu tư: {d.developer}.</p>
+        )}
+      </div>
+      <div class="pm-meta-strip">
+        <div><b>Vị trí:</b> {d.address || `${d.district}, ${d.province}`}</div>
+        <div><b>Chủ đầu tư:</b> {d.developer}</div>
+        <div><b>Loại hình:</b> {d.types.join(', ')}</div>
+        <div><b>Hub:</b> <a class="anchor" href={hubHref}>Hub {khu?.data.name ?? 'khu vực'}</a></div>
+      </div>
+      {coBan && (
+        <div class="pm-basic-alert">
+          Hồ sơ cơ bản: thông tin tổng hợp từ công bố của chủ đầu tư và dữ liệu thị trường. Chưa chấm ba cửa thẩm định cho dự án này. Cần nhận xét riêng, anh chị <a class="anchor" href={links.zalo} data-zalo {...ext}>nhắn Zalo</a>.
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 2: BẢNG GIÁ VÀ DÒNG TIỀN (DEFAULT ACTIVE)                         -->
+  <!-- ===================================================================== -->
+  <section id="bang-gia" data-pm-panel="pricing" class="pm-panel">
+    <!-- Top 3-column summary strip -->
+    <div class="pm-summary-card">
+      <div class="pm-summary-grid">
+        <div class="pm-summary-item">
+          <div class="pm-summary-ico is-gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+          </div>
+          <div>
+            <div class="pm-summary-label">Đơn giá tham chiếu</div>
+            <div class="pm-summary-val is-gold">{m.unitPriceMain}</div>
+          </div>
+        </div>
+
+        <div class="pm-summary-item">
+          <div class="pm-summary-ico is-navy" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+          </div>
+          <div>
+            <div class="pm-summary-label">Tổng tiền dự kiến</div>
+            <div class="pm-summary-val">{m.priceRangeMain}</div>
+          </div>
+        </div>
+
+        <div class="pm-summary-item">
+          <div class="pm-summary-ico is-emerald" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l6.58-6.58c.94-.94.94-2.48 0-3.42L12 2Z"/><path d="M7 7h.01"/></svg>
+          </div>
+          <div>
+            <div class="pm-summary-label">Loại giao dịch</div>
+            <div class="pm-summary-val">{m.tradeType}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TẦNG 2 · ĐẶT LÊN BÀN CÂN -->
+    <div id="so-sanh" class="pm-card pm-card-gold">
+      <div class="pm-eyebrow">TẦNG 2 · ĐẶT LÊN BÀN CÂN</div>
+      <h2 class="pm-h2" data-pm-compare-heading style="margin:10px 0 14px">
+        Với căn {defaultUnitDef.label} ({currentPriceLabel}), {d.name} chênh gì so với {othersText}?
+      </h2>
+
+      <!-- Unit type pills bar -->
+      <div class="pm-unit-bar">
+        <div class="pm-unit-pills">
+          <span class="pm-unit-pills-label">Chọn loại căn hộ:</span>
+          <div style="display:inline-flex;flex-wrap:wrap;gap:6px" data-pm-unit-pills-top>
+            {UNIT_TYPE_DEFS.map((u) => (
+              <button
+                type="button"
+                data-pm-unit-btn={u.key}
+                class:list={['pm-unit-pill', { 'is-active': u.key === m.defaultUnitKey }]}
+              >
+                {u.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        <span class="pm-pill-gold">Tối đa 3 dự án cùng lúc</span>
+      </div>
+
+      <!-- Desktop 4-column table -->
+      <div class="pm-compare-desktop">
+        <table class="pm-compare-table">
+          <thead data-pm-compare-thead>
+            <tr>
+              <th>CHỈ SỐ</th>
+              {initialCompare.map((proj, idx) => (
+                <th class:list={{ 'is-hl': idx === 0 }}>{proj.name}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody data-pm-compare-tbody>
+            <tr>
+              <td>Vị trí</td>
+              {initialCompare.map((proj, idx) => (
+                <td class:list={{ 'is-hl': idx === 0 }}>{idx === 0 ? 'Đang xem' : proj.location}</td>
+              ))}
+            </tr>
+            <tr>
+              <td>Giá từ</td>
+              {initialCompare.map((proj, idx) => (
+                <td class:list={{ 'is-hl': idx === 0 }}>{proj.priceFrom}</td>
+              ))}
+            </tr>
+            <tr>
+              <td>Giá trung bình/m²</td>
+              {initialCompare.map((proj, idx) => (
+                <td class:list={{ 'is-hl': idx === 0 }}>{proj.avgPrice}</td>
+              ))}
+            </tr>
+            <tr>
+              <td>
+                <div style="display:flex;flex-direction:column;gap:4px">
+                  <span style="font-weight:600">Chọn loại căn hộ</span>
+                  <select class="pm-compare-select" data-pm-unit-select aria-label="Chọn loại căn hộ">
+                    {UNIT_TYPE_DEFS.map((u) => (
+                      <option value={u.key} selected={u.key === m.defaultUnitKey}>Căn {u.label}</option>
+                    ))}
+                  </select>
+                </div>
+              </td>
+              {initialCompare.map((proj, idx) => (
+                <td class:list={['is-unit-val', { 'is-hl': idx === 0 }]}>{proj.units[m.defaultUnitKey] || '—'}</td>
+              ))}
+            </tr>
+            <tr>
+              <td>Phí dịch vụ/m²/tháng</td>
+              {initialCompare.map((proj, idx) => (
+                <td class:list={{ 'is-hl': idx === 0 }}>{proj.serviceFee}</td>
+              ))}
+            </tr>
+            <tr>
+              <td>Đến phố cổ giờ cao điểm</td>
+              {initialCompare.map((proj, idx) => (
+                <td class:list={{ 'is-hl': idx === 0 }}>{proj.oldQuarter}</td>
+              ))}
+            </tr>
+            <tr>
+              <td>Ba cửa (pháp lý · hạ tầng · dòng tiền)</td>
+              {initialCompare.map((proj, idx) => (
+                <td class:list={{ 'is-hl': idx === 0 }}>{proj.threeDoors}</td>
+              ))}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile (<=640px) zero-clipping stacked 3-column layout -->
+      <div class="pm-compare-mobile">
+        <div class:list={['pm-cm-head', colCountClass]} data-pm-cm-head>
+          {initialCompare.map((proj, idx) => (
+            <div class:list={['pm-cm-head-cell', { 'is-hl': idx === 0 }]}>
+              <div class="pm-cm-head-name">{proj.shortName}</div>
+              {idx === 0 && <span class="pm-cm-badge">Đang xem</span>}
+            </div>
+          ))}
+        </div>
+        <div data-pm-cm-body>
+          <div class="pm-cm-row">
+            <div class="pm-cm-label">Vị trí</div>
+            <div class:list={['pm-cm-vals', colCountClass]}>
+              {initialCompare.map((proj, idx) => (
+                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{idx === 0 ? 'Đang xem' : proj.location}</div>
+              ))}
+            </div>
+          </div>
+          <div class="pm-cm-row">
+            <div class="pm-cm-label">Giá từ</div>
+            <div class:list={['pm-cm-vals', colCountClass]}>
+              {initialCompare.map((proj, idx) => (
+                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.priceFrom}</div>
+              ))}
+            </div>
+          </div>
+          <div class="pm-cm-row">
+            <div class="pm-cm-label">Giá trung bình/m²</div>
+            <div class:list={['pm-cm-vals', colCountClass]}>
+              {initialCompare.map((proj, idx) => (
+                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.avgPrice}</div>
+              ))}
+            </div>
+          </div>
+          <div class="pm-cm-row">
+            <div class="pm-cm-label">
+              <div>Loại căn đang chọn</div>
+              <div class="pm-cm-unit-pills">
+                {UNIT_TYPE_DEFS.map((u) => (
+                  <button type="button" data-pm-unit-btn={u.key} class:list={['pm-cm-unit-btn', { 'is-active': u.key === m.defaultUnitKey }]}>{u.short}</button>
+                ))}
+              </div>
+            </div>
+            <div class:list={['pm-cm-vals', colCountClass]}>
+              {initialCompare.map((proj, idx) => (
+                <div class:list={['pm-cm-val-cell', 'is-unit', { 'is-hl': idx === 0 }]}>{proj.units[m.defaultUnitKey] || '—'}</div>
+              ))}
+            </div>
+          </div>
+          <div class="pm-cm-row">
+            <div class="pm-cm-label">Phí dịch vụ/m²/tháng</div>
+            <div class:list={['pm-cm-vals', colCountClass]}>
+              {initialCompare.map((proj, idx) => (
+                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.serviceFee}</div>
+              ))}
+            </div>
+          </div>
+          <div class="pm-cm-row">
+            <div class="pm-cm-label">Đến phố cổ giờ cao điểm</div>
+            <div class:list={['pm-cm-vals', colCountClass]}>
+              {initialCompare.map((proj, idx) => (
+                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.oldQuarter}</div>
+              ))}
+            </div>
+          </div>
+          <div class="pm-cm-row">
+            <div class="pm-cm-label">Ba cửa (pháp lý · hạ tầng · dòng tiền)</div>
+            <div class:list={['pm-cm-vals', colCountClass]}>
+              {initialCompare.map((proj, idx) => (
+                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.threeDoors}</div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Action Buttons -->
+      <div class="pm-cta-row">
+        <button type="button" class="pm-btn pm-btn-outline" data-pm-open-compare>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--pm-gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 3 4 4-4 4"/><path d="M20 7H4"/><path d="m8 21-4-4 4-4"/><path d="M4 17h16"/></svg>
+          <span>Chọn dự án so sánh</span>
+        </button>
+
+        <button type="button" class="pm-btn pm-btn-navy" data-pm-open-finance>
+          <svg viewBox="0 0 24 24" fill="none" stroke="var(--pm-gold-light)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          <span>Phương án tài chính chi tiết</span>
+        </button>
+
+        {cmpArticle && (
+          <a class="pm-btn pm-btn-outline" href={routes.baiPhanTich(cmpArticle.data.slug)}>
+            <span>Đọc bài so sánh đầy đủ</span>
+          </a>
+        )}
+      </div>
+    </div>
+
+    <!-- Dữ liệu dòng tiền / bảng căn mẫu (chỉ hiện nếu dự án có dữ liệu trong CMS) -->
+    {(rows.length > 0 || d.rentPerMonth) && (
+      <div class="pm-card">
+        <div class="pm-eyebrow-plain">Hồ sơ thẩm định dòng tiền</div>
+        <h3 class="pm-living-title" style="margin-top:4px">Bảng căn mẫu &amp; Ước tính khi vay</h3>
+        {rows.length > 0 && (
+          <div class="pm-sub-table-wrap">
+            <table class="tbl">
+              <thead><tr><th>Loại căn</th><th>Diện tích</th><th>Giá/m²</th><th>Tổng giá</th><th>Trả trước 30%</th><th>Trả mỗi tháng</th></tr></thead>
+              <tbody>{rows.map((r) => <tr><td>{r.type}</td><td>{fmtNum(r.area)} m²</td><td>{fmtNum(r.pricePerM2)} tr</td><td>{fmtNum(r.tong, 2)} tỷ</td><td>{fmtNum(r.traTruoc, 2)} tỷ</td><td>{fmtNum(r.thang)} tr</td></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+        {d.rentPerMonth && (
+          <div class="pm-sub-table-wrap">
+            <table class="tbl">
+              <thead><tr><th>Căn mẫu {fmtNum(cf65.gia)} tỷ, thuê {fmtNum(cf65.thue)} tr</th><th>Vay 65%</th><th class="hl">Vay 50%</th></tr></thead>
+              <tbody>
+                <tr><td>Trả ngân hàng mỗi tháng</td><td>{fmtTr(cf65.tra)}</td><td class="hl">{fmtTr(cf50.tra)}</td></tr>
+                <tr><td>Dòng tiền ròng mỗi tháng</td><td class={cf65.dongTien < 0 ? 'neg' : 'pos'}>{fmtTr(cf65.dongTien, true)}</td><td class:list={['hl', cf50.dongTien < 0 ? 'neg' : 'pos']}>{fmtTr(cf50.dongTien, true)}</td></tr>
+                <tr><td>Dòng tiền dương từ</td><td>{cf65.namDuong ? `Năm ${cf65.namDuong}` : 'Chưa dương'}</td><td class="hl">{cf50.namDuong ? `Năm ${cf50.namDuong}` : 'Chưa dương'}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        )}
+        <div class="pm-cta-row" style="margin-top:14px">
+          <a class="pm-btn pm-btn-outline" href={routes.tinhDongTien()}>Mở công cụ tính dòng tiền đầy đủ</a>
+        </div>
+      </div>
+    )}
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 3: ƯU, NHƯỢC ĐIỂM                                                 -->
+  <!-- ===================================================================== -->
+  <section id="uu-nhuoc" data-pm-panel="proscons" class="pm-panel" hidden>
+    {d.pros.length + d.cons.length > 0 ? (
+      <div class="pm-two-col">
+        <div class="pm-pc-card is-pro">
+          <div class="pm-pc-head">
+            <div class="pm-pc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="pm-pc-kicker">Điểm cộng rõ rệt</div>
+              <h2 class="pm-pc-title">Ưu điểm nổi bật</h2>
+            </div>
+          </div>
+          {d.pros.length > 0 ? (
+            <ul class="pm-bullet-list">
+              {d.pros.map((item) => (
+                <li><span class="pm-dot is-emerald"></span><span>{item}</span></li>
+              ))}
+            </ul>
+          ) : (
+            <p class="pm-body-text">—</p>
+          )}
+        </div>
+
+        <div class="pm-pc-card is-con">
+          <div class="pm-pc-head">
+            <div class="pm-pc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="pm-pc-kicker">Cần cân nhắc kỹ</div>
+              <h2 class="pm-pc-title">Nhược điểm &amp; Rủi ro</h2>
+            </div>
+          </div>
+          {d.cons.length > 0 ? (
+            <ul class="pm-bullet-list">
+              {d.cons.map((item) => (
+                <li><span class="pm-dot is-rose"></span><span>{item}</span></li>
+              ))}
+            </ul>
+          ) : (
+            <p class="pm-body-text">—</p>
+          )}
+        </div>
+      </div>
+    ) : (
+      <div class="pm-two-col">
+        <div class="pm-pc-card is-pro">
+          <div class="pm-pc-head">
+            <div class="pm-pc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div>
+              <div class="pm-pc-kicker">Điểm cộng rõ rệt</div>
+              <h2 class="pm-pc-title">Ưu điểm nổi bật</h2>
+            </div>
+          </div>
+          <p class="pm-body-text">
+            Chưa có biên tập thực địa ưu điểm cho {d.name}. Anh chị có thể tham khảo nhanh thông tin môi trường sống &amp; tiện ích ở Tab Tổng quan hoặc <a class="anchor" href={links.zalo} data-zalo {...ext}>nhắn Zalo</a> để nhận đánh giá trực tiếp.
+          </p>
+        </div>
+
+        <div class="pm-pc-card is-con">
+          <div class="pm-pc-head">
+            <div class="pm-pc-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div>
+              <div class="pm-pc-kicker">Cần cân nhắc kỹ</div>
+              <h2 class="pm-pc-title">Nhược điểm &amp; Rủi ro</h2>
+            </div>
+          </div>
+          <p class="pm-body-text">
+            Chưa có biên tập thực địa điểm trừ cho {d.name}. Anh chị nên kiểm tra kỹ hợp đồng mua bán, tiến độ bàn giao và phí quản lý trước khi đặt cọc.
+          </p>
+        </div>
+      </div>
+    )}
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 4: TIẾN ĐỘ THỰC ĐỊA                                               -->
+  <!-- ===================================================================== -->
+  <section id="tien-do" data-pm-panel="progress" class="pm-panel" hidden>
+    <div class="pm-card">
+      <div class="pm-eyebrow">
+        NHẬT KÝ CÔNG TRƯỜNG{d.siteVisit ? ` · ĐI XEM ${d.siteVisit.toLocaleDateString('vi-VN')}` : ''}
+      </div>
+      <h2 class="pm-h2" style="margin:10px 0 24px">
+        Tiến độ triển khai thực tế {d.name}
+      </h2>
+
+      {m.progressNodes.length > 0 ? (
+        <div class="pm-timeline">
+          {m.progressNodes.map((node) => (
+            <div class:list={['pm-tl-item', `is-${node.state}`]}>
+              <span class="pm-tl-dot" aria-hidden="true"></span>
+              <div class="pm-tl-status">{node.statusLabel}</div>
+              <div class="pm-tl-title">{node.title}</div>
+              <p class="pm-tl-desc">{node.desc}</p>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <p class="pm-body-text">Chưa có cập nhật tiến độ cho dự án này.</p>
+      )}
+
+      <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--pm-line)">
+        <div class="pm-card-head" style="margin-bottom:12px">
+          <div>
+            <div class="pm-eyebrow-plain">Tầng 3 · Hạ tầng &amp; vĩ mô khu vực</div>
+            <h3 class="pm-living-title" style="margin:4px 0 0">Dự án nằm trong Hub {khu?.data.name ?? 'khu vực'}</h3>
+          </div>
+          <a class="more" href={hubHref}>Mở Hub {khu?.data.name}</a>
+        </div>
+        <div class="infra" style="margin-top:0">
+          {infra.map((h) => (
+            <a href={routes.hub(h.data.khu.id as KhuSlug, h.data.slug)}>
+              <b>{h.data.name}</b>
+              <span>{h.data.desc}</span>
+              <i>{HA_TANG_STATUS[h.data.status].label}{h.data.projects.length ? ` · ${h.data.projects.length} dự án hưởng lợi` : ''} →</i>
+            </a>
+          ))}
+          <a href={hubHref}>
+            <b>Chu kỳ dòng tiền {khu?.data.name}</b>
+            <span>Tiền đang chảy vào đâu, phân khúc nào tăng trước.</span>
+            <i>Cập nhật theo quý →</i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- TAB 5: CÓ NÊN MUA GIAI ĐOẠN NÀY?                                     -->
+  <!-- ===================================================================== -->
+  <section id="co-nen-mua" data-pm-panel="faq" class="pm-panel" hidden>
+    <div class="pm-card">
+      <div class="pm-eyebrow">MỤC 5 · CÓ NÊN MUA GIAI ĐOẠN NÀY?</div>
+      <h2 class="pm-faq-title">Câu hỏi khách hay hỏi tôi về {d.name}</h2>
+
+      <div class="pm-faq-list" data-pm-faq>
+        {faq.map((f, i) => (
+          <div class="pm-faq-item">
+            <button
+              type="button"
+              class="pm-faq-trigger"
+              aria-expanded={i === 0 ? 'true' : 'false'}
+              data-pm-faq-btn
+            >
+              <span class="pm-faq-arrow" data-pm-faq-arrow>{i === 0 ? '▼' : '▶'}</span>
+              <span class="pm-faq-q">{f.q}</span>
+            </button>
+            <div class="pm-faq-a" data-pm-faq-content hidden={i !== 0}>
+              {f.a}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="pm-faq-cta">
+        <a class="pm-btn pm-btn-gold" href={links.zalo} data-zalo {...ext}>
+          Hỏi anh qua Zalo
+        </a>
+        {d.verdict && (
+          <a class="pm-btn pm-btn-outline" href="#nhan-dinh">Xem nhận định nhanh</a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CHỌN DỰ ÁN SO SÁNH (TỐI ĐA 3 DỰ ÁN)                          -->
+  <!-- ===================================================================== -->
+  <div class="pm-modal-backdrop" data-pm-compare-modal hidden role="dialog" aria-modal="true" aria-label="Chọn dự án so sánh">
+    <div class="pm-modal">
+      <div class="pm-modal-head">
+        <div>
+          <h3 class="pm-modal-title">Chọn dự án so sánh</h3>
+          <p class="pm-modal-sub" data-pm-compare-counter>Đã chọn {initialCompare.length}/3 dự án (tối đa 3)</p>
+        </div>
+        <button type="button" class="pm-modal-close" data-pm-close-compare aria-label="Đóng">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="pm-modal-tools">
+        <input type="search" class="pm-modal-search" data-pm-compare-search placeholder="Tìm tên dự án, quận/huyện, tỉnh..." />
+        <button type="button" class="pm-modal-filter is-active" data-pm-compare-scope="same">Cùng khu</button>
+        <button type="button" class="pm-modal-filter" data-pm-compare-scope="all">Tất cả</button>
+      </div>
+
+      <div class="pm-modal-body" data-pm-compare-list>
+        <p class="pm-body-text" style="text-align:center;padding:18px 0">Đang tải danh sách dự án...</p>
+      </div>
+
+      <div class="pm-modal-foot is-end">
+        <button type="button" class="pm-btn pm-btn-navy" data-pm-close-compare>
+          Áp dụng so sánh
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: PHƯƠNG ÁN TÀI CHÍNH CHI TIẾT                                 -->
+  <!-- ===================================================================== -->
+  <div class="pm-modal-backdrop" data-pm-finance-modal hidden role="dialog" aria-modal="true" aria-label="Phương án tài chính chi tiết">
+    <div class="pm-modal is-wide">
+      <div class="pm-modal-head is-navy">
+        <div>
+          <div class="pm-modal-sub">{d.name} · Mr Thông tin</div>
+          <h3 class="pm-modal-title">Phương án tài chính chi tiết</h3>
+        </div>
+        <button type="button" class="pm-modal-close" data-pm-close-finance aria-label="Đóng">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="pm-modal-body is-spacious">
+        <!-- Step 1: Unit Type & Price -->
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
+            <label class="pm-fin-label">1. Chọn loại căn hộ</label>
+            <span class="pm-fin-price" data-pm-fin-price>—</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px" data-pm-fin-units></div>
+          <div class="pm-fin-box">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:var(--pm-slate);margin-bottom:8px">
+              <span>Điều chỉnh giá căn hộ dự kiến</span>
+              <span data-pm-fin-range>—</span>
+            </div>
+            <input type="range" step="0.1" class="pm-slider" data-pm-fin-slider aria-label="Điều chỉnh giá căn" />
+          </div>
+        </div>
+
+        <!-- Step 2: Payment Plan -->
+        <div>
+          <label class="pm-fin-label">2. Phương thức thanh toán</label>
+          <div class="pm-plan-grid">
+            <button type="button" class="pm-plan-btn is-active" data-pm-plan="loan">
+              <div class="pm-plan-title">Vay ngân hàng 70%</div>
+              <div class="pm-plan-sub">HTLS 0% trong 24 tháng</div>
+            </button>
+            <button type="button" class="pm-plan-btn" data-pm-plan="early">
+              <div class="pm-plan-title">Thanh toán sớm</div>
+              <div class="pm-plan-sub">Chiết khấu dự kiến ~12%</div>
+            </button>
+            <button type="button" class="pm-plan-btn" data-pm-plan="schedule">
+              <div class="pm-plan-title">Theo tiến độ chuẩn</div>
+              <div class="pm-plan-sub">Chiết khấu dự kiến ~4%</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Loan Sliders -->
+        <div class="pm-fin-box pm-fin-loan-grid" data-pm-fin-loan-controls>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px">
+              <span>Thời hạn vay</span>
+              <span style="color:var(--pm-gold);font-weight:700" data-pm-term-val>20 năm</span>
+            </div>
+            <input type="range" min="10" max="35" step="5" value="20" class="pm-slider" data-pm-term-slider aria-label="Thời hạn vay" />
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px">
+              <span>Lãi suất sau HTLS</span>
+              <span style="color:var(--pm-gold);font-weight:700" data-pm-rate-val>9,5%/năm</span>
+            </div>
+            <input type="range" min="8" max="12" step="0.5" value="9.5" class="pm-slider" data-pm-rate-slider aria-label="Lãi suất sau HTLS" />
+          </div>
+        </div>
+
+        <!-- Output Breakdown -->
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div class="pm-fin-out-grid">
+            <div class="pm-fin-out is-warm">
+              <div class="pm-fin-out-label" data-pm-out1-label>Vốn tự có ban đầu (30%)</div>
+              <div class="pm-fin-out-val" data-pm-out1-val>—</div>
+            </div>
+            <div class="pm-fin-out">
+              <div class="pm-fin-out-label" data-pm-out2-label>Số tiền vay (70%)</div>
+              <div class="pm-fin-out-val" data-pm-out2-val>—</div>
+            </div>
+            <div class="pm-fin-out is-navy">
+              <div class="pm-fin-out-label" data-pm-out3-label>Gốc + Lãi/tháng (sau HTLS)</div>
+              <div class="pm-fin-out-val" data-pm-out3-val>—</div>
+            </div>
+          </div>
+
+          <div class="pm-fin-box">
+            <div class="pm-ratio-head">
+              <span style="display:inline-flex;align-items:center;gap:6px">
+                <span style="width:10px;height:10px;border-radius:999px;background:var(--pm-gold);display:inline-block"></span>
+                <span data-pm-bar-eq-label>Vốn tự có: 30%</span>
+              </span>
+              <span style="display:inline-flex;align-items:center;gap:6px">
+                <span style="width:10px;height:10px;border-radius:999px;background:var(--pm-navy);display:inline-block"></span>
+                <span data-pm-bar-loan-label>Vốn vay: 70%</span>
+              </span>
+            </div>
+            <div class="pm-ratio-track">
+              <div class="pm-ratio-equity" data-pm-bar-eq style="width:30%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pm-modal-foot">
+        <span style="font-size:11.5px;color:var(--pm-slate)">*Số liệu ước tính tham khảo, thay đổi theo từng đợt mở bán</span>
+        <a class="pm-btn pm-btn-gold" style="padding:10px 20px;font-size:13px" href={links.zalo} data-zalo {...ext}>
+          Nhận bảng tính Excel qua Zalo
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="application/json" data-pm-payload set:html={JSON.stringify(initPayload)} />
+</div>
+
+<script>
+  interface UnitDef {
+    key: 'studio' | '1pn' | '2pn' | '3pn';
+    label: string;
+    short: string;
+  }
+  interface CompareProject {
+    id: string;
+    slug: string;
+    name: string;
+    shortName: string;
+    khu: string;
+    district: string;
+    province: string;
+    location: string;
+    locationFull: string;
+    priceFrom: string;
+    priceFromNum: number | null;
+    avgPrice: string;
+    serviceFee: string;
+    oldQuarter: string;
+    threeDoors: string;
+    units: Record<'studio' | '1pn' | '2pn' | '3pn', string>;
+  }
+  interface SliderRange {
+    min: number;
+    max: number;
+    def: number;
+    label: string;
+  }
+  interface InitPayload {
+    currentSlug: string;
+    currentName: string;
+    currentKhu: string;
+    currentPriceRange: string;
+    defaultUnitKey: 'studio' | '1pn' | '2pn' | '3pn';
+    unitDefs: UnitDef[];
+    sliderRanges: Record<'studio' | '1pn' | '2pn' | '3pn', SliderRange>;
+    initialCompare: CompareProject[];
+  }
+
+  function esc(str: string): string {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function fmtVi(num: number, decimals = 2): string {
+    return num.toFixed(decimals).replace('.', ',');
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-pm-root]').forEach((root) => {
+    const payloadEl = root.querySelector<HTMLScriptElement>('[data-pm-payload]');
+    if (!payloadEl?.textContent) return;
+    const data = JSON.parse(payloadEl.textContent) as InitPayload;
+
+    let selectedUnitKey = data.defaultUnitKey;
+    let allProjects: CompareProject[] = [...data.initialCompare];
+    let allLoaded = false;
+    let loadingPromise: Promise<void> | null = null;
+    let comparedIds = data.initialCompare.map((p) => p.id);
+    let financePlan: 'loan' | 'early' | 'schedule' = 'loan';
+    let modalScope: 'same' | 'all' = 'same';
+    let modalQuery = '';
+
+    const HASH_TO_TAB: Record<string, string> = {
+      '#tong-quan': 'overview',
+      '#bang-gia': 'pricing',
+      '#so-sanh': 'pricing',
+      '#uu-nhuoc': 'proscons',
+      '#tien-do': 'progress',
+      '#co-nen-mua': 'faq',
+    };
+
+    // ===== TABS =====
+    const tabBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-pm-tab]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-pm-panel]')];
+
+    function switchTab(tabId: string, scrollInto = false) {
+      panels.forEach((p) => {
+        p.hidden = p.dataset.pmPanel !== tabId;
+      });
+      tabBtns.forEach((b) => {
+        const active = b.dataset.pmTab === tabId;
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+        if (active && scrollInto) {
+          b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        }
+      });
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const tabId = btn.dataset.pmTab || 'pricing';
+        switchTab(tabId, true);
+        const panel = root.querySelector<HTMLElement>(`[data-pm-panel="${tabId}"]`);
+        if (panel?.id) history.replaceState(null, '', `#${panel.id}`);
+      });
+    });
+
+    // External jump links (e.g. #so-sanh, #nhan-dinh)
+    if (window.location.hash && HASH_TO_TAB[window.location.hash]) {
+      switchTab(HASH_TO_TAB[window.location.hash], true);
+      if (window.location.hash === '#so-sanh') {
+        requestAnimationFrame(() => document.getElementById('so-sanh')?.scrollIntoView({ behavior: 'smooth' }));
+      }
+    }
+    document.querySelectorAll<HTMLAnchorElement>('a[href="#so-sanh"]').forEach((a) => {
+      a.addEventListener('click', (e) => {
+        e.preventDefault();
+        switchTab('pricing', true);
+        document.getElementById('so-sanh')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    });
+
+    // ===== COMPARISON TABLE =====
+    const getProject = (id: string) =>
+      allProjects.find((p) => p.id === id) || data.initialCompare.find((p) => p.id === id);
+
+    function renderComparison() {
+      const activeProjects = comparedIds.map(getProject).filter(Boolean) as CompareProject[];
+      if (!activeProjects.length) return;
+      const unitObj = data.unitDefs.find((u) => u.key === selectedUnitKey) || data.unitDefs[2];
+      const curProj = activeProjects[0];
+      const curUnitPrice = curProj.units[selectedUnitKey] !== '—' ? curProj.units[selectedUnitKey] : data.currentPriceRange;
+
+      const others = activeProjects.slice(1).map((p) => p.name);
+      const othersText =
+        others.length === 2
+          ? `${others[0]} và ${others[1]}`
+          : others.length === 1
+          ? others[0]
+          : 'các dự án cùng phân khúc';
+
+      const headingEl = root.querySelector<HTMLElement>('[data-pm-compare-heading]');
+      if (headingEl) {
+        headingEl.textContent = `Với căn ${unitObj.label} (${curUnitPrice}), ${data.currentName} chênh gì so với ${othersText}?`;
+      }
+
+      // Sync top unit pills
+      root.querySelectorAll<HTMLButtonElement>('[data-pm-unit-btn]').forEach((btn) => {
+        btn.classList.toggle('is-active', btn.dataset.pmUnitBtn === selectedUnitKey);
+      });
+
+      const metrics: { label: string; key: keyof CompareProject | 'unitPrice'; isUnit?: boolean }[] = [
+        { label: 'Vị trí', key: 'location' },
+        { label: 'Giá từ', key: 'priceFrom' },
+        { label: 'Giá trung bình/m²', key: 'avgPrice' },
+        { label: 'Loại căn đang chọn', key: 'unitPrice', isUnit: true },
+        { label: 'Phí dịch vụ/m²/tháng', key: 'serviceFee' },
+        { label: 'Đến phố cổ giờ cao điểm', key: 'oldQuarter' },
+        { label: 'Ba cửa (pháp lý · hạ tầng · dòng tiền)', key: 'threeDoors' },
+      ];
+
+      // Desktop 4-col table
+      const thead = root.querySelector<HTMLElement>('[data-pm-compare-thead]');
+      if (thead) {
+        thead.innerHTML =
+          '<tr><th>CHỈ SỐ</th>' +
+          activeProjects
+            .map((p, idx) => `<th class="${idx === 0 ? 'is-hl' : ''}">${esc(p.name)}</th>`)
+            .join('') +
+          '</tr>';
+      }
+
+      const tbody = root.querySelector<HTMLElement>('[data-pm-compare-tbody]');
+      if (tbody) {
+        tbody.innerHTML = metrics
+          .map((m) => {
+            const labelHtml = m.isUnit
+              ? `<div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600">Chọn loại căn hộ</span><select class="pm-compare-select" data-pm-unit-select aria-label="Chọn loại căn hộ">${data.unitDefs
+                  .map((u) => `<option value="${u.key}"${u.key === selectedUnitKey ? ' selected' : ''}>Căn ${esc(u.label)}</option>`)
+                  .join('')}</select></div>`
+              : esc(m.label);
+
+            const cells = activeProjects
+              .map((p, idx) => {
+                const rawVal = m.isUnit
+                  ? p.units[selectedUnitKey] || '—'
+                  : m.key === 'location' && idx === 0
+                  ? 'Đang xem'
+                  : String(p[m.key as keyof CompareProject] || '—');
+                const cls = [m.isUnit ? 'is-unit-val' : '', idx === 0 ? 'is-hl' : ''].filter(Boolean).join(' ');
+                return `<td class="${cls}">${esc(rawVal)}</td>`;
+              })
+              .join('');
+            return `<tr><td>${labelHtml}</td>${cells}</tr>`;
+          })
+          .join('');
+
+        tbody.querySelector<HTMLSelectElement>('[data-pm-unit-select]')?.addEventListener('change', (e) => {
+          const val = (e.target as HTMLSelectElement).value as InitPayload['defaultUnitKey'];
+          selectedUnitKey = val;
+          renderComparison();
+        });
+      }
+
+      // Mobile 3-col stacked layout
+      const twoCol = activeProjects.length === 2 ? ' is-2col' : '';
+      const cmHead = root.querySelector<HTMLElement>('[data-pm-cm-head]');
+      if (cmHead) {
+        cmHead.className = `pm-cm-head${twoCol}`;
+        cmHead.innerHTML = activeProjects
+          .map(
+            (p, idx) =>
+              `<div class="pm-cm-head-cell${idx === 0 ? ' is-hl' : ''}"><div class="pm-cm-head-name">${esc(p.shortName)}</div>${
+                idx === 0 ? '<span class="pm-cm-badge">Đang xem</span>' : ''
+              }</div>`,
+          )
+          .join('');
+      }
+
+      const cmBody = root.querySelector<HTMLElement>('[data-pm-cm-body]');
+      if (cmBody) {
+        cmBody.innerHTML = metrics
+          .map((m) => {
+            const labelInner = m.isUnit
+              ? `<div>${esc(m.label)}</div><div class="pm-cm-unit-pills">${data.unitDefs
+                  .map(
+                    (u) =>
+                      `<button type="button" data-pm-unit-btn="${u.key}" class="pm-cm-unit-btn${
+                        u.key === selectedUnitKey ? ' is-active' : ''
+                      }">${esc(u.short)}</button>`,
+                  )
+                  .join('')}</div>`
+              : esc(m.label);
+
+            const cells = activeProjects
+              .map((p, idx) => {
+                const rawVal = m.isUnit
+                  ? p.units[selectedUnitKey] || '—'
+                  : m.key === 'location' && idx === 0
+                  ? 'Đang xem'
+                  : String(p[m.key as keyof CompareProject] || '—');
+                const cls = ['pm-cm-val-cell', m.isUnit ? 'is-unit' : '', idx === 0 ? 'is-hl' : ''].filter(Boolean).join(' ');
+                return `<div class="${cls}">${esc(rawVal)}</div>`;
+              })
+              .join('');
+
+            return `<div class="pm-cm-row"><div class="pm-cm-label">${labelInner}</div><div class="pm-cm-vals${twoCol}">${cells}</div></div>`;
+          })
+          .join('');
+
+        cmBody.querySelectorAll<HTMLButtonElement>('[data-pm-unit-btn]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedUnitKey = btn.dataset.pmUnitBtn as InitPayload['defaultUnitKey'];
+            renderComparison();
+          });
+        });
+      }
+    }
+
+    root.querySelectorAll<HTMLButtonElement>('[data-pm-unit-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedUnitKey = btn.dataset.pmUnitBtn as InitPayload['defaultUnitKey'];
+        renderComparison();
+      });
+    });
+
+    root.querySelector<HTMLSelectElement>('[data-pm-unit-select]')?.addEventListener('change', (e) => {
+      selectedUnitKey = (e.target as HTMLSelectElement).value as InitPayload['defaultUnitKey'];
+      renderComparison();
+    });
+
+    // ===== MODAL 1: COMPARE PICKER (LOADS ALL 199 PROJECTS) =====
+    const compareModal = root.querySelector<HTMLElement>('[data-pm-compare-modal]');
+    const compareCounter = root.querySelector<HTMLElement>('[data-pm-compare-counter]');
+    const compareList = root.querySelector<HTMLElement>('[data-pm-compare-list]');
+    const compareSearch = root.querySelector<HTMLInputElement>('[data-pm-compare-search]');
+
+    async function ensureAllProjectsLoaded() {
+      if (allLoaded) return;
+      if (loadingPromise) return loadingPromise;
+      loadingPromise = fetch('/du-an-compare.json')
+        .then((res) => (res.ok ? res.json() : []))
+        .then((rows: CompareProject[]) => {
+          if (Array.isArray(rows) && rows.length) {
+            allProjects = rows;
+            allLoaded = true;
+          }
+        })
+        .catch(() => {
+          // Giữ danh sách khởi tạo nếu mất mạng
+        });
+      return loadingPromise;
+    }
+
+    function renderCompareModal() {
+      if (compareCounter) {
+        compareCounter.textContent = `Đã chọn ${comparedIds.length}/3 dự án (tối đa 3)`;
+      }
+      if (!compareList) return;
+      const q = modalQuery.trim().toLowerCase();
+      let pool = allProjects.slice();
+
+      if (modalScope === 'same') {
+        pool = pool.filter((p) => p.id === data.currentSlug || comparedIds.includes(p.id) || p.khu === data.currentKhu);
+      }
+      if (q) {
+        pool = pool.filter(
+          (p) =>
+            p.id === data.currentSlug ||
+            p.name.toLowerCase().includes(q) ||
+            p.locationFull.toLowerCase().includes(q),
+        );
+      }
+
+      // Đưa dự án đang xem và các dự án đã chọn lên đầu
+      pool.sort((a, b) => {
+        if (a.id === data.currentSlug) return -1;
+        if (b.id === data.currentSlug) return 1;
+        const aSel = comparedIds.includes(a.id) ? 0 : 1;
+        const bSel = comparedIds.includes(b.id) ? 0 : 1;
+        if (aSel !== bSel) return aSel - bSel;
+        return a.name.localeCompare(b.name, 'vi');
+      });
+
+      const shown = pool.slice(0, 60);
+      if (!shown.length) {
+        compareList.innerHTML = '<p class="pm-body-text" style="text-align:center;padding:18px 0">Không tìm thấy dự án phù hợp.</p>';
+        return;
+      }
+
+      compareList.innerHTML = shown
+        .map((p) => {
+          const isFixed = p.id === data.currentSlug;
+          const isSelected = comparedIds.includes(p.id);
+          const isDisabled = !isSelected && comparedIds.length >= 3;
+          const rowCls = ['pm-pick-row', isFixed ? 'is-fixed' : '', isSelected && !isFixed ? 'is-selected' : '']
+            .filter(Boolean)
+            .join(' ');
+          return `<button type="button" class="${rowCls}" data-pm-pick-id="${esc(p.id)}"${
+            isFixed || isDisabled ? ' disabled' : ''
+          }>
+            <div style="min-width:0">
+              <div class="pm-pick-name">${esc(p.name)}${isFixed ? '<span class="pm-pick-badge">Mặc định</span>' : ''}</div>
+              <div class="pm-pick-meta">${esc(p.locationFull)} · Giá TB ${esc(p.avgPrice)}/m²</div>
+            </div>
+            <div class="pm-pick-check">${
+              isSelected
+                ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>'
+                : ''
+            }</div>
+          </button>`;
+        })
+        .join('');
+
+      compareList.querySelectorAll<HTMLButtonElement>('[data-pm-pick-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pid = btn.dataset.pmPickId!;
+          if (pid === data.currentSlug) return;
+          if (comparedIds.includes(pid)) {
+            if (comparedIds.length > 1) comparedIds = comparedIds.filter((id) => id !== pid);
+          } else if (comparedIds.length < 3) {
+            comparedIds = [...comparedIds, pid];
+          }
+          renderCompareModal();
+          renderComparison();
+        });
+      });
+    }
+
+    async function openCompareModal() {
+      if (!compareModal) return;
+      compareModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      renderCompareModal();
+      await ensureAllProjectsLoaded();
+      renderCompareModal();
+    }
+
+    function closeCompareModal() {
+      if (!compareModal) return;
+      compareModal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    root.querySelectorAll('[data-pm-open-compare]').forEach((el) => el.addEventListener('click', openCompareModal));
+    root.querySelectorAll('[data-pm-close-compare]').forEach((el) => el.addEventListener('click', closeCompareModal));
+    compareModal?.addEventListener('click', (e) => {
+      if (e.target === compareModal) closeCompareModal();
+    });
+    compareSearch?.addEventListener('input', () => {
+      modalQuery = compareSearch.value;
+      renderCompareModal();
+    });
+    root.querySelectorAll<HTMLButtonElement>('[data-pm-compare-scope]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        modalScope = btn.dataset.pmCompareScope === 'all' ? 'all' : 'same';
+        root.querySelectorAll<HTMLButtonElement>('[data-pm-compare-scope]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.pmCompareScope === modalScope);
+        });
+        renderCompareModal();
+      });
+    });
+
+    // ===== MODAL 2: FINANCE CALCULATOR =====
+    const finModal = root.querySelector<HTMLElement>('[data-pm-finance-modal]');
+    const finUnits = root.querySelector<HTMLElement>('[data-pm-fin-units]');
+    const finPriceEl = root.querySelector<HTMLElement>('[data-pm-fin-price]');
+    const finRangeEl = root.querySelector<HTMLElement>('[data-pm-fin-range]');
+    const finSlider = root.querySelector<HTMLInputElement>('[data-pm-fin-slider]');
+    const finTermSlider = root.querySelector<HTMLInputElement>('[data-pm-term-slider]');
+    const finRateSlider = root.querySelector<HTMLInputElement>('[data-pm-rate-slider]');
+    const finTermVal = root.querySelector<HTMLElement>('[data-pm-term-val]');
+    const finRateVal = root.querySelector<HTMLElement>('[data-pm-rate-val]');
+    const finLoanControls = root.querySelector<HTMLElement>('[data-pm-fin-loan-controls]');
+
+    const out1L = root.querySelector<HTMLElement>('[data-pm-out1-label]');
+    const out1V = root.querySelector<HTMLElement>('[data-pm-out1-val]');
+    const out2L = root.querySelector<HTMLElement>('[data-pm-out2-label]');
+    const out2V = root.querySelector<HTMLElement>('[data-pm-out2-val]');
+    const out3L = root.querySelector<HTMLElement>('[data-pm-out3-label]');
+    const out3V = root.querySelector<HTMLElement>('[data-pm-out3-val]');
+    const barEq = root.querySelector<HTMLElement>('[data-pm-bar-eq]');
+    const barEqL = root.querySelector<HTMLElement>('[data-pm-bar-eq-label]');
+    const barLoanL = root.querySelector<HTMLElement>('[data-pm-bar-loan-label]');
+
+    function updateFinanceCalc() {
+      if (!finSlider || !finTermSlider || !finRateSlider) return;
+      const price = parseFloat(finSlider.value);
+      const years = parseInt(finTermSlider.value, 10);
+      const rate = parseFloat(finRateSlider.value);
+
+      if (finPriceEl) finPriceEl.textContent = `${fmtVi(price, 2)} tỷ`;
+      if (finTermVal) finTermVal.textContent = `${years} năm`;
+      if (finRateVal) finRateVal.textContent = `${fmtVi(rate, 1)}%/năm`;
+
+      if (financePlan === 'loan') {
+        const equity = price * 0.3;
+        const loan = price * 0.7;
+        const mr = rate / 100 / 12;
+        const n = years * 12;
+        const payM = loan * 1000 * ((mr * Math.pow(1 + mr, n)) / (Math.pow(1 + mr, n) - 1));
+        if (out1L) out1L.textContent = 'Vốn tự có ban đầu (30%)';
+        if (out1V) out1V.textContent = `${fmtVi(equity, 2)} tỷ`;
+        if (out2L) out2L.textContent = 'Số tiền vay (70%)';
+        if (out2V) out2V.textContent = `${fmtVi(loan, 2)} tỷ`;
+        if (out3L) out3L.textContent = 'Gốc + Lãi/tháng (sau HTLS)';
+        if (out3V) out3V.textContent = `~${fmtVi(payM, 1)} tr`;
+        if (barEq) barEq.style.width = '30%';
+        if (barEqL) barEqL.textContent = 'Vốn tự có: 30%';
+        if (barLoanL) barLoanL.textContent = 'Vốn vay: 70%';
+      } else if (financePlan === 'early') {
+        const disc = price * 0.12;
+        const net = price - disc;
+        if (out1L) out1L.textContent = 'Giá sau chiết khấu (~12%)';
+        if (out1V) out1V.textContent = `${fmtVi(net, 2)} tỷ`;
+        if (out2L) out2L.textContent = 'Tiết kiệm dự kiến';
+        if (out2V) out2V.textContent = `-${fmtVi(disc, 2)} tỷ`;
+        if (out3L) out3L.textContent = 'Áp lực vay ngân hàng';
+        if (out3V) out3V.textContent = '0 đ';
+        if (barEq) barEq.style.width = '100%';
+        if (barEqL) barEqL.textContent = 'Vốn tự có: 100%';
+        if (barLoanL) barLoanL.textContent = 'Vốn vay: 0%';
+      } else {
+        const disc = price * 0.04;
+        const net = price - disc;
+        const perQ = net * 0.1;
+        if (out1L) out1L.textContent = 'Giá sau chiết khấu (~4%)';
+        if (out1V) out1V.textContent = `${fmtVi(net, 2)} tỷ`;
+        if (out2L) out2L.textContent = 'Tiết kiệm dự kiến';
+        if (out2V) out2V.textContent = `-${fmtVi(disc, 2)} tỷ`;
+        if (out3L) out3L.textContent = 'Đóng mỗi đợt (~10%/quý)';
+        if (out3V) out3V.textContent = `~${Math.round(perQ * 1000)} tr`;
+        if (barEq) barEq.style.width = '100%';
+        if (barEqL) barEqL.textContent = 'Thanh toán theo tiến độ: 100%';
+        if (barLoanL) barLoanL.textContent = 'Vốn vay: 0%';
+      }
+    }
+
+    function syncFinanceUnit(unitKey: InitPayload['defaultUnitKey']) {
+      const r = data.sliderRanges[unitKey];
+      if (!finSlider || !r) return;
+      finSlider.min = String(r.min);
+      finSlider.max = String(r.max);
+      finSlider.value = String(r.def);
+      if (finRangeEl) finRangeEl.textContent = r.label;
+      if (finUnits) {
+        finUnits.innerHTML = data.unitDefs
+          .map(
+            (u) =>
+              `<button type="button" data-pm-fin-unit="${u.key}" class="pm-unit-pill${
+                u.key === unitKey ? ' is-active' : ''
+              }">${esc(u.label)}</button>`,
+          )
+          .join('');
+        finUnits.querySelectorAll<HTMLButtonElement>('[data-pm-fin-unit]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            selectedUnitKey = btn.dataset.pmFinUnit as InitPayload['defaultUnitKey'];
+            renderComparison();
+            syncFinanceUnit(selectedUnitKey);
+          });
+        });
+      }
+      updateFinanceCalc();
+    }
+
+    function openFinanceModal() {
+      if (!finModal) return;
+      syncFinanceUnit(selectedUnitKey);
+      finModal.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeFinanceModal() {
+      if (!finModal) return;
+      finModal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    root.querySelectorAll('[data-pm-open-finance]').forEach((el) => el.addEventListener('click', openFinanceModal));
+    root.querySelectorAll('[data-pm-close-finance]').forEach((el) => el.addEventListener('click', closeFinanceModal));
+    finModal?.addEventListener('click', (e) => {
+      if (e.target === finModal) closeFinanceModal();
+    });
+    finSlider?.addEventListener('input', updateFinanceCalc);
+    finTermSlider?.addEventListener('input', updateFinanceCalc);
+    finRateSlider?.addEventListener('input', updateFinanceCalc);
+
+    root.querySelectorAll<HTMLButtonElement>('[data-pm-plan]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        financePlan = btn.dataset.pmPlan as 'loan' | 'early' | 'schedule';
+        root.querySelectorAll<HTMLButtonElement>('[data-pm-plan]').forEach((b) => {
+          b.classList.toggle('is-active', b.dataset.pmPlan === financePlan);
+        });
+        if (finLoanControls) finLoanControls.hidden = financePlan !== 'loan';
+        updateFinanceCalc();
+      });
+    });
+
+    // ===== FAQ ACCORDION =====
+    root.querySelectorAll<HTMLButtonElement>('[data-pm-faq-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.pm-faq-item');
+        const content = item?.querySelector<HTMLElement>('[data-pm-faq-content]');
+        const arrow = btn.querySelector<HTMLElement>('[data-pm-faq-arrow]');
+        if (!content || !arrow) return;
+        const isOpen = !content.hidden;
+        content.hidden = isOpen;
+        arrow.textContent = isOpen ? '▶' : '▼';
+        btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      });
+    });
+
+    // Close modals with Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (compareModal && !compareModal.hidden) closeCompareModal();
+        if (finModal && !finModal.hidden) closeFinanceModal();
+      }
+    });
+  });
+</script>
