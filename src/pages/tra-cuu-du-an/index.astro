@@ -8,6 +8,7 @@ import { routes } from '@/lib/routes';
 import { links } from '@/lib/site';
 import ArticleCard from '@/components/bai-viet/ArticleCard.astro';
 import { getDuAnList, getKhuList, getBaiPhanTichList } from '@/lib/data';
+import { getTimelineBySlug } from '@/lib/timeline-data';
 import { TAM_TIEN, TAM_TIEN_LABEL, STATUS_LABEL, LOAI_HINH, TINH_TRANG, tamTienOf } from '@/lib/labels';
 
 const projects = await getDuAnList();
@@ -22,6 +23,11 @@ const has = (f: (p: (typeof projects)[number]) => boolean) => projects.some(f);
 type P = (typeof projects)[number];
 const cnt = (f: (p: P) => boolean) => projects.filter(f).length;
 const giaOf = (p: P) => (p.data.priceFrom == null ? 'cap-nhat' : tamTienOf(p.data.priceFrom));
+const verifCount = {
+  canXacMinh: cnt((p) => getTimelineBySlug(p.data.slug)?.needsFieldVerification !== false),
+  daDoiChieu: cnt((p) => getTimelineBySlug(p.data.slug)?.needsFieldVerification === false),
+  lechCsv: cnt((p) => Boolean(getTimelineBySlug(p.data.slug)?.csvStatusConflict)),
+};
 const groups: { key: string; label: string; opts: [string, string, number][] }[] = [
   { key: 'khu', label: 'Khu vực', opts: khu.map((k) => [k.data.slug, k.data.name, cnt((p) => p.data.khu.id === k.data.slug)]) },
   { key: 'tinh', label: 'Tỉnh thành', opts: provinces.map((v) => [v, v, cnt((p) => p.data.province === v)]) },
@@ -29,6 +35,15 @@ const groups: { key: string; label: string; opts: [string, string, number][] }[]
   { key: 'loai', label: 'Loại hình', opts: LOAI_HINH.filter((t) => has((p) => p.data.types.includes(t))).map((t) => [t, t, cnt((p) => p.data.types.includes(t))]) },
   { key: 'gia', label: 'Khoảng giá', opts: ([...TAM_TIEN.map((t) => [t, TAM_TIEN_LABEL[t]]), ['cap-nhat', 'Đang cập nhật']] as [string, string][]).map(([v, l]) => [v, l, cnt((p) => giaOf(p) === v)] as [string, string, number]).filter((o) => o[2] > 0) },
   { key: 'tt', label: 'Tình trạng', opts: TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s) => [s, STATUS_LABEL[s], cnt((p) => p.data.status === s)]) },
+  {
+    key: 'verif',
+    label: 'Xác minh',
+    opts: ([
+      ['can-xac-minh', 'Cần xác minh thực địa', verifCount.canXacMinh],
+      ['da-doi-chieu', 'Đã đối chiếu nguồn', verifCount.daDoiChieu],
+      ['lech-trang-thai', 'Cảnh báo lệch CSV', verifCount.lechCsv],
+    ] as [string, string, number][]).filter((o) => o[2] > 0),
+  },
 ];
 const bpt = (await getBaiPhanTichList()).slice(0, 3);
 const anySample = projects.some((p) => p.data.sample);
@@ -94,7 +109,7 @@ const daCham = projects.filter((p) => p.data.gates).length;
   const params = new URLSearchParams(location.search);
   // Nhận bộ lọc từ trang chủ / Hub: ?khu=khu-dong&tam-tien=4-8&muc-dich=cho-thue
   // Tên tham số trên URL cho từng nhóm lọc (giữ ?khu ?tam-tien như cũ)
-  const URLKEY: Record<string, string> = { khu: 'khu', tinh: 'tinh', cdt: 'chu-dau-tu', loai: 'loai', gia: 'tam-tien', tt: 'tinh-trang' };
+  const URLKEY: Record<string, string> = { khu: 'khu', tinh: 'tinh', cdt: 'chu-dau-tu', loai: 'loai', gia: 'tam-tien', tt: 'tinh-trang', verif: 'xac-minh' };
   Object.entries(URLKEY).forEach(([k, u]) => { if (params.get(u)) sel[k] = params.get(u)!; });
   if (params.get('q')) q.value = params.get('q')!;
   const groupsEl = [...document.querySelectorAll<HTMLElement>('[data-filter]')];
@@ -119,6 +134,7 @@ const daCham = projects.filter((p) => p.data.gates).length;
         (!sel.loai || (d.loai ?? '').split('|').includes(sel.loai)) &&
         (!sel.gia || (sel.gia === 'cap-nhat' ? !d.gia : d.gia === sel.gia)) &&
         (!sel.tt || d.tt === sel.tt) &&
+        (!sel.verif || (sel.verif === 'lech-trang-thai' ? d.conflict === '1' : d.verif === sel.verif)) &&
         words.every((w) => norm(d.search ?? '').includes(w));
       if (ok) n++;
       const showCard = ok && n <= visibleLimit;

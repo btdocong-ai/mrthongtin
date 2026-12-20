@@ -526,7 +526,7 @@ const allIds = groups.flatMap((g) => g.items.map((it) => it.id));
   };
 
   const fmtDateVi = (iso: string) => {
-    if (!iso) return new Date().toLocaleDateString('vi-VN');
+    if (!iso) return new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
     const [y, m, d] = iso.split('-');
     return d && m && y ? `${d}/${m}/${y}` : iso;
   };

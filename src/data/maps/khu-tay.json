@@ -59,51 +59,6 @@
       ]
     },
     {
-      "id": "an-lac-green-symphony",
-      "name": "An Lạc Green Symphony",
-      "shortName": "An Lạc Symphony",
-      "type": "hon-hop",
-      "typeLabel": "Chung cư & Thấp tầng",
-      "featured": true,
-      "coords": [
-        105.7165,
-        21.0285
-      ],
-      "priceTag": "52–70 tr/m²",
-      "priceRange": "Chung cư 52–70 tr/m² · Thấp tầng 18–40 tỷ",
-      "segment": "Khu đô thị sinh thái Hoài Đức",
-      "status": "Đang bàn giao song song thấp tầng & cao tầng",
-      "highlights": [
-        "Nằm trên trục Vành đai 3.5 (đoạn Hoài Đức – Vân Canh), kết nối nhanh Mỹ Đình.",
-        "Quy hoạch đồng bộ cảnh quan, mật độ xây dựng vừa phải.",
-        "Đón sóng hạ tầng Vành đai 3.5 và lộ trình nâng cấp hành chính khu vực."
-      ],
-      "sample": true,
-      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi pháp lý và giá hiện tại của An Lạc Green Symphony.",
-      "polygon": [
-        [
-          105.709,
-          21.035
-        ],
-        [
-          105.724,
-          21.035
-        ],
-        [
-          105.724,
-          21.022
-        ],
-        [
-          105.71,
-          21.022
-        ],
-        [
-          105.709,
-          21.035
-        ]
-      ]
-    },
-    {
       "id": "geleximco-le-trong-tan",
       "name": "Geleximco Lê Trọng Tấn",
       "shortName": "Geleximco LTT",

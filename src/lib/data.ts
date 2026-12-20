@@ -3,6 +3,7 @@ import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { routes, type KhuSlug } from './routes';
 import settings from '@/data/settings.json';
 import { quick } from './cashflow';
+import { isExcludedSlug } from './timeline-data';
 
 export type DuAn = CollectionEntry<'du-an'>;
 export type KhuVuc = CollectionEntry<'khu-vuc'>;
@@ -15,7 +16,9 @@ const byDateDesc = <T extends { data: { date: Date } }>(a: T, b: T) => b.data.da
 export const getKhuList = async () => (await getCollection('khu-vuc')).sort((a, b) => a.data.order - b.data.order);
 export const getKhu = (slug: KhuSlug) => getEntry('khu-vuc', slug);
 export const getDuAnList = async () =>
-  (await getCollection('du-an')).sort((a, b) => (b.data.updated?.getTime() ?? 0) - (a.data.updated?.getTime() ?? 0));
+  (await getCollection('du-an'))
+    .filter((p) => !isExcludedSlug(p.data.slug))
+    .sort((a, b) => (b.data.updated?.getTime() ?? 0) - (a.data.updated?.getTime() ?? 0));
 /** Dự án đã thẩm định (có điểm ba cửa và giá): dùng cho công cụ chấm điểm, so sánh, trợ lý. */
 export type DuAnDanhGia = DuAn & { data: DuAn['data'] & { gates: NonNullable<DuAn['data']['gates']>; priceFrom: number } };
 export const daThamDinh = (p: DuAn): p is DuAnDanhGia => !!p.data.gates && p.data.priceFrom != null;

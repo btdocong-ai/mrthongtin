@@ -422,7 +422,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     readEl.textContent = tips.join(' ');
 
     const loaiLabel = loaiEl.options[loaiEl.selectedIndex]?.text ?? '';
-    printMetaEl.textContent = `Giá: ${fmtTy(gia)} · ${loaiLabel} · Tổng thuế phí: ${fmtTr(tong)} · Người bán: ${fmtTr(sellerPay)} · Người mua: ${fmtTr(buyerPay)} · Ngày in: ${new Date().toLocaleDateString('vi-VN')}`;
+    printMetaEl.textContent = `Giá: ${fmtTy(gia)} · ${loaiLabel} · Tổng thuế phí: ${fmtTr(tong)} · Người bán: ${fmtTr(sellerPay)} · Người mua: ${fmtTr(buyerPay)} · Ngày in: ${new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })}`;
   };
 
   giaSlEl.addEventListener('input', () => {

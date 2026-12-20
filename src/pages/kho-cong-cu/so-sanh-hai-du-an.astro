@@ -737,7 +737,7 @@ const latestDate = projects.map((p) => p.updated).find(Boolean) ?? '18/12/2026';
     const sibBg = document.getElementById('sib-bg') as HTMLAnchorElement | null;
     if (sibBg) sibBg.href = `/kho-cong-cu/tom-tat-bang-gia/?du-an=${encodeURIComponent(rec.slug)}`;
 
-    document.getElementById('ss-print-meta')!.textContent = `${projA.name} vs ${projB.name} · Mục đích: ${purpose === 'o' ? 'Ở' : purpose === 'cho-thue' ? 'Cho thuê' : 'Giữ tiền'} · Ngày in: ${new Date().toLocaleDateString('vi-VN')}`;
+    document.getElementById('ss-print-meta')!.textContent = `${projA.name} vs ${projB.name} · Mục đích: ${purpose === 'o' ? 'Ở' : purpose === 'cho-thue' ? 'Cho thuê' : 'Giữ tiền'} · Ngày in: ${new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })}`;
 
     const upd = [projA.updated, projB.updated].filter(Boolean).join(' / ');
     document.getElementById('ss-disclaim')!.textContent = `So sánh theo số liệu trên hồ sơ dự án${upd ? `, cập nhật ${upd}` : ''}.${projA.sample || projB.sample ? ' Có dự án đang dùng số liệu mẫu.' : ''}`;

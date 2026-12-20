@@ -323,7 +323,7 @@ const initialState = Object.fromEntries(groups.flatMap((g) => g.items.map((it) =
     riskEl.className = `tk-st ${riskCls}`;
     riskEl.textContent = `Rủi ro: ${riskLabel}`;
     sumEl.textContent = `${warn} việc cần hỏi lại, ${todo} việc chưa làm`;
-    const dateStr = new Date().toLocaleDateString('vi-VN');
+    const dateStr = new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
     printMetaEl.textContent = [
       matched ? `Dự án: ${matched.name}` : '',
       `Hoàn thành: ${ok}/${total} (${pct}%)`,

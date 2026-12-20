@@ -1,10 +1,19 @@
 /**
  * Trích xuất & chuẩn hoá dữ liệu chi tiết dự án từ frontmatter + bảng Markdown
+ * + dữ liệu tiến độ chuẩn timeline v4 (src/data/tien-do-du-an.json)
  * để cấp dữ liệu động cho module 5 Tab, bảng so sánh 3 dự án và modal tài chính.
  */
 import type { DuAn } from './data';
 import { STATUS_LABEL } from './labels';
 import { fmtNum } from './cashflow';
+import {
+  getTimelineBySlug,
+  parseProsCons,
+  safeExternalUrl,
+  isImageMediaUrl,
+  isVideoMediaUrl,
+  type MilestoneStatus,
+} from './timeline-data';
 
 export type UnitKey = 'studio' | '1pn' | '2pn' | '3pn';
 
@@ -37,10 +46,14 @@ export interface PriceHistoryNode {
 }
 
 export interface ProgressNode {
+  period: string;
+  status: MilestoneStatus;
   statusLabel: string;
   state: 'done' | 'doing' | 'upcoming';
   title: string;
   desc: string;
+  mediaUrl: string;
+  mediaType: 'image' | 'video' | 'link' | '';
 }
 
 export interface UnitSliderRange {
@@ -66,6 +79,9 @@ export interface CompareProjectDTO {
   serviceFee: string;
   oldQuarter: string;
   threeDoors: string;
+  prosCons: string;
+  needsFieldVerification: boolean;
+  csvStatusConflict: string;
   units: Record<UnitKey, string>;
 }
 
@@ -95,6 +111,16 @@ export interface ProjectModuleData {
   defaultUnitKey: UnitKey;
   availableUnitKeys: UnitKey[];
   progressNodes: ProgressNode[];
+  timelineCurrentStatus: string;
+  timelineHandoverTarget: string;
+  timelineUpdatedAt: string;
+  timelineSourceNote: string;
+  sourceUrls: string[];
+  needsFieldVerification: boolean;
+  hasTimelineMatch: boolean;
+  csvStatusConflict: string;
+  prosConsRaw: string;
+  prosConsParsed: { pro: string; con: string };
   introParagraphs: string[];
   detailMap: Record<string, string>;
 }
@@ -139,7 +165,9 @@ function parseFirstNumRange(str: string): { min: number; max: number } | null {
     .replace(/\bT\d+/gi, '');
   const matches = cleaned.match(/\d+(?:[.,]\d+)?/g);
   if (!matches || !matches.length) return null;
-  const nums = matches.map((n) => parseFloat(n.replace(',', '.'))).filter((n) => Number.isFinite(n) && n > 0 && n < 1000);
+  const nums = matches
+    .map((n) => parseFloat(n.replace(',', '.')))
+    .filter((n) => Number.isFinite(n) && n > 0 && n < 1000);
   if (!nums.length) return null;
   return { min: Math.min(...nums), max: Math.max(...nums) };
 }
@@ -180,7 +208,6 @@ function shortProjectName(name: string): string {
     .replace(/Square$/i, 'Sq.')
     .replace(/Residences$/i, 'Res.')
     .replace(/Vinhomes\s+/i, 'VH ')
-    .replace(/Masteri\s+/i, 'Masteri ')
     .replace(/Smart City/i, 'SC');
 }
 
@@ -195,10 +222,8 @@ function parseUnitPrices(
     '3pn': '—',
   };
 
-  // Ưu tiên chuỗi tổng tiền dự kiến từ bảng chi tiết
   for (const pair of parseColonPairs(priceStr)) {
     const l = pair.label.toLowerCase();
-    // Hỗ trợ nhãn gộp như "1PN/Studio"
     if (/studio/.test(l) && /\b1pn/.test(l)) {
       const val = fmtPriceRangeCompact(pair.value);
       if (out.studio === '—') out.studio = val;
@@ -211,7 +236,6 @@ function parseUnitPrices(
     }
   }
 
-  // Fallback sang mảng units trong frontmatter nếu còn thiếu
   for (const u of fmUnits || []) {
     const key = normalizeUnitKey(u.type);
     if (key && out[key] === '—') {
@@ -250,8 +274,17 @@ function parseUnitPriceDisplay(rawUnitPrice: string, pricePerM2?: number): { mai
   if (rawUnitPrice) {
     const noteMatch = rawUnitPrice.match(/\(([^)]+)\)/);
     const firstPart = rawUnitPrice.split('·')[0].split('(')[0].replace(/^[^:]+:\s*/, '').trim();
-    const restSegs = rawUnitPrice.split('·').slice(1).map((s) => s.replace(/\([^)]*\)/g, '').trim()).filter(Boolean);
-    const mainClean = firstPart.length <= 22 ? firstPart.replace(/\s*–\s*/g, '–') : (pricePerM2 ? `${fmtNum(pricePerM2)} tr/m²` : '—');
+    const restSegs = rawUnitPrice
+      .split('·')
+      .slice(1)
+      .map((s) => s.replace(/\([^)]*\)/g, '').trim())
+      .filter(Boolean);
+    const mainClean =
+      firstPart.length <= 22
+        ? firstPart.replace(/\s*–\s*/g, '–')
+        : pricePerM2
+        ? `${fmtNum(pricePerM2)} tr/m²`
+        : '—';
     const subParts: string[] = [];
     if (restSegs.length) subParts.push(restSegs.join(' · '));
     if (noteMatch) subParts.push(noteMatch[1].trim());
@@ -273,11 +306,14 @@ function parseTradeType(loaiGia: string, statusFallback: string): string {
   return loaiGia.trim();
 }
 
-function buildProductCards(areaStr: string, priceStr: string, fmUnits: DuAn['data']['units']): { cards: ProductCard[]; badge: string } {
+function buildProductCards(
+  areaStr: string,
+  priceStr: string,
+  fmUnits: DuAn['data']['units'],
+): { cards: ProductCard[]; badge: string } {
   const areaPairs = parseColonPairs(areaStr);
   const pricePairs = parseColonPairs(priceStr);
 
-  // Ghi chú ngắn trung tính theo loại sản phẩm
   const getHint = (lbl: string): string => {
     const l = lbl.toLowerCase();
     if (/studio/.test(l)) return 'Phù hợp người độc thân hoặc cho thuê';
@@ -291,14 +327,12 @@ function buildProductCards(areaStr: string, priceStr: string, fmUnits: DuAn['dat
     return 'Thông số tham chiếu từ dữ liệu dự án';
   };
 
-  // Thử ghép theo từng cặp dòng tiền (giữ thứ tự gốc từ bảng Excel)
   const cards: ProductCard[] = [];
   const usedAreaIdx = new Set<number>();
 
   const findAreaFor = (label: string): string => {
     const targetKey = normalizeUnitKey(label);
     const lNorm = label.toLowerCase().replace(/\s+/g, '');
-    // Khớp chuẩn loại căn hộ
     if (targetKey) {
       for (let i = 0; i < areaPairs.length; i++) {
         if (normalizeUnitKey(areaPairs[i].label) === targetKey) {
@@ -307,7 +341,6 @@ function buildProductCards(areaStr: string, priceStr: string, fmUnits: DuAn['dat
         }
       }
     }
-    // Khớp từ khóa thấp tầng
     for (let i = 0; i < areaPairs.length; i++) {
       if (usedAreaIdx.has(i)) continue;
       const aNorm = areaPairs[i].label.toLowerCase().replace(/\s+/g, '');
@@ -338,7 +371,6 @@ function buildProductCards(areaStr: string, priceStr: string, fmUnits: DuAn['dat
     });
   }
 
-  // Fallback nếu bảng không có cặp dấu ':' nhưng có frontmatter units
   if (!cards.length && fmUnits.length) {
     for (const u of fmUnits.slice(0, 4)) {
       const totalTy = (u.area * u.pricePerM2) / 1000;
@@ -352,7 +384,6 @@ function buildProductCards(areaStr: string, priceStr: string, fmUnits: DuAn['dat
     }
   }
 
-  // Fallback cuối cùng: hiển thị nguyên văn cơ cấu diện tích nếu có
   if (!cards.length && areaStr) {
     cards.push({
       label: 'Cơ cấu sản phẩm',
@@ -392,7 +423,11 @@ function parsePriceHistory(rawHistory: string): PriceHistoryNode[] {
     }
     const parenMatch = rest.match(/\(([^)]+)\)/);
     const price = rest.replace(/\([^)]*\)/g, '').trim() || rest;
-    const note = parenMatch ? parenMatch[1].trim() : isLast ? 'Mặt bằng giá cập nhật gần nhất' : 'Mốc giá lịch sử tham chiếu';
+    const note = parenMatch
+      ? parenMatch[1].trim()
+      : isLast
+      ? 'Mặt bằng giá cập nhật gần nhất'
+      : 'Mốc giá lịch sử tham chiếu';
     return {
       period,
       price,
@@ -402,79 +437,87 @@ function parsePriceHistory(rawHistory: string): PriceHistoryNode[] {
   });
 }
 
-function parseProgressTimeline(p: DuAn): ProgressNode[] {
+/** Chuẩn hoá chuỗi ngày ISO (YYYY-MM-DD) sang định dạng Việt Nam dd/mm/yyyy. */
+function formatDateVN(raw?: string): string {
+  if (!raw) return '';
+  const s = raw.trim();
+  const iso = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (iso) {
+    return `${iso[3].padStart(2, '0')}/${iso[2].padStart(2, '0')}/${iso[1]}`;
+  }
+  const dmy = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+  if (dmy) {
+    return `${dmy[1].padStart(2, '0')}/${dmy[2].padStart(2, '0')}/${dmy[3]}`;
+  }
+  return s;
+}
+
+function statusToState(status: MilestoneStatus): 'done' | 'doing' | 'upcoming' {
+  if (status === 'completed') return 'done';
+  if (status === 'active') return 'doing';
+  return 'upcoming';
+}
+
+function statusToLabel(status: MilestoneStatus): string {
+  if (status === 'completed') return 'Đã hoàn thành';
+  if (status === 'active') return 'Đang triển khai';
+  return 'Dự kiến';
+}
+
+function buildProgressNodes(p: DuAn): ProgressNode[] {
   const d = p.data;
-  const nodes: ProgressNode[] = [];
+  const tl = getTimelineBySlug(d.slug);
 
-  if (d.progress && d.progress.length > 0) {
-    for (const item of d.progress) {
-      const state: ProgressNode['state'] =
-        item.percent >= 100 ? 'done' : item.percent > 0 ? 'doing' : 'upcoming';
-      nodes.push({
-        statusLabel:
-          state === 'done'
-            ? `Đã hoàn thành · ${item.percent}%`
-            : state === 'doing'
-            ? `Đang triển khai · ${item.percent}%`
-            : `Kế hoạch · ${item.percent}%`,
+  // Ưu tiên 100% milestones chuẩn từ tien-do-199-du-an-chuan-timeline-v4.json (không bịa thêm)
+  if (tl && tl.milestones.length > 0) {
+    return tl.milestones.map((ms) => {
+      const safeUrl = safeExternalUrl(ms.mediaUrl);
+      const mediaType: ProgressNode['mediaType'] = !safeUrl
+        ? ''
+        : isImageMediaUrl(safeUrl)
+        ? 'image'
+        : isVideoMediaUrl(safeUrl)
+        ? 'video'
+        : 'link';
+      const state = statusToState(ms.status);
+      return {
+        period: ms.period,
+        status: ms.status,
+        statusLabel: `${ms.period} · ${statusToLabel(ms.status)}`,
         state,
+        title: ms.title,
+        desc: ms.detail,
+        mediaUrl: safeUrl,
+        mediaType,
+      };
+    });
+  }
+
+  // Fallback nếu slug chưa có trong file JSON
+  if (d.progress && d.progress.length > 0) {
+    return d.progress.map((item) => {
+      const status: MilestoneStatus =
+        item.percent >= 100 ? 'completed' : item.percent > 0 ? 'active' : 'upcoming';
+      return {
+        period: `${item.percent}%`,
+        status,
+        statusLabel: `${statusToLabel(status)} · ${item.percent}%`,
+        state: statusToState(status),
         title: item.label,
-        desc:
-          state === 'done'
-            ? 'Hạng mục đã hoàn thiện theo ghi nhận thực địa.'
-            : state === 'doing'
-            ? `Khối lượng thi công ước đạt ${item.percent}%.`
-            : 'Chưa triển khai hoặc đang chuẩn bị mặt bằng.',
-      });
-    }
-  } else {
-    // Dữ liệu thực tế từ trạng thái & ghi chú (không bịa mốc công trường giả)
-    const statusState: ProgressNode['state'] =
-      d.status === 'giao' || d.status === 'het' ? 'done' : 'doing';
-    nodes.push({
-      statusLabel:
-        d.status === 'giao'
-          ? 'Đã bàn giao'
-          : d.status === 'het'
-          ? 'Đã bán hết'
-          : d.status === 'sap'
-          ? 'Sắp mở bán'
-          : 'Đang mở bán',
-      state: statusState,
-      title: `Trạng thái hiện tại của ${d.name}`,
-      desc:
-        d.progressNote ||
-        'Hồ sơ cơ bản đang được cập nhật. Chi tiết ảnh công trường sẽ bổ sung sau buổi đi thực địa.',
+        desc: d.progressNote || '',
+        mediaUrl: '',
+        mediaType: '',
+      };
     });
   }
 
-  if (d.progressNote && d.progress && d.progress.length > 0) {
-    nodes.push({
-      statusLabel: d.siteVisit
-        ? `Đi xem thực địa · ${d.siteVisit.toLocaleDateString('vi-VN')}`
-        : 'Ghi chú thực địa',
-      state: 'doing',
-      title: 'Nhật ký khảo sát trực tiếp',
-      desc: d.progressNote,
-    });
-  }
-
-  if (d.handover) {
-    const isDone = /đã bàn giao|đã vận hành/i.test(d.handover) && d.status === 'giao';
-    nodes.push({
-      statusLabel: isDone ? 'Đã hoàn thành' : 'Mốc mục tiêu',
-      state: isDone ? 'done' : 'upcoming',
-      title: 'Bàn giao & Vận hành',
-      desc: d.handover,
-    });
-  }
-
-  return nodes;
+  return [];
 }
 
 /** Chuyển đổi DuAn -> DTO gọn nhẹ dùng cho bảng so sánh và Modal chọn dự án */
 export function toCompareDTO(p: DuAn): CompareProjectDTO {
   const d = p.data;
+  const tl = getTimelineBySlug(d.slug);
   const { detailMap } = parseBodyDetails(p.body);
   const units = parseUnitPrices(detailMap['Tổng tiền dự kiến'] || '', d.units);
   const priceFromText = d.priceFrom != null ? `${fmtNum(d.priceFrom)} tỷ` : '—';
@@ -501,6 +544,9 @@ export function toCompareDTO(p: DuAn): CompareProjectDTO {
     serviceFee: serviceFeeText,
     oldQuarter: oldQuarterText,
     threeDoors: threeDoorsText,
+    prosCons: tl?.prosCons || '—',
+    needsFieldVerification: tl?.needsFieldVerification ?? true,
+    csvStatusConflict: tl?.csvStatusConflict || '',
     units,
   };
 }
@@ -508,6 +554,7 @@ export function toCompareDTO(p: DuAn): CompareProjectDTO {
 /** Xây dựng toàn bộ dữ liệu động cho module 5 Tab của trang chi tiết dự án */
 export function buildProjectModuleData(p: DuAn): ProjectModuleData {
   const d = p.data;
+  const tl = getTimelineBySlug(d.slug);
   const { introParagraphs, detailMap } = parseBodyDetails(p.body);
   const scaleFull = d.scale || detailMap['Quy mô chi tiết'] || '';
   const scaleDisplay = parseScaleDisplay(scaleFull, d.area);
@@ -530,7 +577,6 @@ export function buildProjectModuleData(p: DuAn): ProjectModuleData {
     ? '2pn'
     : availableUnitKeys[0] || '2pn';
 
-  // Dải thanh trượt tài chính lấy từ dữ liệu thật của từng loại căn (hoặc priceFrom–priceTo của dự án)
   const fallbackMin = d.priceFrom ?? 2;
   const fallbackMax = d.priceTo && d.priceTo > fallbackMin ? d.priceTo : fallbackMin + 3;
   const sliderRanges = {} as Record<UnitKey, UnitSliderRange>;
@@ -539,7 +585,7 @@ export function buildProjectModuleData(p: DuAn): ProjectModuleData {
     const parsed = raw !== '—' ? parseFirstNumRange(raw) : null;
     const min = parsed ? parsed.min : fallbackMin;
     const max = parsed ? (parsed.max > parsed.min ? parsed.max : +(parsed.min + 1).toFixed(1)) : fallbackMax;
-    const defVal = +(((min + max) / 2).toFixed(2));
+    const defVal = +((min + max) / 2).toFixed(2);
     sliderRanges[def.key] = {
       min,
       max,
@@ -547,6 +593,10 @@ export function buildProjectModuleData(p: DuAn): ProjectModuleData {
       label: `${fmtNum(min, 1)} – ${fmtNum(max, 1)} tỷ`,
     };
   }
+
+  const safeSources = (tl?.sourceUrls || []).map(safeExternalUrl).filter(Boolean);
+  const prosConsRaw = tl?.prosCons || '';
+  const prosConsParsed = parseProsCons(prosConsRaw);
 
   return {
     scaleMain: scaleDisplay.main,
@@ -560,7 +610,7 @@ export function buildProjectModuleData(p: DuAn): ProjectModuleData {
     priceRangeMain,
     tradeType,
     legalText: d.legal || 'Đang cập nhật',
-    handoverText: d.handover || 'Đang cập nhật',
+    handoverText: tl?.handoverTarget || d.handover || 'Đang cập nhật',
     productCards,
     productBadge,
     historyBadge: detailMap['Xu hướng giá hiện tại'] || 'Đang cập nhật xu hướng',
@@ -575,7 +625,17 @@ export function buildProjectModuleData(p: DuAn): ProjectModuleData {
     sliderRanges,
     defaultUnitKey,
     availableUnitKeys: availableUnitKeys.length ? availableUnitKeys : UNIT_TYPE_DEFS.map((u) => u.key),
-    progressNodes: parseProgressTimeline(p),
+    progressNodes: buildProgressNodes(p),
+    timelineCurrentStatus: tl?.currentStatus || '',
+    timelineHandoverTarget: tl?.handoverTarget || '',
+    timelineUpdatedAt: formatDateVN(tl?.updatedAt),
+    timelineSourceNote: tl?.sourceNote || '',
+    sourceUrls: safeSources,
+    needsFieldVerification: tl?.needsFieldVerification ?? true,
+    hasTimelineMatch: Boolean(tl),
+    csvStatusConflict: tl?.csvStatusConflict || '',
+    prosConsRaw,
+    prosConsParsed,
     introParagraphs,
     detailMap,
   };

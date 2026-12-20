@@ -25,7 +25,6 @@ const { project, moduleData: m, initialCompare, khu, infra, faq, cmpArticle } = 
 const d = project.data;
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 const hubHref = routes.hub(d.khu.id as KhuSlug);
-const coBan = !d.gates;
 const rows = d.units.map(unitRow);
 const cf65 = projectCashflow(project, 65);
 const cf50 = projectCashflow(project, 50);
@@ -199,29 +198,6 @@ const initPayload = {
         </ul>
       </div>
     </div>
-
-    <!-- Nội dung giới thiệu tay & ghi chú hồ sơ -->
-    <div class="pm-card">
-      <div class="pm-eyebrow-plain" style="margin-bottom:8px">Ghi chú tổng quan · {d.name}</div>
-      <div class="pm-intro-note">
-        {m.introParagraphs.length > 0 ? (
-          m.introParagraphs.map((para) => <p>{para}</p>)
-        ) : (
-          <p>{d.address || `${d.district}, ${d.province}`} · Chủ đầu tư: {d.developer}.</p>
-        )}
-      </div>
-      <div class="pm-meta-strip">
-        <div><b>Vị trí:</b> {d.address || `${d.district}, ${d.province}`}</div>
-        <div><b>Chủ đầu tư:</b> {d.developer}</div>
-        <div><b>Loại hình:</b> {d.types.join(', ')}</div>
-        <div><b>Hub:</b> <a class="anchor" href={hubHref}>Hub {khu?.data.name ?? 'khu vực'}</a></div>
-      </div>
-      {coBan && (
-        <div class="pm-basic-alert">
-          Hồ sơ cơ bản: thông tin tổng hợp từ công bố của chủ đầu tư và dữ liệu thị trường. Chưa chấm ba cửa thẩm định cho dự án này. Cần nhận xét riêng, anh chị <a class="anchor" href={links.zalo} data-zalo {...ext}>nhắn Zalo</a>.
-        </div>
-      )}
-    </div>
   </section>
 
   <!-- ===================================================================== -->
@@ -286,7 +262,6 @@ const initPayload = {
             ))}
           </div>
         </div>
-        <span class="pm-pill-gold">Tối đa 3 dự án cùng lúc</span>
       </div>
 
       <!-- Desktop 4-column table -->
@@ -350,6 +325,12 @@ const initPayload = {
               <td>Ba cửa (pháp lý · hạ tầng · dòng tiền)</td>
               {initialCompare.map((proj, idx) => (
                 <td class:list={{ 'is-hl': idx === 0 }}>{proj.threeDoors}</td>
+              ))}
+            </tr>
+            <tr>
+              <td>Ưu và nhược điểm</td>
+              {initialCompare.map((proj, idx) => (
+                <td class:list={['is-proscons', { 'is-hl': idx === 0 }]}>{proj.prosCons || '—'}</td>
               ))}
             </tr>
           </tbody>
@@ -430,6 +411,14 @@ const initPayload = {
               ))}
             </div>
           </div>
+          <div class="pm-cm-row">
+            <div class="pm-cm-label">Ưu và nhược điểm</div>
+            <div class:list={['pm-cm-vals', colCountClass]}>
+              {initialCompare.map((proj, idx) => (
+                <div class:list={['pm-cm-val-cell', 'is-proscons', { 'is-hl': idx === 0 }]}>{proj.prosCons || '—'}</div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -489,83 +478,71 @@ const initPayload = {
   <!-- TAB 3: ƯU, NHƯỢC ĐIỂM                                                 -->
   <!-- ===================================================================== -->
   <section id="uu-nhuoc" data-pm-panel="proscons" class="pm-panel" hidden>
-    {d.pros.length + d.cons.length > 0 ? (
-      <div class="pm-two-col">
-        <div class="pm-pc-card is-pro">
-          <div class="pm-pc-head">
-            <div class="pm-pc-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div>
-              <div class="pm-pc-kicker">Điểm cộng rõ rệt</div>
-              <h2 class="pm-pc-title">Ưu điểm nổi bật</h2>
-            </div>
+    <div class="pm-two-col">
+      <div class="pm-pc-card is-pro">
+        <div class="pm-pc-head">
+          <div class="pm-pc-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
-          {d.pros.length > 0 ? (
+          <div>
+            <div class="pm-pc-kicker">Điểm cộng rõ rệt</div>
+            <h2 class="pm-pc-title">Ưu điểm nổi bật</h2>
+          </div>
+        </div>
+        {d.pros.length > 0 ? (
+          <>
             <ul class="pm-bullet-list">
               {d.pros.map((item) => (
                 <li><span class="pm-dot is-emerald"></span><span>{item}</span></li>
               ))}
             </ul>
-          ) : (
-            <p class="pm-body-text">—</p>
-          )}
-        </div>
+            {m.prosConsParsed.pro && (
+              <div class="pm-pc-summary is-pro">
+                <b>Tóm tắt đối chiếu:</b> {m.prosConsParsed.pro}
+              </div>
+            )}
+          </>
+        ) : m.prosConsParsed.pro ? (
+          <p class="pm-body-text pm-pc-text">{m.prosConsParsed.pro}</p>
+        ) : (
+          <p class="pm-body-text">
+            Chưa có biên tập thực địa ưu điểm cho {d.name}. Anh chị có thể tham khảo nhanh thông tin môi trường sống &amp; tiện ích ở Tab Tổng quan hoặc <a class="anchor" href={links.zalo} data-zalo {...ext}>nhắn Zalo</a> để nhận đánh giá trực tiếp.
+          </p>
+        )}
+      </div>
 
-        <div class="pm-pc-card is-con">
-          <div class="pm-pc-head">
-            <div class="pm-pc-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </div>
-            <div>
-              <div class="pm-pc-kicker">Cần cân nhắc kỹ</div>
-              <h2 class="pm-pc-title">Nhược điểm &amp; Rủi ro</h2>
-            </div>
+      <div class="pm-pc-card is-con">
+        <div class="pm-pc-head">
+          <div class="pm-pc-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           </div>
-          {d.cons.length > 0 ? (
+          <div>
+            <div class="pm-pc-kicker">Cần cân nhắc kỹ</div>
+            <h2 class="pm-pc-title">Nhược điểm &amp; Rủi ro</h2>
+          </div>
+        </div>
+        {d.cons.length > 0 ? (
+          <>
             <ul class="pm-bullet-list">
               {d.cons.map((item) => (
                 <li><span class="pm-dot is-rose"></span><span>{item}</span></li>
               ))}
             </ul>
-          ) : (
-            <p class="pm-body-text">—</p>
-          )}
-        </div>
-      </div>
-    ) : (
-      <div class="pm-two-col">
-        <div class="pm-pc-card is-pro">
-          <div class="pm-pc-head">
-            <div class="pm-pc-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <div>
-              <div class="pm-pc-kicker">Điểm cộng rõ rệt</div>
-              <h2 class="pm-pc-title">Ưu điểm nổi bật</h2>
-            </div>
-          </div>
-          <p class="pm-body-text">
-            Chưa có biên tập thực địa ưu điểm cho {d.name}. Anh chị có thể tham khảo nhanh thông tin môi trường sống &amp; tiện ích ở Tab Tổng quan hoặc <a class="anchor" href={links.zalo} data-zalo {...ext}>nhắn Zalo</a> để nhận đánh giá trực tiếp.
-          </p>
-        </div>
-
-        <div class="pm-pc-card is-con">
-          <div class="pm-pc-head">
-            <div class="pm-pc-ico" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-            </div>
-            <div>
-              <div class="pm-pc-kicker">Cần cân nhắc kỹ</div>
-              <h2 class="pm-pc-title">Nhược điểm &amp; Rủi ro</h2>
-            </div>
-          </div>
+            {m.prosConsParsed.con && (
+              <div class="pm-pc-summary is-con">
+                <b>Tóm tắt đối chiếu:</b> {m.prosConsParsed.con}
+              </div>
+            )}
+          </>
+        ) : m.prosConsParsed.con ? (
+          <p class="pm-body-text pm-pc-text">{m.prosConsParsed.con}</p>
+        ) : (
           <p class="pm-body-text">
             Chưa có biên tập thực địa điểm trừ cho {d.name}. Anh chị nên kiểm tra kỹ hợp đồng mua bán, tiến độ bàn giao và phí quản lý trước khi đặt cọc.
           </p>
-        </div>
+        )}
       </div>
-    )}
+    </div>
   </section>
 
   <!-- ===================================================================== -->
@@ -573,12 +550,54 @@ const initPayload = {
   <!-- ===================================================================== -->
   <section id="tien-do" data-pm-panel="progress" class="pm-panel" hidden>
     <div class="pm-card">
-      <div class="pm-eyebrow">
-        NHẬT KÝ CÔNG TRƯỜNG{d.siteVisit ? ` · ĐI XEM ${d.siteVisit.toLocaleDateString('vi-VN')}` : ''}
+      <div class="pm-tl-header">
+        <div style="width:100%">
+          <div class="pm-tl-eyebrow-row">
+            <div class="pm-eyebrow">
+              NHẬT KÝ CÔNG TRƯỜNG{d.siteVisit ? ` · ĐI XEM ${d.siteVisit.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })}` : ''}
+            </div>
+            {m.timelineUpdatedAt && (
+              <span class="pm-tl-updated-m">Cập nhật: {m.timelineUpdatedAt}</span>
+            )}
+          </div>
+          <h2 class="pm-h2" style="margin:10px 0 0">
+            Tiến độ triển khai thực tế {d.name}
+          </h2>
+        </div>
       </div>
-      <h2 class="pm-h2" style="margin:10px 0 24px">
-        Tiến độ triển khai thực tế {d.name}
-      </h2>
+
+      {m.csvStatusConflict && (
+        <div class="pm-conflict-alert" role="note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <div>
+            <b>Cảnh báo nội bộ · Sai lệch trạng thái CSV:</b>
+            <span>{m.csvStatusConflict}</span>
+          </div>
+        </div>
+      )}
+
+      {(m.timelineCurrentStatus || m.timelineHandoverTarget || m.timelineUpdatedAt) && (
+        <div class="pm-tl-meta-grid">
+          {m.timelineCurrentStatus && (
+            <div class="pm-tl-meta-item">
+              <span>Trạng thái hiện tại</span>
+              <b>{m.timelineCurrentStatus}</b>
+            </div>
+          )}
+          {m.timelineHandoverTarget && (
+            <div class="pm-tl-meta-item">
+              <span>Mốc bàn giao dự kiến</span>
+              <b>{m.timelineHandoverTarget}</b>
+            </div>
+          )}
+          {m.timelineUpdatedAt && (
+            <div class="pm-tl-meta-item is-updated">
+              <span>Cập nhật dữ liệu</span>
+              <b>{m.timelineUpdatedAt}</b>
+            </div>
+          )}
+        </div>
+      )}
 
       {m.progressNodes.length > 0 ? (
         <div class="pm-timeline">
@@ -588,6 +607,19 @@ const initPayload = {
               <div class="pm-tl-status">{node.statusLabel}</div>
               <div class="pm-tl-title">{node.title}</div>
               <p class="pm-tl-desc">{node.desc}</p>
+              {node.mediaUrl && node.mediaType === 'image' && (
+                <div class="pm-tl-media">
+                  <img src={node.mediaUrl} alt={node.title} loading="lazy" decoding="async" class="pm-tl-media-img" />
+                </div>
+              )}
+              {node.mediaUrl && node.mediaType === 'video' && (
+                <a class="pm-tl-media-link" href={node.mediaUrl} target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                  </svg>
+                  <span>Xem video tiến độ ↗</span>
+                </a>
+              )}
             </div>
           ))}
         </div>
@@ -598,8 +630,7 @@ const initPayload = {
       <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--pm-line)">
         <div class="pm-card-head" style="margin-bottom:12px">
           <div>
-            <div class="pm-eyebrow-plain">Tầng 3 · Hạ tầng &amp; vĩ mô khu vực</div>
-            <h3 class="pm-living-title" style="margin:4px 0 0">Dự án nằm trong Hub {khu?.data.name ?? 'khu vực'}</h3>
+            <h3 class="pm-living-title" style="margin:0">Dự án nằm trong Hub {khu?.data.name ?? 'khu vực'}</h3>
           </div>
           <a class="more" href={hubHref}>Mở Hub {khu?.data.name}</a>
         </div>
@@ -830,6 +861,9 @@ const initPayload = {
     serviceFee: string;
     oldQuarter: string;
     threeDoors: string;
+    prosCons: string;
+    needsFieldVerification: boolean;
+    csvStatusConflict: string;
     units: Record<'studio' | '1pn' | '2pn' | '3pn', string>;
   }
   interface SliderRange {
@@ -955,7 +989,7 @@ const initPayload = {
         btn.classList.toggle('is-active', btn.dataset.pmUnitBtn === selectedUnitKey);
       });
 
-      const metrics: { label: string; key: keyof CompareProject | 'unitPrice'; isUnit?: boolean }[] = [
+      const metrics: { label: string; key: keyof CompareProject | 'unitPrice'; isUnit?: boolean; isProsCons?: boolean }[] = [
         { label: 'Vị trí', key: 'location' },
         { label: 'Giá từ', key: 'priceFrom' },
         { label: 'Giá trung bình/m²', key: 'avgPrice' },
@@ -963,6 +997,7 @@ const initPayload = {
         { label: 'Phí dịch vụ/m²/tháng', key: 'serviceFee' },
         { label: 'Đến phố cổ giờ cao điểm', key: 'oldQuarter' },
         { label: 'Ba cửa (pháp lý · hạ tầng · dòng tiền)', key: 'threeDoors' },
+        { label: 'Ưu và nhược điểm', key: 'prosCons', isProsCons: true },
       ];
 
       // Desktop 4-col table
@@ -993,7 +1028,7 @@ const initPayload = {
                   : m.key === 'location' && idx === 0
                   ? 'Đang xem'
                   : String(p[m.key as keyof CompareProject] || '—');
-                const cls = [m.isUnit ? 'is-unit-val' : '', idx === 0 ? 'is-hl' : ''].filter(Boolean).join(' ');
+                const cls = [m.isUnit ? 'is-unit-val' : '', m.isProsCons ? 'is-proscons' : '', idx === 0 ? 'is-hl' : ''].filter(Boolean).join(' ');
                 return `<td class="${cls}">${esc(rawVal)}</td>`;
               })
               .join('');
@@ -1045,7 +1080,7 @@ const initPayload = {
                   : m.key === 'location' && idx === 0
                   ? 'Đang xem'
                   : String(p[m.key as keyof CompareProject] || '—');
-                const cls = ['pm-cm-val-cell', m.isUnit ? 'is-unit' : '', idx === 0 ? 'is-hl' : ''].filter(Boolean).join(' ');
+                const cls = ['pm-cm-val-cell', m.isUnit ? 'is-unit' : '', m.isProsCons ? 'is-proscons' : '', idx === 0 ? 'is-hl' : ''].filter(Boolean).join(' ');
                 return `<div class="${cls}">${esc(rawVal)}</div>`;
               })
               .join('');

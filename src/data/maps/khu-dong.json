@@ -216,7 +216,7 @@
         "Nên đối chiếu kỹ mốc tiến độ hạ tầng cầu vượt sông trước khi chốt vốn dài hạn."
       ],
       "sample": true,
-      "detailUrl": "/tra-cuu-du-an/alumi-alluvia-city/",
+      "detailUrl": "/tra-cuu-du-an/alluvia-city/",
       "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi thông tin quy hoạch và pháp lý Alluvia City Văn Giang.",
       "polygon": [
         [
@@ -315,31 +315,6 @@
       "sample": false,
       "detailUrl": "/tra-cuu-du-an/d-diamant-bleu/",
       "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án D’. Diamant Bleu."
-    },
-    {
-      "id": "du-an-mau-tu-son",
-      "name": "Dự án mẫu Từ Sơn",
-      "shortName": "Dự án mẫu Từ Sơn",
-      "type": "chung-cu",
-      "typeLabel": "Chung cư",
-      "featured": false,
-      "isCatalog": true,
-      "coords": [
-        105.9666,
-        21.116
-      ],
-      "priceTag": "Từ 2,6 tỷ",
-      "priceRange": "Từ 2,6 tỷ (tham chiếu)",
-      "segment": "Từ Sơn, Bắc Ninh",
-      "status": "Sắp mở bán",
-      "highlights": [
-        "Khu vực: Từ Sơn, Bắc Ninh.",
-        "Chủ đầu tư: Đang cập nhật.",
-        "Pháp lý: Đang làm thủ tục."
-      ],
-      "sample": true,
-      "detailUrl": "/tra-cuu-du-an/du-an-mau-tu-son/",
-      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Dự án mẫu Từ Sơn."
     },
     {
       "id": "elegant-park",

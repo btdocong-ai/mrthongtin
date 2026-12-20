@@ -199,31 +199,6 @@
       "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Celestine Westlake."
     },
     {
-      "id": "du-an-mau-dong-anh",
-      "name": "Dự án mẫu Đông Anh",
-      "shortName": "Dự án mẫu Đông Anh",
-      "type": "hon-hop",
-      "typeLabel": "Chung cư · Liền kề",
-      "featured": false,
-      "isCatalog": true,
-      "coords": [
-        105.8506,
-        21.106
-      ],
-      "priceTag": "Từ 3,1 tỷ",
-      "priceRange": "Từ 3,1 tỷ (tham chiếu)",
-      "segment": "Đông Anh, Hà Nội",
-      "status": "Sắp mở bán",
-      "highlights": [
-        "Khu vực: Đông Anh, Hà Nội.",
-        "Chủ đầu tư: Đang cập nhật.",
-        "Pháp lý: Đang làm thủ tục."
-      ],
-      "sample": true,
-      "detailUrl": "/tra-cuu-du-an/du-an-mau-dong-anh/",
-      "zaloPrompt": "Chào Mr.Thông tin, tôi muốn hỏi bảng giá và pháp lý dự án Dự án mẫu Đông Anh."
-    },
-    {
       "id": "eden-residences",
       "name": "Eden Residences",
       "shortName": "Eden Residences",

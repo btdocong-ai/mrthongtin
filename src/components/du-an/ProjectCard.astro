@@ -6,16 +6,21 @@ import { routes } from '@/lib/routes';
 import { STATUS_LABEL, tamTienOrEmpty } from '@/lib/labels';
 import { fmtNum } from '@/lib/cashflow';
 import { giaSapXep, type DuAn } from '@/lib/data';
+import { getTimelineBySlug } from '@/lib/timeline-data';
 
 interface Props { p: DuAn }
 const { p } = Astro.props;
 const d = p.data;
+const tl = getTimelineBySlug(d.slug);
+const needsVerif = tl?.needsFieldVerification !== false;
+const conflictText = tl?.csvStatusConflict || '';
 const img = d.gallery.find((g) => g.image)?.image;
 const score = d.gates ? d.gates.phapLy + d.gates.haTang + d.gates.dongTien : 0;
 ---
 <a class="card pcard" href={routes.duAn(d.slug)}
   data-p={d.slug} data-name={d.name} data-search={`${d.name} ${d.district} ${d.province} ${d.developer} ${d.address}`}
   data-khu={d.khu.id} data-tinh={d.province} data-cdt={d.developer} data-loai={d.types.join('|')} data-tt={d.status}
+  data-verif={needsVerif ? 'can-xac-minh' : 'da-doi-chieu'} data-conflict={conflictText ? '1' : '0'}
   data-tu={giaSapXep(p)} data-gia={tamTienOrEmpty(d.priceFrom)} data-score={score} data-updated={d.updated?.getTime() ?? 0}>
   <div class="ph">
     {img ? (
@@ -60,6 +65,14 @@ const score = d.gates ? d.gates.phapLy + d.gates.haTang + d.gates.dongTien : 0;
         : d.handover || !d.scale
           ? <div><span>Bàn giao</span><b>{d.handover || '—'}</b></div>
           : <div><span>Quy mô</span><b class="clamp1">{d.scale}</b></div>}
+    </div>
+    <div class="pc-flags">
+      <span class:list={['pc-flag', needsVerif ? 'is-warn' : 'is-ok']}>
+        {needsVerif ? 'Cần xác minh thực địa' : 'Đã đối chiếu nguồn'}
+      </span>
+      {conflictText && (
+        <span class="pc-flag is-conflict" title={conflictText}>Lệch trạng thái CSV</span>
+      )}
     </div>
     <div class="ft">{d.gates ? <GateDots gates={d.gates} /> : <span class="pc-basic">Hồ sơ cơ bản · chưa chấm ba cửa</span>}<span class="go">Hồ sơ <Icon name="arrow" /></span></div>
   </div>

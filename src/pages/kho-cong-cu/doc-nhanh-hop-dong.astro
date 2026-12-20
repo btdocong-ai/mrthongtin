@@ -494,7 +494,7 @@ const datasets = {
       matched ? `Dự án: ${matched.name}` : '',
       `Hoàn thành: ${ok}/${total} (${pct}%)`,
       `Rủi ro: ${riskLabel}`,
-      `Ngày in: ${new Date().toLocaleDateString('vi-VN')}`,
+      `Ngày in: ${new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })}`,
     ].filter(Boolean).join(' · ');
 
     if (bad === 0 && warn === 0) {

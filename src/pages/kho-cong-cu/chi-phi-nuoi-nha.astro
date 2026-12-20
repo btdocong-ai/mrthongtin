@@ -592,7 +592,7 @@ const segments = [
     }
     readEl.textContent = tips.join(' ');
 
-    printMeta.textContent = `${segLabel} · ${area} m² · ${cars} ô tô, ${bikes} xe máy · ${people} người · Tổng: ${fmtVnd(tongThang)}/tháng (${fmtVnd(tongNam)}/năm) · Ngày in: ${new Date().toLocaleDateString('vi-VN')}`;
+    printMeta.textContent = `${segLabel} · ${area} m² · ${cars} ô tô, ${bikes} xe máy · ${people} người · Tổng: ${fmtVnd(tongThang)}/tháng (${fmtVnd(tongNam)}/năm) · Ngày in: ${new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })}`;
     checkCustom();
   };
 

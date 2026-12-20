@@ -58,24 +58,6 @@
         { "can": "2PN", "dt": 72, "tang": 6, "noiThat": "cơ bản", "gia": 13.0, "trangThai": "Cho thuê sau 9 ngày" },
         { "can": "2PN", "dt": 75, "tang": 19, "noiThat": "đủ nội thất", "gia": 16.0, "trangThai": "Đang chào 26 ngày" }
       ]
-    },
-    "du-an-mau-dong-anh": {
-      "base2PN": 9.5,
-      "comps": [
-        { "can": "2PN", "dt": 68, "tang": 10, "noiThat": "đủ nội thất", "gia": 9.5, "trangThai": "Dự kiến theo giá khu" },
-        { "can": "2PN", "dt": 65, "tang": 6, "noiThat": "cơ bản", "gia": 8.0, "trangThai": "Dự kiến theo giá khu" },
-        { "can": "1PN", "dt": 46, "tang": 12, "noiThat": "đủ nội thất", "gia": 7.0, "trangThai": "Dự kiến theo giá khu" },
-        { "can": "3PN", "dt": 90, "tang": 15, "noiThat": "cao cấp", "gia": 13.5, "trangThai": "Dự kiến theo giá khu" }
-      ]
-    },
-    "du-an-mau-tu-son": {
-      "base2PN": 8.8,
-      "comps": [
-        { "can": "2PN", "dt": 65, "tang": 9, "noiThat": "đủ nội thất", "gia": 8.8, "trangThai": "Dự kiến theo giá khu" },
-        { "can": "1PN", "dt": 45, "tang": 11, "noiThat": "đủ nội thất", "gia": 6.5, "trangThai": "Dự kiến theo giá khu" },
-        { "can": "2PN", "dt": 65, "tang": 5, "noiThat": "cơ bản", "gia": 7.5, "trangThai": "Dự kiến theo giá khu" },
-        { "can": "2PN", "dt": 68, "tang": 15, "noiThat": "cao cấp", "gia": 10.5, "trangThai": "Dự kiến theo giá khu" }
-      ]
     }
   },
   "valuationMeta": {
@@ -127,26 +109,6 @@
         { "desc": "Tòa B2, tầng 17, 74 m²", "price": 5.42, "time": "Quý 4/2026" },
         { "desc": "Tòa B1, tầng 6, 72 m²", "price": 5.02, "time": "Quý 3/2026" },
         { "desc": "Tòa B2, tầng 14, 72 m²", "price": 5.26, "time": "Quý 3/2026" }
-      ]
-    },
-    "du-an-mau-dong-anh": {
-      "handoverYearLabel": "Dự kiến giao 2029",
-      "ageAdjPct": 0,
-      "comps": [
-        { "desc": "Tòa M1, tầng 10, 68 m²", "price": 3.25, "time": "Quý 4/2026" },
-        { "desc": "Tòa M1, tầng 16, 68 m²", "price": 3.38, "time": "Quý 4/2026" },
-        { "desc": "Tòa M2, tầng 7, 66 m²", "price": 3.12, "time": "Quý 3/2026" },
-        { "desc": "Tòa M1, tầng 5, 68 m²", "price": 3.08, "time": "Quý 3/2026" }
-      ]
-    },
-    "du-an-mau-tu-son": {
-      "handoverYearLabel": "Dự kiến giao 2029",
-      "ageAdjPct": 0,
-      "comps": [
-        { "desc": "Tòa T1, tầng 9, 65 m²", "price": 2.72, "time": "Quý 4/2026" },
-        { "desc": "Tòa T1, tầng 15, 66 m²", "price": 2.86, "time": "Quý 4/2026" },
-        { "desc": "Tòa T2, tầng 6, 64 m²", "price": 2.61, "time": "Quý 3/2026" },
-        { "desc": "Tòa T1, tầng 4, 65 m²", "price": 2.58, "time": "Quý 3/2026" }
       ]
     }
   },
