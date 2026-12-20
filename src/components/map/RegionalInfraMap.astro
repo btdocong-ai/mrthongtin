@@ -89,6 +89,12 @@ const regionTabs: Array<{ slug: KhuSlug; name: string; href: string }> = [
   { slug: 'khu-tay', name: 'Khu Tây', href: mode === 'hub' ? routes.hub('khu-tay') : '/kho-cong-cu/ban-do-ha-tang-khu-tay/' },
   { slug: 'khu-bac', name: 'Khu Bắc', href: mode === 'hub' ? routes.hub('khu-bac') : '/kho-cong-cu/ban-do-ha-tang-khu-bac/' },
 ];
+// 3 Hub vùng miền (không có bản đồ hạ tầng): luôn dẫn sang trang Hub
+const mienTabs: Array<{ slug: KhuSlug; name: string; href: string }> = [
+  { slug: 'mien-bac', name: 'Miền Bắc', href: routes.hub('mien-bac') },
+  { slug: 'mien-trung', name: 'Miền Trung', href: routes.hub('mien-trung') },
+  { slug: 'mien-nam', name: 'Miền Nam', href: routes.hub('mien-nam') },
+];
 
 const hasOverlayImages = data.projects.some(
   (p) => Boolean(p.overlayImage?.imageUrl && p.overlayImage?.coordinates)
@@ -219,7 +225,7 @@ const payload = JSON.stringify({
 <div class="rmap-root" data-rmap-root={mapId}>
   {/* Thanh lọc nhanh phía trên khung bản đồ */}
   <div class="rmap-topbar bento">
-    <div class="rmap-regions" role="navigation" aria-label="Chuyển nhanh 4 khu vực Hà Nội">
+    <div class="rmap-regions" role="navigation" aria-label="Chuyển nhanh 4 khu Hà Nội và 3 Hub vùng miền">
       {regionTabs.map((tab) => (
         <a
           href={tab.href}
@@ -228,6 +234,10 @@ const payload = JSON.stringify({
         >
           {tab.name}
         </a>
+      ))}
+      <span class="rmap-tab-sep" aria-hidden="true"></span>
+      {mienTabs.map((tab) => (
+        <a href={tab.href} class="rmap-tab">{tab.name}</a>
       ))}
     </div>
     <div class="rmap-filters" role="group" aria-label="Lọc loại hình dự án" data-rmap-typefilter>
@@ -540,6 +550,7 @@ const payload = JSON.stringify({
   }
   .rmap-tab:hover{color:var(--navy);border-color:var(--line-2);background:#fff}
   .rmap-tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .rmap-tab-sep{flex:0 0 1px;align-self:stretch;margin:6px 4px;background:var(--line-2,rgba(15,23,42,.14))}
 
   .rmap-filters{display:flex;align-items:center;gap:6px;background:var(--bg);padding:4px;border-radius:999px;border:1px solid var(--line)}
   .rmap-fpill{
