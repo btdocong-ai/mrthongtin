@@ -5,21 +5,22 @@ order: 2
 updatedLabel: cập nhật quý 4/2026
 titleLead: "Khu Tây: Hạ tầng đã có,"
 titleEm: giá đã ở mức cao
-titleTail: chọn kỹ từng dự án
+titleTail: — chọn kỹ từng dự án
 lede: Nam Từ Liêm, Hà Đông và Hoài Đức. Metro và Đại lộ Thăng Long đã chạy, cầu người thuê là dân văn phòng.
 stats:
-  - label: Giá căn hộ trung bình
-    value: 70 tr/m²
-    note: +9% trong 12 tháng
+  - label: Giá căn hộ phổ biến
+    value: 72–87 tr/m²
+    note: Hà Đông & Nam Từ Liêm (12/2026) · Giảm nhẹ từ đỉnh
   - label: Tuyến metro đang chạy
     value: 2 tuyến
-    note: Cát Linh – Hà Đông, Nhổn – Ga Hà Nội
+    note: Cát Linh – Hà Đông, Nhổn – Ga HN (trên cao)
   - label: Dự án đang theo dõi
     value: 1 dự án
     note: Nam Từ Liêm
   - label: Tỷ suất cho thuê
-    value: 4,3%/năm
-    note: Căn hộ 2 phòng ngủ
+    value: 2,4–2,8%/năm
+    note: Trung bình HN (Q3–Q4/2026)
+statsNote: Số liệu thị trường tổng hợp đến T12/2026
 mapStyle: khu-dong
 capitalTiers:
   - tamTien: duoi-4

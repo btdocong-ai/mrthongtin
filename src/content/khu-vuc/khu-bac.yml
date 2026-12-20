@@ -8,18 +8,19 @@ titleEm: cần nhìn tiến độ thật
 titleTail: trước khi xuống tiền
 lede: Đông Anh, Mê Linh và Sóc Sơn. Cầu Tứ Liên và trục Nhật Tân – Nội Bài là hai biến số lớn nhất của khu này.
 stats:
-  - label: Giá căn hộ trung bình
-    value: 48 tr/m²
-    note: +14% trong 12 tháng
-  - label: Cầu đang làm
-    value: 1 cầu
-    note: Cầu Tứ Liên
+  - label: Giá căn hộ Đông Anh
+    value: 55–62 tr/m²
+    note: Phổ biến (12/2026) · Dự án mới 98–136+
+  - label: Cầu vượt sông đang làm
+    value: 2 cầu
+    note: Cầu Tứ Liên (27%) & Hồng Hà (54%)
   - label: Dự án đang theo dõi
     value: 1 dự án
     note: Đông Anh
   - label: Tỷ suất cho thuê
-    value: 3,8%/năm
-    note: Căn hộ 2 phòng ngủ
+    value: 2,4–2,8%/năm
+    note: Trung bình HN (Q3–Q4/2026)
+statsNote: Số liệu thị trường tổng hợp đến T12/2026
 mapStyle: khu-dong
 capitalTiers:
   - tamTien: duoi-4

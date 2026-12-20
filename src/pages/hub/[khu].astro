@@ -59,7 +59,6 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
   <div class="wrap"><Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: `Hub ${d.name}` }]} /></div>
 
   <section class="hero" style="padding-top:28px"><div class="wrap">
-    <span class="kicker"><i></i>Hub {d.name}{d.updatedLabel && ` · ${d.updatedLabel}`}</span>
     <h1>{d.titleLead} {d.titleEm && <em>{d.titleEm}</em>} {d.titleTail}</h1>
     <div class="stats">{d.stats.map((s) => <div class="bento"><span>{s.label}</span><b>{s.value}</b>{s.note && <small>{s.note}</small>}</div>)}</div>
     {d.statsNote && <p class="hub-stats-note">{d.statsNote}</p>}

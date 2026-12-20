@@ -37,8 +37,11 @@ export interface MapInfra {
   name: string;
   category: 'cau' | 'vanh-dai' | 'metro' | 'truc-lon';
   categoryLabel: string;
+  /** Nhãn góc trái thẻ nếu khác mặc định theo nhóm (vd "Nút giao") */
+  badge?: string;
   status: 'da-van-hanh' | 'dang-thi-cong' | 'moi-khoi-cong' | 'quy-hoach';
-  statusLabel: 'Đã vận hành' | 'Đang thi công' | 'Mới khởi công' | 'Quy hoạch';
+  /** 'Chuẩn bị đầu tư' đi với status 'quy-hoach' (cùng màu xám) */
+  statusLabel: 'Đã vận hành' | 'Đang thi công' | 'Mới khởi công' | 'Chuẩn bị đầu tư' | 'Quy hoạch';
   timeline: string;
   /** % tiến độ đã công bố (vẽ thanh); null = chưa công bố % tổng thể (thanh nét đứt) */
   progress?: number | null;
@@ -192,6 +195,8 @@ function getInfraFilterKey(cat: MapInfra['category']): 'cau-truc' | 'vanh-dai' |
 }
 
 function getInfraBadge(h: MapInfra): { label: string; cls: string } {
+  // Nhãn góc trái đặt riêng trong dữ liệu (vd "Nút giao"), màu vẫn theo nhóm
+  if (h.badge) return { label: h.badge, cls: h.category === 'vanh-dai' ? 'ibadge-ring' : h.category === 'metro' ? 'ibadge-metro' : 'ibadge-bridge' };
   if (h.category === 'vanh-dai') return { label: 'Vành đai', cls: 'ibadge-ring' };
   if (h.category === 'metro') return { label: 'Metro', cls: 'ibadge-metro' };
   if (h.category === 'truc-lon') return { label: 'Trục lớn', cls: 'ibadge-bridge' };
