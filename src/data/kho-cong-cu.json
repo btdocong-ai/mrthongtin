@@ -1,5 +1,5 @@
 {
-  "badges": { "hot": "Dùng nhiều", "pop": "Phổ biến", "new": "Mới", "soon": "Sắp có" },
+  "badges": { "hot": "Dùng nhiều", "pop": "Phổ biến", "apt": "Cho chung cư", "deal": "Sắp giao dịch", "new": "Mới", "soon": "Sắp có" },
   "featured": {
     "name": "Tính dòng tiền khi vay mua nhà",
     "example": {
@@ -72,9 +72,13 @@
       "ink": "#B85D43",
       "tools": [
         ["Hướng nhà theo tuổi", "new"],
-        ["Thước Lỗ Ban trực tuyến", "pop"],
         ["Tuổi mua nhà & mượn tuổi", "new"],
-        ["Dự toán hoàn thiện & sửa nhà", ""]
+        ["Thước Lỗ Ban trực tuyến", "pop"],
+        ["Chọn tầng & Số căn chung cư", "apt"],
+        ["Xem ngày đẹp Cọc · Ký HĐMB · Nhập trạch", "deal"],
+        ["Bố trí Bếp – Bàn thờ & Hóa giải", "new"],
+        ["Phối màu nội thất & Cầu thang", "new"],
+        ["Dự toán hoàn thiện & Sửa chữa", ""]
       ]
     },
     {

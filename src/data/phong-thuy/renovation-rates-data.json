@@ -1,0 +1,196 @@
+{
+  "modes": {
+    "apartment_basic_handover": {
+      "label": "Hoàn thiện chung cư (Bàn giao cơ bản CĐT)",
+      "subtitle": "Đã có sàn, trần, tường, thiết bị WC; cần làm tủ bếp, tủ áo, nội thất rời, rèm, đồ điện tử.",
+      "unitLabel": "m² thông thủy",
+      "defaultArea": 75,
+      "tiers": {
+        "rental_saving": {
+          "label": "Gói Cho thuê tiết kiệm",
+          "ratePerM2": 3200000,
+          "weeks": 4,
+          "desc": "Gỗ MDF chống ẩm tiêu chuẩn, bếp từ + hút mùi phổ thông, tối ưu hoàn vốn nhanh."
+        },
+        "living_standard": {
+          "label": "Gói Ở tiêu chuẩn (Phổ biến)",
+          "ratePerM2": 5200000,
+          "weeks": 6,
+          "desc": "Gỗ An Cường, đá Vicostone cơ bản, phụ kiện giảm chấn tốt, thiết bị điện tử đồng bộ."
+        },
+        "premium_luxury": {
+          "label": "Gói Cao cấp / Thiết kế riêng",
+          "ratePerM2": 8500000,
+          "weeks": 10,
+          "desc": "Vật liệu veneer/gỗ tự nhiên, đá tự nhiên, hệ đèn thông minh, thiết bị bếp châu Âu."
+        }
+      },
+      "breakdownWeights": [
+        {
+          "key": "woodwork",
+          "label": "Nội thất gỗ may đo (Bếp, tủ áo, kệ TV, giường)",
+          "pct": 48
+        },
+        {
+          "key": "appliances",
+          "label": "Thiết bị bếp, điều hòa & điện tử cơ bản",
+          "pct": 24
+        },
+        {
+          "key": "loose_decor",
+          "label": "Sofa, bàn ăn, rèm cửa, ánh sáng & decor",
+          "pct": 18
+        },
+        {
+          "key": "contingency",
+          "label": "Thiết kế, vận chuyển & dự phòng phát sinh",
+          "pct": 10
+        }
+      ]
+    },
+    "apartment_shell": {
+      "label": "Hoàn thiện chung cư / Shophouse bàn giao thô",
+      "subtitle": "Chưa ngăn phòng, chưa có sàn – trần – điện nước hoàn thiện; làm trọn gói từ thô đến nội thất.",
+      "unitLabel": "m² sàn sử dụng",
+      "defaultArea": 95,
+      "tiers": {
+        "rental_saving": {
+          "label": "Gói Cho thuê / Văn phòng",
+          "ratePerM2": 6500000,
+          "weeks": 8,
+          "desc": "Hoàn thiện thô cơ bản + nội thất bền bỉ, tối ưu dòng tiền khai thác."
+        },
+        "living_standard": {
+          "label": "Gói Ở tiêu chuẩn",
+          "ratePerM2": 9500000,
+          "weeks": 12,
+          "desc": "Hoàn thiện kỹ phần điện nước, trần thạch cao, thiết bị WC khá + nội thất đồng bộ."
+        },
+        "premium_luxury": {
+          "label": "Gói Cao cấp / Biệt thự",
+          "ratePerM2": 14500000,
+          "weeks": 18,
+          "desc": "Điều hòa âm trần nối ống gió, đá tự nhiên, gỗ cao cấp và smart-home."
+        }
+      },
+      "breakdownWeights": [
+        {
+          "key": "raw_mep",
+          "label": "Xây trát ngăn phòng, trần thạch cao, sàn, sơn & điện nước",
+          "pct": 38
+        },
+        {
+          "key": "woodwork",
+          "label": "Hệ tủ bếp, tủ áo & nội thất gỗ đóng theo thiết kế",
+          "pct": 32
+        },
+        {
+          "key": "sanitary_ac",
+          "label": "Thiết bị vệ sinh, điều hòa & thiết bị bếp",
+          "pct": 20
+        },
+        {
+          "key": "contingency",
+          "label": "Phí thiết kế, quản lý thi công & dự phòng 10%",
+          "pct": 10
+        }
+      ]
+    },
+    "house_renovation": {
+      "label": "Cải tạo nhà phố / Chung cư cũ",
+      "subtitle": "Đập phá, chống thấm, đi lại điện nước cũ, sơn sửa làm mới toàn bộ để ở hoặc tăng giá thuê.",
+      "unitLabel": "m² tổng sàn cải tạo",
+      "defaultArea": 120,
+      "tiers": {
+        "rental_saving": {
+          "label": "Sơn sửa & Làm mới nhẹ",
+          "ratePerM2": 3800000,
+          "weeks": 5,
+          "desc": "Xử lý thấm mốc, sơn lại, thay đèn/sàn cũ và bổ sung nội thất cơ bản."
+        },
+        "living_standard": {
+          "label": "Cải tạo toàn diện",
+          "ratePerM2": 6800000,
+          "weeks": 10,
+          "desc": "Thay đổi công năng nhẹ, làm lại WC/bếp, đi lại điện nước và đóng nội thất mới."
+        },
+        "premium_luxury": {
+          "label": "Đại tu nâng hạng cao cấp",
+          "ratePerM2": 10500000,
+          "weeks": 14,
+          "desc": "Cải tạo mặt tiền/cầu thang, xử lý kết cấu, nội thất cao cấp đồng bộ."
+        }
+      },
+      "breakdownWeights": [
+        {
+          "key": "demolition",
+          "label": "Tháo dỡ, chống thấm, đi lại điện nước & ốp lát",
+          "pct": 40
+        },
+        {
+          "key": "woodwork",
+          "label": "Nội thất gỗ & thay mới cửa, cầu thang",
+          "pct": 30
+        },
+        {
+          "key": "equipment",
+          "label": "Thiết bị vệ sinh, đèn, bếp & điều hòa",
+          "pct": 18
+        },
+        {
+          "key": "contingency",
+          "label": "Dự phòng phát sinh ẩn (nhà cũ thường 12%)",
+          "pct": 12
+        }
+      ]
+    },
+    "new_build_townhouse": {
+      "label": "Xây mới nhà phố / Liền kề (Trọn gói)",
+      "subtitle": "Tính sơ bộ tổng diện tích quy đổi (móng + các tầng + mái) cho nhà đất tự xây tại miền Bắc.",
+      "unitLabel": "m² tổng sàn xây dựng",
+      "defaultArea": 240,
+      "tiers": {
+        "rental_saving": {
+          "label": "Vật tư trung bình khá",
+          "ratePerM2": 6800000,
+          "weeks": 20,
+          "desc": "Xây thô chuẩn kết cấu + hoàn thiện vật tư phổ thông bền đẹp (chưa gồm nội thất rời)."
+        },
+        "living_standard": {
+          "label": "Vật tư khá (Phổ biến)",
+          "ratePerM2": 8200000,
+          "weeks": 24,
+          "desc": "Cửa nhôm Xingfa, thiết bị Toto/Inax, sàn gỗ công nghiệp tốt, sơn ngoại thất cao cấp."
+        },
+        "premium_luxury": {
+          "label": "Hoàn thiện cao cấp",
+          "ratePerM2": 11500000,
+          "weeks": 30,
+          "desc": "Thang máy kính, mặt tiền ốp đá tự nhiên, hệ kính cách nhiệt và thiết bị nhập khẩu."
+        }
+      },
+      "breakdownWeights": [
+        {
+          "key": "structure",
+          "label": "Phần thô, móng & nhân công hoàn thiện",
+          "pct": 52
+        },
+        {
+          "key": "finishing",
+          "label": "Vật tư hoàn thiện (gạch, sơn, cửa, WC)",
+          "pct": 28
+        },
+        {
+          "key": "mep_design",
+          "label": "Hệ thống điện nước, chống sét & thiết kế",
+          "pct": 10
+        },
+        {
+          "key": "contingency",
+          "label": "Xin phép XD, hoàn công & dự phòng 10%",
+          "pct": 10
+        }
+      ]
+    }
+  }
+}

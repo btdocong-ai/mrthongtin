@@ -1,0 +1,403 @@
+{
+  "can": [
+    "Giáp",
+    "Ất",
+    "Bính",
+    "Đinh",
+    "Mậu",
+    "Kỷ",
+    "Canh",
+    "Tân",
+    "Nhâm",
+    "Quý"
+  ],
+  "chi": [
+    "Tý",
+    "Sửu",
+    "Dần",
+    "Mão",
+    "Thìn",
+    "Tỵ",
+    "Ngọ",
+    "Mùi",
+    "Thân",
+    "Dậu",
+    "Tuất",
+    "Hợi"
+  ],
+  "weekdayLabels": [
+    "Chủ Nhật",
+    "Thứ Hai",
+    "Thứ Ba",
+    "Thứ Tư",
+    "Thứ Năm",
+    "Thứ Sáu",
+    "Thứ Bảy"
+  ],
+  "hourRanges": [
+    {
+      "chi": "Tý",
+      "range": "23:00–01:00",
+      "isBusiness": false,
+      "isMorning": false
+    },
+    {
+      "chi": "Sửu",
+      "range": "01:00–03:00",
+      "isBusiness": false,
+      "isMorning": false
+    },
+    {
+      "chi": "Dần",
+      "range": "03:00–05:00",
+      "isBusiness": false,
+      "isMorning": false
+    },
+    {
+      "chi": "Mão",
+      "range": "05:00–07:00",
+      "isBusiness": false,
+      "isMorning": true
+    },
+    {
+      "chi": "Thìn",
+      "range": "07:00–09:00",
+      "isBusiness": true,
+      "isMorning": true
+    },
+    {
+      "chi": "Tỵ",
+      "range": "09:00–11:00",
+      "isBusiness": true,
+      "isMorning": true
+    },
+    {
+      "chi": "Ngọ",
+      "range": "11:00–13:00",
+      "isBusiness": true,
+      "isMorning": true
+    },
+    {
+      "chi": "Mùi",
+      "range": "13:00–15:00",
+      "isBusiness": true,
+      "isMorning": false
+    },
+    {
+      "chi": "Thân",
+      "range": "15:00–17:00",
+      "isBusiness": true,
+      "isMorning": false
+    },
+    {
+      "chi": "Dậu",
+      "range": "17:00–19:00",
+      "isBusiness": false,
+      "isMorning": false
+    },
+    {
+      "chi": "Tuất",
+      "range": "19:00–21:00",
+      "isBusiness": false,
+      "isMorning": false
+    },
+    {
+      "chi": "Hợi",
+      "range": "21:00–23:00",
+      "isBusiness": false,
+      "isMorning": false
+    }
+  ],
+  "hoangDaoSpirits": [
+    {
+      "name": "Thanh Long",
+      "isHoangDao": true
+    },
+    {
+      "name": "Minh Đường",
+      "isHoangDao": true
+    },
+    {
+      "name": "Thiên Hình",
+      "isHoangDao": false
+    },
+    {
+      "name": "Chu Tước",
+      "isHoangDao": false
+    },
+    {
+      "name": "Kim Quỹ",
+      "isHoangDao": true
+    },
+    {
+      "name": "Thiên Đức",
+      "isHoangDao": true
+    },
+    {
+      "name": "Bạch Hổ",
+      "isHoangDao": false
+    },
+    {
+      "name": "Ngọc Đường",
+      "isHoangDao": true
+    },
+    {
+      "name": "Thiên Lao",
+      "isHoangDao": false
+    },
+    {
+      "name": "Huyền Vũ",
+      "isHoangDao": false
+    },
+    {
+      "name": "Tư Mệnh",
+      "isHoangDao": true
+    },
+    {
+      "name": "Câu Trận",
+      "isHoangDao": false
+    }
+  ],
+  "hoangDaoHoursByDayChiMod6": {
+    "0": [
+      0,
+      1,
+      3,
+      6,
+      8,
+      9
+    ],
+    "1": [
+      2,
+      3,
+      5,
+      8,
+      10,
+      11
+    ],
+    "2": [
+      0,
+      1,
+      4,
+      5,
+      7,
+      10
+    ],
+    "3": [
+      0,
+      2,
+      3,
+      6,
+      7,
+      9
+    ],
+    "4": [
+      2,
+      4,
+      5,
+      8,
+      9,
+      11
+    ],
+    "5": [
+      1,
+      4,
+      6,
+      7,
+      10,
+      11
+    ]
+  },
+  "truc12": [
+    {
+      "name": "Trực Kiến",
+      "deposit": 1,
+      "sign_contract": 1,
+      "move_in": 0,
+      "note": "Tốt cho khởi đầu, đặt cọc mở giao dịch mới."
+    },
+    {
+      "name": "Trực Trừ",
+      "deposit": 1,
+      "sign_contract": 1,
+      "move_in": 1,
+      "note": "Tốt cho dọn dẹp cũ, bàn giao và nhận nhà mới."
+    },
+    {
+      "name": "Trực Mãn",
+      "deposit": 2,
+      "sign_contract": 2,
+      "move_in": 2,
+      "note": "Tượng trưng đầy đủ, rất tốt cho giao dịch và nhập trạch."
+    },
+    {
+      "name": "Trực Bình",
+      "deposit": 1,
+      "sign_contract": 1,
+      "move_in": 1,
+      "note": "Bình hòa, ổn định, dùng tốt cho ký kết nhẹ nhàng."
+    },
+    {
+      "name": "Trực Định",
+      "deposit": 2,
+      "sign_contract": 2,
+      "move_in": 2,
+      "note": "Định đoạt vững chắc, cực đẹp để đặt cọc, ký HĐMB và an cư."
+    },
+    {
+      "name": "Trực Chấp",
+      "deposit": 2,
+      "sign_contract": 2,
+      "move_in": 0,
+      "note": "Tốt cho ký kết giấy tờ, thỏa thuận và nhận bàn giao."
+    },
+    {
+      "name": "Trực Phá",
+      "deposit": -2,
+      "sign_contract": -2,
+      "move_in": -2,
+      "note": "Ngày xung phá, nên tránh ký hợp đồng lớn hoặc nhập trạch."
+    },
+    {
+      "name": "Trực Nguy",
+      "deposit": -1,
+      "sign_contract": -2,
+      "move_in": -2,
+      "note": "Dễ phát sinh trục trặc, không ưu tiên cho giao dịch giá trị cao."
+    },
+    {
+      "name": "Trực Thành",
+      "deposit": 3,
+      "sign_contract": 3,
+      "move_in": 3,
+      "note": "Đại cát (thành tựu), đẹp nhất để cọc, ký HĐMB và nhập trạch."
+    },
+    {
+      "name": "Trực Thu",
+      "deposit": 1,
+      "sign_contract": 1,
+      "move_in": -1,
+      "note": "Tốt cho thu hoạch, ký chốt cọc; hạn chế dùng cho nhập trạch."
+    },
+    {
+      "name": "Trực Khai",
+      "deposit": 3,
+      "sign_contract": 3,
+      "move_in": 3,
+      "note": "Đại cát (khai thông), rất tốt cho mọi việc mua bán và về nhà mới."
+    },
+    {
+      "name": "Trực Bế",
+      "deposit": -2,
+      "sign_contract": -2,
+      "move_in": -2,
+      "note": "Khí bế tắc, nên tránh ký hợp đồng mới hoặc chuyển nhà."
+    }
+  ],
+  "tamNuongDays": [
+    3,
+    7,
+    13,
+    18,
+    22,
+    27
+  ],
+  "nguyetKyDays": [
+    5,
+    14,
+    23
+  ],
+  "satChuByLunarMonth": {
+    "1": 5,
+    "2": 0,
+    "3": 7,
+    "4": 3,
+    "5": 8,
+    "6": 10,
+    "7": 1,
+    "8": 11,
+    "9": 6,
+    "10": 9,
+    "11": 2,
+    "12": 4
+  },
+  "thuTuByLunarMonth": {
+    "1": 10,
+    "2": 4,
+    "3": 11,
+    "4": 5,
+    "5": 0,
+    "6": 6,
+    "7": 1,
+    "8": 7,
+    "9": 2,
+    "10": 8,
+    "11": 3,
+    "12": 9
+  },
+  "tamHopGroups": [
+    [
+      8,
+      0,
+      4
+    ],
+    [
+      2,
+      6,
+      10
+    ],
+    [
+      5,
+      9,
+      1
+    ],
+    [
+      11,
+      3,
+      7
+    ]
+  ],
+  "lucHopPairs": {
+    "0": 1,
+    "1": 0,
+    "2": 11,
+    "11": 2,
+    "3": 10,
+    "10": 3,
+    "4": 9,
+    "9": 4,
+    "5": 8,
+    "8": 5,
+    "6": 7,
+    "7": 6
+  },
+  "purposeMeta": {
+    "deposit": {
+      "label": "Đặt cọc / Giữ chỗ",
+      "practicalNote": "Nên ưu tiên chuyển khoản cọc trong giờ hành chính (07:00–17:00) để ngân hàng xử lý tức thì và ký phiếu xác nhận cọc trong ngày.",
+      "checklist": [
+        "Kiểm tra đúng pháp lý: Sổ đỏ/HĐMB gốc, căn cước chủ nhà (hoặc văn bản ủy quyền của chủ đầu tư).",
+        "Ghi rõ trong thỏa thuận cọc: số tiền cọc, mốc thời hạn công chứng/ký HĐMB, bên chịu thuế phí và điều khoản phạt cọc.",
+        "Chuyển khoản vào đúng tài khoản chính chủ/chủ đầu tư với nội dung ghi rõ mã căn, dự án."
+      ]
+    },
+    "sign_contract": {
+      "label": "Ký HĐMB / Công chứng",
+      "practicalNote": "Phòng công chứng và ngân hàng giải ngân làm việc từ Thứ 2 đến Thứ 6 (và sáng Thứ 7); hệ thống tự ưu tiên ngày làm việc có khung giờ Hoàng Đạo hành chính.",
+      "checklist": [
+        "Chuẩn bị đủ bản gốc CCCD, giấy đăng ký kết hôn (hoặc giấy xác nhận tình trạng hôn nhân) của cả 2 vợ chồng.",
+        "Đọc kỹ tiến độ đóng tiền, điều khoản bàn giao, diện tích thông thủy và chính sách chiết khấu/HTLS trước khi đặt bút.",
+        "Nếu có vay ngân hàng, xác nhận trước lịch có mặt của cán bộ tín dụng để phong tỏa/giải ngân khớp giờ đẹp."
+      ]
+    },
+    "move_in": {
+      "label": "Nhập trạch / Nhận nhà",
+      "practicalNote": "Nên làm lễ nhập trạch vào khung giờ Hoàng Đạo buổi sáng hoặc đầu giờ trưa (05:00–13:00), mở hết cửa sổ và bật đèn sáng để đón sinh khí.",
+      "checklist": [
+        "Mang theo các vật dụng tượng trưng vào nhà đầu tiên: bếp (hoặc bếp từ/ấm siêu tốc đun nước), gạo, muối, nước sạch và chiếu/nệm.",
+        "Đun một ấm nước sôi pha trà và mở nhẹ vòi nước trong nhà vài phút tượng trưng cho tài lộc hanh thông.",
+        "Với chung cư, đăng ký trước lịch vận chuyển đồ và sử dụng thang hàng với Ban Quản Lý tòa nhà ít nhất 24–48 giờ."
+      ]
+    }
+  }
+}

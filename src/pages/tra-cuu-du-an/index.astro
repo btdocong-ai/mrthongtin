@@ -114,12 +114,12 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
     <aside class="tc-huong" data-huong-note hidden>
       <span class="tc-huong-ico"><Icon name="compass" size={20} /></span>
       <div class="tc-huong-tx">
-        <b>Đang tìm căn hướng <span data-huong-list></span></b>
-        <p>Hồ sơ dự án chưa ghi hướng từng căn. Nhắn tôi tên dự án anh chị đang xem, tôi lọc quỹ căn đúng hướng cửa và ban công.</p>
+        <b>Đang tìm căn <span data-huong-list></span></b>
+        <p data-huong-p></p>
       </div>
       <div class="tc-huong-acts">
-        <a class="tc-huong-zalo" href={links.zalo} target={links.isZaloExternal ? '_blank' : undefined} rel="noopener">Lọc căn theo hướng qua Zalo</a>
-        <a class="tc-huong-back" href={routes.huongNha()} data-huong-back>Đổi năm sinh</a>
+        <a class="tc-huong-zalo" href={links.zalo} target={links.isZaloExternal ? '_blank' : undefined} rel="noopener">Lọc quỹ căn qua Zalo</a>
+        <a class="tc-huong-back" href={routes.huongNha()} data-tang-href={routes.chonTang()} data-huong-back>Đổi năm sinh</a>
         <button type="button" class="tc-huong-x" data-huong-close aria-label="Ẩn thông báo hướng">×</button>
       </div>
     </aside>
@@ -178,17 +178,24 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
   });
   if (params.get('q')) q.value = params.get('q')!;
 
-  // Hướng hợp mệnh mang từ công cụ Hướng nhà theo tuổi (chỉ hiện thông báo, không lọc vì hồ sơ chưa ghi hướng từng căn)
+  // Mang từ cụm Phong thủy: ?huong= (Hướng nhà theo tuổi) hoặc ?tang= (Chọn tầng & số căn).
+  // Chỉ hiện thông báo + nút Zalo, không lọc vì hồ sơ dự án chưa ghi hướng/tầng từng căn.
   const HUONG_LABEL: Record<string, string> = { N: 'Bắc', NE: 'Đông Bắc', E: 'Đông', SE: 'Đông Nam', S: 'Nam', SW: 'Tây Nam', W: 'Tây', NW: 'Tây Bắc' };
   let huong = (params.get('huong') || '').split(',').filter((c) => c in HUONG_LABEL).join(',');
+  let tang = (params.get('tang') || '').split(',').filter((x) => /^\d{1,2}$/.test(x)).slice(0, 6).join(',');
   const huongNote = document.querySelector<HTMLElement>('[data-huong-note]');
-  if (huong && huongNote) {
-    huongNote.querySelector('[data-huong-list]')!.textContent = huong.split(',').map((c) => HUONG_LABEL[c]).join(', ');
+  if ((huong || tang) && huongNote) {
+    const parts: string[] = [];
+    if (huong) parts.push('hướng ' + huong.split(',').map((c) => HUONG_LABEL[c]).join(', '));
+    if (tang) parts.push('tầng ' + tang.split(',').join(', '));
+    huongNote.querySelector('[data-huong-list]')!.textContent = parts.join(' · ');
     const back = huongNote.querySelector<HTMLAnchorElement>('[data-huong-back]');
+    if (back && tang && !huong) { back.href = back.dataset.tangHref || back.href; back.textContent = 'Đổi năm sinh, số tầng'; }
+    huongNote.querySelector('[data-huong-p]')!.textContent = `Hồ sơ dự án chưa ghi ${huong && tang ? 'hướng, tầng' : huong ? 'hướng' : 'tầng'} từng căn. Nhắn tôi tên dự án anh chị đang xem, tôi lọc quỹ căn đúng ${huong ? 'hướng cửa và ban công' : 'tầng'} giúp.`;
     const ref = document.referrer && new URL(document.referrer, location.href);
-    if (back && ref && ref.origin === location.origin && ref.pathname === back.pathname) back.href = ref.pathname + ref.search;
+    if (back && ref && ref.origin === location.origin && ref.pathname === new URL(back.href).pathname) back.href = ref.pathname + ref.search;
     huongNote.hidden = false;
-    huongNote.querySelector('[data-huong-close]')?.addEventListener('click', () => { huongNote.hidden = true; huong = ''; apply(false); });
+    huongNote.querySelector('[data-huong-close]')?.addEventListener('click', () => { huongNote.hidden = true; huong = ''; tang = ''; apply(false); });
   }
 
   const PAGE_SIZE = 12;
@@ -249,6 +256,7 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
     Object.entries(URLKEY).forEach(([k, u]) => { if (sel[k]) p.set(u, sel[k]); });
     if (q.value.trim()) p.set('q', q.value.trim());
     if (huong) p.set('huong', huong);
+    if (tang) p.set('tang', tang);
     history.replaceState(null, '', location.pathname + (p.toString() ? `?${p}` : ''));
   }
 

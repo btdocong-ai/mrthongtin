@@ -2,690 +2,225 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
+import FsSiblings from '@/components/cong-cu/FsSiblings.astro';
 import { routes } from '@/lib/routes';
 import { links } from '@/lib/site';
+import reno from '@/data/phong-thuy/renovation-rates-data.json';
 import './_tk.css';
+import './_fs.css';
 
-const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
-const items = [
-  { id: 'son', chip: 'Sơn lại', on: true },
-  { id: 'san', chip: 'Sàn', on: true },
-  { id: 'tran', chip: 'Trần thạch cao', on: true },
-  { id: 'dien-nuoc', chip: 'Điện nước', on: true },
-  { id: 'bep', chip: 'Bếp', on: true },
-  { id: 'wc', chip: 'Phòng vệ sinh', on: true },
-  { id: 'cua', chip: 'Cửa', on: false },
-  { id: 'noi-that', chip: 'Nội thất rời', on: false },
-];
+const MODES = Object.entries(reno.modes).map(([id, m]) => ({ id, label: m.label, subtitle: m.subtitle }));
+const SHORT: Record<string, string> = {
+  apartment_basic_handover: 'Chung cư bàn giao cơ bản',
+  apartment_shell: 'Chung cư, shophouse bàn giao thô',
+  house_renovation: 'Cải tạo nhà cũ',
+  new_build_townhouse: 'Xây mới nhà phố',
+};
 ---
-<BaseLayout title="Dự toán sửa nhà" description="Chọn diện tích, loại nhà, hạng mục và mức hoàn thiện để tính tổng chi phí dự toán sửa nhà và thời gian thi công tại Hà Nội.">
-  <div class="wrap">
-    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Dự toán sửa nhà' }]} />
+<BaseLayout title="Dự toán hoàn thiện và sửa chữa" description="Ước tính tổng ngân sách hoàn thiện chung cư, cải tạo nhà cũ hoặc xây mới nhà phố theo diện tích và gói đầu tư, bóc tách 4 nhóm chi phí, thời gian thi công, đẩy thẳng sang công cụ Tính dòng tiền.">
+  <div class="wrap fs-ed">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Dự toán hoàn thiện và sửa chữa' }]} />
 
     <div class="tool-head">
       <div>
         <span class="tag">Phong thủy và xây dựng</span>
-        <h1 style="margin-top:12px">Dự toán sửa nhà</h1>
-        <p>Chọn hạng mục và mức hoàn thiện. Tôi ra tổng chi phí, từng khoản và thời gian thi công.</p>
+        <h1 style="margin-top:12px">Dự toán hoàn thiện và sửa chữa</h1>
+        <p>Chọn loại công trình, diện tích và gói đầu tư để ra khoảng ngân sách, bóc tách từng nhóm chi phí và thời gian thi công. Một chạm đẩy số này sang công cụ Tính dòng tiền.</p>
       </div>
-      <div class="out-acts">
+      <div class="out-acts hide-m">
         <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
       </div>
     </div>
 
-    <div class="tool">
-      <form class="bento inputs" id="dt-form" onsubmit="return false">
-        <h3>Căn cần sửa</h3>
-
-        <div class="ig sl">
-          <div class="lab">
-            <label for="dt-dt">Diện tích</label>
-            <b class="num" id="dt-dt-val">75 m²</b>
+    <div class="fs-tool">
+      <form class="bento fs-form" id="dt-form" onsubmit="return false">
+        <div class="fs-field">
+          <span class="fs-lab" id="dt-l-mode">Loại công trình</span>
+          <div class="dt-modes" role="group" aria-labelledby="dt-l-mode" data-seg="mode">
+            {MODES.map((m, i) => <button type="button" data-val={m.id} aria-pressed={i === 0 ? 'true' : 'false'}>{SHORT[m.id]}</button>)}
           </div>
-          <input id="dt-dt" type="range" min="30" max="200" value="75" style="--p:26.5%" />
+          <small class="fs-hint" id="dt-mode-sub"></small>
         </div>
 
-        <div class="ig">
-          <span class="lab">Loại nhà</span>
-          <div class="seg" role="group" aria-label="Loại nhà" style="width:100%" id="dt-loai">
-            <button type="button" data-val="can-ho" aria-pressed="true" style="flex:1">Căn hộ</button>
-            <button type="button" data-val="nha-pho" aria-pressed="false" style="flex:1">Nhà phố</button>
-          </div>
-        </div>
-
-        <div class="ig">
-          <div class="lab">
-            <span>Hạng mục</span>
-            <b class="tk-cnt" id="dt-cnt">Đã chọn 6/8</b>
-          </div>
-          <!-- Desktop: chip pills -->
-          <div class="tk-chips tk-chips-desktop" role="group" aria-label="Hạng mục" id="dt-chips">
-            {items.map((it) => (
-              <button type="button" class="tk-chip" data-item={it.id} aria-pressed={String(it.on)}>{it.chip}</button>
-            ))}
-          </div>
-          <!-- Mobile: 2-column checkboxes matching approved mobile blueprint -->
-          <div class="tk-ticks" role="group" aria-label="Hạng mục" id="dt-ticks">
-            {items.map((it) => (
-              <button type="button" role="checkbox" data-item={it.id} aria-checked={String(it.on)}>
-                <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" /></svg></i>
-                <span>{it.chip}</span>
-              </button>
-            ))}
+        <div class="fs-field">
+          <label class="fs-lab" for="dt-area">Diện tích <small id="dt-area-unit">m² thông thủy</small></label>
+          <div class="dt-area">
+            <input class="fs-inp" id="dt-area" type="number" inputmode="numeric" min="15" max="1000" value="75" />
+            <input type="range" id="dt-area-r" min="20" max="400" step="5" value="75" aria-label="Kéo chọn diện tích" />
           </div>
         </div>
 
-        <div class="ig">
-          <span class="lab">Mức hoàn thiện</span>
-          <div class="seg" role="group" aria-label="Mức hoàn thiện" style="width:100%" id="dt-muc">
-            <button type="button" data-val="co-ban" aria-pressed="false" style="flex:1">Cơ bản</button>
-            <button type="button" data-val="kha" aria-pressed="true" style="flex:1">Khá</button>
-            <button type="button" data-val="cao-cap" aria-pressed="false" style="flex:1">Cao cấp</button>
+        <div class="fs-field">
+          <span class="fs-lab" id="dt-l-tier">Gói đầu tư</span>
+          <div class="fs-seg tall" role="group" aria-labelledby="dt-l-tier" data-seg="tier">
+            <button type="button" data-val="rental_saving" aria-pressed="false">Tiết kiệm<small>cho thuê</small></button>
+            <button type="button" data-val="living_standard" aria-pressed="true">Tiêu chuẩn<small>để ở</small></button>
+            <button type="button" data-val="premium_luxury" aria-pressed="false">Cao cấp<small>thiết kế riêng</small></button>
           </div>
+          <small class="fs-hint" id="dt-tier-desc"></small>
         </div>
 
-        <button class="btn btn-gold btn-lg btn-block tk-calc" type="button" id="dt-btn">Tính dự toán</button>
+        <div class="fs-field">
+          <label class="fs-lab" for="dt-gia">Giá căn <small>tỷ, không bắt buộc</small></label>
+          <input class="fs-inp" id="dt-gia" type="number" inputmode="decimal" min="0.5" max="100" step="0.1" placeholder="Ví dụ 4,5" />
+          <small class="fs-hint">Nhập để xem tiền hoàn thiện bằng bao nhiêu % giá căn và mang luôn giá sang Tính dòng tiền.</small>
+        </div>
       </form>
 
-      <div class="out" id="dt-out">
-        <div class="bento tk-big">
-          <span class="r" id="dt-head-r">Tổng dự toán, mức hoàn thiện Khá</span>
-          <b class="v" id="dt-range">179 tr – 219 tr</b>
-          <span class="r" id="dt-sub">Giữa khoảng <b>199 tr</b> · thi công khoảng <b>5 tuần</b></span>
+      <div class="fs-out" aria-live="polite">
+        <div class="bento fs-card dt-total" id="dt-total"></div>
+
+        <div class="bento fs-card">
+          <span class="fs-eyebrow">Bóc tách 4 nhóm chi phí</span>
+          <div class="dt-stack" id="dt-stack" aria-hidden="true"></div>
+          <ul class="dt-rows" id="dt-rows"></ul>
         </div>
 
-        <div class="bento tk-card">
-          <div class="tk-ch">
-            <div>
-              <h3>Từng hạng mục</h3>
-              <p id="dt-desc">Căn hộ 75 m², 2 phòng ngủ. Số trong ô trắng anh chị sửa được theo mức hoàn thiện và báo giá của đội thi công.</p>
-            </div>
-            <span class="tk-sample">Số liệu mẫu</span>
+        <div class="bento fs-card fs-funnel dt-cf">
+          <div>
+            <span class="fs-eyebrow">Nối sang dòng tiền</span>
+            <h2 style="margin:0;font-size:19px">Tiền hoàn thiện ảnh hưởng dòng tiền thế nào?</h2>
+            <p class="fs-hint" id="dt-cf-note" style="margin:6px 0 0"></p>
           </div>
-          <div class="tk-eds" id="dt-eds"></div>
-        </div>
-
-        <div class="bento tk-card">
-          <div class="tk-ch">
-            <div><h3>Hạng mục tốn nhiều nhất</h3></div>
-          </div>
-          <div class="prog tk-prog-num" id="dt-top"></div>
-        </div>
-
-        <div class="bento tk-card">
-          <div class="tk-ch">
-            <div><h3>Thời gian thi công</h3></div>
-          </div>
-          <div class="prog tk-prog-time" id="dt-time"></div>
+          <a class="fs-btn" id="dt-cf" href={routes.tinhDongTien()}><Icon name="calc" /><span>Đẩy sang Tính dòng tiền</span></a>
         </div>
 
         <div class="bento expert-read">
           <span class="ico gold"><Icon name="sparkle" /></span>
           <div>
             <b class="h">Tôi lưu ý</b>
-            <p id="dt-tip">Với căn hộ chung cư, anh chị cần đăng ký thi công với ban quản lý và nộp tiền cọc thi công trước khi làm. Giờ thi công thường bị giới hạn trong giờ hành chính.</p>
+            <p id="dt-tip"></p>
           </div>
         </div>
 
-        <div class="out-acts">
-          <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
-            Nhờ tôi giới thiệu đội thi công
-          </a>
+        <div class="dt-acts">
+          <a class="fs-btn-line" href={links.zalo} target={links.isZaloExternal ? '_blank' : undefined} rel="noopener">Nhờ tôi giới thiệu đội thi công</a>
         </div>
 
-        <p class="disclaim" id="dt-disclaim">Đơn giá tham khảo tại Hà Nội, chưa gồm nội thất rời và thiết bị cao cấp.</p>
+        <p class="disclaim">Đơn giá tham khảo tại Hà Nội và miền Bắc, dao động ±8% theo vật liệu thực tế, chưa gồm phát sinh hiện trạng ngoài dự phòng. Luôn lấy ít nhất 2 báo giá chi tiết trước khi ký.</p>
       </div>
     </div>
 
-    <section class="sec tk-more">
-      <div class="sec-hl">
-        <div>
-          <span class="eyebrow">Cùng nhóm Phong thủy và xây dựng</span>
-          <h2 style="margin-top:10px">Công cụ khác</h2>
-        </div>
-        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
-      </div>
-      <div class="tk-sibs">
-        <a class="bento tk-sib" href={routes.huongNha()}>
-          <span class="ico"><Icon name="compass" /></span>
-          <span><b>Hướng nhà theo tuổi</b><small>Bát Trạch, cửa – ban công và cách hóa giải.</small></span>
-          <Icon name="arrow" />
-        </a>
-        <a class="bento tk-sib" href={routes.thuocLoBan()}>
-          <span class="ico"><Icon name="ruler" /></span>
-          <span><b>Thước Lỗ Ban trực tuyến</b><small>3 hệ 52,2 · 42,9 · 38,8 cm và gợi ý số đẹp.</small></span>
-          <Icon name="arrow" />
-        </a>
-        <a class="bento tk-sib" href={routes.tuoiMuaNha()}>
-          <span class="ico"><Icon name="calendar" /></span>
-          <span><b>Tuổi mua nhà và mượn tuổi</b><small>Kim Lâu, Hoang Ốc, Tam Tai, xem cả hai vợ chồng.</small></span>
-          <Icon name="arrow" />
-        </a>      </div>
-    </section>
+    <FsSiblings current="dutoan" />
   </div>
 </BaseLayout>
 
+<style is:global>
+  .dt-modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .dt-modes button{min-height:52px;padding:8px 10px;border:1px solid var(--fs-line-2);border-radius:12px;background:#fff;color:var(--fs-ink-2);font:600 13.5px/1.3 var(--f-head);cursor:pointer}
+  .dt-modes button:hover{border-color:var(--fs-ac)}
+  .dt-modes button[aria-pressed="true"]{background:var(--fs-ink);border-color:var(--fs-ink);color:#fff}
+  .dt-area{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+  .dt-area input[type=range]{width:100%;accent-color:#B85D43}
+  .dt-total .big{display:block;font:800 34px/1.15 var(--f-head);font-variant-numeric:tabular-nums;color:var(--fs-ink)}
+  .dt-total .mid{margin-top:6px;font-size:15px;color:var(--fs-ink-2)}
+  .dt-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+  .dt-kpis div{padding:10px 12px;border-radius:12px;background:var(--fs-bg)}
+  .dt-kpis small{display:block;font-size:12px;color:var(--fs-muted)}
+  .dt-kpis b{display:block;margin-top:2px;font:800 17px/1.3 var(--f-head);font-variant-numeric:tabular-nums}
+  .dt-stack{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:4px 0 14px}
+  .dt-stack span{display:block;height:100%}
+  .dt-rows{list-style:none;margin:0;padding:0}
+  .dt-rows li{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--fs-line);font-size:14.5px;line-height:1.5}
+  .dt-rows li:first-child{border-top:0}
+  .dt-rows li i{width:12px;height:12px;border-radius:3px;align-self:center}
+  .dt-rows li b{font:800 15px/1.3 var(--f-head);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+  .dt-rows li b small{display:block;font:600 12px/1.3 var(--f-head);color:var(--fs-muted)}
+  .dt-acts{display:flex;justify-content:flex-start}
+  @media (max-width:760px){
+    .dt-modes button{min-height:48px;font-size:13px}
+    .dt-total .big{font-size:26px}
+    .dt-kpis{gap:6px}
+    .dt-kpis div{padding:8px}
+    .dt-kpis b{font-size:14.5px}
+    .dt-acts .fs-btn-line{width:100%}
+  }
+</style>
+
 <script>
-  type Tier = 'co-ban' | 'kha' | 'cao-cap';
-  type HouseType = 'can-ho' | 'nha-pho';
-  type ItemId = 'son' | 'san' | 'tran' | 'dien-nuoc' | 'bep' | 'wc' | 'cua' | 'noi-that';
+  import { estimateRenovationBudget, type RenovationModeId, type RenovationTierId } from '@/lib/fengshui-part3-core';
+  import reno from '@/data/phong-thuy/renovation-rates-data.json';
 
-  interface ItemDef {
-    id: ItemId;
-    name: string;
-    qtyUnit: string;
-    priceUnit: string;
-    defaultOn: boolean;
-    prices: Record<Tier, number>;
-    qty: (dt: number, loai: HouseType) => number;
-    days: (dt: number, loai: HouseType) => number;
-  }
-
-  const TIER_LABELS: Record<Tier, string> = {
-    'co-ban': 'Cơ bản',
-    kha: 'Khá',
-    'cao-cap': 'Cao cấp',
+  const $ = (id: string) => document.getElementById(id)!;
+  const inArea = $('dt-area') as HTMLInputElement;
+  const inAreaR = $('dt-area-r') as HTMLInputElement;
+  const inGia = $('dt-gia') as HTMLInputElement;
+  const MODE_KEY: Record<string, RenovationModeId> = { 'co-ban': 'apartment_basic_handover', tho: 'apartment_shell', 'cai-tao': 'house_renovation', 'xay-moi': 'new_build_townhouse', 'can-ho': 'apartment_basic_handover', 'nha-pho': 'house_renovation' };
+  const TIER_KEY: Record<string, RenovationTierId> = { thue: 'rental_saving', 'tieu-chuan': 'living_standard', 'cao-cap': 'premium_luxury' };
+  const keyOf = <T extends string>(m: Record<string, T>, v: T) => Object.keys(m).find((k) => m[k] === v)!;
+  const st = { mode: 'apartment_basic_handover' as RenovationModeId, tier: 'living_standard' as RenovationTierId };
+  const COLORS = ['#B85D43', '#2F6B4F', '#C89B2B', '#9A938B'];
+  const TIPS: Record<RenovationModeId, string> = {
+    apartment_basic_handover: 'Với chung cư, anh chị cần đăng ký thi công với ban quản lý và nộp tiền cọc thi công trước khi làm. Giờ thi công thường giới hạn trong giờ hành chính, nên tính thêm 1–2 tuần so với tiến độ đội thợ báo.',
+    apartment_shell: 'Căn bàn giao thô cần duyệt hồ sơ thiết kế với ban quản lý trước khi ngăn phòng, đi điện nước. Chốt vị trí ổ cắm, điều hòa, bình nóng lạnh ngay từ bản vẽ để khỏi đục phá lại.',
+    house_renovation: 'Nhà cũ thường phát sinh ở chống thấm, đường ống và điện âm tường. Nếu sửa kết cấu hoặc mặt tiền thì cần xin phép sửa chữa tại UBND phường, xã.',
+    new_build_townhouse: 'Giá trên là tổng diện tích quy đổi (móng, các tầng, mái). Cần giấy phép xây dựng trước khi khởi công, và giữ lại 5–10% để hoàn công.',
   };
 
-  const ITEMS: ItemDef[] = [
-    {
-      id: 'son',
-      name: 'Sơn lại toàn bộ',
-      qtyUnit: 'm² tường',
-      priceUnit: 'đ/m²',
-      defaultOn: true,
-      prices: { 'co-ban': 45_000, kha: 65_000, 'cao-cap': 95_000 },
-      qty: (dt, loai) => Math.round(dt * (loai === 'can-ho' ? 2.8 : 3.4)),
-      days: (dt) => Math.max(3, Math.round(dt / 18)),
-    },
-    {
-      id: 'san',
-      name: 'Sàn gỗ công nghiệp',
-      qtyUnit: 'm²',
-      priceUnit: 'đ/m²',
-      defaultOn: true,
-      prices: { 'co-ban': 300_000, kha: 450_000, 'cao-cap': 750_000 },
-      qty: (dt, loai) => Math.round(dt * (loai === 'can-ho' ? 0.8 : 0.75)),
-      days: (dt) => Math.max(2, Math.round(dt / 25)),
-    },
-    {
-      id: 'tran',
-      name: 'Trần thạch cao',
-      qtyUnit: 'm²',
-      priceUnit: 'đ/m²',
-      defaultOn: true,
-      prices: { 'co-ban': 180_000, kha: 230_000, 'cao-cap': 320_000 },
-      qty: (dt, loai) => Math.round(dt * (loai === 'can-ho' ? 1 : 0.95)),
-      days: (dt) => Math.max(3, Math.round(dt / 20)),
-    },
-    {
-      id: 'dien-nuoc',
-      name: 'Điện nước làm lại',
-      qtyUnit: 'm²',
-      priceUnit: 'đ/m²',
-      defaultOn: true,
-      prices: { 'co-ban': 250_000, kha: 350_000, 'cao-cap': 550_000 },
-      qty: (dt, loai) => Math.round(dt * (loai === 'can-ho' ? 1 : 1.15)),
-      days: (dt) => Math.max(4, Math.round(dt / 14)),
-    },
-    {
-      id: 'bep',
-      name: 'Tủ bếp trên dưới',
-      qtyUnit: 'm dài',
-      priceUnit: 'đ/m',
-      defaultOn: true,
-      prices: { 'co-ban': 9_000_000, kha: 14_000_000, 'cao-cap': 22_000_000 },
-      qty: (dt, loai) => {
-        const base = dt < 55 ? 2.6 : dt < 90 ? 3.2 : dt < 130 ? 4.0 : 4.8;
-        return Number((base + (loai === 'nha-pho' ? 0.6 : 0)).toFixed(1));
-      },
-      days: () => 5,
-    },
-    {
-      id: 'wc',
-      name: 'Phòng vệ sinh',
-      qtyUnit: 'phòng',
-      priceUnit: 'đ/phòng',
-      defaultOn: true,
-      prices: { 'co-ban': 22_000_000, kha: 35_000_000, 'cao-cap': 55_000_000 },
-      qty: (dt, loai) => {
-        if (loai === 'nha-pho') return dt < 60 ? 2 : dt < 110 ? 3 : 4;
-        return dt < 55 ? 1 : dt < 110 ? 2 : dt < 160 ? 3 : 4;
-      },
-      days: (dt, loai) => {
-        const n = loai === 'nha-pho' ? (dt < 60 ? 2 : dt < 110 ? 3 : 4) : (dt < 55 ? 1 : dt < 110 ? 2 : dt < 160 ? 3 : 4);
-        return Math.max(4, n * 4);
-      },
-    },
-    {
-      id: 'cua',
-      name: 'Cửa gỗ & cửa kính',
-      qtyUnit: 'bộ',
-      priceUnit: 'đ/bộ',
-      defaultOn: false,
-      prices: { 'co-ban': 3_500_000, kha: 5_500_000, 'cao-cap': 9_000_000 },
-      qty: (dt, loai) => {
-        const base = dt < 55 ? 3 : dt < 90 ? 4 : dt < 130 ? 5 : 6;
-        return base + (loai === 'nha-pho' ? 1 : 0);
-      },
-      days: () => 3,
-    },
-    {
-      id: 'noi-that',
-      name: 'Nội thất rời cơ bản',
-      qtyUnit: 'm²',
-      priceUnit: 'đ/m²',
-      defaultOn: false,
-      prices: { 'co-ban': 1_200_000, kha: 2_200_000, 'cao-cap': 3_800_000 },
-      qty: (dt) => dt,
-      days: () => 5,
-    },
-  ];
+  // URL: ?loai=co-ban|tho|cai-tao|xay-moi&goi=thue|tieu-chuan|cao-cap&dt=75&gia=4.5 (link cũ ?loai=can-ho|nha-pho&dt= vẫn chạy)
+  const q = new URLSearchParams(location.search);
+  if (q.get('loai') && MODE_KEY[q.get('loai')!]) st.mode = MODE_KEY[q.get('loai')!];
+  if (q.get('goi') && TIER_KEY[q.get('goi')!]) st.tier = TIER_KEY[q.get('goi')!];
+  const qdt = Math.round(Number(q.get('dt')));
+  inArea.value = String(qdt >= 15 && qdt <= 1000 ? qdt : reno.modes[st.mode].defaultArea);
+  const qg = Number(q.get('gia')); if (qg >= 0.5 && qg <= 100) inGia.value = String(qg);
 
-  // Format helpers (Vietnamese style: dot thousands, comma decimal)
-  const fmtInt = (n: number) => Math.round(n).toLocaleString('vi-VN');
-  const fmtQty = (n: number) => {
-    const rounded = Math.round(n * 10) / 10;
-    return Number.isInteger(rounded)
-      ? String(rounded)
-      : rounded.toFixed(1).replace('.', ',');
-  };
-  const fmtTr = (vnd: number, roundWhole = false) => {
-    const tr = vnd / 1_000_000;
-    if (roundWhole) return `${Math.round(tr)} tr`;
-    const r = Math.round(tr * 10) / 10;
-    return `${Number.isInteger(r) ? r : r.toFixed(1).replace('.', ',')} tr`;
-  };
-  const parseViNumber = (raw: string, isPrice = false) => {
-    const cleaned = raw.trim().replace(/\s+/g, '');
-    if (!cleaned) return 0;
-    if (isPrice) {
-      const digits = cleaned.replace(/[.,]/g, '');
-      const v = Number(digits);
-      return Number.isFinite(v) && v >= 0 ? v : 0;
+  const tr = (v: number) => (v / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 0 }) + ' tr';
+  const money = (v: number) => (v >= 1e9 ? (v / 1e9).toLocaleString('vi-VN', { maximumFractionDigits: 2 }) + ' tỷ' : tr(v));
+  const setSeg = (name: string, val: string) => document.querySelectorAll<HTMLButtonElement>(`[data-seg="${name}"] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === val)));
+
+  const render = (syncUrl: boolean) => {
+    setSeg('mode', st.mode); setSeg('tier', st.tier);
+    const cfg = reno.modes[st.mode];
+    $('dt-mode-sub').textContent = cfg.subtitle;
+    $('dt-area-unit').textContent = cfg.unitLabel;
+    const area = Math.min(1000, Math.max(15, Math.round(Number(inArea.value) || cfg.defaultArea)));
+    inAreaR.value = String(Math.min(400, area));
+    const gia = Number(inGia.value);
+    const r = estimateRenovationBudget({ mode: st.mode, tier: st.tier, areaM2: area, propertyPriceVnd: gia >= 0.5 ? gia * 1e9 : undefined });
+    $('dt-tier-desc').textContent = `${r.tierLabel}: ${r.tierDesc}`;
+
+    $('dt-total').innerHTML = `<span class="fs-eyebrow">${r.modeLabel} · ${r.areaM2} ${cfg.unitLabel}</span><b class="big">${money(r.minEstimate)} – ${money(r.maxEstimate)}</b>`
+      + `<div class="mid">Giữa khoảng <b>${money(r.midEstimate)}</b> · đơn giá ${(r.ratePerM2 / 1e6).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tr/m²</div>`
+      + `<div class="dt-kpis"><div><small>Thi công</small><b>${r.estimatedWeeks} tuần</b></div><div><small>Chậm dòng tiền</small><b>~${r.estimatedFitoutMonths} tháng</b></div><div><small>So với giá căn</small><b>${r.pctOfProperty != null ? r.pctOfProperty.toLocaleString('vi-VN') + '%' : 'Nhập giá'}</b></div></div>`;
+
+    $('dt-stack').innerHTML = r.breakdown.map((b, i) => `<span style="width:${b.pct}%;background:${COLORS[i % 4]}"></span>`).join('');
+    $('dt-rows').innerHTML = r.breakdown.map((b, i) => `<li><i style="background:${COLORS[i % 4]}"></i><span>${b.label}</span><b>${tr(b.amountVnd)}<small>${b.pct}%</small></b></li>`).join('');
+
+    const cf = $('dt-cf') as HTMLAnchorElement;
+    cf.href = r.toCashflowToolUrl;
+    cf.querySelector('span')!.textContent = `Đẩy ${tr(r.midEstimate)} sang Tính dòng tiền`;
+    $('dt-cf-note').textContent = `Tự điền ô "Nội thất ban đầu" ${tr(r.midEstimate)} và "Làm nội thất, tìm khách" ${r.estimatedFitoutMonths} tháng${gia >= 0.5 ? `, giá căn ${gia.toLocaleString('vi-VN')} tỷ` : ''} vào công cụ Tính dòng tiền.`;
+    $('dt-tip').textContent = TIPS[st.mode];
+
+    if (syncUrl) {
+      const p = new URLSearchParams();
+      p.set('loai', keyOf(MODE_KEY, st.mode)); p.set('goi', keyOf(TIER_KEY, st.tier)); p.set('dt', String(area));
+      if (gia >= 0.5) p.set('gia', String(gia));
+      history.replaceState(null, '', `${location.pathname}?${p}`);
     }
-    // Quantity: support comma or dot decimal
-    const norm = cleaned.replace(/,/g, '.');
-    const v = Number(norm);
-    return Number.isFinite(v) && v >= 0 ? v : 0;
   };
 
-  interface RowState {
-    on: boolean;
-    tier: Tier;
-    qty: number;
-    price: number;
-  }
+  const track = (action: string) => (window as any).mrtTrack?.('fengshui_interact', { tool: 'du_toan', action });
+  document.querySelectorAll<HTMLElement>('[data-seg]').forEach((g) => g.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-val]');
+    if (!b) return;
+    if (g.dataset.seg === 'mode') { st.mode = b.dataset.val as RenovationModeId; inArea.value = String(reno.modes[st.mode].defaultArea); }
+    else st.tier = b.dataset.val as RenovationTierId;
+    render(true); track(g.dataset.seg!);
+  }));
+  inArea.addEventListener('input', () => render(true));
+  inAreaR.addEventListener('input', () => { inArea.value = inAreaR.value; render(true); });
+  inGia.addEventListener('input', () => render(true));
+  $('dt-cf').addEventListener('click', () => track('to_cashflow'));
 
-  let dt = 75;
-  let loai: HouseType = 'can-ho';
-  let globalTier: Tier = 'kha';
-
-  const state: Record<ItemId, RowState> = {} as Record<ItemId, RowState>;
-  const resetRow = (def: ItemDef, tier: Tier) => {
-    state[def.id] = {
-      on: state[def.id]?.on ?? def.defaultOn,
-      tier,
-      qty: def.qty(dt, loai),
-      price: def.prices[tier],
-    };
-  };
-  ITEMS.forEach((def) => resetRow(def, globalTier));
-
-  // DOM refs
-  const rngDt = document.getElementById('dt-dt') as HTMLInputElement;
-  const dtValEl = document.getElementById('dt-dt-val')!;
-  const cntEl = document.getElementById('dt-cnt')!;
-  const headREl = document.getElementById('dt-head-r')!;
-  const rangeEl = document.getElementById('dt-range')!;
-  const subEl = document.getElementById('dt-sub')!;
-  const descEl = document.getElementById('dt-desc')!;
-  const edsEl = document.getElementById('dt-eds')!;
-  const topEl = document.getElementById('dt-top')!;
-  const timeEl = document.getElementById('dt-time')!;
-  const tipEl = document.getElementById('dt-tip')!;
-  const disclaimEl = document.getElementById('dt-disclaim')!;
-  const outEl = document.getElementById('dt-out')!;
-
-  const roomLabel = (area: number, house: HouseType) => {
-    if (house === 'nha-pho') {
-      if (area < 60) return '2–3 tầng nhỏ';
-      if (area < 120) return '3–4 tầng';
-      return 'diện tích lớn';
-    }
-    if (area < 50) return '1 phòng ngủ';
-    if (area < 90) return '2 phòng ngủ';
-    if (area < 135) return '3 phòng ngủ';
-    return '3–4 phòng ngủ';
-  };
-
-  const setSeg = (id: string, val: string) => {
-    document.querySelectorAll<HTMLButtonElement>(`#${id} button`).forEach((b) => {
-      b.setAttribute('aria-pressed', String(b.dataset.val === val));
-    });
-  };
-
-  const syncItemToggles = () => {
-    let count = 0;
-    ITEMS.forEach((def) => {
-      const on = state[def.id].on;
-      if (on) count++;
-      document.querySelectorAll<HTMLButtonElement>(`#dt-chips [data-item="${def.id}"]`).forEach((b) => {
-        b.setAttribute('aria-pressed', String(on));
-      });
-      document.querySelectorAll<HTMLButtonElement>(`#dt-ticks [data-item="${def.id}"]`).forEach((b) => {
-        b.setAttribute('aria-checked', String(on));
-      });
-    });
-    cntEl.textContent = `Đã chọn ${count}/${ITEMS.length}`;
-  };
-
-  const syncUrl = () => {
-    const u = new URL(location.href);
-    u.searchParams.set('dt', String(dt));
-    u.searchParams.set('loai', loai);
-    history.replaceState(null, '', u.toString());
-  };
-
-  // Read initial query params: ?dt=<m2>&loai=can-ho|nha-pho
-  const params = new URLSearchParams(location.search);
-  const qDt = Math.round(Number(params.get('dt')));
-  if (Number.isFinite(qDt) && qDt >= 30 && qDt <= 200) dt = qDt;
-  const qLoai = params.get('loai');
-  if (qLoai === 'can-ho' || qLoai === 'nha-pho') loai = qLoai;
-  ITEMS.forEach((def) => {
-    state[def.id].qty = def.qty(dt, loai);
-  });
-
-  const calcWeeks = (active: ItemDef[]) => {
-    if (active.length === 0) return 0;
-    const rawDays = active.reduce((sum, def) => sum + def.days(dt, loai), 0);
-    // 6 working days/week + mobilization/handover buffer (matches 75 m² căn hộ 6 hạng mục = 5 tuần)
-    const totalDays = rawDays + (loai === 'nha-pho' ? 7 : 2);
-    const weeks = Math.ceil(totalDays / 7);
-    return Math.max(1, Math.min(12, weeks));
-  };
-
-  const buildSchedule = (active: ItemDef[], weeks: number) => {
-    if (weeks === 0) return [];
-    const has = (id: ItemId) => active.some((d) => d.id === id);
-    if (weeks === 5 && has('dien-nuoc') && has('tran') && has('san') && has('bep') && has('son') && !has('cua') && !has('noi-that')) {
-      return [
-        'Tuần 1 · Đục, điện nước',
-        'Tuần 2 · Trần, ốp lát',
-        'Tuần 3 · Sàn, bếp',
-        'Tuần 4 · Sơn, thiết bị',
-        'Tuần 5 · Vệ sinh, bàn giao',
-      ];
-    }
-    const phases: string[] = [];
-    const rough: string[] = [];
-    if (has('dien-nuoc')) rough.push('điện nước');
-    if (has('wc')) rough.push('phá dỡ, chống thấm WC');
-    phases.push(rough.length ? `Khảo sát, ${rough.join(', ')}` : 'Chuẩn bị mặt bằng, vật tư');
-
-    const mid: string[] = [];
-    if (has('tran')) mid.push('trần thạch cao');
-    if (has('wc')) mid.push('ốp lát WC');
-    if (has('cua')) mid.push('lắp khung cửa');
-    if (mid.length) phases.push(mid.map((s, i) => (i === 0 ? s[0].toUpperCase() + s.slice(1) : s)).join(', '));
-
-    const finish: string[] = [];
-    if (has('san')) finish.push('lát sàn');
-    if (has('bep')) finish.push('lắp tủ bếp');
-    if (has('son')) finish.push('bả sơn hoàn thiện');
-    if (finish.length) phases.push(finish.map((s, i) => (i === 0 ? s[0].toUpperCase() + s.slice(1) : s)).join(', '));
-
-    if (has('noi-that')) phases.push('Lắp đặt nội thất rời, phụ kiện');
-    phases.push('Vệ sinh công nghiệp, bàn giao');
-
-    // Map phases across `weeks` rows
-    const rows: string[] = [];
-    const n = Math.min(weeks, 6);
-    for (let i = 0; i < n; i++) {
-      const wStart = Math.floor((i * weeks) / n) + 1;
-      const wEnd = Math.floor(((i + 1) * weeks) / n);
-      const label = wStart === wEnd ? `Tuần ${wStart}` : `Tuần ${wStart}–${wEnd}`;
-      const pIdx = Math.min(phases.length - 1, Math.floor((i * phases.length) / n));
-      rows.push(`${label} · ${phases[pIdx]}`);
-    }
-    return rows;
-  };
-
-  const updateSummary = () => {
-    const active = ITEMS.filter((d) => state[d.id].on);
-    const rows = active.map((def) => {
-      const s = state[def.id];
-      const total = s.qty * s.price;
-      return { def, s, total };
-    });
-
-    const totalVnd = rows.reduce((acc, r) => acc + r.total, 0);
-    const lowVnd = totalVnd * 0.9;
-    const highVnd = totalVnd * 1.1;
-    const weeks = calcWeeks(active);
-
-    // Check if tiers are mixed
-    const tiers = new Set(rows.map((r) => r.s.tier));
-    const tierDesc = tiers.size === 1
-      ? `mức hoàn thiện ${TIER_LABELS[[...tiers][0]]}`
-      : `mức hoàn thiện tùy chỉnh`;
-
-    headREl.textContent = rows.length ? `Tổng dự toán, ${tierDesc}` : 'Chưa chọn hạng mục nào';
-    rangeEl.textContent = rows.length ? `${fmtTr(lowVnd, true)} – ${fmtTr(highVnd, true)}` : '0 tr';
-    subEl.innerHTML = rows.length
-      ? `Giữa khoảng <b>${fmtTr(totalVnd, true)}</b> · thi công khoảng <b>${weeks} tuần</b>`
-      : 'Anh chị tích chọn ít nhất 1 hạng mục ở cột bên trái để xem dự toán.';
-
-    descEl.textContent = `${loai === 'can-ho' ? 'Căn hộ' : 'Nhà phố'} ${dt} m², ${roomLabel(dt, loai)}. Số trong ô trắng anh chị sửa được theo mức hoàn thiện và báo giá của đội thi công.`;
-
-    // Update total row inside editor without re-rendering inputs
-    const totEl = document.getElementById('dt-etot-val');
-    if (totEl) totEl.textContent = fmtTr(totalVnd);
-
-    // Update ranking bars
-    if (rows.length === 0) {
-      topEl.innerHTML = '<div class="tk-empty-items">Chưa có hạng mục để xếp hạng.</div>';
-    } else {
-      const sorted = [...rows].sort((a, b) => b.total - a.total);
-      const maxVal = sorted[0].total || 1;
-      topEl.innerHTML = sorted.map((r) => {
-        const w = Math.max(2, Math.round((r.total / maxVal) * 100));
-        return `<div><span>${r.def.name}</span><i style="--w:${w}%"></i><b>${fmtTr(r.total, true)}</b></div>`;
-      }).join('');
-    }
-
-    // Update timeline bars
-    const schedule = buildSchedule(active, weeks);
-    if (schedule.length === 0) {
-      timeEl.innerHTML = '<div class="tk-empty-items">Chưa có lịch thi công.</div>';
-    } else {
-      timeEl.innerHTML = schedule.map((label, idx) => {
-        const w = Math.round(((idx + 1) / schedule.length) * 100);
-        return `<div><span>${label}</span><i style="--w:${w}%"></i><b></b></div>`;
-      }).join('');
-    }
-
-    tipEl.textContent = loai === 'can-ho'
-      ? 'Với căn hộ chung cư, anh chị cần đăng ký thi công với ban quản lý và nộp tiền cọc thi công trước khi làm. Giờ thi công thường bị giới hạn trong giờ hành chính.'
-      : 'Với nhà phố, nếu sửa phần kết cấu hoặc thay đổi mặt tiền thì anh chị cần xin phép sửa chữa tại UBND quận/huyện. Nên dự phòng thêm 10–15% cho phần phát sinh tường, chống thấm cũ.';
-
-    disclaimEl.textContent = state['noi-that'].on
-      ? 'Đơn giá tham khảo tại Hà Nội, chưa gồm thiết bị điện tử gia dụng và phát sinh hiện trạng.'
-      : 'Đơn giá tham khảo tại Hà Nội, chưa gồm nội thất rời và thiết bị cao cấp.';
-  };
-
-  const renderRows = () => {
-    const active = ITEMS.filter((d) => state[d.id].on);
-    if (active.length === 0) {
-      edsEl.innerHTML = '<div class="tk-empty-items">Anh chị chưa chọn hạng mục nào. Bấm chọn hạng mục ở trên để bắt đầu dự toán.</div>';
-      updateSummary();
-      return;
-    }
-
-    const tierButtons = (def: ItemDef, cur: Tier) =>
-      (['co-ban', 'kha', 'cao-cap'] as Tier[])
-        .map((t) => `<button type="button" data-tier="${t}" data-id="${def.id}" aria-pressed="${t === cur}">${TIER_LABELS[t]}</button>`)
-        .join('');
-
-    const html = active.map((def) => {
-      const s = state[def.id];
-      const lineTotal = s.qty * s.price;
-      return `<div class="tk-er" data-row="${def.id}">
-        <div class="tk-er1">
-          <b>${def.name}</b>
-          <div class="seg tk-mseg" role="group" aria-label="Mức hoàn thiện ${def.name}">${tierButtons(def, s.tier)}</div>
-        </div>
-        <div class="tk-er2">
-          <label class="tk-ein q">
-            <input type="text" size="5" inputmode="decimal" data-kind="qty" data-id="${def.id}" value="${fmtQty(s.qty)}" aria-label="Khối lượng ${def.name}" />
-            <em>${def.qtyUnit}</em>
-          </label>
-          <span class="x">×</span>
-          <label class="tk-ein p">
-            <input type="text" size="8" inputmode="numeric" data-kind="price" data-id="${def.id}" value="${fmtInt(s.price)}" aria-label="Đơn giá ${def.name}" />
-            <em>${def.priceUnit}</em>
-          </label>
-          <span class="x">=</span>
-          <b class="num" data-line-total="${def.id}">${fmtTr(lineTotal)}</b>
-        </div>
-      </div>`;
-    }).join('');
-
-    edsEl.innerHTML = `${html}
-      <div class="tk-etot"><span>Tổng</span><b class="num" id="dt-etot-val">0 tr</b></div>
-      <button type="button" class="btn btn-line btn-sm tk-reset" id="dt-reset">Đặt lại theo giá gợi ý</button>`;
-
-    // Bind row tier buttons
-    edsEl.querySelectorAll<HTMLButtonElement>('.tk-mseg button').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.id as ItemId;
-        const tier = btn.dataset.tier as Tier;
-        const def = ITEMS.find((d) => d.id === id)!;
-        state[id].tier = tier;
-        state[id].price = def.prices[tier];
-        const row = edsEl.querySelector(`[data-row="${id}"]`)!;
-        row.querySelectorAll<HTMLButtonElement>('.tk-mseg button').forEach((x) => {
-          x.setAttribute('aria-pressed', String(x.dataset.tier === tier));
-        });
-        const priceInp = row.querySelector<HTMLInputElement>('input[data-kind="price"]')!;
-        priceInp.value = fmtInt(state[id].price);
-        row.querySelector(`[data-line-total="${id}"]`)!.textContent = fmtTr(state[id].qty * state[id].price);
-        updateSummary();
-      });
-    });
-
-    // Bind qty & price inputs without re-rendering DOM (keeps focus/cursor!)
-    edsEl.querySelectorAll<HTMLInputElement>('input[data-kind]').forEach((inp) => {
-      const id = inp.dataset.id as ItemId;
-      const kind = inp.dataset.kind as 'qty' | 'price';
-      inp.addEventListener('input', () => {
-        const val = parseViNumber(inp.value, kind === 'price');
-        if (kind === 'qty') state[id].qty = val;
-        else state[id].price = val;
-        const lineEl = edsEl.querySelector(`[data-line-total="${id}"]`);
-        if (lineEl) lineEl.textContent = fmtTr(state[id].qty * state[id].price);
-        updateSummary();
-      });
-      inp.addEventListener('blur', () => {
-        inp.value = kind === 'qty' ? fmtQty(state[id].qty) : fmtInt(state[id].price);
-      });
-    });
-
-    document.getElementById('dt-reset')?.addEventListener('click', () => {
-      ITEMS.forEach((def) => {
-        state[def.id].tier = globalTier;
-        state[def.id].qty = def.qty(dt, loai);
-        state[def.id].price = def.prices[globalTier];
-      });
-      renderRows();
-    });
-
-    updateSummary();
-  };
-
-  const syncSlider = () => {
-    rngDt.value = String(dt);
-    const pct = ((dt - 30) / (200 - 30)) * 100;
-    rngDt.style.setProperty('--p', `${pct.toFixed(1)}%`);
-    dtValEl.textContent = `${dt} m²`;
-  };
-
-  // Init controls
-  syncSlider();
-  setSeg('dt-loai', loai);
-  setSeg('dt-muc', globalTier);
-  syncItemToggles();
-  renderRows();
-
-  // Area slider
-  rngDt.addEventListener('input', () => {
-    dt = Number(rngDt.value);
-    syncSlider();
-    ITEMS.forEach((def) => {
-      state[def.id].qty = def.qty(dt, loai);
-    });
-    renderRows();
-    syncUrl();
-  });
-
-  // House type toggle
-  document.querySelectorAll<HTMLButtonElement>('#dt-loai button').forEach((b) => {
-    b.addEventListener('click', () => {
-      loai = b.dataset.val as HouseType;
-      setSeg('dt-loai', loai);
-      ITEMS.forEach((def) => {
-        state[def.id].qty = def.qty(dt, loai);
-      });
-      renderRows();
-      syncUrl();
-    });
-  });
-
-  // Item chips (desktop) and checkboxes (mobile) stay synced
-  const toggleItem = (id: ItemId) => {
-    state[id].on = !state[id].on;
-    syncItemToggles();
-    renderRows();
-  };
-  document.querySelectorAll<HTMLButtonElement>('#dt-chips button, #dt-ticks button').forEach((b) => {
-    b.addEventListener('click', () => toggleItem(b.dataset.item as ItemId));
-  });
-
-  // Global finishing tier
-  document.querySelectorAll<HTMLButtonElement>('#dt-muc button').forEach((b) => {
-    b.addEventListener('click', () => {
-      globalTier = b.dataset.val as Tier;
-      setSeg('dt-muc', globalTier);
-      ITEMS.forEach((def) => {
-        state[def.id].tier = globalTier;
-        state[def.id].price = def.prices[globalTier];
-      });
-      renderRows();
-    });
-  });
-
-  // Calculate button scrolls smoothly to result on mobile
-  document.getElementById('dt-btn')?.addEventListener('click', () => {
-    syncUrl();
-    updateSummary();
-    if (window.matchMedia('(max-width: 760px)').matches) {
-      outEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-
-  // Print & share
-  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
   document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
     b.addEventListener('click', async () => {
-      syncUrl();
-      try {
-        await navigator.clipboard.writeText(location.href);
-        b.lastChild!.textContent = 'Đã chép đường dẫn';
-      } catch {
-        prompt('Chép đường dẫn này:', location.href);
-      }
+      render(true);
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', location.href); }
     })
   );
+
+  render(false);
 </script>

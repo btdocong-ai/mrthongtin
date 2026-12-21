@@ -1,0 +1,260 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import FsSiblings from '@/components/cong-cu/FsSiblings.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import ka from '@/data/phong-thuy/kitchen-altar-taboos-data.json';
+import './_tk.css';
+import './_fs.css';
+
+const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'] as const;
+const LABEL = ka.dirLabels as Record<string, string>;
+---
+<BaseLayout title="Bố trí bếp, bàn thờ và hóa giải" description="Đặt bếp theo Tọa hung hướng cát, bàn thờ theo Tọa cát hướng cát theo cung phi gia chủ. Tự chấm điểm mặt bằng theo 7 lỗi hay gặp và gợi ý cách hóa giải bằng kiến trúc, nội thất.">
+  <div class="wrap fs-ed">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Bố trí bếp, bàn thờ' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Phong thủy và xây dựng</span>
+        <h1 style="margin-top:12px">Bố trí bếp, bàn thờ và hóa giải</h1>
+        <p>Chọn hướng đặt bếp và bàn thờ theo cung phi gia chủ, rồi tích các lỗi mặt bằng đang gặp để nhận điểm và cách xử lý bằng kiến trúc, nội thất.</p>
+      </div>
+      <div class="out-acts hide-m">
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="fs-tool">
+      <form class="bento fs-form" id="bb-form" onsubmit="return false">
+        <h2>Thông tin gia chủ</h2>
+        <div class="fs-duo">
+          <div class="fs-field">
+            <label class="fs-lab" for="bb-nam">Năm sinh</label>
+            <input class="fs-inp" id="bb-nam" type="number" inputmode="numeric" min="1920" max="2030" value="1990" />
+          </div>
+          <div class="fs-field">
+            <span class="fs-lab" id="bb-l-gioi">Giới tính</span>
+            <div class="fs-seg" role="group" aria-labelledby="bb-l-gioi" data-seg="gioi">
+              <button type="button" data-val="male" aria-pressed="true">Nam</button>
+              <button type="button" data-val="female" aria-pressed="false">Nữ</button>
+            </div>
+          </div>
+        </div>
+        <small class="fs-err" id="bb-err" hidden>Năm sinh cần từ 1920 đến 2030.</small>
+
+        <div class="fs-field">
+          <span class="fs-lab">Hướng hiện tại <small>không bắt buộc</small></span>
+          <div class="bb-dirs">
+            {[['bb-cua', 'Cửa chính'], ['bb-bep', 'Mặt bếp'], ['bb-tho', 'Bàn thờ']].map(([id, l]) => (
+              <label class="bb-dir"><span>{l}</span>
+                <select class="fs-sel" id={id}>
+                  <option value="">Chọn</option>
+                  {DIRS.map((d) => <option value={d}>{LABEL[d]}</option>)}
+                </select>
+              </label>
+            ))}
+          </div>
+          <small class="fs-hint">Hướng bếp tính theo phía mặt bếp quay ra (phía núm vặn), ngược với lưng bếp tựa tường.</small>
+        </div>
+
+        <div class="fs-field">
+          <span class="fs-lab" id="bb-l-loi">Lỗi mặt bằng đang gặp <small id="bb-cnt">0/7</small></span>
+          <div class="bb-taboos" role="group" aria-labelledby="bb-l-loi">
+            {ka.layoutTaboos.map((t) => (
+              <label class="bb-tb">
+                <input type="checkbox" value={t.id} />
+                <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.2 4.2L19 7" /></svg></i>
+                <span>{t.label}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      </form>
+
+      <div class="fs-out" aria-live="polite">
+        <div class="bb-score" id="bb-score"></div>
+
+        <div class="bento fs-card bb-fix" id="bb-fix" hidden></div>
+
+        <div class="bento fs-card" id="bb-now" hidden></div>
+
+        <div class="bento fs-card">
+          <span class="fs-eyebrow">Đặt bếp: Tọa hung hướng cát</span>
+          <p class="fs-hint" style="margin:0 0 12px">Lưng bếp tựa vào cung xấu để đè cái xấu, mặt bếp quay về cung tốt. Cặp có dấu ★ là cặp đối diện tự nhiên, dễ bố trí nhất.</p>
+          <div class="bb-pairs" id="bb-kitchen"></div>
+        </div>
+
+        <div class="bento fs-card">
+          <span class="fs-eyebrow">Đặt bàn thờ: Tọa cát hướng cát</span>
+          <div class="bb-pairs" id="bb-altar"></div>
+        </div>
+
+        <div class="bento fs-card fs-funnel">
+          <div>
+            <span class="fs-eyebrow">Bước tiếp theo</span>
+            <h2 style="margin:0;font-size:19px">Đã có hướng, giờ tính màu và chi phí</h2>
+            <p class="fs-hint" style="margin:6px 0 0">Phối màu nội thất theo mệnh, rồi dự toán tiền hoàn thiện. Hoặc gửi mặt bằng qua Zalo để tôi xem giúp.</p>
+          </div>
+          <div class="bb-acts">
+            <a class="fs-btn" href={routes.phoiMau()}><Icon name="layers" /><span>Phối màu nội thất</span></a>
+            <a class="fs-btn-line" href={links.zalo} target={links.isZaloExternal ? '_blank' : undefined} rel="noopener">Gửi mặt bằng qua Zalo</a>
+          </div>
+        </div>
+
+        <p class="disclaim">Theo Bát Trạch và kinh nghiệm bố trí dân gian, chỉ để tham khảo. An toàn điện, gas, thông gió và công năng sử dụng luôn đặt lên trước.</p>
+      </div>
+    </div>
+
+    <FsSiblings current="bep" />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .bb-dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .bb-dir{display:flex;flex-direction:column;gap:6px;min-width:0}
+  .bb-dir span{font:600 12.5px/1.2 var(--f-head);color:var(--fs-ink-2)}
+  .bb-dir .fs-sel{font-size:14px;padding:0 30px 0 10px;background-position:right 9px center}
+  .bb-taboos{display:flex;flex-direction:column;gap:6px}
+  .bb-tb{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;min-height:44px;border-radius:12px;border:1px solid var(--fs-line-2);background:#fff;cursor:pointer;font-size:13.5px;line-height:1.45;color:var(--fs-ink-2)}
+  .bb-tb input{position:absolute;opacity:0;width:1px;height:1px}
+  .bb-tb i{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;border:2px solid var(--fs-line-2);color:transparent;background:#fff}
+  .bb-tb i svg{width:14px;height:14px}
+  .bb-tb:has(input:checked){border-color:var(--fs-ac);background:var(--fs-tint);color:var(--fs-ink)}
+  .bb-tb:has(input:checked) i{background:var(--fs-ac);border-color:var(--fs-ac);color:#fff}
+  .bb-tb:has(input:focus-visible){outline:2px solid var(--fs-ac);outline-offset:2px}
+
+  .bb-score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;padding:20px 22px;border-radius:20px;background:var(--fs-card);border:1px solid var(--fs-line)}
+  .bb-ring{position:relative;width:96px;height:96px}
+  .bb-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .bb-ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 28px/1 var(--f-head);font-variant-numeric:tabular-nums}
+  .bb-ring b small{display:block;font-size:11px;font-weight:600;color:var(--fs-muted);margin-top:-14px}
+  .bb-score .t{display:block;font:800 19px/1.35 var(--f-head)}
+  .bb-score p{margin:6px 0 0;font-size:14.5px;line-height:1.6;color:var(--fs-ink-2)}
+  .bb-fix{border-left:5px solid var(--fs-ac)}
+  .bb-fix ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:f}
+  .bb-fix li{position:relative;padding-left:36px;counter-increment:f}
+  .bb-fix li::before{content:counter(f);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--fs-ac);color:#fff;display:grid;place-items:center;font:800 12px/1 var(--f-head)}
+  .bb-fix li b{display:block;font:700 14.5px/1.4 var(--f-head)}
+  .bb-fix li span{display:block;margin-top:3px;font-size:14px;line-height:1.6;color:var(--fs-ink-2)}
+  .bb-fix li em{font-style:normal;font:700 11.5px/1 var(--f-head);color:var(--fs-bad);margin-left:6px}
+  .bb-now-row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--fs-line);font-size:14.5px;line-height:1.55}
+  .bb-now-row:first-of-type{border-top:0}
+  .bb-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .bb-pair{padding:12px 14px;border-radius:14px;background:var(--fs-bg);border:1px solid transparent;min-width:0}
+  .bb-pair.star{background:var(--fs-good-bg);border-color:rgba(47,107,79,.25)}
+  .bb-pair .hd{display:flex;justify-content:space-between;gap:6px;align-items:center;font:700 14.5px/1.35 var(--f-head)}
+  .bb-pair .flow{margin-top:6px;font:600 13.5px/1.45 var(--f-head);color:var(--fs-ink)}
+  .bb-pair .flow i{font-style:normal;color:var(--fs-muted);margin:0 4px}
+  .bb-pair small{display:block;margin-top:4px;font-size:12.5px;line-height:1.5;color:var(--fs-ink-2)}
+  .bb-acts{display:flex;gap:10px;flex-wrap:wrap}
+  @media (max-width:760px){
+    .bb-dirs{grid-template-columns:minmax(0,1fr);gap:8px}
+    .bb-dir{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center}
+    .bb-score{padding:16px;gap:14px}
+    .bb-ring{width:80px;height:80px}
+    .bb-ring b{font-size:24px}
+    .bb-score .t{font-size:16.5px}
+    .bb-pairs{grid-template-columns:minmax(0,1fr)}
+    .bb-acts{width:100%;flex-direction:column}
+    .bb-acts>*{width:100%}
+  }
+</style>
+
+<script>
+  import { analyzeKitchenAltarAndRemedy, type Gender, type DirectionId } from '@/lib/fengshui-part3-core';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const inNam = $('bb-nam') as HTMLInputElement;
+  const sel = { cua: $('bb-cua') as HTMLSelectElement, bep: $('bb-bep') as HTMLSelectElement, tho: $('bb-tho') as HTMLSelectElement };
+  const boxes = [...document.querySelectorAll<HTMLInputElement>('.bb-taboos input')];
+  const DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  const st = { gioi: 'male' as Gender };
+
+  // URL: ?nam=1990&gioi=nam|nu&cua=SW&bep=E&tho=N&loi=id1,id2
+  const q = new URLSearchParams(location.search);
+  const qn = Number(q.get('nam')); if (qn >= 1920 && qn <= 2030) inNam.value = String(qn);
+  if (q.get('gioi') === 'nu') st.gioi = 'female';
+  (['cua', 'bep', 'tho'] as const).forEach((k) => { if (DIRS.includes(q.get(k) || '')) sel[k].value = q.get(k)!; });
+  const qloi = (q.get('loi') || '').split(',');
+  boxes.forEach((b) => (b.checked = qloi.includes(b.value)));
+  const setSeg = () => document.querySelectorAll<HTMLButtonElement>('[data-seg="gioi"] button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === st.gioi)));
+  setSeg();
+
+  const ring = (score: number) => {
+    const c = 2 * Math.PI * 42, off = c * (1 - score / 100);
+    const col = score >= 85 ? '#2F6B4F' : score >= 65 ? '#C89B2B' : '#B85D43';
+    return `<div class="bb-ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="42" fill="none" stroke="#EDE7DC" stroke-width="9"/><circle cx="50" cy="50" r="42" fill="none" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><b>${score}</b></div>`;
+  };
+
+  const render = (syncUrl: boolean) => {
+    const nam = Math.round(Number(inNam.value));
+    const ok = nam >= 1920 && nam <= 2030;
+    $('bb-err').hidden = ok; inNam.classList.toggle('is-error', !ok);
+    if (!ok) return;
+    const checked = boxes.filter((b) => b.checked).map((b) => b.value);
+    $('bb-cnt').textContent = `${checked.length}/${boxes.length}`;
+
+    const r = analyzeKitchenAltarAndRemedy({
+      birthYear: nam, gender: st.gioi,
+      currentDoorDir: (sel.cua.value || undefined) as DirectionId | undefined,
+      currentKitchenFaceDir: (sel.bep.value || undefined) as DirectionId | undefined,
+      currentAltarFaceDir: (sel.tho.value || undefined) as DirectionId | undefined,
+      checkedTabooIds: checked,
+    });
+    const o = r.ownerProfile;
+
+    $('bb-score').innerHTML = ring(r.layoutScore)
+      + `<div><span class="fs-eyebrow" style="margin-bottom:4px">Điểm mặt bằng · Cung ${o.cungPhi} (${o.groupLabel})</span><b class="t">${r.layoutGrade.label}</b>`
+      + `<p>${checked.length || sel.bep.value || sel.tho.value || sel.cua.value ? `Đã trừ điểm theo ${r.triggeredTaboos.length} lỗi mặt bằng${[sel.cua, sel.bep, sel.tho].some((s) => s.value) ? ' và hướng hiện tại đã chọn' : ''}.` : 'Tích các lỗi mặt bằng đang gặp hoặc chọn hướng hiện tại để chấm điểm căn nhà của anh chị.'}</p></div>`;
+
+    const fx = $('bb-fix');
+    fx.hidden = r.triggeredTaboos.length === 0;
+    if (!fx.hidden) fx.innerHTML = `<span class="fs-eyebrow">Cách hóa giải từng lỗi</span><ol>${r.triggeredTaboos.map((t: any) => `<li><b>${t.label}<em>−${t.penalty}</em></b><span>${t.why}</span><span><strong>Cách xử lý:</strong> ${t.remedy}</span></li>`).join('')}</ol>`;
+
+    const cc = r.currentCheck;
+    const now = $('bb-now');
+    const rows: string[] = [];
+    if (cc.door) rows.push(`<div class="bb-now-row"><span>Cửa chính hướng <b>${cc.door.label}</b></span><span class="fs-pill ${cc.door.isGood ? 'good' : 'bad'}">${cc.door.starLabel}</span></div>`);
+    if (cc.kitchenVerdict) rows.push(`<div class="bb-now-row"><span>${cc.kitchenVerdict}</span><span class="fs-pill ${cc.kitchen!.isGood ? 'good' : 'bad'}">${cc.kitchen!.starLabel}</span></div>`);
+    if (cc.altarVerdict) rows.push(`<div class="bb-now-row"><span>${cc.altarVerdict}</span><span class="fs-pill ${cc.altar!.isGood ? 'good' : 'bad'}">${cc.altar!.starLabel}</span></div>`);
+    now.hidden = rows.length === 0;
+    now.innerHTML = '<span class="fs-eyebrow">Hướng hiện tại</span>' + rows.join('');
+
+    const kp = [...r.kitchenPairs].sort((a, b) => Number(b.isNaturalOpposite) - Number(a.isNaturalOpposite));
+    $('bb-kitchen').innerHTML = kp.map((p) => `<div class="bb-pair${p.isNaturalOpposite ? ' star' : ''}"><div class="hd"><span>${p.isNaturalOpposite ? '★ ' : ''}Lưng bếp tựa ${p.seatLabel.split(' (')[0]}</span></div><div class="flow">Tọa ${p.seatLabel}<i>→</i>Hướng ${p.faceLabel}</div><small>${p.note}</small></div>`).join('');
+    $('bb-altar').innerHTML = r.altarOptions.map((a) => `<div class="bb-pair${a.priority === 'Ưu tiên hàng đầu' ? ' star' : ''}"><div class="hd"><span>Quay mặt về ${a.faceLabel}</span><span class="fs-pill ${a.priority === 'Ưu tiên hàng đầu' ? 'ac' : 'good'}">${a.priority}</span></div><small>${a.seatNote}</small></div>`).join('');
+
+    if (syncUrl) {
+      const p = new URLSearchParams();
+      p.set('nam', String(nam)); p.set('gioi', st.gioi === 'male' ? 'nam' : 'nu');
+      if (sel.cua.value) p.set('cua', sel.cua.value);
+      if (sel.bep.value) p.set('bep', sel.bep.value);
+      if (sel.tho.value) p.set('tho', sel.tho.value);
+      if (checked.length) p.set('loi', checked.join(','));
+      history.replaceState(null, '', `${location.pathname}?${p}`);
+    }
+  };
+
+  const track = (action: string) => (window as any).mrtTrack?.('fengshui_interact', { tool: 'bep_ban_tho', action });
+  document.querySelector('[data-seg="gioi"]')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-val]');
+    if (!b) return;
+    st.gioi = b.dataset.val as Gender; setSeg(); render(true);
+  });
+  inNam.addEventListener('input', () => render(true));
+  Object.values(sel).forEach((s) => s.addEventListener('change', () => { render(true); track('direction'); }));
+  boxes.forEach((b) => b.addEventListener('change', () => { render(true); track('taboo'); }));
+
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      render(true);
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', location.href); }
+    })
+  );
+
+  render(false);
+</script>

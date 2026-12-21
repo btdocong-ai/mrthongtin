@@ -1,0 +1,305 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import FsSiblings from '@/components/cong-cu/FsSiblings.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import './_tk.css';
+import './_fs.css';
+---
+<BaseLayout title="Xem ngày đẹp đặt cọc, ký HĐMB, nhập trạch" description="Lọc ngày Hoàng Đạo trong tháng theo tuổi gia chủ cho đặt cọc, ký hợp đồng mua bán, công chứng và nhập trạch. Tự loại ngày xung tuổi, Tam Nương, Nguyệt Kỵ, Sát Chủ, Thụ Tử; gợi ý giờ đẹp trong giờ hành chính.">
+  <div class="wrap fs-ed">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Xem ngày đẹp' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Phong thủy và xây dựng</span>
+        <h1 style="margin-top:12px">Xem ngày đẹp Cọc · Ký HĐMB · Nhập trạch</h1>
+        <p>Lọc ngày Hoàng Đạo trong tháng theo tuổi gia chủ và đúng việc cần làm, tự loại ngày kỵ, ưu tiên giờ đẹp rơi vào giờ làm việc của ngân hàng và phòng công chứng.</p>
+      </div>
+      <div class="out-acts hide-m">
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="fs-tool">
+      <form class="bento fs-form" id="nd-form" onsubmit="return false">
+        <div class="fs-seg tall nd-purpose" role="group" aria-label="Việc cần làm" data-seg="purpose">
+          <button type="button" data-val="deposit" aria-pressed="true">Đặt cọc<small>Giữ chỗ</small></button>
+          <button type="button" data-val="sign_contract" aria-pressed="false">Ký HĐMB<small>Công chứng</small></button>
+          <button type="button" data-val="move_in" aria-pressed="false">Nhập trạch<small>Nhận nhà</small></button>
+        </div>
+        <div class="fs-duo">
+          <div class="fs-field">
+            <label class="fs-lab" for="nd-nam">Năm sinh gia chủ</label>
+            <input class="fs-inp" id="nd-nam" type="number" inputmode="numeric" min="1930" max="2010" value="1990" />
+          </div>
+          <div class="fs-field">
+            <label class="fs-lab" for="nd-thang">Tháng / Năm</label>
+            <select class="fs-sel" id="nd-thang"></select>
+          </div>
+        </div>
+        <small class="fs-err" id="nd-err" hidden>Năm sinh cần từ 1930 đến 2010.</small>
+        <label class="ct-switch" id="nd-sw-biz" hidden>
+          <input type="checkbox" id="nd-biz" checked />
+          <span class="sw" aria-hidden="true"></span>
+          <span>Chỉ lọc ngày làm việc (tránh Chủ nhật)</span>
+        </label>
+        <label class="ct-switch" id="nd-sw-wk" hidden>
+          <input type="checkbox" id="nd-wk" />
+          <span class="sw" aria-hidden="true"></span>
+          <span>Ưu tiên cuối tuần (Thứ 7, Chủ nhật)</span>
+        </label>
+        <small class="fs-hint" id="nd-note"></small>
+      </form>
+
+      <div class="fs-out" aria-live="polite">
+        <div class="nd-stats" id="nd-stats"></div>
+
+        <div class="bento fs-card">
+          <div class="nd-view-hd">
+            <span class="fs-eyebrow" id="nd-month" style="margin:0"></span>
+            <div class="fs-seg sm nd-view" role="group" aria-label="Cách xem" data-seg="view">
+              <button type="button" data-val="list" aria-pressed="true">Danh sách đẹp</button>
+              <button type="button" data-val="cal" aria-pressed="false">Lịch cả tháng</button>
+            </div>
+          </div>
+          <div id="nd-list" class="nd-list"></div>
+          <div id="nd-cal" hidden>
+            <div class="nd-cal" id="nd-cal-grid" role="group" aria-label="Lịch cả tháng, bấm vào ngày để xem lý do"></div>
+            <div class="nd-lg"><span><i class="r-dai_cat"></i>Đại cát</span><span><i class="r-tot"></i>Ngày tốt</span><span><i class="r-trung_binh"></i>Bình thường</span><span><i class="r-tranh"></i>Nên tránh</span></div>
+            <div class="nd-day" id="nd-day"></div>
+          </div>
+        </div>
+
+        <div class="bento fs-card nd-check">
+          <span class="fs-eyebrow" id="nd-check-t">Checklist trước khi đặt cọc</span>
+          <ul class="nd-cl" id="nd-cl"></ul>
+          <a class="fs-btn" href={links.zalo} target={links.isZaloExternal ? '_blank' : undefined} rel="noopener" id="nd-zalo"><Icon name="phone" /><span>Gửi lịch này qua Zalo để tôi hỗ trợ thủ tục</span></a>
+          <a class="fs-btn-line nd-pj" href={routes.traCuu({ loai: 'Chung cư' })}>Chưa chọn được căn? Xem dự án đang mở bán</a>
+        </div>
+
+        <p class="disclaim">Xem ngày theo Ngọc Hạp Thông Thư (12 Trực tính theo tháng âm lịch, sao Hoàng Đạo, ngày kỵ dân gian), lịch âm thiên văn múi giờ Việt Nam. Chỉ để tham khảo, pháp lý và tiến độ thanh toán quan trọng hơn ngày giờ.</p>
+      </div>
+    </div>
+
+    <FsSiblings current="ngay" />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .nd-purpose button{padding:0 4px}
+
+  .nd-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .nd-stat{padding:16px 18px;border-radius:18px;background:var(--fs-card);border:1px solid var(--fs-line)}
+  .nd-stat small{display:block;font-size:13px;color:var(--fs-muted)}
+  .nd-stat b{display:block;margin-top:2px;font:800 28px/1.15 var(--f-head);font-variant-numeric:tabular-nums}
+  .nd-stat span{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--fs-ink-2)}
+  .nd-stat.ac{background:var(--fs-ink);border-color:var(--fs-ink)} .nd-stat.ac small,.nd-stat.ac span{color:#CFC8BF} .nd-stat.ac b{color:#fff}
+
+  .nd-view-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .nd-view{min-width:250px}
+  .nd-list{display:flex;flex-direction:column;gap:10px}
+  .nd-item{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;padding:14px;border-radius:16px;border:1px solid var(--fs-line);background:#fff}
+  .nd-item.dai_cat{border-color:rgba(184,93,67,.45);background:#FFFBF8}
+  .nd-date{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px;border-radius:12px;background:var(--fs-bg);text-align:center}
+  .nd-item.dai_cat .nd-date{background:var(--fs-ac);color:#fff}
+  .nd-date small{font:700 12px/1.2 var(--f-head);opacity:.85}
+  .nd-date b{font:800 30px/1.05 var(--f-head);font-variant-numeric:tabular-nums}
+  .nd-date span{font-size:11.5px;opacity:.85}
+  .nd-body{min-width:0}
+  .nd-body .t{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:700 15.5px/1.35 var(--f-head)}
+  .nd-body .sub{margin-top:3px;font-size:13.5px;color:var(--fs-ink-2)}
+  .nd-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .nd-hours{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .nd-hours span{padding:5px 10px;border-radius:999px;background:var(--fs-good-bg);color:var(--fs-good);font:700 12.5px/1.2 var(--f-head);font-variant-numeric:tabular-nums}
+  .nd-hours em{font-style:normal;font-size:12px;color:var(--fs-muted);align-self:center}
+  .nd-empty{padding:16px;border-radius:14px;background:var(--fs-bg);font-size:14.5px;line-height:1.6;color:var(--fs-ink-2)}
+
+  .nd-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .nd-cal .wd{text-align:center;font:700 12px/1 var(--f-head);color:var(--fs-muted);padding:6px 0}
+  .nd-cal button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:54px;border:1px solid transparent;border-radius:10px;cursor:pointer;font:inherit;color:var(--fs-ink)}
+  .nd-cal button b{font:800 16px/1 var(--f-head);font-variant-numeric:tabular-nums}
+  .nd-cal button small{font-size:10.5px;color:inherit;opacity:.75}
+  .nd-cal button.past{opacity:.45}
+  .nd-cal button[aria-pressed="true"]{border-color:var(--fs-ink);box-shadow:0 0 0 1px var(--fs-ink)}
+  .r-dai_cat{background:var(--fs-ac)!important;color:#fff!important}
+  .r-tot{background:#F1D9CF!important;color:#8F4632!important}
+  .r-trung_binh{background:var(--fs-bg)!important}
+  .r-tranh{background:#E2DDD7!important;color:#7C766F!important}
+  .nd-lg{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;color:var(--fs-ink-2)}
+  .nd-lg span{display:inline-flex;align-items:center;gap:5px}
+  .nd-lg i{width:12px;height:12px;border-radius:3px}
+  .nd-day{margin-top:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--fs-line);background:#fff;font-size:14.5px;line-height:1.6;color:var(--fs-ink-2)}
+  .nd-day b.t{display:block;font:800 17px/1.35 var(--f-head);color:var(--fs-ink)}
+  .nd-day ul{margin:6px 0 0;padding-left:18px}
+
+  .nd-check{display:flex;flex-direction:column;gap:12px}
+  .nd-cl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+  .nd-cl li{position:relative;padding-left:28px;font-size:14.5px;line-height:1.6;color:var(--fs-ink-2)}
+  .nd-cl li::before{content:'';position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:5px;border:2px solid var(--fs-ac)}
+  .nd-check .fs-btn,.nd-check .fs-btn-line{align-self:flex-start}
+
+  @media (max-width:760px){
+    .nd-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+    .nd-stat{padding:12px 10px;border-radius:14px}
+    .nd-stat b{font-size:22px}
+    .nd-stat small{font-size:11.5px}
+    .nd-stat span{display:none}
+    .nd-view{min-width:0;width:100%}
+    .nd-item{grid-template-columns:72px minmax(0,1fr);gap:10px;padding:12px}
+    .nd-date b{font-size:24px}
+    .nd-cal{gap:3px}
+    .nd-cal button{min-height:48px;border-radius:8px}
+    .nd-cal button b{font-size:14.5px}
+    .nd-cal button small{font-size:9.5px}
+    .nd-check .fs-btn,.nd-check .fs-btn-line{align-self:stretch;width:100%}
+  }
+</style>
+
+<script>
+  import { findAuspiciousDates, type DatePurposeId, type EvaluatedDay } from '@/lib/floor-unit-and-dates-core';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const inNam = $('nd-nam') as HTMLInputElement;
+  const selM = $('nd-thang') as HTMLSelectElement;
+  const inBiz = $('nd-biz') as HTMLInputElement;
+  const inWk = $('nd-wk') as HTMLInputElement;
+  const PURPOSES: DatePurposeId[] = ['deposit', 'sign_contract', 'move_in'];
+  const st = { purpose: 'deposit' as DatePurposeId, view: 'list', sel: '' };
+
+  // Tháng chọn được: tháng này + 12 tháng tới (mặc định tháng này, cuối tháng thì sang tháng sau)
+  const now = new Date();
+  const todayKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  for (let i = 0; i < 13; i++) {
+    const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+    const o = document.createElement('option');
+    o.value = `${d.getFullYear()}-${d.getMonth() + 1}`;
+    o.textContent = `${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+    selM.appendChild(o);
+  }
+  const daysLeft = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate() - now.getDate();
+  selM.selectedIndex = daysLeft < 7 ? 1 : 0;
+
+  // URL: ?nam=1990&viec=coc|ky|nhap&thang=2027-1&cn=1&ct=1
+  const PKEY: Record<DatePurposeId, string> = { deposit: 'coc', sign_contract: 'ky', move_in: 'nhap' };
+  const q = new URLSearchParams(location.search);
+  const qn = Number(q.get('nam')); if (qn >= 1930 && qn <= 2010) inNam.value = String(qn);
+  const qp = PURPOSES.find((p) => PKEY[p] === q.get('viec')); if (qp) st.purpose = qp;
+  if ([...selM.options].some((o) => o.value === q.get('thang'))) selM.value = q.get('thang')!;
+  if (q.get('cn') === '1') inBiz.checked = false;
+  if (q.get('ct') === '1') inWk.checked = true;
+
+  const setSeg = (name: string, val: string) => document.querySelectorAll<HTMLButtonElement>(`[data-seg="${name}"] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === val)));
+  const HOURS_LABEL: Record<DatePurposeId, string> = { deposit: 'Giờ đẹp trong giờ hành chính', sign_contract: 'Giờ đẹp trong giờ hành chính', move_in: 'Giờ đẹp buổi sáng' };
+  const CHECK_T: Record<DatePurposeId, string> = { deposit: 'Checklist trước khi đặt cọc', sign_contract: 'Checklist trước khi ký HĐMB', move_in: 'Checklist ngày nhập trạch' };
+
+  const dayDetail = (d: EvaluatedDay) => {
+    const reasons = d.disqualifyReasons.length
+      ? `<ul>${d.disqualifyReasons.map((x) => `<li>${x}</li>`).join('')}</ul>`
+      : '';
+    const why = d.rating === 'tranh' ? 'Ngày này bị loại vì:' : d.rating === 'trung_binh' ? `Ngày bình thường: ${d.isHoangDao ? 'có' : 'không phải'} ngày Hoàng Đạo, ${d.trucName} chưa đủ đẹp cho việc này.` : `${d.ratingLabel}: ngày ${d.spiritName}${d.isHoangDao ? ' (Hoàng Đạo)' : ''}, ${d.trucName}.`;
+    return `<b class="t">${d.weekdayLabel}, ${d.solarDisplay} · ${d.lunarDisplay}</b>Ngày ${d.dayCanChi} · ${d.spiritName}${d.isHoangDao ? ' (Hoàng Đạo)' : ' (Hắc Đạo)'} · ${d.trucName}: ${d.trucNote}<br/>${why}${reasons}`
+      + (d.rating !== 'tranh' ? `<div class="nd-hours"><em>Giờ Hoàng Đạo:</em>${d.goodHoursAll.map((h) => `<span>${h.chi} ${h.range}</span>`).join('')}</div>` : '');
+  };
+
+  const render = (syncUrl: boolean) => {
+    const nam = Math.round(Number(inNam.value));
+    const ok = nam >= 1930 && nam <= 2010;
+    $('nd-err').hidden = ok; inNam.classList.toggle('is-error', !ok);
+    if (!ok) return;
+    const [y, m] = selM.value.split('-').map(Number);
+    setSeg('purpose', st.purpose); setSeg('view', st.view);
+    $('nd-sw-biz').hidden = st.purpose !== 'sign_contract';
+    $('nd-sw-wk').hidden = st.purpose !== 'move_in';
+
+    const r = findAuspiciousDates({
+      ownerBirthYear: nam, year: y, month: m, purpose: st.purpose,
+      onlyBusinessDays: st.purpose === 'sign_contract' ? inBiz.checked : false,
+      preferWeekends: st.purpose === 'move_in' ? inWk.checked : false,
+    });
+    $('nd-note').textContent = r.purposeMeta.practicalNote;
+
+    // Bỏ ngày đã qua khỏi danh sách (tháng hiện tại)
+    const upcoming = r.recommendedDays.filter((d) => d.solarDate >= todayKey);
+    const pastCut = r.recommendedDays.length - upcoming.length;
+    const daiCat = upcoming.filter((d) => d.rating === 'dai_cat').length;
+    $('nd-stats').innerHTML = `<div class="nd-stat ac"><small>Ngày đẹp</small><b>${upcoming.length}</b><span>${pastCut ? `Còn lại từ hôm nay (đã qua ${pastCut} ngày)` : 'Phù hợp việc đã chọn'}</span></div>`
+      + `<div class="nd-stat"><small>Đại cát</small><b>${daiCat}</b><span>Hoàng Đạo, Trực đẹp, hợp tuổi</span></div>`
+      + `<div class="nd-stat"><small>Đã loại</small><b>${r.summary.avoidCount}</b><span>Xung tuổi (ngày ${r.owner.avoidDayChi}), Tam Nương, Nguyệt Kỵ, Sát Chủ, Thụ Tử</span></div>`;
+    $('nd-month').textContent = `${r.monthLabel} · Gia chủ ${r.owner.birthYear} (${r.owner.canChi})`;
+
+    $('nd-list').innerHTML = upcoming.length
+      ? upcoming.map((d) => {
+          const [dd] = d.solarDisplay.split('/');
+          return `<article class="nd-item ${d.rating}"><div class="nd-date"><small>${d.weekdayLabel}</small><b>${dd}</b><span>${d.lunarDisplay}</span></div>`
+            + `<div class="nd-body"><div class="t">${d.weekdayLabel}, ${d.solarDisplay}<span class="fs-pill ${d.rating === 'dai_cat' ? 'ac' : 'good'}">${d.ratingLabel}</span></div>`
+            + `<div class="sub">Ngày ${d.dayCanChi} · ${d.lunarDisplay}</div>`
+            + `<div class="nd-tags"><span class="fs-pill good">${d.spiritName}</span><span class="fs-pill mid">${d.trucName}</span>${/Hợp/.test(d.compatibilityTag) ? `<span class="fs-pill ac">${d.compatibilityTag}</span>` : ''}</div>`
+            + `<div class="nd-hours"><em>${HOURS_LABEL[st.purpose]}:</em>${d.recommendedHours.map((h) => `<span>${h.chi} ${h.range}</span>`).join('')}</div></div></article>`;
+        }).join('')
+      : `<div class="nd-empty">Tháng này không còn ngày đẹp phù hợp${st.purpose === 'sign_contract' && inBiz.checked ? ' vào ngày làm việc' : ''}. Anh chị chọn tháng kế tiếp, hoặc xem "Lịch cả tháng" để thấy lý do từng ngày.</div>`;
+
+    // Lịch cả tháng: tuần bắt đầu Thứ Hai
+    const first = r.allDays[0].weekday;
+    const lead = (first + 6) % 7;
+    if (!st.sel || !r.allDays.some((d) => d.solarDate === st.sel)) st.sel = (upcoming[0] ?? r.allDays.find((d) => d.solarDate >= todayKey) ?? r.allDays[0]).solarDate;
+    $('nd-cal-grid').innerHTML = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'].map((w) => `<span class="wd">${w}</span>`).join('')
+      + '<span></span>'.repeat(lead)
+      + r.allDays.map((d) => `<button type="button" class="r-${d.rating}${d.solarDate < todayKey ? ' past' : ''}" data-day="${d.solarDate}" aria-pressed="${d.solarDate === st.sel}" aria-label="${d.solarDisplay}, ${d.ratingLabel}"><b>${Number(d.solarDisplay.slice(0, 2))}</b><small>${d.lunarDay === 1 ? `${d.lunarDay}/${d.lunarMonth}` : d.lunarDay}</small></button>`).join('');
+    const sel = r.allDays.find((d) => d.solarDate === st.sel)!;
+    $('nd-day').innerHTML = dayDetail(sel);
+    $('nd-list').hidden = st.view !== 'list';
+    $('nd-cal').hidden = st.view !== 'cal';
+    lastDays = r.allDays;
+
+    $('nd-check-t').textContent = CHECK_T[st.purpose];
+    $('nd-cl').innerHTML = r.purposeMeta.checklist.map((c) => `<li>${c}</li>`).join('');
+
+    if (syncUrl) {
+      const p = new URLSearchParams();
+      p.set('nam', String(nam)); p.set('viec', PKEY[st.purpose]); p.set('thang', selM.value);
+      if (st.purpose === 'sign_contract' && !inBiz.checked) p.set('cn', '1');
+      if (st.purpose === 'move_in' && inWk.checked) p.set('ct', '1');
+      history.replaceState(null, '', `${location.pathname}?${p}`);
+    }
+  };
+  let lastDays: EvaluatedDay[] = [];
+
+  const track = (action: string) => (window as any).mrtTrack?.('fengshui_interact', { tool: 'ngay_dep', action });
+
+  document.querySelector('[data-seg="purpose"]')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-val]');
+    if (!b) return;
+    st.purpose = b.dataset.val as DatePurposeId; render(true); track('purpose_' + PKEY[st.purpose]);
+  });
+  document.querySelector('[data-seg="view"]')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-val]');
+    if (!b) return;
+    st.view = b.dataset.val!; render(false); track('view_' + st.view);
+  });
+  $('nd-cal-grid').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-day]');
+    if (!b) return;
+    st.sel = b.dataset.day!;
+    document.querySelectorAll<HTMLButtonElement>('#nd-cal-grid [data-day]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const d = lastDays.find((x) => x.solarDate === st.sel);
+    if (d) $('nd-day').innerHTML = dayDetail(d);
+  });
+  inNam.addEventListener('input', () => render(true));
+  selM.addEventListener('change', () => { st.sel = ''; render(true); track('month'); });
+  inBiz.addEventListener('change', () => render(true));
+  inWk.addEventListener('change', () => render(true));
+  $('nd-zalo').addEventListener('click', () => track('zalo_lich'));
+
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      render(true);
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', location.href); }
+    })
+  );
+
+  render(false);
+</script>

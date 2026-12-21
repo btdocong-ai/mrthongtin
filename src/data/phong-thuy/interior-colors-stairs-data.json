@@ -1,0 +1,438 @@
+{
+  "can": [
+    "Giáp",
+    "Ất",
+    "Bính",
+    "Đinh",
+    "Mậu",
+    "Kỷ",
+    "Canh",
+    "Tân",
+    "Nhâm",
+    "Quý"
+  ],
+  "chi": [
+    "Tý",
+    "Sửu",
+    "Dần",
+    "Mão",
+    "Thìn",
+    "Tỵ",
+    "Ngọ",
+    "Mùi",
+    "Thân",
+    "Dậu",
+    "Tuất",
+    "Hợi"
+  ],
+  "napAm30": [
+    {
+      "name": "Hải Trung Kim",
+      "element": "Kim"
+    },
+    {
+      "name": "Lư Trung Hỏa",
+      "element": "Hỏa"
+    },
+    {
+      "name": "Đại Lâm Mộc",
+      "element": "Mộc"
+    },
+    {
+      "name": "Lộ Bàng Thổ",
+      "element": "Thổ"
+    },
+    {
+      "name": "Kiếm Phong Kim",
+      "element": "Kim"
+    },
+    {
+      "name": "Sơn Đầu Hỏa",
+      "element": "Hỏa"
+    },
+    {
+      "name": "Giản Hạ Thủy",
+      "element": "Thủy"
+    },
+    {
+      "name": "Thành Đầu Thổ",
+      "element": "Thổ"
+    },
+    {
+      "name": "Bạch Lạp Kim",
+      "element": "Kim"
+    },
+    {
+      "name": "Dương Liễu Mộc",
+      "element": "Mộc"
+    },
+    {
+      "name": "Tuyền Trung Thủy",
+      "element": "Thủy"
+    },
+    {
+      "name": "Ốc Thượng Thổ",
+      "element": "Thổ"
+    },
+    {
+      "name": "Tích Lịch Hỏa",
+      "element": "Hỏa"
+    },
+    {
+      "name": "Tùng Bách Mộc",
+      "element": "Mộc"
+    },
+    {
+      "name": "Trường Lưu Thủy",
+      "element": "Thủy"
+    },
+    {
+      "name": "Sa Trung Kim",
+      "element": "Kim"
+    },
+    {
+      "name": "Sơn Hạ Hỏa",
+      "element": "Hỏa"
+    },
+    {
+      "name": "Bình Địa Mộc",
+      "element": "Mộc"
+    },
+    {
+      "name": "Bích Thượng Thổ",
+      "element": "Thổ"
+    },
+    {
+      "name": "Kim Bạch Kim",
+      "element": "Kim"
+    },
+    {
+      "name": "Phú Đăng Hỏa",
+      "element": "Hỏa"
+    },
+    {
+      "name": "Thiên Hà Thủy",
+      "element": "Thủy"
+    },
+    {
+      "name": "Đại Trạch Thổ",
+      "element": "Thổ"
+    },
+    {
+      "name": "Thoa Xuyến Kim",
+      "element": "Kim"
+    },
+    {
+      "name": "Tang Đố Mộc",
+      "element": "Mộc"
+    },
+    {
+      "name": "Đại Khê Thủy",
+      "element": "Thủy"
+    },
+    {
+      "name": "Sa Trung Thổ",
+      "element": "Thổ"
+    },
+    {
+      "name": "Thiên Thượng Hỏa",
+      "element": "Hỏa"
+    },
+    {
+      "name": "Thạch Lựu Mộc",
+      "element": "Mộc"
+    },
+    {
+      "name": "Đại Hải Thủy",
+      "element": "Thủy"
+    }
+  ],
+  "palettesByElement": {
+    "Kim": {
+      "supportElement": "Thổ",
+      "avoidElement": "Hỏa",
+      "principle": "Thổ sinh Kim · Kim hợp Kim — Ưu tiên nền kem đá vôi, trắng ấm, cát sáng và điểm nhấn kim loại champagne hoặc đá vân mây.",
+      "ratio60Wall": [
+        {
+          "name": "Trắng Kem Đá Vôi",
+          "hex": "#F5F2EB",
+          "material": "Sơn tường mờ / Sơn hiệu ứng"
+        },
+        {
+          "name": "Ghi Sáng Tinh Khiết",
+          "hex": "#E8E6E1",
+          "material": "Trần & mảng tường phòng khách"
+        }
+      ],
+      "ratio30Furniture": [
+        {
+          "name": "Cát Ấm (Sand Beige)",
+          "hex": "#C9B39B",
+          "material": "Gỗ sồi sáng / Da bọc sofa"
+        },
+        {
+          "name": "Nâu Nhat (Warm Taupe)",
+          "hex": "#9C8B7A",
+          "material": "Tủ bếp dưới / Rèm vải bố"
+        }
+      ],
+      "ratio10Accent": [
+        {
+          "name": "Vàng Champagne",
+          "hex": "#C5A059",
+          "material": "Nẹp inox, tay nắm, đèn thả"
+        },
+        {
+          "name": "Xám Than Chì",
+          "hex": "#2E3033",
+          "material": "Khung kính, chân bàn"
+        }
+      ],
+      "avoidColors": [
+        "Đỏ tươi rực (#DC2626)",
+        "Cam chói (#F97316)",
+        "Hồng cánh sen đậm"
+      ],
+      "recommendedMaterials": [
+        "Đá Marble trắng vân mây",
+        "Inox mạ PVD màu champagne/bạc xước",
+        "Gỗ sồi tự nhiên phủ mờ",
+        "Gốm men kem"
+      ],
+      "styleSuggestion": "Modern Luxury tối giản hoặc Editorial Architectural (rất sang và giữ giá khi bán lại)."
+    },
+    "Mộc": {
+      "supportElement": "Thủy",
+      "avoidElement": "Kim",
+      "principle": "Thủy sinh Mộc · Mộc hợp Mộc — Ưu tiên không gian mở nhiều ánh sáng, gỗ tự nhiên ấm kết hợp điểm nhấn xanh rêu/xanh navy trầm.",
+      "ratio60Wall": [
+        {
+          "name": "Trắng Sứ Ấm",
+          "hex": "#F6F5F0",
+          "material": "Sơn tường nền sáng thoáng"
+        },
+        {
+          "name": "Xám Xanh Rất Nhạt",
+          "hex": "#E6ECEA",
+          "material": "Mảng tường đầu giường / phòng làm việc"
+        }
+      ],
+      "ratio30Furniture": [
+        {
+          "name": "Gỗ Óc Chó / Sồi Ấm",
+          "hex": "#8B684C",
+          "material": "Sàn gỗ, hệ tủ, bàn ăn"
+        },
+        {
+          "name": "Xanh Ô-liu Trầm",
+          "hex": "#5F6F52",
+          "material": "Tủ bếp, ghế armchair hoặc vách nhấn"
+        }
+      ],
+      "ratio10Accent": [
+        {
+          "name": "Xanh Navy Sâu",
+          "hex": "#1E3A5F",
+          "material": "Gối tựa, thảm phòng khách, tranh"
+        },
+        {
+          "name": "Đen Than Mờ",
+          "hex": "#232629",
+          "material": "Đèn rọi ray, phụ kiện tối giản"
+        }
+      ],
+      "avoidColors": [
+        "Trắng lạnh ánh xanh quá nhiều",
+        "Bề mặt kim loại bóng gương dày đặc"
+      ],
+      "recommendedMaterials": [
+        "Gỗ tự nhiên (Sồi, Óc chó, Tần bì)",
+        "Mây tre đan thủ công",
+        "Vải Linen thô",
+        "Cây xanh nội thất tán lớn"
+      ],
+      "styleSuggestion": "Japandi, Organic Modern hoặc Indochine đương đại."
+    },
+    "Thủy": {
+      "supportElement": "Kim",
+      "avoidElement": "Thổ",
+      "principle": "Kim sinh Thủy · Thủy hợp Thủy — Ưu tiên nền trắng/ghi sáng thanh lịch kết hợp xanh lam trầm, kính trong và đường cong mềm mại.",
+      "ratio60Wall": [
+        {
+          "name": "Trắng Ngọc Trai",
+          "hex": "#F4F6F8",
+          "material": "Sơn tường phòng khách & hành lang"
+        },
+        {
+          "name": "Xám Bạc Nhạt",
+          "hex": "#DFE4EA",
+          "material": "Tường nhấn hoặc đá ốp vách TV"
+        }
+      ],
+      "ratio30Furniture": [
+        {
+          "name": "Xanh Cổ Vịt Trầm",
+          "hex": "#2C4C5B",
+          "material": "Sofa vải nỉ hoặc tủ bếp dưới"
+        },
+        {
+          "name": "Gỗ Xám Khói",
+          "hex": "#8D9297",
+          "material": "Hệ tủ áo, bàn trà, rèm voan"
+        }
+      ],
+      "ratio10Accent": [
+        {
+          "name": "Xanh Cobalt Trầm",
+          "hex": "#1D4E89",
+          "material": "Đồ decor gốm, tranh trừu tượng"
+        },
+        {
+          "name": "Bạc Chrome Mờ",
+          "hex": "#B0B7BF",
+          "material": "Tay nắm tủ, khung gương, chân đèn"
+        }
+      ],
+      "avoidColors": [
+        "Vàng nghệ đậm",
+        "Nâu đất quá dày đặc toàn bộ tường"
+      ],
+      "recommendedMaterials": [
+        "Kính sọc / Kính trong suốt",
+        "Đá thạch anh trắng vân xám",
+        "Kim loại ánh bạc/titan",
+        "Vải nhung hoặc nỉ mịn"
+      ],
+      "styleSuggestion": "Contemporary tối giản hoặc Coastal thanh lịch."
+    },
+    "Hỏa": {
+      "supportElement": "Mộc",
+      "avoidElement": "Thủy",
+      "principle": "Mộc sinh Hỏa · Hỏa hợp Hỏa — Dùng gỗ ấm và xanh lá dịu làm nền nuôi Hỏa, tiết chế đỏ gắt bằng sắc Đất Nung Trầm (Terracotta) sang trọng.",
+      "ratio60Wall": [
+        {
+          "name": "Kem Vani Ấm",
+          "hex": "#F7F3EA",
+          "material": "Sơn tường chính giúp cân bằng nhiệt"
+        },
+        {
+          "name": "Be Đá Vôi Nhạt",
+          "hex": "#EDE6DA",
+          "material": "Trần & hành lang"
+        }
+      ],
+      "ratio30Furniture": [
+        {
+          "name": "Gỗ Tự Nhiên Mật Ong",
+          "hex": "#A47551",
+          "material": "Sàn gỗ, tủ bếp, kệ TV"
+        },
+        {
+          "name": "Xanh Sage Dịu",
+          "hex": "#7D8F69",
+          "material": "Vách nhấn, rèm cửa hoặc tủ decor"
+        }
+      ],
+      "ratio10Accent": [
+        {
+          "name": "Đất Nung Trầm (Terracotta)",
+          "hex": "#B85D43",
+          "material": "Ghế đơn, gối tựa, gốm trang trí"
+        },
+        {
+          "name": "Đồng Cổ Trầm",
+          "hex": "#9E6B43",
+          "material": "Đèn bàn, khung tranh, phụ kiện"
+        }
+      ],
+      "avoidColors": [
+        "Đen tuyền mảng lớn",
+        "Xanh dương đậm phủ kín phòng ngủ"
+      ],
+      "recommendedMaterials": [
+        "Gỗ tự nhiên vân ấm",
+        "Gạch/gốm đất nung thủ công",
+        "Đá Travertine kem",
+        "Ánh sáng vàng ấm 3000K"
+      ],
+      "styleSuggestion": "Editorial Architectural, Wabi-Sabi ấm hoặc Indochine tinh giản."
+    },
+    "Thổ": {
+      "supportElement": "Hỏa",
+      "avoidElement": "Mộc",
+      "principle": "Hỏa sinh Thổ · Thổ hợp Thổ — Phát huy thế mạnh của bảng màu đất, đá tự nhiên, kem cát và điểm nhấn terracotta cực kỳ bền mốt.",
+      "ratio60Wall": [
+        {
+          "name": "Kem Đá Vôi (Limestone)",
+          "hex": "#F4EFE6",
+          "material": "Sơn hiệu ứng giả đá / vôi mờ"
+        },
+        {
+          "name": "Be Cát Nhạt",
+          "hex": "#E6DDD0",
+          "material": "Mảng tường phòng ngủ ấm áp"
+        }
+      ],
+      "ratio30Furniture": [
+        {
+          "name": "Nâu Cà Phê Nhạt",
+          "hex": "#8C735B",
+          "material": "Gỗ veneer, bàn ăn, tủ kệ"
+        },
+        {
+          "name": "Đá Travertine Kem",
+          "hex": "#D4C5B0",
+          "material": "Bàn đảo bếp, vách TV, lavabo"
+        }
+      ],
+      "ratio10Accent": [
+        {
+          "name": "Đất Nung (Terracotta)",
+          "hex": "#B85D43",
+          "material": "Sofa điểm nhấn, bình gốm, thảm"
+        },
+        {
+          "name": "Hồng Đất Trầm",
+          "hex": "#C08261",
+          "material": "Gối tựa, vải bọc ghế ăn"
+        }
+      ],
+      "avoidColors": [
+        "Xanh lá cây đậm mảng lớn quá nhiều"
+      ],
+      "recommendedMaterials": [
+        "Đá Travertine / Đá tự nhiên thô",
+        "Gốm mộc",
+        "Sơn hiệu ứng xi măng/vôi ấm",
+        "Vải bố & da bò cognac"
+      ],
+      "styleSuggestion": "Wabi-Sabi, Địa Trung Hải hiện đại hoặc Editorial Architectural."
+    }
+  },
+  "stairCycle": {
+    "1": {
+      "name": "Sinh",
+      "isGood": true,
+      "tier": "excellent",
+      "meaning": "Đại cát — Tượng trưng khởi đầu thuận lợi, sinh khí dồi dào (công thức 4n + 1)."
+    },
+    "2": {
+      "name": "Lão",
+      "isGood": true,
+      "tier": "acceptable",
+      "meaning": "Trung bình khá — Chấp nhận được nếu chiều cao tầng không thể bố trí cung Sinh."
+    },
+    "3": {
+      "name": "Bệnh",
+      "isGood": false,
+      "tier": "avoid",
+      "meaning": "Cung xấu — Nên điều chỉnh tăng hoặc giảm 1–2 bậc để rơi về cung Sinh."
+    },
+    "0": {
+      "name": "Tử",
+      "isGood": false,
+      "tier": "avoid",
+      "meaning": "Cung xấu nhất — Tuyệt đối tránh khi thiết kế cầu thang nhà phố, biệt thự."
+    }
+  }
+}

@@ -36,7 +36,7 @@ export const routes = {
   chuyenDe: (slug: string) => `/goc-nhin/chuyen-de/${slug}/`,
   baiViet: (slug: string, anchor?: string) => `/goc-nhin/${slug}/` + (anchor ? `#${anchor}` : ''),
   hub: (khu: KhuSlug, moc?: string) => `/hub/${khu}/` + (moc ? `#${moc}` : ''),
-  traCuu: (q?: { khu?: KhuSlug; tamTien?: string; mucDich?: MucDich; tinh?: string; chuDauTu?: string; loai?: string; huong?: string }) => {
+  traCuu: (q?: { khu?: KhuSlug; tamTien?: string; mucDich?: MucDich; tinh?: string; chuDauTu?: string; loai?: string; huong?: string; tang?: string }) => {
     const p = new URLSearchParams();
     if (q?.khu) p.set('khu', q.khu);
     if (q?.tinh) p.set('tinh', q.tinh);
@@ -45,6 +45,7 @@ export const routes = {
     if (q?.tamTien) p.set('tam-tien', q.tamTien);
     if (q?.mucDich) p.set('muc-dich', q.mucDich);
     if (q?.huong) p.set('huong', q.huong); // mã hướng N,NE,E,SE,S,SW,W,NW (từ công cụ Hướng nhà theo tuổi)
+    if (q?.tang) p.set('tang', q.tang); // tầng gợi ý, ví dụ 18,12,9 (từ công cụ Chọn tầng)
     const s = p.toString();
     return '/tra-cuu-du-an/' + (s ? `?${s}` : '');
   },
@@ -58,8 +59,12 @@ export const routes = {
   thuocLoBan: (mm?: number) => '/kho-cong-cu/thuoc-lo-ban/' + (mm ? `?mm=${mm}` : ''),
   tuoiMuaNha: () => '/kho-cong-cu/nam-dep-lam-nha/',
   duToanSuaNha: () => '/kho-cong-cu/du-toan-sua-nha/',
+  chonTang: () => '/kho-cong-cu/chon-tang-so-can/',
+  ngayDep: () => '/kho-cong-cu/xem-ngay-dep/',
+  bepBanTho: () => '/kho-cong-cu/bo-tri-bep-ban-tho/',
+  phoiMau: (tab?: 'cau-thang') => '/kho-cong-cu/phoi-mau-noi-that/' + (tab ? '?tab=cau-thang' : ''),
   /** Mở công cụ đầy đủ, có thể mang theo số (giá TỶ, thuê TRIỆU, lãi cố định → thangUuDai=0) */
-  tinhDongTien: (q?: { cachTra?: 'nien-kim' | 'goc-deu'; gia?: number; tyLeVay?: number; tienThue?: number; lai?: number; soNam?: number; kichBan?: string; loaiHinh?: string }) => {
+  tinhDongTien: (q?: { cachTra?: 'nien-kim' | 'goc-deu'; gia?: number; tyLeVay?: number; tienThue?: number; lai?: number; soNam?: number; kichBan?: string; loaiHinh?: string; noiThatTr?: number; thangHoanThien?: number }) => {
     const p = new URLSearchParams();
     if (q?.kichBan) p.set('kb', q.kichBan);
     if (q?.loaiHinh) p.set('lh', q.loaiHinh);
@@ -69,6 +74,8 @@ export const routes = {
     if (q?.cachTra) p.set('cachTra', q.cachTra);
     if (q?.lai != null) { p.set('laiUuDai', String(q.lai)); p.set('laiThaNoi', String(q.lai)); p.set('thangUuDai', '0'); }
     if (q?.soNam != null) p.set('soNam', String(q.soNam));
+    if (q?.noiThatTr != null) p.set('capexFurniture', String(q.noiThatTr)); // triệu đồng
+    if (q?.thangHoanThien != null) p.set('fitoutAndLeaseUpMonths', String(q.thangHoanThien));
     const s = p.toString();
     return '/kho-cong-cu/tinh-dong-tien/' + (s ? `?${s}` : '');
   },

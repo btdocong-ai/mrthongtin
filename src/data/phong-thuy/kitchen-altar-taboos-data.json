@@ -1,0 +1,253 @@
+{
+  "trigrams": {
+    "1": {
+      "name": "Khảm",
+      "element": "Thủy",
+      "groupLabel": "Đông Tứ Mệnh"
+    },
+    "2": {
+      "name": "Khôn",
+      "element": "Thổ",
+      "groupLabel": "Tây Tứ Mệnh"
+    },
+    "3": {
+      "name": "Chấn",
+      "element": "Mộc",
+      "groupLabel": "Đông Tứ Mệnh"
+    },
+    "4": {
+      "name": "Tốn",
+      "element": "Mộc",
+      "groupLabel": "Đông Tứ Mệnh"
+    },
+    "6": {
+      "name": "Càn",
+      "element": "Kim",
+      "groupLabel": "Tây Tứ Mệnh"
+    },
+    "7": {
+      "name": "Đoài",
+      "element": "Kim",
+      "groupLabel": "Tây Tứ Mệnh"
+    },
+    "8": {
+      "name": "Cấn",
+      "element": "Thổ",
+      "groupLabel": "Tây Tứ Mệnh"
+    },
+    "9": {
+      "name": "Ly",
+      "element": "Hỏa",
+      "groupLabel": "Đông Tứ Mệnh"
+    }
+  },
+  "dirLabels": {
+    "N": "Bắc",
+    "NE": "Đông Bắc",
+    "E": "Đông",
+    "SE": "Đông Nam",
+    "S": "Nam",
+    "SW": "Tây Nam",
+    "W": "Tây",
+    "NW": "Tây Bắc"
+  },
+  "oppositeDir": {
+    "N": "S",
+    "S": "N",
+    "E": "W",
+    "W": "E",
+    "NE": "SW",
+    "SW": "NE",
+    "NW": "SE",
+    "SE": "NW"
+  },
+  "matrix": {
+    "1": {
+      "SE": "sinh_khi",
+      "E": "thien_y",
+      "S": "dien_nien",
+      "N": "phuc_vi",
+      "SW": "tuyet_menh",
+      "NE": "ngu_quy",
+      "NW": "luc_sat",
+      "W": "hoa_hai"
+    },
+    "2": {
+      "NE": "sinh_khi",
+      "W": "thien_y",
+      "NW": "dien_nien",
+      "SW": "phuc_vi",
+      "N": "tuyet_menh",
+      "SE": "ngu_quy",
+      "S": "luc_sat",
+      "E": "hoa_hai"
+    },
+    "3": {
+      "S": "sinh_khi",
+      "N": "thien_y",
+      "SE": "dien_nien",
+      "E": "phuc_vi",
+      "W": "tuyet_menh",
+      "NW": "ngu_quy",
+      "NE": "luc_sat",
+      "SW": "hoa_hai"
+    },
+    "4": {
+      "N": "sinh_khi",
+      "S": "thien_y",
+      "E": "dien_nien",
+      "SE": "phuc_vi",
+      "NE": "tuyet_menh",
+      "SW": "ngu_quy",
+      "W": "luc_sat",
+      "NW": "hoa_hai"
+    },
+    "6": {
+      "W": "sinh_khi",
+      "NE": "thien_y",
+      "SW": "dien_nien",
+      "NW": "phuc_vi",
+      "S": "tuyet_menh",
+      "E": "ngu_quy",
+      "N": "luc_sat",
+      "SE": "hoa_hai"
+    },
+    "7": {
+      "NW": "sinh_khi",
+      "SW": "thien_y",
+      "NE": "dien_nien",
+      "W": "phuc_vi",
+      "E": "tuyet_menh",
+      "S": "ngu_quy",
+      "SE": "luc_sat",
+      "N": "hoa_hai"
+    },
+    "8": {
+      "SW": "sinh_khi",
+      "NW": "thien_y",
+      "W": "dien_nien",
+      "NE": "phuc_vi",
+      "SE": "tuyet_menh",
+      "N": "ngu_quy",
+      "E": "luc_sat",
+      "S": "hoa_hai"
+    },
+    "9": {
+      "E": "sinh_khi",
+      "SE": "thien_y",
+      "N": "dien_nien",
+      "S": "phuc_vi",
+      "NW": "tuyet_menh",
+      "W": "ngu_quy",
+      "SW": "luc_sat",
+      "NE": "hoa_hai"
+    }
+  },
+  "starLabels": {
+    "sinh_khi": {
+      "label": "Sinh Khí",
+      "isGood": true,
+      "rank": 1
+    },
+    "thien_y": {
+      "label": "Thiên Y",
+      "isGood": true,
+      "rank": 2
+    },
+    "dien_nien": {
+      "label": "Diên Niên",
+      "isGood": true,
+      "rank": 3
+    },
+    "phuc_vi": {
+      "label": "Phục Vị",
+      "isGood": true,
+      "rank": 4
+    },
+    "hoa_hai": {
+      "label": "Họa Hại",
+      "isGood": false,
+      "rank": 5
+    },
+    "luc_sat": {
+      "label": "Lục Sát",
+      "isGood": false,
+      "rank": 6
+    },
+    "ngu_quy": {
+      "label": "Ngũ Quỷ",
+      "isGood": false,
+      "rank": 7
+    },
+    "tuyet_menh": {
+      "label": "Tuyệt Mệnh",
+      "isGood": false,
+      "rank": 8
+    }
+  },
+  "layoutTaboos": [
+    {
+      "id": "door_to_balcony",
+      "category": "Cửa & Khí",
+      "label": "Cửa chính nhìn thẳng ra ban công (Xuyên tâm sát)",
+      "severity": "medium",
+      "penalty": 12,
+      "why": "Luồng khí đi thẳng từ cửa ra ban công quá nhanh, khó tụ khí và giảm sự riêng tư phòng khách.",
+      "remedy": "Đặt vách nan gỗ thưa, tủ giày kết hợp kệ trang trí hoặc chậu cây tán cao lệch trục sảnh để làm dịu luồng khí."
+    },
+    {
+      "id": "kitchen_faces_door",
+      "category": "Bếp",
+      "label": "Mở cửa chính nhìn thẳng vào bếp nấu (Khai môn kiến táo)",
+      "severity": "high",
+      "penalty": 18,
+      "why": "Rất phổ biến ở căn hộ 2PN; vừa kém thẩm mỹ khi khách đến nhà vừa gây thất thoát tài khí theo phong thủy.",
+      "remedy": "Dựng vách ngăn CNC / lam gỗ hở, quầy bar đảo bếp nhỏ hoặc hệ tủ kho cao che tầm nhìn trực diện vào mặt bếp."
+    },
+    {
+      "id": "kitchen_water_clash",
+      "category": "Bếp",
+      "label": "Bếp nấu đặt sát chậu rửa (< 60 cm) hoặc đối diện tủ lạnh/WC",
+      "severity": "high",
+      "penalty": 15,
+      "why": "Thủy – Hỏa tương xung, đồng thời thực tế nấu nướng dễ bắn nước vào bếp từ và kém vệ sinh.",
+      "remedy": "Giữ khoảng cách bếp – chậu rửa tối thiểu 60–80 cm; nếu mặt bằng hẹp, đặt thêm thớt gỗ/cây gia vị (hành Mộc) ở giữa để trung hòa Thủy – Hỏa."
+    },
+    {
+      "id": "kitchen_under_beam",
+      "category": "Bếp",
+      "label": "Bếp đặt dưới dầm xà ngang hoặc lưng bếp tựa cửa sổ trống",
+      "severity": "medium",
+      "penalty": 10,
+      "why": "Tạo cảm giác đè nén khi đứng nấu và thiếu điểm tựa vững chắc phía sau bếp.",
+      "remedy": "Đóng trần thạch cao phẳng che dầm ngang và lắp kính ốp bếp/tấm chắn gió phía sau mặt nấu."
+    },
+    {
+      "id": "altar_back_wc",
+      "category": "Bàn thờ",
+      "label": "Lưng bàn thờ tựa vào tường nhà vệ sinh (WC) hoặc bếp",
+      "severity": "high",
+      "penalty": 20,
+      "why": "Tường WC có ống nước ẩm và uế khí; tường bếp có Hỏa khí nóng — đều làm mất sự thanh tịnh của không gian thờ.",
+      "remedy": "Nên di chuyển sang mảng tường phòng khách sạch sẽ; nếu bắt buộc không đổi được vị trí, ốp thêm vách gỗ dày tạo khoảng hở cách ẩm và dùng tủ thờ đứng kín lưng."
+    },
+    {
+      "id": "altar_under_beam",
+      "category": "Bàn thờ",
+      "label": "Bàn thờ treo dưới xà ngang hoặc đối diện trực tiếp cửa WC",
+      "severity": "high",
+      "penalty": 15,
+      "why": "Xà ngang đè xuống bàn thờ gây áp lực tâm lý; đối diện cửa WC làm giảm trang nghiêm.",
+      "remedy": "Hạ trần thạch cao phẳng che xà ngang, lắp vách ngăn gỗ che tầm nhìn cửa WC và luôn đóng cửa WC kết hợp quạt hút mùi."
+    },
+    {
+      "id": "wc_faces_bed",
+      "category": "Phòng ngủ",
+      "label": "Cửa nhà vệ sinh hoặc gương soi chiếu thẳng vào giường ngủ",
+      "severity": "medium",
+      "penalty": 10,
+      "why": "Hơi ẩm từ WC ảnh hưởng hô hấp; gương chiếu thẳng giường dễ gây giật mình, ngủ không sâu giấc.",
+      "remedy": "Xoay hướng giường lệch trục cửa WC, dùng cửa WC tự đóng kín (tay co thủy lực) và đổi gương sang dạng gương ẩn trong cánh tủ quần áo."
+    }
+  ]
+}

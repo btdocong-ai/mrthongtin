@@ -1,0 +1,262 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import FsSiblings from '@/components/cong-cu/FsSiblings.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import './_tk.css';
+import './_fs.css';
+---
+<BaseLayout title="Phối màu nội thất và cầu thang" description="Bảng màu nội thất 60-30-10 theo mệnh Nạp Âm kèm mã HEX, vật liệu và phong cách. Tính bậc cầu thang Sinh, Lão, Bệnh, Tử cùng chiều cao cổ bậc chuẩn kiến trúc.">
+  <div class="wrap fs-ed">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Phối màu nội thất và cầu thang' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Phong thủy và xây dựng</span>
+        <h1 style="margin-top:12px">Phối màu nội thất và cầu thang</h1>
+        <p>Bảng màu 60-30-10 theo mệnh gia chủ, có mã HEX để gửi thẳng kiến trúc sư. Tính số bậc cầu thang vừa rơi cung Sinh vừa êm chân theo chuẩn kiến trúc.</p>
+      </div>
+      <div class="out-acts hide-m">
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="fs-seg tall pm-tabs" role="tablist" aria-label="Chọn công cụ">
+      <button type="button" role="tab" id="pm-t-mau" aria-controls="pm-mau" aria-selected="true" aria-pressed="true" data-tab="mau">Phối màu nội thất<small>Tỷ lệ 60-30-10</small></button>
+      <button type="button" role="tab" id="pm-t-ct" aria-controls="pm-ct" aria-selected="false" aria-pressed="false" data-tab="ct">Tính bậc cầu thang<small>Sinh – Lão – Bệnh – Tử</small></button>
+    </div>
+
+    <!-- TAB 1: PHỐI MÀU -->
+    <section id="pm-mau" role="tabpanel" aria-labelledby="pm-t-mau">
+      <div class="fs-tool">
+        <form class="bento fs-form" onsubmit="return false">
+          <h2>Gia chủ</h2>
+          <div class="fs-field">
+            <label class="fs-lab" for="pm-nam">Năm sinh</label>
+            <input class="fs-inp" id="pm-nam" type="number" inputmode="numeric" min="1930" max="2015" value="1990" />
+            <span class="ct-badge" id="pm-badge"></span>
+            <small class="fs-err" id="pm-err" hidden>Năm sinh cần từ 1930 đến 2015.</small>
+          </div>
+          <p class="fs-hint" id="pm-principle" style="margin:0"></p>
+          <button type="button" class="fs-btn" id="pm-copy"><Icon name="doc" /><span>Chép brief bảng màu gửi KTS</span></button>
+          <small class="fs-hint" id="pm-copy-ok" aria-live="polite"></small>
+        </form>
+
+        <div class="fs-out">
+          <div class="bento fs-card">
+            <span class="fs-eyebrow">Tỷ lệ trong một không gian</span>
+            <div class="pm-bar" id="pm-bar" aria-hidden="true"></div>
+            <div class="pm-groups" id="pm-groups"></div>
+            <p class="fs-hint" style="margin:12px 0 0">Bấm vào ô màu để chép mã HEX.</p>
+          </div>
+          <div class="pm-info" id="pm-info"></div>
+          <p class="disclaim">Màu theo ngũ hành Nạp Âm là tham khảo. Ánh sáng thật của căn hộ làm màu sơn lệch đáng kể: luôn quét thử mảng 1 m² trước khi sơn cả phòng.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CẦU THANG -->
+    <section id="pm-ct" role="tabpanel" aria-labelledby="pm-t-ct" hidden>
+      <div class="fs-tool">
+        <form class="bento fs-form" onsubmit="return false">
+          <h2>Thông số cầu thang</h2>
+          <div class="fs-duo">
+            <div class="fs-field">
+              <label class="fs-lab" for="ct-steps">Số bậc dự kiến</label>
+              <input class="fs-inp" id="ct-steps" type="number" inputmode="numeric" min="5" max="40" value="21" />
+            </div>
+            <div class="fs-field">
+              <label class="fs-lab" for="ct-h">Cao tầng (mm)</label>
+              <input class="fs-inp" id="ct-h" type="number" inputmode="numeric" min="2400" max="5500" step="50" value="3300" />
+            </div>
+          </div>
+          <small class="fs-hint" id="ct-remind"></small>
+        </form>
+
+        <div class="fs-out">
+          <div class="pm-two">
+            <div class="fs-verdict" id="ct-cycle"></div>
+            <div class="fs-verdict" id="ct-ergo"></div>
+          </div>
+          <div class="bento fs-card">
+            <span class="fs-eyebrow">Số bậc cung Sinh (4n + 1) cho chiều cao tầng này</span>
+            <div class="pm-sinh" id="ct-sinh"></div>
+            <p class="fs-hint" style="margin:12px 0 0">Dải vàng: cổ bậc 155–178 mm. Mặt bậc theo công thức Blondel 2h + b ≈ 600–630 mm.</p>
+          </div>
+          <div class="bento fs-card fs-funnel">
+            <div>
+              <span class="fs-eyebrow">Bước tiếp theo</span>
+              <h2 style="margin:0;font-size:19px">Đang làm nhà phố hoặc cải tạo?</h2>
+              <p class="fs-hint" style="margin:6px 0 0">Dự toán chi phí xây mới, cải tạo rồi đẩy thẳng sang công cụ Tính dòng tiền.</p>
+            </div>
+            <a class="fs-btn" href={routes.duToanSuaNha()}><Icon name="calc" /><span>Dự toán hoàn thiện</span></a>
+          </div>
+          <p class="disclaim">Cung Sinh–Lão–Bệnh–Tử là quan niệm dân gian. Chiều cao cổ bậc, lan can và chiếu nghỉ phải theo thiết kế kỹ thuật, an toàn đi lại là trên hết.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="bento fs-card fs-funnel pm-zalo">
+      <div>
+        <span class="fs-eyebrow">Cần người xem giúp?</span>
+        <h2 style="margin:0;font-size:19px">Gửi mặt bằng, tôi góp ý màu và cầu thang</h2>
+      </div>
+      <a class="fs-btn-line" href={links.zalo} target={links.isZaloExternal ? '_blank' : undefined} rel="noopener">Nhắn tôi qua Zalo</a>
+    </div>
+
+    <FsSiblings current="mau" />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .ct-badge{align-self:flex-start;padding:5px 11px;border-radius:999px;background:var(--fs-tint);color:var(--fs-ac-ink);font:700 13px/1.3 var(--f-head)}
+  .pm-tabs{max-width:560px;margin:0 0 20px}
+  .pm-tabs button[aria-pressed="true"] small{opacity:.85}
+  .pm-bar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:2px 0 16px}
+  .pm-bar span{display:block;height:100%}
+  .pm-groups{display:flex;flex-direction:column;gap:16px}
+  .pm-g h3{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font-size:15.5px}
+  .pm-g h3 b{font:800 18px/1 var(--f-head);color:var(--fs-ac-ink)}
+  .pm-sw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pm-c{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;padding:8px;border-radius:14px;border:1px solid var(--fs-line);background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit;min-width:0}
+  .pm-c:hover{border-color:var(--fs-ac)}
+  .pm-c i{display:block;width:56px;height:56px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+  .pm-c b{display:block;font:700 14px/1.3 var(--f-head)}
+  .pm-c code{display:inline-block;margin-top:3px;padding:2px 6px;border-radius:6px;background:var(--fs-bg);font:600 12px/1.3 ui-monospace,Consolas,monospace;color:var(--fs-ink)}
+  .pm-c small{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:var(--fs-muted)}
+  .pm-c.ok code{background:var(--fs-good-bg);color:var(--fs-good)}
+  .pm-info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .pm-info>div{padding:16px;border-radius:18px;background:var(--fs-card);border:1px solid var(--fs-line)}
+  .pm-info ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.6;color:var(--fs-ink-2)}
+  .pm-info p{margin:6px 0 0;font-size:14px;line-height:1.6;color:var(--fs-ink-2)}
+  .pm-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pm-sinh{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .pm-s{padding:12px 14px;border-radius:14px;background:var(--fs-bg);border:1px solid transparent;text-align:left;cursor:pointer;font:inherit;color:inherit}
+  .pm-s.gold{background:var(--fs-good-bg);border-color:rgba(47,107,79,.25)}
+  .pm-s[aria-pressed="true"]{border:2px solid var(--fs-ac);padding:11px 13px}
+  .pm-s b{display:block;font:800 20px/1.2 var(--f-head)}
+  .pm-s small{display:block;margin-top:2px;font-size:12.5px;line-height:1.45;color:var(--fs-ink-2)}
+  .pm-zalo{margin-top:24px}
+  @media (max-width:760px){
+    .pm-tabs{max-width:none}
+    .pm-sw{grid-template-columns:minmax(0,1fr)}
+    .pm-info{grid-template-columns:minmax(0,1fr)}
+    .pm-two{grid-template-columns:minmax(0,1fr)}
+    .pm-sinh{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pm-zalo .fs-btn-line{width:100%}
+  }
+</style>
+
+<script>
+  import { getInteriorColorPalette, analyzeStaircase } from '@/lib/fengshui-part3-core';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const inNam = $('pm-nam') as HTMLInputElement;
+  const inSteps = $('ct-steps') as HTMLInputElement;
+  const inH = $('ct-h') as HTMLInputElement;
+  let brief = '';
+  let tab: 'mau' | 'ct' = 'mau';
+
+  // URL: ?nam=1990 | ?tab=cau-thang&bac=21&cao=3300
+  const q = new URLSearchParams(location.search);
+  const qn = Number(q.get('nam')); if (qn >= 1930 && qn <= 2015) inNam.value = String(qn);
+  const qb = Number(q.get('bac')); if (qb >= 5 && qb <= 40) inSteps.value = String(qb);
+  const qh = Number(q.get('cao')); if (qh >= 2400 && qh <= 5500) inH.value = String(qh);
+  if (q.get('tab') === 'cau-thang') tab = 'ct';
+
+  const sync = () => {
+    const p = new URLSearchParams();
+    if (tab === 'mau') p.set('nam', inNam.value);
+    else { p.set('tab', 'cau-thang'); p.set('bac', inSteps.value); p.set('cao', inH.value); }
+    history.replaceState(null, '', `${location.pathname}?${p}`);
+  };
+  const setTab = (t: 'mau' | 'ct') => {
+    tab = t;
+    document.querySelectorAll<HTMLButtonElement>('.pm-tabs [data-tab]').forEach((b) => { const on = b.dataset.tab === t; b.setAttribute('aria-selected', String(on)); b.setAttribute('aria-pressed', String(on)); });
+    $('pm-mau').hidden = t !== 'mau';
+    $('pm-ct').hidden = t !== 'ct';
+  };
+
+  const sw = (c: { name: string; hex: string; material: string }) =>
+    `<button type="button" class="pm-c" data-hex="${c.hex}" aria-label="Chép mã ${c.hex} (${c.name})"><i style="background:${c.hex}"></i><span><b>${c.name}</b><code>${c.hex}</code><small>${c.material}</small></span></button>`;
+
+  const renderMau = (syncUrl: boolean) => {
+    const nam = Math.round(Number(inNam.value));
+    const ok = nam >= 1930 && nam <= 2015;
+    $('pm-err').hidden = ok; inNam.classList.toggle('is-error', !ok);
+    if (!ok) return;
+    const r = getInteriorColorPalette(nam);
+    const pl = r.palette;
+    brief = r.architectBriefText;
+    $('pm-badge').textContent = `${r.owner.canChi} · ${r.owner.napAmName} (mệnh ${r.owner.element})`;
+    $('pm-principle').textContent = pl.principle;
+    $('pm-bar').innerHTML = `<span style="width:60%;background:linear-gradient(90deg,${pl.ratio60Wall.map((c) => c.hex).join(',')})"></span><span style="width:30%;background:linear-gradient(90deg,${pl.ratio30Furniture.map((c) => c.hex).join(',')})"></span><span style="width:10%;background:linear-gradient(90deg,${pl.ratio10Accent.map((c) => c.hex).join(',')})"></span>`;
+    $('pm-groups').innerHTML = [['60%', 'Nền tường và trần', pl.ratio60Wall], ['30%', 'Gỗ và nội thất chính', pl.ratio30Furniture], ['10%', 'Điểm nhấn', pl.ratio10Accent]]
+      .map(([p, l, cs]) => `<div class="pm-g"><h3><b>${p}</b>${l}</h3><div class="pm-sw">${(cs as typeof pl.ratio60Wall).map(sw).join('')}</div></div>`).join('');
+    $('pm-info').innerHTML = `<div><span class="fs-eyebrow">Vật liệu khuyên dùng</span><ul>${pl.recommendedMaterials.map((m) => `<li>${m}</li>`).join('')}</ul></div>`
+      + `<div><span class="fs-eyebrow">Phong cách phù hợp</span><p>${pl.styleSuggestion}</p><p>Hành hỗ trợ: <b>${pl.supportElement}</b></p></div>`
+      + `<div><span class="fs-eyebrow">Màu cần tiết chế</span><ul>${pl.avoidColors.map((m) => `<li>${m}</li>`).join('')}</ul><p>Tránh mảng lớn hành <b>${pl.avoidElement}</b>.</p></div>`;
+    if (syncUrl) sync();
+  };
+
+  const renderCt = (syncUrl: boolean) => {
+    const steps = Math.round(Number(inSteps.value)), h = Math.round(Number(inH.value));
+    if (!(steps >= 5 && steps <= 40 && h >= 2400 && h <= 5500)) return;
+    const r = analyzeStaircase({ stepCount: steps, floorHeightMm: h });
+    const cyc = $('ct-cycle');
+    cyc.className = `fs-verdict ${r.cycle.tier === 'excellent' ? 'good' : r.cycle.tier === 'acceptable' ? 'mid' : 'bad'}`;
+    cyc.innerHTML = `<span class="fs-eyebrow">Phong thủy · ${r.stepCount} bậc</span><b class="t">Cung ${r.cycle.name}</b><p>${r.cycle.meaning}</p>`;
+    const er = $('ct-ergo');
+    er.className = `fs-verdict ${r.ergonomics.status === 'ideal' ? 'good' : r.ergonomics.status === 'acceptable' ? 'mid' : 'bad'}`;
+    er.innerHTML = `<span class="fs-eyebrow">Kỹ thuật · cổ bậc ${r.riserMm.toLocaleString('vi-VN')} mm</span><b class="t">${r.ergonomics.label}</b><p>${r.ergonomics.note} Mặt bậc nên rộng ${r.recommendedTreadRangeMm}.</p>`;
+    $('ct-sinh').innerHTML = r.recommendedSinhOptions.length
+      ? r.recommendedSinhOptions.map((o) => `<button type="button" class="pm-s${o.isGoldenZone ? ' gold' : ''}" data-steps="${o.steps}" aria-pressed="${o.steps === steps}"><b>${o.steps} bậc</b><small>Cổ bậc ${o.riserMm.toLocaleString('vi-VN')} mm${o.isGoldenZone ? ' · dải vàng' : ''}</small><small>Mặt bậc ${o.treadRangeMm}</small></button>`).join('')
+      : '<p class="fs-hint">Chưa có số bậc cung Sinh hợp lý cho chiều cao này. Kiểm tra lại chiều cao tầng.</p>';
+    $('ct-remind').textContent = r.practicalReminder;
+    if (syncUrl) sync();
+  };
+
+  const track = (action: string) => (window as any).mrtTrack?.('fengshui_interact', { tool: 'phoi_mau', action });
+
+  document.querySelector('.pm-tabs')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-tab]');
+    if (!b) return;
+    setTab(b.dataset.tab as 'mau' | 'ct'); sync(); track('tab_' + tab);
+  });
+  inNam.addEventListener('input', () => renderMau(true));
+  [inSteps, inH].forEach((el) => el.addEventListener('input', () => renderCt(true)));
+  $('ct-sinh').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-steps]');
+    if (!b) return;
+    inSteps.value = b.dataset.steps!; renderCt(true); track('sinh_option');
+  });
+
+  const copy = async (text: string) => { try { await navigator.clipboard.writeText(text); return true; } catch { prompt('Chép nội dung này:', text); return false; } };
+  $('pm-groups').addEventListener('click', async (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-hex]');
+    if (!b) return;
+    if (await copy(b.dataset.hex!)) {
+      const code = b.querySelector('code')!; const old = code.textContent;
+      b.classList.add('ok'); code.textContent = 'Đã chép';
+      setTimeout(() => { b.classList.remove('ok'); code.textContent = old; }, 1200);
+    }
+    track('copy_hex');
+  });
+  $('pm-copy').addEventListener('click', async () => {
+    if (await copy(brief)) $('pm-copy-ok').textContent = 'Đã chép brief, dán vào Zalo hoặc email gửi kiến trúc sư.';
+    track('copy_brief');
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      sync();
+      if (await copy(location.href)) b.lastChild!.textContent = 'Đã chép đường dẫn';
+    })
+  );
+
+  setTab(tab);
+  renderMau(false);
+  renderCt(false);
+</script>

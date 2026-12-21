@@ -1,0 +1,300 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import FsSiblings from '@/components/cong-cu/FsSiblings.astro';
+import { routes } from '@/lib/routes';
+import './_tk.css';
+import './_fs.css';
+
+const PROFILES = [
+  ['balanced_liquid', 'Cân bằng, dễ bán lại'],
+  ['family_elderly', 'Có người già, trẻ nhỏ'],
+  ['high_view_quiet', 'View cao, yên tĩnh'],
+  ['budget_value', 'Tối ưu giá và dòng tiền'],
+] as const;
+---
+<BaseLayout title="Chọn tầng và số căn chung cư" description="Tầng hợp mệnh theo Nạp Âm và Hà Đồ, kết hợp khoảng tầng thực tế dễ ở và dễ bán lại. Đọc mã căn: hành của đuôi số, tổng nút, ý nghĩa dân gian.">
+  <div class="wrap fs-ed">
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Chọn tầng và số căn' }]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Phong thủy và xây dựng</span>
+        <h1 style="margin-top:12px">Chọn tầng và số căn chung cư</h1>
+        <p>Chấm từng tầng theo hai lớp: hợp mệnh (Nạp Âm, Hà Đồ) và thực tế ở, bán lại (khoảng tầng, tầng mái, tầng tâm lý). Nhập mã căn để đọc nhanh số căn đang xem.</p>
+      </div>
+      <div class="out-acts hide-m">
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="fs-tool">
+      <form class="bento fs-form" id="ct-form" onsubmit="return false">
+        <h2>Thông tin căn đang xem</h2>
+        <div class="fs-field">
+          <label class="fs-lab" for="ct-nam">Năm sinh gia chủ</label>
+          <input class="fs-inp" id="ct-nam" type="number" inputmode="numeric" min="1930" max="2010" value="1995" />
+          <span class="ct-badge" id="ct-badge"></span>
+          <small class="fs-err" id="ct-err" hidden>Năm sinh cần từ 1930 đến 2010.</small>
+        </div>
+
+        <div class="fs-field">
+          <label class="fs-lab" for="ct-floors">Tổng số tầng của tòa <small id="ct-floors-v">30 tầng</small></label>
+          <div class="ct-floors">
+            <input class="fs-inp" id="ct-floors" type="number" inputmode="numeric" min="10" max="45" value="30" />
+            <input type="range" id="ct-floors-r" min="10" max="45" value="30" aria-label="Kéo chọn tổng số tầng" />
+          </div>
+        </div>
+
+        <div class="fs-field">
+          <span class="fs-lab" id="ct-l-kv">Khẩu vị ở và đầu tư</span>
+          <div class="ct-pills" role="group" aria-labelledby="ct-l-kv" data-seg="profile">
+            {PROFILES.map(([id, label], i) => <button type="button" data-val={id} aria-pressed={i === 0 ? 'true' : 'false'}>{label}</button>)}
+          </div>
+          <small class="fs-hint" id="ct-kv-note"></small>
+        </div>
+
+        <div class="fs-field">
+          <label class="fs-lab" for="ct-code">Kiểm tra mã căn <small>không bắt buộc</small></label>
+          <input class="fs-inp" id="ct-code" type="text" inputmode="text" maxlength="10" placeholder="Ví dụ 1808, 12A06" autocomplete="off" />
+        </div>
+        <label class="ct-switch">
+          <input type="checkbox" id="ct-taboo" checked />
+          <span class="sw" aria-hidden="true"></span>
+          <span>Tránh tầng tâm lý (4, 13, 14)</span>
+        </label>
+      </form>
+
+      <div class="fs-out" aria-live="polite">
+        <div class="bento fs-card">
+          <span class="fs-eyebrow">Đuôi tầng theo mệnh Hà Đồ</span>
+          <p class="ct-summary" id="ct-summary"></p>
+          <div class="ct-tails" id="ct-tails"></div>
+        </div>
+
+        <div class="bento fs-card ct-unit" id="ct-unit" hidden></div>
+
+        <div class="bento fs-card">
+          <span class="fs-eyebrow">6 tầng đáng cân nhắc nhất</span>
+          <div class="ct-top" id="ct-top"></div>
+          <p class="fs-hint" style="margin:12px 0 0">Điểm kết hợp = 55% hợp mệnh + 45% thực tế ở và bán lại.</p>
+        </div>
+
+        <div class="bento fs-card">
+          <div class="ct-map-hd">
+            <span class="fs-eyebrow" style="margin:0">Mặt cắt tòa nhà</span>
+            <div class="ct-lg">
+              <span><i class="t1"></i>Đại cát</span><span><i class="t2"></i>Tốt</span><span><i class="t3"></i>Trung bình</span><span><i class="t4"></i>Nên tránh</span>
+            </div>
+          </div>
+          <div class="ct-map" id="ct-map" role="group" aria-label="Các tầng của tòa, bấm để xem chi tiết"></div>
+          <div class="ct-detail" id="ct-detail"></div>
+        </div>
+
+        <div class="bento fs-card fs-funnel">
+          <div>
+            <span class="fs-eyebrow">Bước tiếp theo</span>
+            <h2 style="margin:0;font-size:19px">Tìm căn hộ đúng tầng đẹp</h2>
+            <p class="fs-hint" id="ct-funnel-note" style="margin:6px 0 0"></p>
+          </div>
+          <a class="fs-btn" id="ct-funnel" href={routes.traCuu({ loai: 'Chung cư' })}><Icon name="search" /><span>Xem chung cư</span></a>
+        </div>
+
+        <p class="disclaim">Ngũ hành tầng theo Hà Đồ là quan niệm tham khảo. Hướng, view, khoảng cách thang máy, kỹ thuật và giá vẫn quyết định giá trị căn hộ.</p>
+      </div>
+    </div>
+
+    <FsSiblings current="tang" />
+  </div>
+</BaseLayout>
+
+<style is:global>
+  .ct-badge{align-self:flex-start;padding:5px 11px;border-radius:999px;background:var(--fs-tint);color:var(--fs-ac-ink);font:700 13px/1.3 var(--f-head)}
+  .ct-floors{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px;align-items:center}
+  .ct-floors input[type=range]{width:100%;accent-color:#B85D43}
+  .ct-pills{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+  .ct-pills button{min-height:44px;padding:8px 10px;border:1px solid var(--fs-line-2);border-radius:12px;background:#fff;color:var(--fs-ink-2);font:600 13.5px/1.3 var(--f-head);cursor:pointer;text-align:center}
+  .ct-pills button:hover{border-color:var(--fs-ac)}
+  .ct-pills button[aria-pressed="true"]{background:var(--fs-ink);border-color:var(--fs-ink);color:#fff}
+
+  .ct-summary{margin:0 0 12px;font-size:15px;line-height:1.6;color:var(--fs-ink-2)}
+  .ct-tails{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .ct-tail{padding:12px 14px;border-radius:14px;background:var(--fs-bg)}
+  .ct-tail.t1{background:#DCEBE2} .ct-tail.t2{background:#ECF4EF} .ct-tail.t4{background:#ECE8E3}
+  .ct-tail small{display:block;font:700 12.5px/1.3 var(--f-head);color:var(--fs-ink-2)}
+  .ct-tail b{display:block;margin-top:4px;font:800 22px/1.2 var(--f-head);letter-spacing:.06em}
+  .ct-tail span{display:block;margin-top:2px;font-size:12.5px;color:var(--fs-muted)}
+
+  .ct-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .ct-fl{padding:14px;border-radius:14px;border:1px solid var(--fs-line);background:#fff;min-width:0;display:flex;flex-direction:column;gap:4px}
+  .ct-fl:first-child{border:2px solid var(--fs-ac);padding:13px}
+  .ct-fl .hd{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
+  .ct-fl b{font:800 21px/1.15 var(--f-head)}
+  .ct-fl .sc{font:800 15px/1 var(--f-head);color:var(--fs-good);font-variant-numeric:tabular-nums}
+  .ct-fl .sc small{font-size:11px;color:var(--fs-muted);font-weight:600}
+  .ct-fl .z{font:600 13px/1.3 var(--f-head);color:var(--fs-ink-2)}
+  .ct-fl .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+  .ct-fl .fs-pill{white-space:normal}
+
+  .ct-unit{border-left:5px solid var(--fs-ac)}
+  .ct-unit .hl{margin:0;font:700 16px/1.5 var(--f-head)}
+  .ct-unit .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+  .ct-unit .kv div{padding:10px 12px;border-radius:12px;background:var(--fs-bg)}
+  .ct-unit .kv small{display:block;font-size:12px;color:var(--fs-muted)}
+  .ct-unit .kv b{display:block;margin-top:2px;font:800 16px/1.3 var(--f-head)}
+  .ct-unit p{margin:10px 0 0;font-size:14.5px;line-height:1.6;color:var(--fs-ink-2)}
+
+  .ct-map-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+  .ct-lg{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--fs-ink-2)}
+  .ct-lg span{display:inline-flex;align-items:center;gap:5px}
+  .ct-lg i{width:12px;height:12px;border-radius:3px}
+  .t1{--c:#2F6B4F;--t:#fff} .t2{--c:#BFDCCB;--t:#1F4A36} .t3{--c:#F1E8D6;--t:#6B5A2E} .t4{--c:#DDD8D2;--t:#6B6560}
+  .ct-lg i{background:var(--c)}
+  .ct-map{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px;padding:10px;border-radius:14px;background:var(--fs-bg)}
+  .ct-map button{min-height:38px;border:0;border-radius:6px;background:var(--c);color:var(--t);font:700 13px/1 var(--f-head);font-variant-numeric:tabular-nums;cursor:pointer;position:relative}
+  .ct-map button[aria-pressed="true"]{outline:2.5px solid var(--fs-ac);outline-offset:1px;z-index:1}
+  .ct-map button.top6::after{content:'';position:absolute;top:4px;right:4px;width:6px;height:6px;border-radius:50%;background:#E0B442}
+  .ct-map .base{grid-column:1 / -1;min-height:26px;border-radius:6px;background:#CFC8BF;color:#4A4744;font:700 11.5px/26px var(--f-head);text-align:center}
+  .ct-detail{margin-top:12px;padding:14px 16px;border-radius:14px;border:1px solid var(--fs-line);background:#fff;font-size:14.5px;line-height:1.6;color:var(--fs-ink-2)}
+  .ct-detail b.t{display:block;font:800 17px/1.3 var(--f-head);color:var(--fs-ink);margin-bottom:4px}
+  .ct-detail .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+
+  @media (max-width:760px){
+    .ct-tails{grid-template-columns:minmax(0,1fr);gap:8px}
+    .ct-tail{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+    .ct-tail b{margin:0;font-size:19px}
+    .ct-top{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .ct-fl{padding:12px} .ct-fl:first-child{padding:11px}
+    .ct-fl b{font-size:19px;white-space:nowrap}
+    .ct-fl .hd{flex-direction:column;align-items:flex-start;gap:2px}
+    .ct-unit .kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ct-map{grid-template-columns:repeat(6,minmax(0,1fr));padding:8px}
+    .ct-map button{min-height:40px}
+  }
+</style>
+
+<script>
+  import { analyzeFloorAndUnit, type LivingProfileId } from '@/lib/floor-unit-and-dates-core';
+
+  const $ = (id: string) => document.getElementById(id)!;
+  const inNam = $('ct-nam') as HTMLInputElement;
+  const inFl = $('ct-floors') as HTMLInputElement;
+  const inFlR = $('ct-floors-r') as HTMLInputElement;
+  const inCode = $('ct-code') as HTMLInputElement;
+  const inTaboo = $('ct-taboo') as HTMLInputElement;
+  const PROFILES: LivingProfileId[] = ['balanced_liquid', 'family_elderly', 'high_view_quiet', 'budget_value'];
+  const st = { profile: 'balanced_liquid' as LivingProfileId, sel: 0 };
+
+  // URL: ?nam=1995&tang=30&kv=1..4&can=1808&tl=0
+  const q = new URLSearchParams(location.search);
+  const qn = Number(q.get('nam')); if (qn >= 1930 && qn <= 2010) inNam.value = String(qn);
+  const qt = Number(q.get('tang')); if (qt >= 10 && qt <= 45) inFl.value = String(qt);
+  const qk = Number(q.get('kv')); if (qk >= 1 && qk <= 4) st.profile = PROFILES[qk - 1];
+  if (q.get('can')) inCode.value = q.get('can')!.slice(0, 10);
+  if (q.get('tl') === '0') inTaboo.checked = false;
+  inFlR.value = inFl.value;
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+  const tierOf = (score: number) => (score >= 85 ? 't1' : score >= 72 ? 't2' : score >= 55 ? 't3' : 't4');
+  const TIER_LABEL = { t1: 'Đại cát', t2: 'Tốt', t3: 'Trung bình', t4: 'Nên tránh' } as const;
+  const FS_PILL = { excellent: 'good', good: 'good', neutral: 'mid', avoid: 'bad' } as const;
+
+  type R = ReturnType<typeof analyzeFloorAndUnit>;
+  let last: R | null = null;
+
+  const detail = (r: R, floor: number) => {
+    const f = r.allFloors.find((x) => x.floor === floor);
+    if (!f) return '';
+    const t = tierOf(f.combinedScore);
+    return `<b class="t">Tầng ${f.floor} · ${f.zoneLabel}</b>Điểm kết hợp <b>${f.combinedScore}/100</b> (${TIER_LABEL[t]}). Đuôi ${f.tail} thuộc hành ${f.element}: ${f.fengShui.detail}`
+      + `<div class="tags"><span class="fs-pill ${FS_PILL[f.fengShui.tier]}">${f.fengShui.label}</span>${f.practicalTags.map((x) => `<span class="fs-pill ac">${x}</span>`).join('')}</div>`;
+  };
+
+  const render = (syncUrl: boolean) => {
+    const nam = Math.round(Number(inNam.value));
+    const ok = nam >= 1930 && nam <= 2010;
+    $('ct-err').hidden = ok; inNam.classList.toggle('is-error', !ok);
+    if (!ok) return;
+    const floors = Math.min(45, Math.max(10, Math.round(Number(inFl.value) || 30)));
+    $('ct-floors-v').textContent = `${floors} tầng`;
+    document.querySelectorAll<HTMLButtonElement>('[data-seg="profile"] button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === st.profile)));
+
+    const r = analyzeFloorAndUnit({ birthYear: nam, totalFloors: floors, livingProfile: st.profile, specificUnitCode: inCode.value, avoidTabooFloors: inTaboo.checked });
+    last = r;
+    const o = r.ownerProfile;
+    $('ct-badge').textContent = `${o.canChi} · ${o.napAmName} (${o.element})`;
+    $('ct-kv-note').textContent = r.livingProfileMeta.note;
+    $('ct-summary').textContent = o.haDoSummary;
+    $('ct-tails').innerHTML = [['t1', 'Đại cát · tương sinh', o.bestTails], ['t2', 'Tốt · tương vượng', o.goodTails], ['t4', 'Nên tránh · tương khắc', o.avoidTails]]
+      .map(([c, l, d]) => `<div class="ct-tail ${c}"><small>${l}</small><b>${(d as number[]).join(' · ')}</b><span>Đuôi tầng, đuôi số căn</span></div>`).join('');
+
+    const u = r.unitAnalysis, ue = $('ct-unit');
+    ue.hidden = !u;
+    if (u) {
+      const fr = u.folkReading;
+      const keep = u.fengShui.tier === 'avoid' ? 'Nên cân nhắc đổi sang căn có đuôi ' + o.bestTails.concat(o.goodTails).join(', ') + ' cùng tầng, cùng hướng nếu chênh giá không đáng kể.'
+        : fr && fr.sentiment === 'caution' ? 'Hợp mệnh nhưng là số nhiều người ngại: nếu mua để ở thì tốt, nếu lướt sóng nên đòi chiết khấu.'
+        : 'Có thể giữ căn này. Ưu tiên kiểm tra thêm hướng, view và khoảng cách tới thang máy.';
+      ue.innerHTML = `<span class="fs-eyebrow">Đọc mã căn ${esc(u.rawCode)}</span><p class="hl">${esc(u.summary)}</p>`
+        + `<div class="kv"><div><small>Đuôi số</small><b>${u.lastDigit} · ${u.unitElement}</b></div><div><small>Với mệnh ${o.element}</small><b>${u.fengShui.label.replace(/ \(.*\)/, '')}</b></div><div><small>Tổng nút</small><b>${u.nutScore === 10 ? '10 (Bù)' : u.nutScore + ' nút'}</b></div><div><small>Số dân gian</small><b>${fr ? esc(fr.tag) : 'Không có'}</b></div></div>`
+        + (fr ? `<p>${esc(fr.note)}</p>` : '') + `<p><b>Lời khuyên:</b> ${keep}</p>`;
+    }
+
+    const topSet = new Set(r.topRecommendedFloors.map((f) => f.floor));
+    $('ct-top').innerHTML = r.topRecommendedFloors.map((f) =>
+      `<div class="ct-fl"><div class="hd"><b>Tầng ${f.floor}</b><span class="sc">${f.combinedScore}<small>/100</small></span></div><span class="z">${f.zoneLabel}</span><div class="tags"><span class="fs-pill ${FS_PILL[f.fengShui.tier]}">${f.fengShui.label.replace(/ \(.*\)/, '')}</span>${f.practicalTags.slice(0, 1).map((x) => `<span class="fs-pill ac">${x}</span>`).join('')}</div></div>`).join('');
+
+    if (!st.sel || !r.allFloors.some((f) => f.floor === st.sel)) st.sel = r.topRecommendedFloors[0].floor;
+    const desc = [...r.allFloors].sort((a, b) => b.floor - a.floor);
+    $('ct-map').innerHTML = desc.map((f) => `<button type="button" class="${tierOf(f.combinedScore)}${topSet.has(f.floor) ? ' top6' : ''}" data-floor="${f.floor}" aria-pressed="${f.floor === st.sel}" aria-label="Tầng ${f.floor}, ${TIER_LABEL[tierOf(f.combinedScore)]}">${f.floor}</button>`).join('')
+      + '<div class="base">Tầng 1 · Sảnh, thương mại</div>';
+    $('ct-detail').innerHTML = detail(r, st.sel);
+
+    const fl = $('ct-funnel') as HTMLAnchorElement;
+    fl.href = r.funnelLink.url;
+    fl.querySelector('span')!.textContent = r.funnelLink.label;
+    $('ct-funnel-note').textContent = 'Mở Tra cứu dự án, lọc sẵn chung cư. Nhắn tôi tên dự án để lọc quỹ căn đúng các tầng này.';
+
+    if (syncUrl) {
+      const p = new URLSearchParams();
+      p.set('nam', String(nam)); p.set('tang', String(floors));
+      const k = PROFILES.indexOf(st.profile); if (k > 0) p.set('kv', String(k + 1));
+      if (inCode.value.trim()) p.set('can', inCode.value.trim());
+      if (!inTaboo.checked) p.set('tl', '0');
+      history.replaceState(null, '', `${location.pathname}?${p}`);
+    }
+  };
+
+  const track = (action: string) => (window as any).mrtTrack?.('fengshui_interact', { tool: 'chon_tang', action });
+
+  inNam.addEventListener('input', () => render(true));
+  inFl.addEventListener('input', () => { inFlR.value = inFl.value; render(true); });
+  inFlR.addEventListener('input', () => { inFl.value = inFlR.value; render(true); });
+  inCode.addEventListener('input', () => render(true));
+  inCode.addEventListener('change', () => { if (inCode.value.trim()) track('unit_code'); });
+  inTaboo.addEventListener('change', () => { render(true); track('taboo'); });
+  document.querySelector('[data-seg="profile"]')!.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-val]');
+    if (!b) return;
+    st.profile = b.dataset.val as LivingProfileId; render(true); track('profile');
+  });
+  $('ct-map').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-floor]');
+    if (!b || !last) return;
+    st.sel = Number(b.dataset.floor);
+    document.querySelectorAll<HTMLButtonElement>('#ct-map [data-floor]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $('ct-detail').innerHTML = detail(last, st.sel);
+  });
+  $('ct-funnel').addEventListener('click', () => track('funnel_tra_cuu'));
+
+  document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      render(true);
+      try { await navigator.clipboard.writeText(location.href); b.lastChild!.textContent = 'Đã chép đường dẫn'; }
+      catch { prompt('Chép đường dẫn này:', location.href); }
+    })
+  );
+
+  render(false);
+</script>
