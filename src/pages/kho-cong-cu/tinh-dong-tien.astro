@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import CashFlowWidget from '@/components/cong-cu/CashFlowWidget.astro';
@@ -25,7 +26,7 @@ const guide = [
   <div class="wrap">
     <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Tính dòng tiền' }]} />
     <div class="tool-head">
-      <div><div class="cf-title"><h1>Tính dòng tiền <span class="v">Bản 3.0</span></h1><button type="button" class="cf-help" data-help aria-expanded="false" aria-controls="cf-guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6" /><path d="M12 17.2h.01" /></svg><span>Hướng dẫn</span></button></div><p class="cf-lede">Chọn kịch bản mua và loại hình, tôi nạp sẵn thông số thị trường. Xem dòng tiền cả kỳ vay, lúc bán chốt lời và cách đưa dòng tiền âm về 0.</p></div>
+      <div><div class="cf-title"><h1>Tính dòng tiền <span class="v">Bản 3.0</span> <ToolVersion /></h1><button type="button" class="cf-help" data-help aria-expanded="false" aria-controls="cf-guide"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5" /><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6" /><path d="M12 17.2h.01" /></svg><span>Hướng dẫn</span></button></div><p class="cf-lede">Chọn kịch bản mua và loại hình, tôi nạp sẵn thông số thị trường. Xem dòng tiền cả kỳ vay, lúc bán chốt lời và cách đưa dòng tiền âm về 0.</p></div>
       <div class="out-acts hide-m">{/* Ẩn nút Chép đường dẫn trên điện thoại (anh chốt 21/12/2026) */}
         <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
       </div>

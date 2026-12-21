@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
@@ -18,7 +19,7 @@ const SHORT: Record<string, [string, string]> = { '522': ['52,2 cm', 'Thông th�
     <div class="tool-head">
       <div>
         <span class="tag">Phong thủy và xây dựng</span>
-        <h1 style="margin-top:12px">Thước Lỗ Ban trực tuyến</h1>
+        <h1 style="margin-top:12px">Thước Lỗ Ban trực tuyến <ToolVersion /></h1>
         <p>Đọc một kích thước trên cả 3 hệ thước cùng lúc. Nếu rơi vào cung xấu, công cụ gợi ý số đẹp gần nhất theo bước 5 mm để thợ dễ thi công.</p>
       </div>
       <div class="out-acts hide-m">

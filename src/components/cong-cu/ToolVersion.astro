@@ -1,0 +1,6 @@
+---
+/** Nhãn "Bản x.y.z" cạnh tiêu đề công cụ, tính từ nhật ký src/data/phien-ban-cong-cu.json. */
+import { toolVersion } from '@/lib/tool-version';
+const v = toolVersion(Astro.url.pathname);
+---
+<span class="v tool-ver" title="Phiên bản công cụ">Bản {v}</span>

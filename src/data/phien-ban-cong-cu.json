@@ -1,0 +1,21 @@
+{
+  "_rule": "Bản đầu 1.0.1. Mỗi tính năng bổ sung +1 số giữa, mỗi lỗi sửa +1 số cuối (3 tính năng + 4 lỗi = 1.3.4). Quá 10 tính năng thì lên số đầu, về x.0.1. Công cụ không có trong danh sách này là bản 1.0.1. Khi nâng cấp: thêm 1 dòng vào nhật ký của công cụ đó.",
+  "tools": {
+    "/kho-cong-cu/tinh-dong-tien/": [
+      { "date": "2026-12-20", "base": "3.0.1", "note": "Bộ tính Dòng tiền 3.0 theo đặc tả anh chốt" },
+      { "date": "2026-12-21", "features": 2, "note": "Hướng dẫn nhanh, file hướng dẫn tải về" }
+    ],
+    "/kho-cong-cu/lich-su-gia/": [
+      { "date": "2026-12-21", "base": "2.1.0", "note": "Anh chốt giữ Bản 2.1.0 (10 tính năng + 6 lỗi so với bản cũ)" }
+    ],
+    "/kho-cong-cu/huong-nha-theo-tuoi/": [
+      { "date": "2026-12-21", "features": 4, "fixes": 1, "note": "Gói Phong thủy v2: kiểm cửa – ban công, vi khí hậu Hà Nội, la bàn, nối Tra cứu; sửa nhãn la bàn chồng chữ" }
+    ],
+    "/kho-cong-cu/nam-dep-lam-nha/": [
+      { "date": "2026-12-21", "features": 2, "fixes": 1, "note": "Mượn tuổi, xem 2 vợ chồng; sửa câu tuổi bạn đời rất đẹp" }
+    ],
+    "/kho-cong-cu/du-toan-sua-nha/": [
+      { "date": "2026-12-21", "features": 4, "note": "4 loại công trình, 3 gói đầu tư, % so với giá căn, nút sang Tính dòng tiền" }
+    ]
+  }
+}

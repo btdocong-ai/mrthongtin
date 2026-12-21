@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
@@ -23,7 +24,7 @@ const mapData = rawData as RegionalMapData;
     <section class="rmap-page-head">
       <div>
         <span class="kicker"><i></i>Bản đồ vệ tinh · {mapData.subtitle}</span>
-        <h1>Bản đồ hạ tầng <em>{mapData.regionName}</em></h1>
+        <h1>Bản đồ hạ tầng <em>{mapData.regionName}</em> <ToolVersion /></h1>
         <p class="lede">So sánh vị trí Vinhomes Smart City, An Lạc Green Symphony, Geleximco Lê Trọng Tấn, Dương Nội bám dọc Đại lộ Thăng Long, Vành đai 3.5 – 4 và Metro 2A, 5.</p>
       </div>
       <div class="rmap-page-acts">

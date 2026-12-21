@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 /**
  * Lịch sử giá theo quý · Bản 2.1.0 (đặc tả anh gửi 21/12/2026).
  * Dữ liệu: src/data/lich-su-gia/series.json (chuỗi theo quý), meta.json (nguồn, mốc sự kiện, sửa trong CMS).
@@ -91,7 +92,7 @@ const COMPARE_UI: (ZoneId | 'none')[] = ['hanoi_all', 'east', 'west', 'south', '
     <div class="tool-head">
       <div>
         <span class="tag">Bản đồ và định giá</span>
-        <h1 style="margin-top:12px">Lịch sử giá theo quý <span class="v">Bản 2.1.0</span></h1>
+        <h1 style="margin-top:12px">Lịch sử giá theo quý <ToolVersion /></h1>
         <p class="lsg-lede">Giá trung vị mỗi m² qua từng quý, dải giá phổ biến, thanh khoản và các mốc hạ tầng, chính sách. So sánh giữa các khu và với gửi tiết kiệm.</p>
       </div>
       <div class="out-acts hide-m">

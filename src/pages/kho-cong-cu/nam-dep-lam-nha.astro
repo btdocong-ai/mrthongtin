@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
@@ -20,7 +21,7 @@ const YEARS = Array.from({ length: 7 }, (_, i) => Y0 + i);
     <div class="tool-head">
       <div>
         <span class="tag">Phong thủy và xây dựng</span>
-        <h1 style="margin-top:12px">Tuổi mua nhà và mượn tuổi</h1>
+        <h1 style="margin-top:12px">Tuổi mua nhà và mượn tuổi <ToolVersion /></h1>
         <p>Kiểm tra Kim Lâu, Hoang Ốc, Tam Tai cho gia chủ và bạn đời. Nếu cả hai cùng phạm hạn, công cụ gợi ý năm sinh mượn tuổi và năm sạch hạn gần nhất.</p>
       </div>
       <div class="out-acts hide-m">

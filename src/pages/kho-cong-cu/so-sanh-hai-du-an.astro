@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
@@ -92,7 +93,7 @@ const latestDate = projects.map((p) => p.updated).find(Boolean) ?? '18/12/2026';
     <div class="tool-head">
       <div>
         <span class="tag">Trực quan và AI</span>
-        <h1 style="margin-top:12px">So sánh hai dự án</h1>
+        <h1 style="margin-top:12px">So sánh hai dự án <ToolVersion /></h1>
         <p>Chọn hai dự án, xem chúng hơn kém nhau ở đâu theo đúng mục đích mua của anh chị.</p>
       </div>
       <div class="out-acts">

@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
@@ -15,7 +16,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     <div class="tool-head">
       <div>
         <span class="tag">Môi giới và chủ nhà</span>
-        <h1 style="margin-top:12px">Mẫu hợp đồng thuê nhà</h1>
+        <h1 style="margin-top:12px">Mẫu hợp đồng thuê nhà <ToolVersion /></h1>
         <p>Điền vài thông tin, xem trước hợp đồng thuê căn hộ đủ điều khoản, rồi tải về để ký.</p>
       </div>
       <div class="out-acts">

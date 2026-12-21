@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
@@ -23,7 +24,7 @@ const mapData = rawData as RegionalMapData;
     <section class="rmap-page-head">
       <div>
         <span class="kicker"><i></i>Bản đồ vệ tinh · {mapData.subtitle}</span>
-        <h1>Bản đồ hạ tầng <em>{mapData.regionName}</em></h1>
+        <h1>Bản đồ hạ tầng <em>{mapData.regionName}</em> <ToolVersion /></h1>
         <p class="lede">Theo dõi trực quan khu vực Gamuda Central Park, Yên Sở, Pháp Vân – Tứ Hiệp cùng các trục Tam Trinh, Giải Phóng – Ngọc Hồi, Vành đai 3 và tuyến Metro số 3, số 4.</p>
       </div>
       <div class="rmap-page-acts">

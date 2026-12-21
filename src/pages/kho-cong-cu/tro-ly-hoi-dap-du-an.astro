@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
@@ -95,7 +96,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     <div class="tool-head">
       <div>
         <span class="tag">Trực quan và AI</span>
-        <h1 style="margin-top:12px">Trợ lý hỏi đáp nhanh dự án</h1>
+        <h1 style="margin-top:12px">Trợ lý hỏi đáp nhanh dự án <ToolVersion /></h1>
         <p>Hỏi về giá, pháp lý, tiến độ một dự án. Trợ lý trả lời từ hồ sơ trên web và ghi rõ nguồn.</p>
       </div>
       <div class="out-acts">

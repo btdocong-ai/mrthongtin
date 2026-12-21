@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
@@ -98,7 +99,7 @@ const allIds = groups.flatMap((g) => g.items.map((it) => it.id));
     <div class="tool-head">
       <div>
         <span class="tag">Pháp lý và hồ sơ</span>
-        <h1 style="margin-top:12px">Checklist nghiệm thu & nhận bàn giao nhà</h1>
+        <h1 style="margin-top:12px">Checklist nghiệm thu & nhận bàn giao nhà <ToolVersion /></h1>
         <p>30 mục thực chiến dùng trực tiếp trên điện thoại tại công trường. Tự động lưu ngay cả khi tắt màn hình hay mất sóng 4G.</p>
       </div>
       <div class="out-acts">

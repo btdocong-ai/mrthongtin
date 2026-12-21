@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
@@ -15,7 +16,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     <div class="tool-head">
       <div>
         <span class="tag">Pháp lý và hồ sơ</span>
-        <h1 style="margin-top:12px">Thuế và phí khi mua bán</h1>
+        <h1 style="margin-top:12px">Thuế và phí khi mua bán <ToolVersion /></h1>
         <p>Mua bán căn hộ đã có sổ, chuyển nhượng hợp đồng hay nhà đất phải nộp những khoản gì, bao nhiêu, ai trả.</p>
       </div>
       <div class="out-acts">

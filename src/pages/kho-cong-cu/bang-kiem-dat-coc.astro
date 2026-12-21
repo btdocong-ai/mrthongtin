@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
@@ -69,7 +70,7 @@ const initialState = Object.fromEntries(groups.flatMap((g) => g.items.map((it) =
     <div class="tool-head">
       <div>
         <span class="tag">Pháp lý và hồ sơ</span>
-        <h1 style="margin-top:12px">Bảng kiểm trước khi đặt cọc</h1>
+        <h1 style="margin-top:12px">Bảng kiểm trước khi đặt cọc <ToolVersion /></h1>
         <p>16 việc cần xem trước khi chuyển tiền cọc. Bấm ô vuông để đánh dấu, bấm nhãn trạng thái để đổi mức độ.</p>
       </div>
       <div class="out-acts">

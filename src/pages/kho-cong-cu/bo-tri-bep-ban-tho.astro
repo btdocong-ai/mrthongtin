@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
@@ -19,7 +20,7 @@ const LABEL = ka.dirLabels as Record<string, string>;
     <div class="tool-head">
       <div>
         <span class="tag">Phong thủy và xây dựng</span>
-        <h1 style="margin-top:12px">Bố trí bếp, bàn thờ và hóa giải</h1>
+        <h1 style="margin-top:12px">Bố trí bếp, bàn thờ và hóa giải <ToolVersion /></h1>
         <p>Chọn hướng đặt bếp và bàn thờ theo cung phi gia chủ, rồi tích các lỗi mặt bằng đang gặp để nhận điểm và cách xử lý bằng kiến trúc, nội thất.</p>
       </div>
       <div class="out-acts hide-m">

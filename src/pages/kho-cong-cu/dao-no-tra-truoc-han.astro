@@ -1,4 +1,5 @@
 ---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
@@ -24,7 +25,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     <div class="tool-head">
       <div>
         <span class="tag">Tài chính và dòng tiền</span>
-        <h1 style="margin-top:12px">Tính bài toán Đảo nợ &amp; Trả nợ trước hạn</h1>
+        <h1 style="margin-top:12px">Tính bài toán Đảo nợ &amp; Trả nợ trước hạn <ToolVersion /></h1>
         <p>Nhập lãi suất ngân hàng cũ, phí phạt và gói ưu đãi ngân hàng mới. Xem sau bao nhiêu tháng thì hòa vốn và có nên chuyển hay không.</p>
       </div>
       <div class="out-acts">

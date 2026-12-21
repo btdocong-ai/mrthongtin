@@ -486,7 +486,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.08)}
 /* ================= TÍNH DÒNG TIỀN ================= */
 .tool-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:16px 0 28px}
 .tool-head h1{font-size:38px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.tool-head h1 .v{font:600 12px/1 var(--f-head);padding:6px 9px;border-radius:7px;border:1px solid var(--line-2);color:var(--ink-2);letter-spacing:0}
+.tool-head h1 .v,h1 .tool-ver{display:inline-block;vertical-align:middle;white-space:nowrap;font:600 12px/1 var(--f-head);padding:6px 9px;border-radius:7px;border:1px solid var(--line-2);color:var(--ink-2);letter-spacing:0}
 .tool-head p{color:var(--ink-2);margin-top:8px;font-size:calc(var(--body) * .8);line-height:1.6} /* Quy ước 21/12/2026: chữ diễn giải đầu mọi công cụ nhỏ hơn chữ thân 20% */
 .tool{display:grid;grid-template-columns:400px minmax(0,1fr);gap:24px;align-items:start}
 .inputs{position:sticky;top:calc(var(--hdr) + 16px);display:flex;flex-direction:column;gap:22px;padding:26px}
