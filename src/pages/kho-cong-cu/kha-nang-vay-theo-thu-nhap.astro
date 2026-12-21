@@ -1,0 +1,462 @@
+---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import './_tk.css';
+
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+---
+<BaseLayout
+  title="Khả năng vay theo thu nhập"
+  description="Tính nhanh hạn mức vay ngân hàng tối đa và giá nhà nên mua dựa trên thu nhập hàng tháng, nợ hiện tại, tỷ lệ trả nợ an toàn (DTI) và lãi suất thả nổi."
+>
+  <div class="wrap kv-page">
+    <Breadcrumb items={[
+      { label: 'Trang chủ', href: routes.home() },
+      { label: 'Kho công cụ', href: routes.khoCongCu() },
+      { label: 'Khả năng vay theo thu nhập' },
+    ]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Tài chính và dòng tiền</span>
+        <h1 style="margin-top:12px">Khả năng vay theo thu nhập <ToolVersion /></h1>
+        <p>Thu nhập bao nhiêu thì vay được bao nhiêu, nên mua nhà tầm giá nào để trả nợ vẫn nhẹ đầu khi hết ưu đãi lãi suất.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tool">
+      <form class="bento inputs" id="kv-form" onsubmit="return false">
+        <h3>Thu nhập và khoản vay</h3>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="kv-tn-num">Tổng thu nhập ròng / tháng</label>
+            <b class="num" id="kv-tn-txt">45 tr</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="kv-tn-num" type="number" inputmode="decimal" min="5" max="500" step="1" value="45" />
+            <em>triệu</em>
+          </div>
+          <input id="kv-tn-sl" type="range" min="10" max="200" step="1" value="45" style="--p:18.4%" aria-label="Thanh trượt thu nhập ròng" />
+          <div class="ticks"><span>10 tr</span><span>105 tr</span><span>200 tr</span></div>
+          <small class="hint">Cộng thu nhập sau thuế của các người cùng đứng tên trả nợ.</small>
+        </div>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="kv-no-num">Nợ đang trả hàng tháng</label>
+            <b class="num" id="kv-no-txt">0 tr</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="kv-no-num" type="number" inputmode="decimal" min="0" max="200" step="0.5" value="0" />
+            <em>triệu</em>
+          </div>
+          <input id="kv-no-sl" type="range" min="0" max="50" step="0.5" value="0" style="--p:0%" aria-label="Thanh trượt nợ đang trả" />
+          <div class="ticks"><span>0</span><span>25 tr</span><span>50 tr</span></div>
+          <small class="hint">Trả góp xe, thẻ tín dụng, khoản vay khác đang chạy.</small>
+        </div>
+
+        <div class="ig">
+          <span class="lab">Tỷ lệ trả nợ tối đa (DTI)</span>
+          <div class="seg kv-seg3" role="group" aria-label="Tỷ lệ trả nợ tối đa" id="kv-dti">
+            <button type="button" data-val="30" aria-pressed="false">30%<small>An toàn</small></button>
+            <button type="button" data-val="40" aria-pressed="true">40%<small>Cân bằng</small></button>
+            <button type="button" data-val="50" aria-pressed="false">50%<small>Sát trần NH</small></button>
+          </div>
+        </div>
+
+        <div class="ig">
+          <span class="lab">Thời hạn vay</span>
+          <div class="seg kv-seg5" role="group" aria-label="Thời hạn vay" id="kv-nam">
+            {[10, 15, 20, 25, 30].map((y) => (
+              <button type="button" data-val={y} aria-pressed={y === 25 ? 'true' : 'false'}>{y} năm</button>
+            ))}
+          </div>
+        </div>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="kv-lai-num">Lãi suất giả định (thả nổi)</label>
+            <b class="num" id="kv-lai-txt">9,5%/năm</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="kv-lai-num" type="number" inputmode="decimal" min="3" max="18" step="0.1" value="9.5" />
+            <em>%/năm</em>
+          </div>
+          <input id="kv-lai-sl" type="range" min="5" max="15" step="0.1" value="9.5" style="--p:45%" aria-label="Thanh trượt lãi suất" />
+          <div class="ticks"><span>5%</span><span>10%</span><span>15%</span></div>
+          <small class="hint">Nên tính bằng lãi thả nổi thay vì lãi ưu đãi để không bị sốc sau 2 năm.</small>
+        </div>
+
+        <div class="ig">
+          <span class="lab">Cách trả nợ</span>
+          <div class="seg" role="group" aria-label="Cách trả nợ" style="width:100%" id="kv-cach">
+            <button type="button" data-val="nien-kim" aria-pressed="true" style="flex:1">Trả đều hàng tháng</button>
+            <button type="button" data-val="goc-deu" aria-pressed="false" style="flex:1">Gốc đều giảm dần</button>
+          </div>
+        </div>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="kv-von-num">Tiền mặt tự có sẵn</label>
+            <b class="num" id="kv-von-txt">1,2 tỷ</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="kv-von-num" type="number" inputmode="decimal" min="0" max="50" step="0.1" value="1.2" />
+            <em>tỷ</em>
+          </div>
+          <input id="kv-von-sl" type="range" min="0" max="10" step="0.1" value="1.2" style="--p:12%" aria-label="Thanh trượt tiền mặt tự có" />
+          <div class="ticks"><span>0</span><span>5 tỷ</span><span>10 tỷ</span></div>
+          <small class="hint">Nên trừ trước chi phí mua nhà ngoài giá bán và quỹ dự phòng.</small>
+        </div>
+
+        <button class="btn btn-gold btn-lg btn-block tk-calc" type="button" id="kv-btn">Xem hạn mức vay</button>
+      </form>
+
+      <div class="out" id="kv-out">
+        <div class="kpis">
+          <div class="bento kpi kv-kpi-hl">
+            <span>Hạn mức vay tối đa</span>
+            <b id="kv-max-vay">2,06 tỷ</b>
+            <small id="kv-max-vay-sub">Theo thu nhập và lãi suất 9,5%</small>
+          </div>
+          <div class="bento kpi">
+            <span>Giá nhà nên mua</span>
+            <b id="kv-max-gia">3,26 tỷ</b>
+            <small id="kv-max-gia-sub">Gồm 1,2 tỷ tự có + 2,06 tỷ vay (63%)</small>
+          </div>
+          <div class="bento kpi">
+            <span>Trả nợ tối đa / tháng</span>
+            <b id="kv-tra-max">18,0 tr</b>
+            <small id="kv-tra-max-sub">40% thu nhập sau khi trừ nợ cũ</small>
+          </div>
+          <div class="bento kpi">
+            <span>Còn lại để sinh hoạt</span>
+            <b id="kv-con-lai">27,0 tr</b>
+            <small id="kv-con-lai-sub">Chưa tính chi phí nuôi nhà</small>
+          </div>
+        </div>
+
+        <div class="kv-warn" id="kv-ltv-warn" hidden></div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Phân bổ thu nhập hàng tháng</h3>
+              <p id="kv-bar-sub">Tỷ trọng trả nợ mới, nợ cũ và tiền sinh hoạt trên tổng thu nhập 45 triệu/tháng.</p>
+            </div>
+          </div>
+          <div class="kv-bar" aria-hidden="true">
+            <i class="b-new" id="kv-bar-new" style="width:40%"></i>
+            <i class="b-old" id="kv-bar-old" style="width:0%"></i>
+            <i class="b-left" id="kv-bar-left" style="width:60%"></i>
+          </div>
+          <div class="kv-legend">
+            <span><i class="b-new"></i>Trả nợ mua nhà: <b id="kv-lg-new">18,0 tr (40%)</b></span>
+            <span><i class="b-old"></i>Nợ đang có: <b id="kv-lg-old">0 tr (0%)</b></span>
+            <span><i class="b-left"></i>Còn lại sinh hoạt: <b id="kv-lg-left">27,0 tr (60%)</b></span>
+          </div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Sức chịu đựng khi lãi suất thay đổi</h3>
+              <p>Kiểm tra với cùng khoản vay <b id="kv-sc-loan">2,06 tỷ</b> trong <b id="kv-sc-years">25 năm</b>.</p>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl tk-tbl">
+              <thead>
+                <tr>
+                  <th>Kịch bản</th>
+                  <th>Lãi suất</th>
+                  <th>Trả tháng đầu</th>
+                  <th>Tỷ lệ / thu nhập</th>
+                </tr>
+              </thead>
+              <tbody id="kv-sc-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="sparkle" /></span>
+          <div>
+            <b class="h">Tôi đọc kết quả</b>
+            <p id="kv-read">Hạn mức này đang tính theo ngưỡng an toàn khi lãi suất thả nổi. Đừng vay kịch trần chỉ vì 2 năm đầu được ưu đãi lãi thấp — hãy kiểm tra xem khi lãi lên thêm 2%/năm, số tiền còn lại có đủ nuôi gia đình không.</p>
+          </div>
+        </div>
+
+        <div class="out-acts kv-acts">
+          <a class="btn btn-gold" id="kv-to-cf" href={routes.tinhDongTien()}>
+            Đẩy số sang Tính dòng tiền <Icon name="arrow" />
+          </a>
+          <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+            Nhờ tôi xem phương án vay
+          </a>
+        </div>
+
+        <p class="disclaim">Kết quả mang tính tham khảo. Hạn mức thực tế phụ thuộc quy định từng ngân hàng (thường tối đa 70–80% giá trị định giá tài sản đảm bảo), lịch sử tín dụng (CIC) và chứng minh thu nhập.</p>
+      </div>
+    </div>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Tài chính và dòng tiền</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" href="/kho-cong-cu/chi-phi-mua-nha-ngoai-gia-ban/">
+          <span class="ico"><Icon name="coins" /></span>
+          <span><b>Chi phí mua nhà ngoài giá bán</b><small>Thuế phí, nội thất và quỹ dự phòng cần cầm tay thêm ngoài giá nhà.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href={routes.tinhDongTien()}>
+          <span class="ico"><Icon name="calc" /></span>
+          <span><b>Tính dòng tiền khi vay mua nhà</b><small>Mô phỏng ưu đãi lãi suất, sốc lãi và dòng tiền cho thuê từng tháng.</small></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  @layer components {
+    .kv-page .kv-seg3, .kv-page .kv-seg5 { width: 100%; }
+    .kv-page .kv-seg3 button { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 48px; padding: 6px 4px; line-height: 1.15; }
+    .kv-page .kv-seg3 button small { font: 500 11px/1 var(--f-body); opacity: .78; }
+    .kv-page .kv-seg5 button { flex: 1; min-height: 44px; padding: 0 4px; font-size: 13px; white-space: nowrap; }
+    .kv-page .kv-kpi-hl { background: var(--gold-tint); border-color: var(--gold-ring); }
+    .kv-page .kv-kpi-hl b { color: var(--gold-ink); }
+    .kv-page .kv-warn { padding: 14px 16px; border-radius: var(--r-ctl); background: #FFF4DB; border: 1px solid rgba(180, 118, 0, .25); color: #7A5200; font: 500 14px/1.55 var(--f-body); }
+    .kv-page .kv-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--track); gap: 2px; }
+    .kv-page .kv-bar i { display: block; height: 100%; transition: width .2s ease; }
+    .kv-page .kv-bar .b-new, .kv-page .kv-legend .b-new { background: var(--gold); }
+    .kv-page .kv-bar .b-old, .kv-page .kv-legend .b-old { background: #B42318; }
+    .kv-page .kv-bar .b-left, .kv-page .kv-legend .b-left { background: var(--navy); }
+    .kv-page .kv-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; font: 500 13.5px/1.4 var(--f-body); color: var(--ink-2); }
+    .kv-page .kv-legend span { display: inline-flex; align-items: center; gap: 7px; }
+    .kv-page .kv-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+    .kv-page .kv-legend b { color: var(--ink); font-variant-numeric: tabular-nums; }
+    .kv-page .kv-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+    @media (max-width: 760px) {
+      .kv-page .kv-seg5 button { font-size: 12px; }
+      .kv-page .kv-acts .btn { width: 100%; justify-content: center; }
+    }
+  }
+</style>
+
+<script>
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const fmtTr = (v: number) => `${v.toLocaleString('vi-VN', { maximumFractionDigits: 1, minimumFractionDigits: v % 1 ? 1 : 0 })} tr`;
+  const fmtTy = (v: number) => `${v.toLocaleString('vi-VN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })} tỷ`;
+
+  let dti = 40;
+  let years = 25;
+  let method: 'nien-kim' | 'goc-deu' = 'nien-kim';
+
+  function bindRange(numId: string, slId: string, onChange: () => void) {
+    const num = $<HTMLInputElement>(numId);
+    const sl = $<HTMLInputElement>(slId);
+    const paint = () => {
+      const min = Number(sl.min), max = Number(sl.max);
+      const val = Math.min(max, Math.max(min, Number(num.value) || min));
+      const p = ((val - min) / (max - min)) * 100;
+      sl.style.setProperty('--p', `${p}%`);
+    };
+    num.addEventListener('input', () => {
+      sl.value = num.value;
+      paint();
+      onChange();
+    });
+    sl.addEventListener('input', () => {
+      num.value = sl.value;
+      paint();
+      onChange();
+    });
+    paint();
+  }
+
+  function maxPrincipal(monthlyMaxTr: number, annualRatePct: number, nMonths: number, m: 'nien-kim' | 'goc-deu'): number {
+    if (monthlyMaxTr <= 0 || nMonths <= 0) return 0;
+    const r = annualRatePct / 100 / 12;
+    if (m === 'goc-deu') {
+      // Tháng đầu = P/n + P*r => P = monthly / (1/n + r)
+      return monthlyMaxTr / (1 / nMonths + r);
+    }
+    if (r === 0) return monthlyMaxTr * nMonths;
+    const f = Math.pow(1 + r, nMonths);
+    return monthlyMaxTr * (f - 1) / (r * f);
+  }
+
+  function firstMonthPayment(principalTr: number, annualRatePct: number, nMonths: number, m: 'nien-kim' | 'goc-deu'): number {
+    if (principalTr <= 0 || nMonths <= 0) return 0;
+    const r = annualRatePct / 100 / 12;
+    if (m === 'goc-deu') return principalTr / nMonths + principalTr * r;
+    if (r === 0) return principalTr / nMonths;
+    const f = Math.pow(1 + r, nMonths);
+    return principalTr * r * f / (f - 1);
+  }
+
+  function render() {
+    const income = Math.max(0, Number($<HTMLInputElement>('kv-tn-num').value) || 0);
+    const oldDebt = Math.max(0, Number($<HTMLInputElement>('kv-no-num').value) || 0);
+    const rate = Math.max(0, Number($<HTMLInputElement>('kv-lai-num').value) || 0);
+    const equityTy = Math.max(0, Number($<HTMLInputElement>('kv-von-num').value) || 0);
+    const nMonths = years * 12;
+
+    $('kv-tn-txt').textContent = fmtTr(income);
+    $('kv-no-txt').textContent = fmtTr(oldDebt);
+    $('kv-lai-txt').textContent = `${rate.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}%/năm`;
+    $('kv-von-txt').textContent = `${equityTy.toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tỷ`;
+
+    const totalDebtCapTr = income * (dti / 100);
+    const maxNewPayTr = Math.max(0, totalDebtCapTr - oldDebt);
+    const maxLoanTr = maxPrincipal(maxNewPayTr, rate, nMonths, method);
+    const maxLoanTy = maxLoanTr / 1000;
+
+    // Giới hạn LTV thực tế của ngân hàng: tối đa 70% giá trị tài sản => giá tối đa theo vốn = equity / 0.3
+    const maxPriceByIncome = equityTy + maxLoanTy;
+    const maxPriceByLtv = equityTy > 0 ? equityTy / 0.3 : 0;
+    const limitedByLtv = equityTy > 0 && maxPriceByIncome > maxPriceByLtv;
+    const suggestedPrice = limitedByLtv ? maxPriceByLtv : maxPriceByIncome;
+    const actualLoanTy = Math.max(0, suggestedPrice - equityTy);
+    const ltvPct = suggestedPrice > 0 ? Math.round((actualLoanTy / suggestedPrice) * 100) : 0;
+    const leftoverTr = Math.max(0, income - oldDebt - maxNewPayTr);
+
+    $('kv-max-vay').textContent = fmtTy(maxLoanTy);
+    $('kv-max-vay-sub').textContent = maxNewPayTr <= 0
+      ? 'Nợ cũ đã vượt ngưỡng DTI chọn'
+      : `Theo thu nhập · ${method === 'nien-kim' ? 'trả đều' : 'gốc đều'} ${years} năm`;
+
+    $('kv-max-gia').textContent = fmtTy(suggestedPrice);
+    $('kv-max-gia-sub').textContent = suggestedPrice > 0
+      ? `Gồm ${equityTy.toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tỷ tự có + ${fmtTy(actualLoanTy)} vay (${ltvPct}%)`
+      : 'Chưa đủ điều kiện vay hoặc vốn tự có';
+
+    $('kv-tra-max').textContent = fmtTr(maxNewPayTr);
+    $('kv-tra-max-sub').textContent = `${dti}% thu nhập trừ ${fmtTr(oldDebt)} nợ đang có`;
+
+    $('kv-con-lai').textContent = fmtTr(leftoverTr);
+    $('kv-con-lai-sub').textContent = income > 0
+      ? `Chiếm ${Math.round((leftoverTr / income) * 100)}% thu nhập (chưa trừ phí nuôi nhà)`
+      : 'Nhập thu nhập để xem';
+
+    const warn = $('kv-ltv-warn');
+    if (limitedByLtv) {
+      warn.hidden = false;
+      warn.textContent = `Thu nhập của anh chị đủ sức vay tới ${fmtTy(maxLoanTy)}, nhưng ngân hàng thường chỉ cho vay tối đa 70% giá trị nhà. Với ${equityTy.toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tỷ vốn tự có, giá nhà thực tế phù hợp là khoảng ${fmtTy(maxPriceByLtv)} (trừ khi có tài sản thế chấp khác).`;
+    } else if (maxNewPayTr <= 0 && income > 0) {
+      warn.hidden = false;
+      warn.textContent = `Nợ đang trả (${fmtTr(oldDebt)}) đã chạm hoặc vượt ngưỡng ${dti}% thu nhập. Anh chị nên tất toán bớt nợ cũ hoặc tăng tỷ lệ trả nợ trước khi vay thêm.`;
+    } else {
+      warn.hidden = true;
+    }
+
+    // Stacked bar
+    const pNew = income > 0 ? Math.min(100, (maxNewPayTr / income) * 100) : 0;
+    const pOld = income > 0 ? Math.min(100 - pNew, (oldDebt / income) * 100) : 0;
+    const pLeft = Math.max(0, 100 - pNew - pOld);
+    $('kv-bar-sub').textContent = `Tỷ trọng trên tổng thu nhập ${fmtTr(income)}/tháng.`;
+    ($('kv-bar-new') as HTMLElement).style.width = `${pNew}%`;
+    ($('kv-bar-old') as HTMLElement).style.width = `${pOld}%`;
+    ($('kv-bar-left') as HTMLElement).style.width = `${pLeft}%`;
+    $('kv-lg-new').textContent = `${fmtTr(maxNewPayTr)} (${Math.round(pNew)}%)`;
+    $('kv-lg-old').textContent = `${fmtTr(oldDebt)} (${Math.round(pOld)}%)`;
+    $('kv-lg-left').textContent = `${fmtTr(leftoverTr)} (${Math.round(pLeft)}%)`;
+
+    // Stress-test table
+    const loanForTestTr = actualLoanTy * 1000;
+    $('kv-sc-loan').textContent = fmtTy(actualLoanTy);
+    $('kv-sc-years').textContent = `${years} năm`;
+    const scenarios = [
+      { label: 'Ưu đãi tham khảo', r: Math.max(5, Math.min(7.5, rate - 2.5)) },
+      { label: 'Thả nổi cơ sở', r: rate },
+      { label: 'Sốc lãi +2%', r: rate + 2 },
+    ];
+    $('kv-sc-body').innerHTML = scenarios.map((sc) => {
+      const pay = firstMonthPayment(loanForTestTr, sc.r, nMonths, method);
+      const ratio = income > 0 ? ((pay + oldDebt) / income) * 100 : 0;
+      const cls = ratio > 50 ? 'tk-st bad' : ratio > 40 ? 'tk-st warn' : 'tk-st ok';
+      return `<tr>
+        <td><b>${sc.label}</b></td>
+        <td class="num">${sc.r.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}%</td>
+        <td class="num"><b>${fmtTr(pay)}</b></td>
+        <td><span class="${cls}">${Math.round(ratio)}% thu nhập</span></td>
+      </tr>`;
+    }).join('');
+
+    // Expert read
+    const read = $('kv-read');
+    if (dti >= 50) {
+      read.textContent = `Anh chị đang chọn ngưỡng 50% thu nhập — đây là sát trần thẩm định của nhiều ngân hàng. Nếu lãi suất tăng thêm 2%/năm, tiền trả nợ sẽ lấn mạnh vào sinh hoạt. Nên cân nhắc hạ về mức 35–40% hoặc giảm tỷ lệ vay.`;
+    } else if (method === 'goc-deu') {
+      read.textContent = `Trả gốc đều giúp tổng tiền lãi thấp hơn, nhưng áp lực tháng đầu cao hơn trả đều nên hạn mức vay được tính nhỏ hơn. Nếu muốn tối đa hạn mức vay và giữ dòng tiền tháng đầu nhẹ, anh chị có thể xem phương án Trả đều.`;
+    } else {
+      read.textContent = `Với thu nhập ${fmtTr(income)} và vốn tự có ${equityTy.toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tỷ, mức giá an toàn là khoảng ${fmtTy(suggestedPrice)}. Trước khi đặt cọc, nhớ chừa riêng tiền chi phí mua nhà ngoài giá bán (thuế phí, nội thất, quỹ dự phòng 6 tháng).`;
+    }
+
+    // Cross-link to Tinh Dong Tien
+    const cfLink = $<HTMLAnchorElement>('kv-to-cf');
+    const q = new URLSearchParams();
+    if (suggestedPrice > 0) q.set('gia', suggestedPrice.toFixed(2));
+    if (ltvPct > 0) q.set('tyLeVay', String(ltvPct));
+    q.set('laiUuDai', String(Math.max(5.5, Number((rate - 2.5).toFixed(1)))));
+    q.set('laiThaNoi', String(rate));
+    q.set('soNam', String(years));
+    q.set('cachTra', method);
+    cfLink.href = `/kho-cong-cu/tinh-dong-tien/?${q.toString()}`;
+  }
+
+  bindRange('kv-tn-num', 'kv-tn-sl', render);
+  bindRange('kv-no-num', 'kv-no-sl', render);
+  bindRange('kv-lai-num', 'kv-lai-sl', render);
+  bindRange('kv-von-num', 'kv-von-sl', render);
+
+  document.querySelectorAll('#kv-dti button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#kv-dti button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      dti = Number((btn as HTMLElement).dataset.val) || 40;
+      render();
+    });
+  });
+
+  document.querySelectorAll('#kv-nam button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#kv-nam button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      years = Number((btn as HTMLElement).dataset.val) || 25;
+      render();
+    });
+  });
+
+  document.querySelectorAll('#kv-cach button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#kv-cach button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      method = ((btn as HTMLElement).dataset.val as 'nien-kim' | 'goc-deu') || 'nien-kim';
+      render();
+    });
+  });
+
+  $('kv-btn').addEventListener('click', () => {
+    render();
+    $('kv-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  render();
+</script>

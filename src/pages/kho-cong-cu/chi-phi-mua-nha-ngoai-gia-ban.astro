@@ -1,0 +1,493 @@
+---
+import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
+import { routes } from '@/lib/routes';
+import { links } from '@/lib/site';
+import './_tk.css';
+
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
+---
+<BaseLayout
+  title="Chi phí mua nhà ngoài giá bán"
+  description="Ước tính toàn bộ chi phí phát sinh ngoài giá hợp đồng khi mua nhà tại Hà Nội: phí bảo trì 2%, thuế phí sang tên, nội thất, chi phí vay ngân hàng và quỹ dự phòng."
+>
+  <div class="wrap cp-page">
+    <Breadcrumb items={[
+      { label: 'Trang chủ', href: routes.home() },
+      { label: 'Kho công cụ', href: routes.khoCongCu() },
+      { label: 'Chi phí mua nhà ngoài giá bán' },
+    ]} />
+
+    <div class="tool-head">
+      <div>
+        <span class="tag">Tài chính và dòng tiền</span>
+        <h1 style="margin-top:12px">Chi phí mua nhà ngoài giá bán <ToolVersion /></h1>
+        <p>Thuế phí, bảo trì 2%, nội thất, phí làm hồ sơ vay và tiền dự phòng cần chuẩn bị thêm ngoài giá ghi trên hợp đồng.</p>
+      </div>
+      <div class="out-acts">
+        <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
+      </div>
+    </div>
+
+    <div class="tool">
+      <form class="bento inputs" id="cp-form" onsubmit="return false">
+        <h3>Thông tin giao dịch</h3>
+
+        <div class="ig sl">
+          <div class="lab">
+            <label for="cp-gia-num">Giá mua nhà (giá hợp đồng)</label>
+            <b class="num" id="cp-gia-txt">4,0 tỷ</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="cp-gia-num" type="number" inputmode="decimal" min="0.5" max="100" step="0.1" value="4" />
+            <em>tỷ</em>
+          </div>
+          <input id="cp-gia-sl" type="range" min="1" max="20" step="0.1" value="4" style="--p:15.8%" aria-label="Thanh trượt giá mua nhà" />
+          <div class="ticks"><span>1 tỷ</span><span>10,5 tỷ</span><span>20 tỷ</span></div>
+        </div>
+
+        <div class="ig">
+          <div class="lab"><label for="cp-loai">Loại giao dịch</label></div>
+          <select class="tk-sel" id="cp-loai">
+            <option value="so-cap" selected>Mua mới từ Chủ đầu tư (sơ cấp)</option>
+            <option value="da-co-so">Mua lại nhà đã có sổ hồng</option>
+            <option value="chuyen-nhuong">Chuyển nhượng HĐMB (chưa có sổ)</option>
+          </select>
+        </div>
+
+        <div class="ig">
+          <span class="lab">Có vay ngân hàng?</span>
+          <div class="seg" role="group" aria-label="Có vay ngân hàng" style="width:100%" id="cp-vay-tg">
+            <button type="button" data-val="yes" aria-pressed="true" style="flex:1">Có vay NH</button>
+            <button type="button" data-val="no" aria-pressed="false" style="flex:1">Trả tiền mặt 100%</button>
+          </div>
+        </div>
+
+        <div class="ig sl" id="cp-ltv-wrap">
+          <div class="lab">
+            <label for="cp-ltv-num">Tỷ lệ vay dự kiến</label>
+            <b class="num" id="cp-ltv-txt">60%</b>
+          </div>
+          <div class="u">
+            <input class="inp" id="cp-ltv-num" type="number" inputmode="numeric" min="10" max="80" step="5" value="60" />
+            <em>%</em>
+          </div>
+          <input id="cp-ltv-sl" type="range" min="10" max="80" step="5" value="60" style="--p:71.4%" aria-label="Thanh trượt tỷ lệ vay" />
+          <div class="ticks"><span>10%</span><span>45%</span><span>80%</span></div>
+        </div>
+
+        <div class="ig">
+          <div class="lab"><label for="cp-bg">Tình trạng bàn giao / Nội thất</label></div>
+          <select class="tk-sel" id="cp-bg">
+            <option value="co-ban" selected>Hoàn thiện cơ bản (bổ sung nội thất rời ~180 tr)</option>
+            <option value="tho">Bàn giao thô (hoàn thiện + nội thất ~550 tr)</option>
+            <option value="full">Đã có đủ nội thất (~30 tr sắm sửa nhỏ)</option>
+            <option value="custom">Tự nhập số tiền nội thất</option>
+          </select>
+        </div>
+
+        <div class="ig" id="cp-nt-custom-wrap" hidden>
+          <div class="lab"><label for="cp-nt-num">Dự toán nội thất & hoàn thiện</label></div>
+          <div class="u">
+            <input class="inp" id="cp-nt-num" type="number" inputmode="numeric" min="0" max="5000" step="10" value="180" />
+            <em>triệu</em>
+          </div>
+        </div>
+
+        <div class="ig">
+          <span class="lab">Quỹ dự phòng (tháng trả nợ & sinh hoạt nhà)</span>
+          <div class="seg cp-seg4" role="group" aria-label="Số tháng dự phòng" id="cp-dp-m">
+            <button type="button" data-val="0" aria-pressed="false">0 tháng</button>
+            <button type="button" data-val="3" aria-pressed="false">3 tháng</button>
+            <button type="button" data-val="6" aria-pressed="true">6 tháng</button>
+            <button type="button" data-val="12" aria-pressed="false">12 tháng</button>
+          </div>
+        </div>
+
+        <details class="cp-acc">
+          <summary>
+            <span>
+              <b>Tùy chỉnh các phí nhỏ khác</b>
+              <small>Thuế phí thỏa thuận, phí môi giới, bảo hiểm khoản vay, chuyển nhà</small>
+            </span>
+            <svg class="cp-chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+          </summary>
+          <div class="cp-acc-body">
+            <div class="cp-acc-grid">
+              <label class="cp-fld">
+                <span>Phí môi giới bên mua trả (%)</span>
+                <div class="tk-ein p">
+                  <input id="cp-mg-pct" type="number" inputmode="decimal" min="0" max="5" step="0.5" value="0" />
+                  <em>%</em>
+                </div>
+              </label>
+              <label class="cp-fld">
+                <span>Phí hồ sơ & bảo hiểm vay (%)</span>
+                <div class="tk-ein p">
+                  <input id="cp-bh-pct" type="number" inputmode="decimal" min="0" max="2" step="0.1" value="0.5" />
+                  <em>% vay</em>
+                </div>
+              </label>
+              <label class="cp-fld">
+                <span>Ước tính dự phòng / tháng</span>
+                <div class="tk-ein p">
+                  <input id="cp-dp-tr" type="number" inputmode="decimal" min="0" max="200" step="1" value="20" />
+                  <em>triệu</em>
+                </div>
+              </label>
+              <label class="cp-fld">
+                <span>Chuyển nhà & phát sinh nhỏ</span>
+                <div class="tk-ein p">
+                  <input id="cp-setup-tr" type="number" inputmode="numeric" min="0" max="200" step="5" value="20" />
+                  <em>triệu</em>
+                </div>
+              </label>
+            </div>
+            <label class="sw" style="margin-top:12px">
+              <span>Bên mua bao toàn bộ thuế TNCN 2%<small>Chỉ áp dụng khi mua lại / chuyển nhượng có thỏa thuận</small></span>
+              <span class="tg"><input type="checkbox" id="cp-bao-thue" aria-label="Bên mua bao thuế TNCN" /><i></i></span>
+            </label>
+          </div>
+        </details>
+
+        <button class="btn btn-gold btn-lg btn-block tk-calc" type="button" id="cp-btn">Xem tổng chi phí</button>
+      </form>
+
+      <div class="out" id="cp-out">
+        <div class="kpis">
+          <div class="bento kpi cp-kpi-hl">
+            <span>Tổng tiền mặt cần cầm tay</span>
+            <b id="cp-cash">2,02 tỷ</b>
+            <small id="cp-cash-sub">Vốn tự có 1,6 tỷ + phát sinh 420 tr</small>
+          </div>
+          <div class="bento kpi">
+            <span>Chi phí ngoài giá bán</span>
+            <b id="cp-extra">420 tr</b>
+            <small id="cp-extra-sub">Bằng 10,5% giá hợp đồng</small>
+          </div>
+          <div class="bento kpi">
+            <span>Thuế, phí & bảo trì</span>
+            <b id="cp-tax">92,0 tr</b>
+            <small id="cp-tax-sub">Không gồm nội thất và dự phòng</small>
+          </div>
+          <div class="bento kpi">
+            <span>Nội thất & quỹ dự phòng</span>
+            <b id="cp-furn">320 tr</b>
+            <small id="cp-furn-sub">Để về ở ổn định 6 tháng đầu</small>
+          </div>
+        </div>
+
+        <div class="bento tk-card">
+          <div class="tk-ch">
+            <div>
+              <h3>Chi tiết từng khoản ngoài giá bán</h3>
+              <p id="cp-tbl-sub">Mua mới từ Chủ đầu tư căn 4,0 tỷ, có vay 60%.</p>
+            </div>
+          </div>
+
+          <div class="cp-bar" aria-hidden="true">
+            <i class="c-tax" id="cp-b-tax" style="width:22%"></i>
+            <i class="c-bank" id="cp-b-bank" style="width:3%"></i>
+            <i class="c-furn" id="cp-b-furn" style="width:45%"></i>
+            <i class="c-dp" id="cp-b-dp" style="width:30%"></i>
+          </div>
+          <div class="cp-legend">
+            <span><i class="c-tax"></i>Thuế, phí, bảo trì</span>
+            <span><i class="c-bank"></i>Phí vay ngân hàng</span>
+            <span><i class="c-furn"></i>Nội thất & chuyển nhà</span>
+            <span><i class="c-dp"></i>Quỹ dự phòng</span>
+          </div>
+
+          <div class="tbl-wrap">
+            <table class="tbl tk-tbl">
+              <thead>
+                <tr>
+                  <th>Khoản mục</th>
+                  <th>Số tiền</th>
+                  <th>Ghi chú</th>
+                </tr>
+              </thead>
+              <tbody id="cp-tbody"></tbody>
+              <tfoot id="cp-tfoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+        <div class="bento expert-read">
+          <span class="ico gold"><Icon name="sparkle" /></span>
+          <div>
+            <b class="h">Tôi đọc kết quả</b>
+            <p id="cp-read">Nhiều người mua lần đầu chỉ gom đúng 30–40% giá nhà để đóng vốn tự có, tới khi nhận nhà mới giật mình thiếu thêm 200–400 triệu tiền bảo trì, nội thất và phí vay. Anh chị nên giữ sẵn ít nhất 5–10% giá trị căn hộ ngoài tiền mua nhà.</p>
+          </div>
+        </div>
+
+        <div class="out-acts cp-acts">
+          <a class="btn btn-gold" id="cp-to-cf" href={routes.tinhDongTien()}>
+            Đẩy số sang Tính dòng tiền <Icon name="arrow" />
+          </a>
+          <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
+            Gửi bảng chi phí qua Zalo
+          </a>
+        </div>
+
+        <p class="disclaim">Số liệu mang tính ước tính tham khảo theo mặt bằng Hà Nội. Một số ngân hàng có thể miễn hoặc giảm phí định giá, bảo hiểm khoản vay tùy gói. Phí bảo trì 2% áp dụng với nhà ở mua lần đầu từ chủ đầu tư.</p>
+      </div>
+    </div>
+
+    <section class="sec tk-more">
+      <div class="sec-hl">
+        <div>
+          <span class="eyebrow">Cùng nhóm Tài chính và dòng tiền</span>
+          <h2 style="margin-top:10px">Công cụ khác</h2>
+        </div>
+        <a class="btn btn-line" href={routes.khoCongCu()}>Xem cả Kho công cụ <Icon name="arrow" /></a>
+      </div>
+      <div class="tk-sibs">
+        <a class="bento tk-sib" href="/kho-cong-cu/kha-nang-vay-theo-thu-nhap/">
+          <span class="ico"><Icon name="coins" /></span>
+          <span><b>Khả năng vay theo thu nhập</b><small>Thu nhập bao nhiêu thì vay được bao nhiêu và nên mua nhà tầm giá nào.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href="/kho-cong-cu/thue-phi-mua-ban/">
+          <span class="ico"><Icon name="doc" /></span>
+          <span><b>Thuế và phí khi mua bán</b><small>Tách rõ khoản nào bên mua trả, khoản nào bên bán trả khi sang tên.</small></span>
+          <Icon name="arrow" />
+        </a>
+        <a class="bento tk-sib" href={routes.duToanSuaNha()}>
+          <span class="ico"><Icon name="layers" /></span>
+          <span><b>Dự toán hoàn thiện & Sửa chữa</b><small>Bóc tách chi tiết từng hạng mục hoàn thiện và nội thất theo gói đầu tư.</small></span>
+          <Icon name="arrow" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style is:global>
+  @layer components {
+    .cp-page .cp-seg4 { width: 100%; }
+    .cp-page .cp-seg4 button { flex: 1; min-height: 44px; padding: 0 4px; font-size: 13px; white-space: nowrap; }
+    .cp-page .cp-kpi-hl { background: var(--gold-tint); border-color: var(--gold-ring); }
+    .cp-page .cp-kpi-hl b { color: var(--gold-ink); }
+    .cp-page .cp-acc { border: 1px solid var(--line); border-radius: var(--r-ctl); background: var(--bg); padding: 0; }
+    .cp-page .cp-acc summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; cursor: pointer; }
+    .cp-page .cp-acc summary::-webkit-details-marker { display: none; }
+    .cp-page .cp-acc summary b { display: block; font: 700 14px/1.3 var(--f-head); color: var(--ink); }
+    .cp-page .cp-acc summary small { display: block; font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .cp-page .cp-acc[open] .cp-chev { transform: rotate(180deg); }
+    .cp-page .cp-chev { flex: none; color: var(--muted); transition: transform .18s ease; }
+    .cp-page .cp-acc-body { padding: 0 14px 14px; border-top: 1px solid var(--line); }
+    .cp-page .cp-acc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .cp-page .cp-fld { display: flex; flex-direction: column; gap: 6px; }
+    .cp-page .cp-fld span { font: 600 12.5px/1.3 var(--f-head); color: var(--ink-2); }
+    .cp-page .cp-bar { display: flex; height: 14px; border-radius: 999px; overflow: hidden; background: var(--track); gap: 2px; }
+    .cp-page .cp-bar i { display: block; height: 100%; transition: width .2s ease; }
+    .cp-page .c-tax { background: var(--navy); }
+    .cp-page .c-bank { background: #B42318; }
+    .cp-page .c-furn { background: var(--gold); }
+    .cp-page .c-dp { background: #0F766E; }
+    .cp-page .cp-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font: 500 13px/1.3 var(--f-body); color: var(--ink-2); }
+    .cp-page .cp-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .cp-page .cp-legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; flex: none; }
+    .cp-page .cp-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+    .cp-page tfoot td { font-weight: 800; border-top: 2px solid var(--line-2); }
+    @media (max-width: 760px) {
+      .cp-page .cp-acc-grid { grid-template-columns: minmax(0, 1fr); }
+      .cp-page .cp-seg4 button { font-size: 12px; }
+      .cp-page .cp-acts .btn { width: 100%; justify-content: center; }
+    }
+  }
+</style>
+
+<script>
+  const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+  const fmtTr = (v: number) => `${v.toLocaleString('vi-VN', { maximumFractionDigits: 1, minimumFractionDigits: v >= 10 || v % 1 === 0 ? 0 : 1 })} tr`;
+  const fmtMoney = (tr: number) => tr >= 1000
+    ? `${(tr / 1000).toLocaleString('vi-VN', { maximumFractionDigits: 2, minimumFractionDigits: 2 })} tỷ`
+    : fmtTr(tr);
+
+  let hasLoan = true;
+  let dpMonths = 6;
+
+  function bindRange(numId: string, slId: string, onChange: () => void) {
+    const num = $<HTMLInputElement>(numId);
+    const sl = $<HTMLInputElement>(slId);
+    const paint = () => {
+      const min = Number(sl.min), max = Number(sl.max);
+      const val = Math.min(max, Math.max(min, Number(num.value) || min));
+      const p = ((val - min) / (max - min)) * 100;
+      sl.style.setProperty('--p', `${p}%`);
+    };
+    num.addEventListener('input', () => {
+      sl.value = num.value;
+      paint();
+      onChange();
+    });
+    sl.addEventListener('input', () => {
+      num.value = sl.value;
+      paint();
+      onChange();
+    });
+    paint();
+  }
+
+  function furniturePreset(type: string, giaTy: number): number {
+    if (type === 'tho') return Math.max(350, Math.round(giaTy * 140));
+    if (type === 'full') return 30;
+    if (type === 'custom') return Math.max(0, Number($<HTMLInputElement>('cp-nt-num').value) || 0);
+    return Math.max(150, Math.round(giaTy * 45));
+  }
+
+  function render() {
+    const giaTy = Math.max(0.5, Number($<HTMLInputElement>('cp-gia-num').value) || 4);
+    const giaTr = giaTy * 1000;
+    const loai = $<HTMLSelectElement>('cp-loai').value;
+    const ltv = hasLoan ? Math.min(80, Math.max(0, Number($<HTMLInputElement>('cp-ltv-num').value) || 60)) : 0;
+    const bg = $<HTMLSelectElement>('cp-bg').value;
+    const mgPct = Math.max(0, Number($<HTMLInputElement>('cp-mg-pct').value) || 0);
+    const bhPct = Math.max(0, Number($<HTMLInputElement>('cp-bh-pct').value) || 0);
+    const dpPerMonth = Math.max(0, Number($<HTMLInputElement>('cp-dp-tr').value) || 0);
+    const setupTr = Math.max(0, Number($<HTMLInputElement>('cp-setup-tr').value) || 0);
+    const baoThue = $<HTMLInputElement>('cp-bao-thue').checked;
+
+    $('cp-gia-txt').textContent = `${giaTy.toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tỷ`;
+    $('cp-ltv-txt').textContent = `${ltv}%`;
+    $('cp-ltv-wrap').hidden = !hasLoan;
+    $('cp-nt-custom-wrap').hidden = bg !== 'custom';
+
+    const loanTr = hasLoan ? giaTr * (ltv / 100) : 0;
+    const equityTr = giaTr - loanTr;
+
+    const rows: { label: string; tr: number; note: string; cat: 'tax' | 'bank' | 'furn' | 'dp' }[] = [];
+
+    // 1. Thuế, phí, bảo trì
+    if (loai === 'so-cap') {
+      rows.push({ label: 'Phí bảo trì 2%', tr: giaTr * 0.02, note: 'Đóng khi nhận bàn giao từ CĐT', cat: 'tax' });
+      rows.push({ label: 'Lệ phí trước bạ & cấp sổ', tr: giaTr * 0.005 + 2.5, note: '0,5% trước bạ + ~2,5 tr thẩm định/sổ', cat: 'tax' });
+    } else if (loai === 'da-co-so') {
+      rows.push({ label: 'Lệ phí trước bạ 0,5%', tr: giaTr * 0.005, note: 'Người mua nộp khi sang tên sổ', cat: 'tax' });
+      rows.push({ label: 'Công chứng (chia đôi) & cấp sổ', tr: 4.5, note: 'Ước tính hồ sơ tại Hà Nội', cat: 'tax' });
+      if (baoThue) rows.push({ label: 'Thuế TNCN 2% (mua bao)', tr: giaTr * 0.02, note: 'Thông lệ bên bán chịu', cat: 'tax' });
+    } else {
+      rows.push({ label: 'Công chứng chuyển nhượng HĐMB', tr: 3.5, note: 'Chưa phát sinh trước bạ tới khi làm sổ', cat: 'tax' });
+      if (baoThue) rows.push({ label: 'Thuế TNCN 2% (mua bao)', tr: giaTr * 0.02, note: 'Tính trên giá chuyển nhượng', cat: 'tax' });
+    }
+
+    if (mgPct > 0) {
+      rows.push({ label: `Phí môi giới / pháp lý (${mgPct}%)`, tr: giaTr * (mgPct / 100), note: 'Nếu thỏa thuận bên mua trả', cat: 'tax' });
+    }
+
+    // 2. Chi phí vay ngân hàng
+    if (hasLoan && loanTr > 0) {
+      rows.push({ label: 'Định giá & công chứng thế chấp', tr: 4.5, note: 'Một số NH miễn phí định giá', cat: 'bank' });
+      if (bhPct > 0) {
+        rows.push({ label: `Bảo hiểm & phí hồ sơ vay (${bhPct}%)`, tr: loanTr * (bhPct / 100), note: `Tính trên khoản vay ${fmtMoney(loanTr)}`, cat: 'bank' });
+      }
+    }
+
+    // 3. Nội thất & chuyển nhà
+    const furnTr = furniturePreset(bg, giaTy);
+    rows.push({ label: 'Nội thất & hoàn thiện', tr: furnTr, note: bg === 'tho' ? 'Bàn giao thô' : bg === 'full' ? 'Sắm sửa nhỏ' : bg === 'custom' ? 'Theo số anh chị nhập' : 'Hoàn thiện cơ bản', cat: 'furn' });
+    if (setupTr > 0) {
+      rows.push({ label: 'Chuyển nhà, dọn dẹp & lắp đặt', tr: setupTr, note: 'Điện nước, internet, rèm, thiết bị nhỏ', cat: 'furn' });
+    }
+
+    // 4. Quỹ dự phòng
+    const dpTr = dpMonths * dpPerMonth;
+    if (dpTr > 0) {
+      rows.push({ label: `Quỹ dự phòng (${dpMonths} tháng)`, tr: dpTr, note: `${fmtTr(dpPerMonth)}/tháng × ${dpMonths} tháng`, cat: 'dp' });
+    }
+
+    const sumCat = (cat: 'tax' | 'bank' | 'furn' | 'dp') => rows.filter((r) => r.cat === cat).reduce((s, r) => s + r.tr, 0);
+    const totalTax = sumCat('tax');
+    const totalBank = sumCat('bank');
+    const totalFurn = sumCat('furn');
+    const totalDp = sumCat('dp');
+    const totalExtra = totalTax + totalBank + totalFurn + totalDp;
+    const totalCash = equityTr + totalExtra;
+    const extraPct = (totalExtra / giaTr) * 100;
+
+    $('cp-cash').textContent = fmtMoney(totalCash);
+    $('cp-cash-sub').textContent = hasLoan
+      ? `Vốn tự có ${fmtMoney(equityTr)} + phát sinh ${fmtMoney(totalExtra)}`
+      : `Giá nhà ${fmtMoney(giaTr)} + phát sinh ${fmtMoney(totalExtra)}`;
+
+    $('cp-extra').textContent = fmtMoney(totalExtra);
+    $('cp-extra-sub').textContent = `Bằng ${extraPct.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}% giá hợp đồng`;
+
+    $('cp-tax').textContent = fmtMoney(totalTax + totalBank);
+    $('cp-tax-sub').textContent = hasLoan ? 'Gồm thuế, phí, bảo trì & phí vay' : 'Thuế, phí & bảo trì';
+
+    $('cp-furn').textContent = fmtMoney(totalFurn + totalDp);
+    $('cp-furn-sub').textContent = dpMonths > 0 ? `Nội thất + dự phòng ${dpMonths} tháng` : 'Nội thất & chuyển nhà';
+
+    const loaiTxt = loai === 'so-cap' ? 'Mua mới từ Chủ đầu tư' : loai === 'da-co-so' ? 'Mua lại nhà đã có sổ' : 'Chuyển nhượng HĐMB';
+    $('cp-tbl-sub').textContent = `${loaiTxt} · căn ${giaTy.toLocaleString('vi-VN', { maximumFractionDigits: 1 })} tỷ${hasLoan ? `, vay ${ltv}%` : ', không vay'}.`;
+
+    const pct = (v: number) => totalExtra > 0 ? (v / totalExtra) * 100 : 0;
+    ($('cp-b-tax') as HTMLElement).style.width = `${pct(totalTax)}%`;
+    ($('cp-b-bank') as HTMLElement).style.width = `${pct(totalBank)}%`;
+    ($('cp-b-furn') as HTMLElement).style.width = `${pct(totalFurn)}%`;
+    ($('cp-b-dp') as HTMLElement).style.width = `${pct(totalDp)}%`;
+
+    $('cp-tbody').innerHTML = rows.map((r) => `<tr>
+      <td><b>${r.label}</b></td>
+      <td class="num"><b>${fmtMoney(r.tr)}</b></td>
+      <td>${r.note}</td>
+    </tr>`).join('');
+
+    $('cp-tfoot').innerHTML = `<tr>
+      <td>Tổng chi phí ngoài giá bán</td>
+      <td class="num">${fmtMoney(totalExtra)}</td>
+      <td>${extraPct.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}% giá nhà</td>
+    </tr>`;
+
+    $('cp-read').textContent = totalExtra >= giaTr * 0.1
+      ? `Chi phí ngoài giá bán đang lên tới ${extraPct.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}% giá nhà (${fmtMoney(totalExtra)}). Nếu tiền mặt hiện có vừa khít vốn tự có ${fmtMoney(equityTr)}, anh chị nên hạ tầm giá nhà hoặc chọn căn đã có sẵn nội thất để tránh áp lực dòng tiền lúc nhận nhà.`
+      : `Ngoài ${fmtMoney(equityTr)} vốn tự có, anh chị cần chuẩn bị thêm khoảng ${fmtMoney(totalExtra)} (${extraPct.toLocaleString('vi-VN', { maximumFractionDigits: 1 })}% giá nhà) để nhận nhà và ổn định cuộc sống. Mức dự phòng này tương đối an toàn.`;
+
+    // Cross-link to Tinh Dong Tien
+    const cfLink = $<HTMLAnchorElement>('cp-to-cf');
+    const q = new URLSearchParams();
+    q.set('gia', giaTy.toFixed(2));
+    if (hasLoan) q.set('tyLeVay', String(ltv));
+    if (furnTr > 0) q.set('capexFurniture', String(Math.round(furnTr)));
+    cfLink.href = `/kho-cong-cu/tinh-dong-tien/?${q.toString()}`;
+  }
+
+  bindRange('cp-gia-num', 'cp-gia-sl', render);
+  bindRange('cp-ltv-num', 'cp-ltv-sl', render);
+
+  document.querySelectorAll('#cp-vay-tg button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#cp-vay-tg button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      hasLoan = (btn as HTMLElement).dataset.val === 'yes';
+      render();
+    });
+  });
+
+  document.querySelectorAll('#cp-dp-m button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#cp-dp-m button').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      dpMonths = Number((btn as HTMLElement).dataset.val) || 0;
+      render();
+    });
+  });
+
+  ['cp-loai', 'cp-bg', 'cp-nt-num', 'cp-mg-pct', 'cp-bh-pct', 'cp-dp-tr', 'cp-setup-tr', 'cp-bao-thue'].forEach((id) => {
+    $(id).addEventListener('input', render);
+    $(id).addEventListener('change', render);
+  });
+
+  $('cp-btn').addEventListener('click', () => {
+    render();
+    $('cp-out').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  render();
+</script>

@@ -63,6 +63,9 @@ export const routes = {
   ngayDep: () => '/kho-cong-cu/xem-ngay-dep/',
   bepBanTho: () => '/kho-cong-cu/bo-tri-bep-ban-tho/',
   phoiMau: (tab?: 'cau-thang') => '/kho-cong-cu/phoi-mau-noi-that/' + (tab ? '?tab=cau-thang' : ''),
+  /** Tài chính bổ sung */
+  khaNangVay: () => '/kho-cong-cu/kha-nang-vay-theo-thu-nhap/',
+  chiPhiMuaNha: () => '/kho-cong-cu/chi-phi-mua-nha-ngoai-gia-ban/',
   /** Mở công cụ đầy đủ, có thể mang theo số (giá TỶ, thuê TRIỆU, lãi cố định → thangUuDai=0) */
   tinhDongTien: (q?: { cachTra?: 'nien-kim' | 'goc-deu'; gia?: number; tyLeVay?: number; tienThue?: number; lai?: number; soNam?: number; kichBan?: string; loaiHinh?: string; noiThatTr?: number; thangHoanThien?: number }) => {
     const p = new URLSearchParams();
