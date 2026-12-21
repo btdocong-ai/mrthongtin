@@ -578,7 +578,9 @@ const initPayload = {
               <span class="pm-tl-dot" aria-hidden="true"></span>
               <div class="pm-tl-status">{node.statusLabel}</div>
               <div class="pm-tl-title">{node.title}</div>
-              <p class="pm-tl-desc">{node.desc}</p>
+              {node.desc && node.desc.trim() !== node.title.trim() && (
+                <p class="pm-tl-desc">{node.desc}</p>
+              )}
               {node.mediaUrl && node.mediaType === 'image' && (
                 <div class="pm-tl-media">
                   <img src={node.mediaUrl} alt={node.title} loading="lazy" decoding="async" class="pm-tl-media-img" />
