@@ -87,6 +87,12 @@ const urlMap: Record<string, string> = {};
 const scenarios = Object.entries(SCENARIO_PRESETS).map(([id, s]) => ({ id, label: s.label, subtitle: s.subtitle, sections: s.expandSections }));
 const properties = Object.entries(PROPERTY_PRESETS).map(([id, p]) => ({ id, label: p.label }));
 const propShort: Record<string, string> = { apartment: 'Chung cư', shophouse_townhouse: 'Liền kề / Shophouse', serviced_house: 'Nhà phố / CCMN' };
+/** Icon nét mảnh cho 3 loại hình: toà cao tầng, dãy liền kề có mái hiên, nhà phố nhiều phòng. */
+const propIcon: Record<string, string> = {
+  apartment: 'M6 21V4h12v17 M3 21h18 M9 7.5h2 M13 7.5h2 M9 11h2 M13 11h2 M9 14.5h2 M13 14.5h2 M10.5 21v-3h3v3',
+  shophouse_townhouse: 'M3 21V10l4.5-4 4.5 4 4.5-4 4.5 4v11 M2 21h20 M3 13h18 M6 21v-4h3v4 M15 21v-4h3v4',
+  serviced_house: 'M5 21V8l7-5 7 5v13 M3 21h18 M9 10h2 M13 10h2 M9 13.5h2 M13 13.5h2 M10.5 21v-4h3v4',
+};
 ---
 <div class="cf3" data-cf data-defaults={JSON.stringify(d)} data-urlmap={JSON.stringify(urlMap)} data-scenarios={JSON.stringify(scenarios)} data-zalo={links.zalo} data-avatar={settings.author.avatar} data-author={JSON.stringify({ name: settings.author.fullName, title: settings.author.title })}>
   <div class="cf3-presets" role="group" aria-label="Kịch bản và loại hình">
@@ -97,9 +103,14 @@ const propShort: Record<string, string> = { apartment: 'Chung cư', shophouse_to
     </div>
     <div class="cf3-prop" role="group" aria-label="Loại hình bất động sản">
       <span class="cf3-prop-l">Loại hình</span>
-      {properties.map((p) => (
-        <button type="button" class="cf3-pill" data-prop={p.id} aria-pressed="false">{propShort[p.id]}</button>
-      ))}
+      <div class="cf3-types">
+        {properties.map((p) => (
+          <button type="button" class="cf3-type" data-prop={p.id} aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={propIcon[p.id]} /></svg>
+            <span>{propShort[p.id]}</span>
+          </button>
+        ))}
+      </div>
     </div>
   </div>
 
@@ -605,11 +616,17 @@ const propShort: Record<string, string> = { apartment: 'Chung cư', shophouse_to
   .cf3-scn-b[aria-pressed="true"]{background:var(--navy);border-color:var(--navy)}
   .cf3-scn-b[aria-pressed="true"] b{color:#fff}
   .cf3-scn-b[aria-pressed="true"] span{color:#94A3B8}
-  .cf3-prop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  .cf3-prop-l{font:700 13px/1 var(--f-head);color:var(--muted);margin-right:4px}
-  .cf3-pill{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font:600 14px/1 var(--f-head);color:var(--ink-2);cursor:pointer}
-  .cf3-pill:hover{color:var(--navy);border-color:var(--gold)}
-  .cf3-pill[aria-pressed="true"]{background:var(--gold-tint);border-color:var(--gold);color:var(--navy)}
+  /* Thanh Loại hình: 3 ô có icon chia đều (anh chốt 21/12/2026), không dùng chung class nút .cf3-pill */
+  .cf3-prop{display:flex;align-items:center;gap:12px}
+  .cf3-prop-l{font:700 13px/1 var(--f-head);color:var(--muted);white-space:nowrap}
+  .cf3-types{display:inline-grid;grid-template-columns:repeat(3,minmax(0,auto));gap:4px;padding:4px;border-radius:14px;background:#EEF2F6}
+  .cf3-type{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border:0;border-radius:11px;background:transparent;
+    font:600 14px/1.2 var(--f-head);color:var(--ink-2);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
+  .cf3-type svg{flex:none;color:var(--muted)}
+  .cf3-type:hover{color:var(--navy)}
+  .cf3-type[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,23,42,.12),0 0 0 1px var(--gold) inset}
+  .cf3-type[aria-pressed="true"] svg{color:var(--gold-ink)}
+  .cf3-type:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .cf3 .cf3-warn{color:#B42318}
   .cf3 .cf3-seg-sm{margin-top:10px}
   .cf3 .cf3-seg-sm button{font-size:13px}
@@ -675,10 +692,10 @@ const propShort: Record<string, string> = { apartment: 'Chung cư', shophouse_to
     .cf3-scn{display:flex;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;scroll-snap-type:x mandatory}
     .cf3-scn::-webkit-scrollbar{display:none}
     .cf3-scn-b{flex:0 0 78%;scroll-snap-align:start;padding:14px 16px}
-    .cf3-prop{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-    .cf3-prop::-webkit-scrollbar{display:none}
-    .cf3-pill{flex:none}
-    .cf3-prop-l{white-space:nowrap}
+    .cf3-prop{flex-direction:column;align-items:stretch;gap:8px}
+    .cf3-types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    .cf3-type{flex-direction:column;gap:4px;min-height:64px;padding:8px 4px;font-size:12.5px;text-align:center}
+    .cf3-type span{text-wrap:balance}
     .cf3 .kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important}
     .cf3 .kpis>:first-child{grid-column:1/-1}
     .cf3-facts,.cf3-facts-4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}

@@ -3,7 +3,8 @@
   "tools": {
     "/kho-cong-cu/tinh-dong-tien/": [
       { "date": "2026-12-20", "base": "3.0.1", "note": "Bộ tính Dòng tiền 3.0 theo đặc tả anh chốt" },
-      { "date": "2026-12-21", "features": 2, "note": "Hướng dẫn nhanh, file hướng dẫn tải về" }
+      { "date": "2026-12-21", "features": 2, "note": "Hướng dẫn nhanh, file hướng dẫn tải về" },
+      { "date": "2026-12-21", "fixes": 1, "note": "Sửa thanh Loại hình vỡ trên điện thoại (trùng class nút), làm lại 3 ô có icon; bỏ nhãn Bản 3.0 cũ" }
     ],
     "/kho-cong-cu/lich-su-gia/": [
       { "date": "2026-12-21", "base": "2.1.0", "note": "Anh chốt giữ Bản 2.1.0 (10 tính năng + 6 lỗi so với bản cũ)" }
