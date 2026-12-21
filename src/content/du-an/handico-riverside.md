@@ -12,12 +12,12 @@ status: mo
 priceFrom: 3.27
 priceTo: 6.37
 pricePerM2: 50
-handover: "Q1–T5/2027 — Dự kiến bàn giao căn hộ cho cư dân"
-scale: "15.397 m², MĐXD 30%; 3 tòa cao 17 tầng (CT1: 3 hầm, 240 căn TM; CT2: 2 hầm, 150 căn gồm 24 căn TM; CT3: 2 hầm, 150 căn); tổng 540 căn (một số trang môi giới ghi 930 căn). Sổ hồng lâu dài."
+handover: "Dự kiến bàn giao Q1–T5/2027"
+scale: "15.397 m², MĐXD 30%; 3 tòa cao 17 tầng (CT1: 3 hầm, 240 căn TM"
 area: "15.397 m²"
 density: "30%"
 legal: "Sổ hồng lâu dài"
-progressNote: ""
+progressNote: "Trạng thái: Đang mở bán / Sắp bàn giao"
 gallery:
   - image: https://img.mrthongtin.com/du-an/handico-riverside.webp
     label: Phối cảnh
@@ -34,23 +34,21 @@ cons:
   - "Mốc bàn giao giữa các tin rao chưa đồng nhất (Q1/2027 vs T5/2027), cần kiểm tra HĐMB"
 ---
 
-## Tổng quan Handico Riverside (Điểm X2 Trần Phú)
+Handico Riverside (Điểm X2 Trần Phú) là dự án Chung cư hỗn hợp (CT1 thương mại; CT2 & CT3 NOXH kèm một phần căn thương mại) của Tổng công ty Đầu tư và Phát triển Nhà Hà Nội (HANDICO), địa chỉ Ô đất X2, đường Đỗ Mười, P. Trần Phú, Q. Hoàng Mai cũ (P. Lĩnh Nam mới), Hà Nội. 15.397 m², MĐXD 30%; 3 tòa cao 17 tầng (CT1: 3 hầm, 240 căn TM; CT2: 2 hầm, 150 căn gồm 24 căn TM; CT3: 2 hầm, 150 căn); tổng 540 căn (một số trang môi giới ghi 930 căn). Sổ hồng lâu dài.
 
-**Handico Riverside (Điểm X2 Trần Phú)** (Chung cư hỗn hợp (CT1 thương mại; CT2 & CT3 NOXH kèm một phần căn thương mại)) do **Tổng công ty Đầu tư và Phát triển Nhà Hà Nội (HANDICO)** phát triển tại Ô đất X2, đường Đỗ Mười, P. Trần Phú, Q. Hoàng Mai cũ (P. Lĩnh Nam mới), Hà Nội.
+Giá chào bán tham chiếu từ khoảng 3,3 tỷ đến 6,4 tỷ một căn, tuỳ loại căn, tầng và vị trí. Căn thương mại phổ biến 50–56 tr/m² (2PN 3,27–4,79 tỷ; 3PN 4,14–6,37 tỷ). Riêng NOXH CT2 tạm tính 28,4 tr/m².
 
-Mức giá tham chiếu hiện khoảng **43–57 tr/m²** (tổng giá khoảng **3.27–6.37 tỷ**). Căn thương mại phổ biến 50–56 tr/m² (2PN 3,27–4,79 tỷ; 3PN 4,14–6,37 tỷ). Riêng NOXH CT2 tạm tính 28,4 tr/m².
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Đang mở bán / Sắp bàn giao |
-| **Quy mô & Pháp lý** | 15.397 m², MĐXD 30%; 3 tòa cao 17 tầng (CT1: 3 hầm, 240 căn TM; CT2: 2 hầm, 150 căn gồm 24 căn TM; CT3: 2 hầm, 150 căn); tổng 540 căn (một số trang môi giới ghi 930 căn). Sổ hồng lâu dài. |
+| **Quy mô chi tiết** | 15.397 m², MĐXD 30%; 3 tòa cao 17 tầng (CT1: 3 hầm, 240 căn TM; CT2: 2 hầm, 150 căn gồm 24 căn TM; CT3: 2 hầm, 150 căn); tổng 540 căn (một số trang môi giới ghi 930 căn). Sổ hồng lâu dài. |
 | **Cơ cấu diện tích** | Tin rao từ 55 m²; riêng tòa thương mại CT1: 2PN 74–77 m², 3PN 92–113 m² |
-| **Đơn giá tham chiếu** | 43–57 tr/m² |
-| **Tổng giá tham chiếu** | 3.27–6.37 tỷ |
+| **Đơn giá tham chiếu** | 43 – 57 tr/m² (Căn thương mại phổ biến 50–56 tr/m² (2PN 3,27–4,79 tỷ; 3PN 4,14–6,37 tỷ)) |
+| **Tổng tiền dự kiến** | Tổng giá: 3,3 – 6,4 tỷ |
+| **Loại giá** | Đang mở bán (Sơ cấp CĐT) |
 | **Ghi chú giá** | Căn thương mại phổ biến 50–56 tr/m² (2PN 3,27–4,79 tỷ; 3PN 4,14–6,37 tỷ). Riêng NOXH CT2 tạm tính 28,4 tr/m². |
 
 ### Timeline tiến độ & mốc nổi bật

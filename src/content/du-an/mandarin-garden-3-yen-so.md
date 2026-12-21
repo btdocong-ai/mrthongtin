@@ -9,12 +9,12 @@ developer: "CTCP Xây dựng và Phát triển Đô thị Hòa Phát (Tập đo�
 types:
   - Chung cư
 status: sap
-handover: "Q1/2029 — Dự kiến hoàn thiện và bàn giao nhà"
-scale: "~1,7 ha (một số nguồn ghi >2 ha), MĐXD ~30%; 2 tòa CT1 & CT2 cao 30 tầng (1 hầm, T1 TM, T2–5 bãi xe thông minh, T6 tiện ích, T7–30 căn hộ), ~1.000 căn (~20 căn/sàn). Dự kiến sở hữu lâu dài; chưa công bố số VB 1/500, GPXD & đủ ĐK bán."
-area: "1,7 ha"
-density: "30%"
-legal: "Sổ hồng lâu dài"
-progressNote: ""
+handover: "Dự kiến bàn giao Q1/2029"
+scale: "~1,7 ha (một số nguồn ghi >2 ha), MĐXD ~30%; 2 tòa CT1 & CT2 cao 30 tầng (1 hầm, T1 TM, T2–5 bãi xe thông m…"
+area: "~1,7 ha"
+density: "~30%"
+legal: "Sổ hồng lâu dài (dự kiến)"
+progressNote: "Trạng thái: Sắp mở bán"
 gallery:
   - image: https://img.mrthongtin.com/du-an/mandarin-garden-3-yen-so.webp
     label: Phối cảnh
@@ -32,23 +32,21 @@ cons:
   - "Tiến độ thanh toán tham khảo giai đoạn đầu nặng vốn tự có (~70% trong năm đầu nếu không vay)"
 ---
 
-## Tổng quan Mandarin Garden 3 Yên Sở
+Mandarin Garden 3 Yên Sở là dự án Căn hộ thương mại & khối đế thương mại dịch vụ của CTCP Xây dựng và Phát triển Đô thị Hòa Phát (Tập đoàn Hòa Phát), địa chỉ Đường Đỗ Mười (Vành đai 3), P. Yên Sở, Q. Hoàng Mai cũ, Hà Nội. ~1,7 ha (một số nguồn ghi >2 ha), MĐXD ~30%; 2 tòa CT1 & CT2 cao 30 tầng (1 hầm, T1 TM, T2–5 bãi xe thông minh, T6 tiện ích, T7–30 căn hộ), ~1.000 căn (~20 căn/sàn). Dự kiến sở hữu lâu dài; chưa công bố số VB 1/500, GPXD & đủ ĐK bán.
 
-**Mandarin Garden 3 Yên Sở** (Căn hộ thương mại & khối đế thương mại dịch vụ) do **CTCP Xây dựng và Phát triển Đô thị Hòa Phát (Tập đoàn Hòa Phát)** phát triển tại Đường Đỗ Mười (Vành đai 3), P. Yên Sở, Q. Hoàng Mai cũ, Hà Nội.
+Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và chính sách mới nhất.
 
-Bảng giá chính thức từ chủ đầu tư đang cập nhật. Anh chị nhắn Zalo để nhận thông tin và chính sách mới nhất.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Sắp mở bán |
-| **Quy mô & Pháp lý** | ~1,7 ha (một số nguồn ghi >2 ha), MĐXD ~30%; 2 tòa CT1 & CT2 cao 30 tầng (1 hầm, T1 TM, T2–5 bãi xe thông minh, T6 tiện ích, T7–30 căn hộ), ~1.000 căn (~20 căn/sàn). Dự kiến sở hữu lâu dài; chưa công bố số VB 1/500, GPXD & đủ ĐK bán. |
+| **Quy mô chi tiết** | ~1,7 ha (một số nguồn ghi >2 ha), MĐXD ~30%; 2 tòa CT1 & CT2 cao 30 tầng (1 hầm, T1 TM, T2–5 bãi xe thông minh, T6 tiện ích, T7–30 căn hộ), ~1.000 căn (~20 căn/sàn). Dự kiến sở hữu lâu dài; chưa công bố số VB 1/500, GPXD & đủ ĐK bán. |
 | **Cơ cấu diện tích** | Dự kiến: 2PN 68,4–68,9 m²; 2PN+1 68,8 m²; 3PN 90,1–119,9 m² |
 | **Đơn giá tham chiếu** | Đang cập nhật |
-| **Tổng giá tham chiếu** | Đang cập nhật |
+| **Tổng tiền dự kiến** | Đang cập nhật (chưa công bố bảng giá CĐT) |
+| **Loại giá** | Sắp mở bán (chưa công bố giá) |
 | **Ghi chú giá** | Chưa công bố giá chính thức (rumor tham khảo 70–75 tr/m², tương đương ước tính ~4,79–8,99 tỷ/căn). |
 
 ### Timeline tiến độ & mốc nổi bật

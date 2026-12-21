@@ -12,12 +12,12 @@ status: giao
 priceFrom: 3.5
 priceTo: 10.4
 pricePerM2: 106.2
-handover: "T9–T10/2025 — Bàn giao căn hộ và đưa tòa nhà vào vận hành"
-scale: "3.439 m², MĐXD 45%, 1 tòa 27 tầng nổi + 4 tầng hầm (3 tầng đế TMDV/tiện ích), 480 căn. Pháp lý: sở hữu có thời hạn đến ~2057 (đất thuê 50 năm từ QĐ 3083/QĐ-UBND ngày 03/08/2007); GPXD 80/GPXD; đã bàn giao vận hành."
+handover: "Đã bàn giao"
+scale: "3.439 m², MĐXD 45%, 1 tòa 27 tầng nổi + 4 tầng hầm (3 tầng đế TMDV/tiện ích), 480 căn"
 area: "3.439 m²"
 density: "45%"
 legal: "Sở hữu có thời hạn (50 năm)"
-progressNote: ""
+progressNote: "Trạng thái: Đã bàn giao / Thứ cấp & Quỹ căn trực tiếp"
 gallery:
   - image: https://img.mrthongtin.com/du-an/the-ninety-complex.webp
     label: Phối cảnh
@@ -36,23 +36,21 @@ cons:
   - "Quỹ đất hẹp (3.439 m²), thiếu không gian cảnh quan mặt đất rộng"
 ---
 
-## Tổng quan The Ninety Complex (90 Đường Láng)
+The Ninety Complex (90 Đường Láng) là dự án Căn hộ khách sạn (condotel/lưu trú), khối đế TMDV & văn phòng của Công ty TNHH Điện tử Ánh Sao (SETRA); Phát triển: TNR Holdings / ROX Living; Tổng thầu: Delta, địa chỉ Số 90 Đường Láng, P. Đống Đa (P. Thịnh Quang / Ngã Tư Sở, Q. Đống Đa cũ), Hà Nội. 3.439 m², MĐXD 45%, 1 tòa 27 tầng nổi + 4 tầng hầm (3 tầng đế TMDV/tiện ích), 480 căn. Pháp lý: sở hữu có thời hạn đến ~2057 (đất thuê 50 năm từ QĐ 3083/QĐ-UBND ngày 03/08/2007); GPXD 80/GPXD; đã bàn giao vận hành.
 
-**The Ninety Complex (90 Đường Láng)** (Căn hộ khách sạn (condotel/lưu trú), khối đế TMDV & văn phòng) do **Công ty TNHH Điện tử Ánh Sao (SETRA); Phát triển: TNR Holdings / ROX Living; Tổng thầu: Delta** phát triển tại Số 90 Đường Láng, P. Đống Đa (P. Thịnh Quang / Ngã Tư Sở, Q. Đống Đa cũ), Hà Nội.
+Giá chào bán tham chiếu từ khoảng 3,5 tỷ đến 10,4 tỷ một căn, tuỳ loại căn, tầng và vị trí. TB T11/2026: 106,1 tr/m² (thấp hơn đỉnh 112,2 tr/m² T1/2026). Giao dịch chuyển nhượng thứ cấp và quỹ căn trực tiếp.
 
-Mức giá tham chiếu hiện khoảng **90.6–121.7 tr/m²** (tổng giá khoảng **3.5–10.4 tỷ**). TB T11/2026: 106,1 tr/m² (thấp hơn đỉnh 112,2 tr/m² T1/2026). Giao dịch chuyển nhượng thứ cấp và quỹ căn trực tiếp.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Đã bàn giao / Thứ cấp & Quỹ căn trực tiếp |
-| **Quy mô & Pháp lý** | 3.439 m², MĐXD 45%, 1 tòa 27 tầng nổi + 4 tầng hầm (3 tầng đế TMDV/tiện ích), 480 căn. Pháp lý: sở hữu có thời hạn đến ~2057 (đất thuê 50 năm từ QĐ 3083/QĐ-UBND ngày 03/08/2007); GPXD 80/GPXD; đã bàn giao vận hành. |
+| **Quy mô chi tiết** | 3.439 m², MĐXD 45%, 1 tòa 27 tầng nổi + 4 tầng hầm (3 tầng đế TMDV/tiện ích), 480 căn. Pháp lý: sở hữu có thời hạn đến ~2057 (đất thuê 50 năm từ QĐ 3083/QĐ-UBND ngày 03/08/2007); GPXD 80/GPXD; đã bàn giao vận hành. |
 | **Cơ cấu diện tích** | Studio/1PN: 31,5–37,31 m²; 2PN-1WC: 45,15 m²; 2PN-2WC: 62,35–76,27 m²; 3PN-2WC: 92,14 m² |
-| **Đơn giá tham chiếu** | 90.6–121.7 tr/m² |
-| **Tổng giá tham chiếu** | 3.5–10.4 tỷ |
+| **Đơn giá tham chiếu** | 90,6 – 121,7 tr/m² (TB T11/2026: 106,1 tr/m² (thấp hơn đỉnh 112,2 tr/m² T1/2026)) |
+| **Tổng tiền dự kiến** | Studio/1PN: 2,9 – 4,5 tỷ; 2PN-1WC: 4,1 – 5,5 tỷ; 2PN-2WC: 5,6 – 9,3 tỷ; 3PN-2WC: 8,3 – 11,2 tỷ |
+| **Loại giá** | Đã bàn giao (Thứ cấp & Quỹ căn trực tiếp) |
 | **Ghi chú giá** | TB T11/2026: 106,1 tr/m² (thấp hơn đỉnh 112,2 tr/m² T1/2026). Giao dịch chuyển nhượng thứ cấp và quỹ căn trực tiếp. |
 
 ### Timeline tiến độ & mốc nổi bật

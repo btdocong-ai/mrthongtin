@@ -9,12 +9,12 @@ developer: "Sunshine Group / NobleX"
 types:
   - Chung cư
 status: sap
-handover: "Chưa công bố — Mốc khởi công chi tiết, ký HĐMB và lịch bàn giao"
-scale: "Khu đất 11.483 m², 2 tòa 40 tầng, 3 tầng hầm, ~632 căn hộ (một số kênh đại lý ghi nhầm 2.060 căn từ CT05-06). Chưa có văn bản đủ điều kiện bán tính đến 18/12/2026."
+handover: "Chưa công bố"
+scale: "Khu đất 11.483 m², 2 tòa 40 tầng, 3 tầng hầm, ~632 căn hộ (một số kênh đại lý ghi nhầm 2.060 căn từ CT05-06)"
 area: "11.483 m²"
 density: ""
 legal: "Đang cập nhật"
-progressNote: ""
+progressNote: "Trạng thái: Sắp mở bán"
 gallery:
   - image: https://img.mrthongtin.com/du-an/noblex-west-lake-legacy.webp
     label: Phối cảnh
@@ -33,23 +33,21 @@ cons:
   - "Giá 100 tr/m² chỉ áp dụng giới hạn 1 căn sự kiện, rủi ro kỳ vọng sai lệch cho người mua"
 ---
 
-## Tổng quan NobleX West Lake Legacy
+NobleX West Lake Legacy là dự án Căn hộ hạng sang (1PN–4PN, Penthouse) của Sunshine Group / NobleX, địa chỉ Phố Lưu Cơ, KĐT Starlake Tây Hồ Tây (3 mặt đường 24m, 30m, 40m), P. Xuân Đỉnh, Hà Nội. Khu đất 11.483 m², 2 tòa 40 tầng, 3 tầng hầm, ~632 căn hộ (một số kênh đại lý ghi nhầm 2.060 căn từ CT05-06). Chưa có văn bản đủ điều kiện bán tính đến 18/12/2026.
 
-**NobleX West Lake Legacy** (Căn hộ hạng sang (1PN–4PN, Penthouse)) do **Sunshine Group / NobleX** phát triển tại Phố Lưu Cơ, KĐT Starlake Tây Hồ Tây (3 mặt đường 24m, 30m, 40m), P. Xuân Đỉnh, Hà Nội.
+Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và chính sách mới nhất.
 
-Bảng giá chính thức từ chủ đầu tư đang cập nhật. Anh chị nhắn Zalo để nhận thông tin và chính sách mới nhất.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Sắp mở bán |
-| **Quy mô & Pháp lý** | Khu đất 11.483 m², 2 tòa 40 tầng, 3 tầng hầm, ~632 căn hộ (một số kênh đại lý ghi nhầm 2.060 căn từ CT05-06). Chưa có văn bản đủ điều kiện bán tính đến 18/12/2026. |
+| **Quy mô chi tiết** | Khu đất 11.483 m², 2 tòa 40 tầng, 3 tầng hầm, ~632 căn hộ (một số kênh đại lý ghi nhầm 2.060 căn từ CT05-06). Chưa có văn bản đủ điều kiện bán tính đến 18/12/2026. |
 | **Cơ cấu diện tích** | 1PN: 58,69–63,76 m²; 2PN: 61–88 m²; 3PN: 95–122 m²; 4PN: 156,81–166,08 m²; Penthouse: 192–284 m² |
 | **Đơn giá tham chiếu** | Đang cập nhật |
-| **Tổng giá tham chiếu** | Đang cập nhật |
+| **Tổng tiền dự kiến** | Đang cập nhật (chưa công bố bảng giá CĐT) |
+| **Loại giá** | Sắp mở bán (chưa công bố giá) |
 | **Ghi chú giá** | Chưa công bố chính thức (tham khảo từ 150 tr/m²; sự kiện 23/12/2026 có 1 căn ưu đãi 100 tr/m²). |
 
 ### Timeline tiến độ & mốc nổi bật

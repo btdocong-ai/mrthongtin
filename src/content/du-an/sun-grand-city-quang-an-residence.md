@@ -9,12 +9,12 @@ developer: "Tập đoàn Sun Group"
 types:
   - Chung cư
 status: sap
-handover: ""
-scale: "Khu đất ~3,13–3,6 ha; mặt bằng tham khảo 9 tòa (7 tòa căn hộ, 2 tòa khách sạn), cao 16–36 tầng, 3 hầm liên thông, ~736 căn hộ (hồ sơ cũ nêu 1.800–2.000 căn). Sổ hồng lâu dài theo thông tin dự án; đến 17/12/2026 chưa có VB đủ ĐK bán chính thức."
+handover: "Chưa công bố"
+scale: "Khu đất ~3,13–3,6 ha; mặt bằng tham khảo 9 tòa (7 tòa căn hộ, 2 tòa khách sạn), cao 16–36 tầng, 3 hầm liên…"
 area: "3,6 ha"
 density: ""
 legal: "Sổ hồng lâu dài"
-progressNote: ""
+progressNote: "Trạng thái: Sắp mở bán"
 gallery:
   - image: https://img.mrthongtin.com/du-an/sun-grand-city-quang-an-residence.webp
     label: Phối cảnh
@@ -31,23 +31,21 @@ cons:
   - "Mặt bằng giá kỳ vọng rất cao (150–250 tr/m²), kén khách và rủi ro chờ đợi pháp lý/tiến độ triển khai"
 ---
 
-## Tổng quan Sun Grand City Quảng An Residence
+Sun Grand City Quảng An Residence là dự án Tổ hợp căn hộ cao cấp, khách sạn 5 sao, thương mại dịch vụ (Sun Quảng An / Sun Tây Hồ View) của Tập đoàn Sun Group, địa chỉ Số 58 đường Tây Hồ (58 Quảng Bá), bán đảo Quảng An, P. Quảng An, Q. Tây Hồ, Hà Nội. Khu đất ~3,13–3,6 ha; mặt bằng tham khảo 9 tòa (7 tòa căn hộ, 2 tòa khách sạn), cao 16–36 tầng, 3 hầm liên thông, ~736 căn hộ (hồ sơ cũ nêu 1.800–2.000 căn). Sổ hồng lâu dài theo thông tin dự án; đến 17/12/2026 chưa có VB đủ ĐK bán chính thức.
 
-**Sun Grand City Quảng An Residence** (Tổ hợp căn hộ cao cấp, khách sạn 5 sao, thương mại dịch vụ (Sun Quảng An / Sun Tây Hồ View)) do **Tập đoàn Sun Group** phát triển tại Số 58 đường Tây Hồ (58 Quảng Bá), bán đảo Quảng An, P. Quảng An, Q. Tây Hồ, Hà Nội.
+Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và chính sách mới nhất.
 
-Bảng giá chính thức từ chủ đầu tư đang cập nhật. Anh chị nhắn Zalo để nhận thông tin và chính sách mới nhất.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Sắp mở bán |
-| **Quy mô & Pháp lý** | Khu đất ~3,13–3,6 ha; mặt bằng tham khảo 9 tòa (7 tòa căn hộ, 2 tòa khách sạn), cao 16–36 tầng, 3 hầm liên thông, ~736 căn hộ (hồ sơ cũ nêu 1.800–2.000 căn). Sổ hồng lâu dài theo thông tin dự án; đến 17/12/2026 chưa có VB đủ ĐK bán chính thức. |
+| **Quy mô chi tiết** | Khu đất ~3,13–3,6 ha; mặt bằng tham khảo 9 tòa (7 tòa căn hộ, 2 tòa khách sạn), cao 16–36 tầng, 3 hầm liên thông, ~736 căn hộ (hồ sơ cũ nêu 1.800–2.000 căn). Sổ hồng lâu dài theo thông tin dự án; đến 17/12/2026 chưa có VB đủ ĐK bán chính thức. |
 | **Cơ cấu diện tích** | Tham khảo: 1PN/1PN+ 40–65 m²; 2PN 75–107 m²; 3PN 100–149 m²; 4PN 154–175+ m²; Duplex/Penthouse chưa công bố |
 | **Đơn giá tham chiếu** | Đang cập nhật |
-| **Tổng giá tham chiếu** | Đang cập nhật |
+| **Tổng tiền dự kiến** | Đang cập nhật (chưa công bố bảng giá CĐT) |
+| **Loại giá** | Sắp mở bán (chưa công bố giá) |
 | **Ghi chú giá** | Chưa công bố giá chính thức từ Sun Group (Batdongsan.com.vn T12/2026 niêm yết tham khảo 150–250 tr/m², tin rao để giá thỏa thuận). |
 
 ### Timeline tiến độ & mốc nổi bật

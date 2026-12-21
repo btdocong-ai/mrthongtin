@@ -1300,6 +1300,53 @@
   margin: 4px 0 0;
 }
 
+.pm-tl-detail-block {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--pm-line);
+}
+
+.pm-tl-detail-heading {
+  font-family: 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--pm-ink);
+  margin: 0 0 14px;
+}
+
+.pm-tl-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pm-tl-detail-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--pm-line);
+  background: #F8FAFC;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--pm-slate);
+}
+
+.pm-tl-detail-body b {
+  color: var(--pm-ink);
+}
+
+.pm-tl-detail-ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pm-tl-detail-ul li {
+  line-height: 1.55;
+}
+
 .pm-tl-media {
   margin-top: 10px;
   border-radius: 12px;

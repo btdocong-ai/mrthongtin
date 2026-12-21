@@ -12,12 +12,12 @@ status: giao
 priceFrom: 7.4
 priceTo: 11.5
 pricePerM2: 137
-handover: "T7/2024 — Hoàn thành xây dựng và bàn giao căn hộ"
-scale: "2.340 m² (CafeLand ghi 2.540 m²); 1 tòa 12 tầng nổi, 3 tầng hầm; 110 căn hộ (~10 căn/sàn, 3 thang máy) + 5 nhà thấp tầng. Pháp lý: sổ hồng lâu dài đã cấp, giao dịch sang tên ngay."
+handover: "Đã bàn giao"
+scale: "2.340 m² (CafeLand ghi 2.540 m²); 1 tòa 12 tầng nổi, 3 tầng hầm"
 area: "2.340 m²"
 density: ""
 legal: "Sổ hồng lâu dài"
-progressNote: ""
+progressNote: "Trạng thái: Đã bàn giao / Sẵn sổ hồng"
 gallery:
   - image: https://img.mrthongtin.com/du-an/the-gloria-by-silk-path.webp
     label: Phối cảnh
@@ -35,23 +35,21 @@ cons:
   - "Khu đất từng được CĐT thế chấp ngân hàng giai đoạn đầu, cần kiểm tra giải chấp từng căn khi giao dịch"
 ---
 
-## Tổng quan The Gloria by Silk Path (08 Nguyên Hồng)
+The Gloria by Silk Path (08 Nguyên Hồng) là dự án Căn hộ cao cấp boutique vận hành kiểu khách sạn 5 sao, 5 nhà thấp tầng & TMDV của CTCP In 15 (Quản lý vận hành: Silk Path Hotels & Resort), địa chỉ Số 08 phố Nguyên Hồng, P. Láng Hạ, Q. Đống Đa cũ (P. Giảng Võ mới), Hà Nội. 2.340 m² (CafeLand ghi 2.540 m²); 1 tòa 12 tầng nổi, 3 tầng hầm; 110 căn hộ (~10 căn/sàn, 3 thang máy) + 5 nhà thấp tầng. Pháp lý: sổ hồng lâu dài đã cấp, giao dịch sang tên ngay.
 
-**The Gloria by Silk Path (08 Nguyên Hồng)** (Căn hộ cao cấp boutique vận hành kiểu khách sạn 5 sao, 5 nhà thấp tầng & TMDV) do **CTCP In 15 (Quản lý vận hành: Silk Path Hotels & Resort)** phát triển tại Số 08 phố Nguyên Hồng, P. Láng Hạ, Q. Đống Đa cũ (P. Giảng Võ mới), Hà Nội.
+Giá chào bán tham chiếu từ khoảng 7,4 tỷ đến 11,5 tỷ một căn, tuỳ loại căn, tầng và vị trí. TB HouseNow T12/2026 ~131,8 tr/m² (đợt cuối CĐT T10/2026 chào 134–160 tr/m²). 2PN: 7,4–10,9 tỷ; 3PN: 10,0–11,5 tỷ.
 
-Mức giá tham chiếu hiện khoảng **122–151.9 tr/m²** (tổng giá khoảng **7.4–11.5 tỷ**). TB HouseNow T12/2026 ~131,8 tr/m² (đợt cuối CĐT T10/2026 chào 134–160 tr/m²). 2PN: 7,4–10,9 tỷ; 3PN: 10,0–11,5 tỷ.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Đã bàn giao / Sẵn sổ hồng |
-| **Quy mô & Pháp lý** | 2.340 m² (CafeLand ghi 2.540 m²); 1 tòa 12 tầng nổi, 3 tầng hầm; 110 căn hộ (~10 căn/sàn, 3 thang máy) + 5 nhà thấp tầng. Pháp lý: sổ hồng lâu dài đã cấp, giao dịch sang tên ngay. |
+| **Quy mô chi tiết** | 2.340 m² (CafeLand ghi 2.540 m²); 1 tòa 12 tầng nổi, 3 tầng hầm; 110 căn hộ (~10 căn/sàn, 3 thang máy) + 5 nhà thấp tầng. Pháp lý: sổ hồng lâu dài đã cấp, giao dịch sang tên ngay. |
 | **Cơ cấu diện tích** | 2PN: 57, 59, 63, 64, 69, 71, 73 m²; 3PN: 82 m² |
-| **Đơn giá tham chiếu** | 122–151.9 tr/m² |
-| **Tổng giá tham chiếu** | 7.4–11.5 tỷ |
+| **Đơn giá tham chiếu** | 122 – 151,9 tr/m² (TB HouseNow T12/2026 ~131,8 tr/m² (đợt cuối CĐT T10/2026 chào 134–160 tr/m²)) |
+| **Tổng tiền dự kiến** | Tổng giá: 7,4 – 11,5 tỷ |
+| **Loại giá** | Đã bàn giao (Thứ cấp & Quỹ căn trực tiếp) |
 | **Ghi chú giá** | TB HouseNow T12/2026 ~131,8 tr/m² (đợt cuối CĐT T10/2026 chào 134–160 tr/m²). 2PN: 7,4–10,9 tỷ; 3PN: 10,0–11,5 tỷ. |
 
 ### Timeline tiến độ & mốc nổi bật

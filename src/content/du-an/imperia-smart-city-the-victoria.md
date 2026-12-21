@@ -12,12 +12,12 @@ status: mo
 priceFrom: 2.3
 priceTo: 6.5
 pricePerM2: 77.5
-handover: "Q2/2027–2028 — Hoàn thiện MEP & bàn giao (lưu ý: MIK Group nêu mục tiêu 2028, đại lý ghi Q2/2027)"
-scale: "3,7 ha, MĐXD ~30%, 3 tòa V1 (Spring), V2 (Sky), V3 (Shine) cao 38 tầng + 2 tầng hầm, 1.836 căn. Sổ hồng lâu dài (người VN); đã có QH 1/500, GPXD & HĐMB."
+handover: "Dự kiến bàn giao Q2/2027–2028"
+scale: "3,7 ha, MĐXD ~30%, 3 tòa V1 (Spring), V2 (Sky), V3 (Shine) cao 38 tầng + 2 tầng hầm, 1.836 căn"
 area: "3,7 ha"
-density: "30%"
+density: "~30%"
 legal: "Sổ hồng lâu dài"
-progressNote: ""
+progressNote: "Trạng thái: Còn hàng CĐT / Chuyển nhượng"
 gallery:
   - image: https://img.mrthongtin.com/du-an/imperia-smart-city-the-victoria.webp
     label: Phối cảnh
@@ -36,23 +36,21 @@ cons:
   - "Cạnh tranh cho thuê gay gắt với hàng chục tòa căn hộ trong cùng đại đô thị"
 ---
 
-## Tổng quan Imperia Smart City – The Victoria
+Imperia Smart City – The Victoria là dự án Căn hộ chung cư cao cấp (Studio, 1PN–3PN+1) của MIK Group (nhà phát triển), địa chỉ KĐT Vinhomes Smart City (giáp phân khu Sakura, trục Vành đai 3.5 / Lê Trọng Tấn), P. Tây Mỗ, Hà Nội. 3,7 ha, MĐXD ~30%, 3 tòa V1 (Spring), V2 (Sky), V3 (Shine) cao 38 tầng + 2 tầng hầm, 1.836 căn. Sổ hồng lâu dài (người VN); đã có QH 1/500, GPXD & HĐMB.
 
-**Imperia Smart City – The Victoria** (Căn hộ chung cư cao cấp (Studio, 1PN–3PN+1)) do **MIK Group (nhà phát triển)** phát triển tại KĐT Vinhomes Smart City (giáp phân khu Sakura, trục Vành đai 3.5 / Lê Trọng Tấn), P. Tây Mỗ, Hà Nội.
+Giá chào bán tham chiếu từ khoảng 2,3 tỷ đến 6,5 tỷ một căn, tuỳ loại căn, tầng và vị trí. Giá chuyển nhượng T11–T12/2026. Studio: 2,3–2,6 tỷ; 1PN: 3,6–4,3 tỷ; 2PN: 4,6–5,8 tỷ; 3PN: 6,0–6,5+ tỷ.
 
-Mức giá tham chiếu hiện khoảng **70–85 tr/m²** (tổng giá khoảng **2.3–6.5 tỷ**). Giá chuyển nhượng T11–T12/2026. Studio: 2,3–2,6 tỷ; 1PN: 3,6–4,3 tỷ; 2PN: 4,6–5,8 tỷ; 3PN: 6,0–6,5+ tỷ.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Còn hàng CĐT / Chuyển nhượng |
-| **Quy mô & Pháp lý** | 3,7 ha, MĐXD ~30%, 3 tòa V1 (Spring), V2 (Sky), V3 (Shine) cao 38 tầng + 2 tầng hầm, 1.836 căn. Sổ hồng lâu dài (người VN); đã có QH 1/500, GPXD & HĐMB. |
+| **Quy mô chi tiết** | 3,7 ha, MĐXD ~30%, 3 tòa V1 (Spring), V2 (Sky), V3 (Shine) cao 38 tầng + 2 tầng hầm, 1.836 căn. Sổ hồng lâu dài (người VN); đã có QH 1/500, GPXD & HĐMB. |
 | **Cơ cấu diện tích** | Studio: 27–30 m²; 1PN/1PN+1: 44–48 m²; 2PN/2PN+1: 62,2–69,2 m²; 3PN/3PN+1: 81,7–88 m² |
-| **Đơn giá tham chiếu** | 70–85 tr/m² |
-| **Tổng giá tham chiếu** | 2.3–6.5 tỷ |
+| **Đơn giá tham chiếu** | 70 – 85 tr/m² (Giá chuyển nhượng T11–T12/2026) |
+| **Tổng tiền dự kiến** | Studio: 1,9 – 2,6 tỷ; 1PN/1PN+1: 3,1 – 4,1 tỷ; 2PN/2PN+1: 4,4 – 5,9 tỷ; 3PN/3PN+1: 5,7 – 7,5 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp & Chuyển nhượng) |
 | **Ghi chú giá** | Giá chuyển nhượng T11–T12/2026. Studio: 2,3–2,6 tỷ; 1PN: 3,6–4,3 tỷ; 2PN: 4,6–5,8 tỷ; 3PN: 6,0–6,5+ tỷ. |
 
 ### Timeline tiến độ & mốc nổi bật

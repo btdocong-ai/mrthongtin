@@ -10,12 +10,12 @@ types:
   - Chung cư
   - Shophouse
 status: sap
-handover: ""
-scale: "Khu đất ~11.200 m², MĐXD ~40–40,5%; 4 tòa 19 tầng nổi, 5 tầng hầm liên thông; 480 căn hộ, 252 phòng khách sạn, 31 shophouse. Dự kiến lâu dài (căn hộ); đã thế chấp quyền tài sản đảm bảo vốn triển khai, chưa mở bán chính thức."
-area: "11.200 m²"
-density: ""
-legal: "Đang cập nhật"
-progressNote: ""
+handover: "Chưa công bố"
+scale: "Khu đất ~11.200 m², MĐXD ~40–40,5%; 4 tòa 19 tầng nổi, 5 tầng hầm liên thông"
+area: "~11.200 m²"
+density: "~40–40,5%"
+legal: "Sổ hồng lâu dài (dự kiến)"
+progressNote: "Trạng thái: Sắp mở bán"
 gallery:
   - image: https://img.mrthongtin.com/du-an/d-patrimony.webp
     label: Phối cảnh
@@ -33,23 +33,21 @@ cons:
   - "Mức giá rumor 400–500 tr/m² cực kỳ kén khách, rủi ro thanh khoản thứ cấp lớn"
 ---
 
-## Tổng quan D'. Patrimony (94 Lò Đúc)
+D'. Patrimony (94 Lò Đúc) là dự án Tổ hợp căn hộ hạng sang, khách sạn 5 sao, shophouse mặt phố & văn phòng của Tập đoàn Tân Hoàng Minh (Tổng thầu thi công: Delta Group), địa chỉ Số 94 phố Lò Đúc (giao Nguyễn Công Trứ), Q. Hai Bà Trưng, Hà Nội. Khu đất ~11.200 m², MĐXD ~40–40,5%; 4 tòa 19 tầng nổi, 5 tầng hầm liên thông; 480 căn hộ, 252 phòng khách sạn, 31 shophouse. Dự kiến lâu dài (căn hộ); đã thế chấp quyền tài sản đảm bảo vốn triển khai, chưa mở bán chính thức.
 
-**D'. Patrimony (94 Lò Đúc)** (Tổ hợp căn hộ hạng sang, khách sạn 5 sao, shophouse mặt phố & văn phòng) do **Tập đoàn Tân Hoàng Minh (Tổng thầu thi công: Delta Group)** phát triển tại Số 94 phố Lò Đúc (giao Nguyễn Công Trứ), Q. Hai Bà Trưng, Hà Nội.
+Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và chính sách mới nhất.
 
-Bảng giá chính thức từ chủ đầu tư đang cập nhật. Anh chị nhắn Zalo để nhận thông tin và chính sách mới nhất.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Sắp mở bán |
-| **Quy mô & Pháp lý** | Khu đất ~11.200 m², MĐXD ~40–40,5%; 4 tòa 19 tầng nổi, 5 tầng hầm liên thông; 480 căn hộ, 252 phòng khách sạn, 31 shophouse. Dự kiến lâu dài (căn hộ); đã thế chấp quyền tài sản đảm bảo vốn triển khai, chưa mở bán chính thức. |
+| **Quy mô chi tiết** | Khu đất ~11.200 m², MĐXD ~40–40,5%; 4 tòa 19 tầng nổi, 5 tầng hầm liên thông; 480 căn hộ, 252 phòng khách sạn, 31 shophouse. Dự kiến lâu dài (căn hộ); đã thế chấp quyền tài sản đảm bảo vốn triển khai, chưa mở bán chính thức. |
 | **Cơ cấu diện tích** | Chưa công bố chính thức (các kênh bán hàng tham khảo ~120–200 m²) |
 | **Đơn giá tham chiếu** | Đang cập nhật |
-| **Tổng giá tham chiếu** | Đang cập nhật |
+| **Tổng tiền dự kiến** | Đang cập nhật (chưa công bố bảng giá CĐT) |
+| **Loại giá** | Sắp mở bán (chưa công bố giá) |
 | **Ghi chú giá** | Chưa công bố giá chính thức (giá đang phê duyệt; rumor chưa chính thức 400–500 tr/m²). |
 
 ### Timeline tiến độ & mốc nổi bật

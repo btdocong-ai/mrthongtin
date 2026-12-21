@@ -12,12 +12,12 @@ status: mo
 priceFrom: 6.6
 priceTo: 20.41
 pricePerM2: 120.6
-handover: "Q1–Q2/2027 — Dự kiến hoàn thiện và bàn giao căn hộ (T6/2027)"
-scale: "4.824 m², MĐXD 40%, tổng sàn 61.817 m², 1 tòa 25 tầng nổi + 3 hầm (12.258 m²) + 5 tầng đế, 300 căn (15 căn/sàn, 8 thang máy). Sổ hồng lâu dài; đủ ĐK bán nhà HTTL theo VB 5773/SXD-QLN (18/07/2024)."
+handover: "Dự kiến bàn giao Q1–Q2/2027"
+scale: "4.824 m², MĐXD 40%, tổng sàn 61.817 m², 1 tòa 25 tầng nổi + 3 hầm (12.258 m²) + 5 tầng đế, 300 căn (15 căn/…"
 area: "4.824 m²"
 density: "40%"
 legal: "Sổ hồng lâu dài"
-progressNote: ""
+progressNote: "Trạng thái: Đang mở bán"
 gallery:
   - image: https://img.mrthongtin.com/du-an/hinode-suite.webp
     label: Phối cảnh
@@ -36,23 +36,21 @@ cons:
   - "Tên thương mại thay đổi (Hinode Suite -> Hinode Solera) dễ gây nhầm lẫn khi tra cứu thông tin"
 ---
 
-## Tổng quan Hinode Suite / Hinode Solera (28A Phạm Hùng)
+Hinode Suite / Hinode Solera (28A Phạm Hùng) là dự án Căn hộ cao cấp (1PN–3PN, Dual Key), khối đế văn phòng & TMDV của CTCP Xây dựng và Phát triển Đầu tư Thăng Long (liên quan WTO); Thi công: CDC / Long Giang, địa chỉ Số 28A đường Phạm Hùng, P. Từ Liêm (P. Mỹ Đình 1, Q. Nam Từ Liêm cũ), Hà Nội. 4.824 m², MĐXD 40%, tổng sàn 61.817 m², 1 tòa 25 tầng nổi + 3 hầm (12.258 m²) + 5 tầng đế, 300 căn (15 căn/sàn, 8 thang máy). Sổ hồng lâu dài; đủ ĐK bán nhà HTTL theo VB 5773/SXD-QLN (18/07/2024).
 
-**Hinode Suite / Hinode Solera (28A Phạm Hùng)** (Căn hộ cao cấp (1PN–3PN, Dual Key), khối đế văn phòng & TMDV) do **CTCP Xây dựng và Phát triển Đầu tư Thăng Long (liên quan WTO); Thi công: CDC / Long Giang** phát triển tại Số 28A đường Phạm Hùng, P. Từ Liêm (P. Mỹ Đình 1, Q. Nam Từ Liêm cũ), Hà Nội.
+Giá chào bán tham chiếu từ khoảng 6,6 tỷ đến 20,4 tỷ một căn, tuỳ loại căn, tầng và vị trí. Bảng giá TT sớm 95% gồm VAT (cập nhật 14/12/2026). 1PN ~6,6 tỷ; 2PN ~9,65+ tỷ; 3PN ~13,5+ tỷ; Dual Key 2+1 tới 20,41 tỷ.
 
-Mức giá tham chiếu hiện khoảng **110.8–130.37 tr/m²** (tổng giá khoảng **6.6–20.41 tỷ**). Bảng giá TT sớm 95% gồm VAT (cập nhật 14/12/2026). 1PN ~6,6 tỷ; 2PN ~9,65+ tỷ; 3PN ~13,5+ tỷ; Dual Key 2+1 tới 20,41 tỷ.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Đang mở bán |
-| **Quy mô & Pháp lý** | 4.824 m², MĐXD 40%, tổng sàn 61.817 m², 1 tòa 25 tầng nổi + 3 hầm (12.258 m²) + 5 tầng đế, 300 căn (15 căn/sàn, 8 thang máy). Sổ hồng lâu dài; đủ ĐK bán nhà HTTL theo VB 5773/SXD-QLN (18/07/2024). |
+| **Quy mô chi tiết** | 4.824 m², MĐXD 40%, tổng sàn 61.817 m², 1 tòa 25 tầng nổi + 3 hầm (12.258 m²) + 5 tầng đế, 300 căn (15 căn/sàn, 8 thang máy). Sổ hồng lâu dài; đủ ĐK bán nhà HTTL theo VB 5773/SXD-QLN (18/07/2024). |
 | **Cơ cấu diện tích** | 1PN: 54,3–57,1 m²; 2PN: 87,75–88,28 m²; 3PN: 122,72 m²; Dual Key 1+1: 88,49–122,16 m²; Dual Key 2+1: 159,4 m² |
-| **Đơn giá tham chiếu** | 110.8–130.37 tr/m² |
-| **Tổng giá tham chiếu** | 6.6–20.41 tỷ |
+| **Đơn giá tham chiếu** | 110,8 – 130,4 tr/m² (Bảng giá TT sớm 95% gồm VAT (cập nhật 14/12/2026)) |
+| **Tổng tiền dự kiến** | 1PN: 6 – 7,4 tỷ; 2PN: 9,7 – 11,5 tỷ; 3PN: 13,6 – 16 tỷ; Dual Key 1+1: 9,8 – 15,9 tỷ; Dual Key 2+1: 17,7 – 20,8 tỷ |
+| **Loại giá** | Đang mở bán (Sơ cấp CĐT) |
 | **Ghi chú giá** | Bảng giá TT sớm 95% gồm VAT (cập nhật 14/12/2026). 1PN ~6,6 tỷ; 2PN ~9,65+ tỷ; 3PN ~13,5+ tỷ; Dual Key 2+1 tới 20,41 tỷ. |
 
 ### Timeline tiến độ & mốc nổi bật

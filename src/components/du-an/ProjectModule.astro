@@ -599,6 +599,29 @@ const initPayload = {
         <p class="pm-body-text">Chưa có cập nhật tiến độ cho dự án này.</p>
       )}
 
+      {m.constructionDetails && m.constructionDetails.sections.length > 0 && (
+        <div class="pm-tl-detail-block">
+          <h3 class="pm-tl-detail-heading">{m.constructionDetails.heading}</h3>
+          <div class="pm-tl-detail-list">
+            {m.constructionDetails.sections.map((sec) => (
+              <div class="pm-tl-detail-card">
+                <div class="pm-tl-detail-body">
+                  <b>{sec.title}:</b>{' '}
+                  {sec.lead && <span>{sec.lead}</span>}
+                </div>
+                {sec.items && sec.items.length > 0 && (
+                  <ul class="pm-tl-detail-ul">
+                    {sec.items.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div style="margin-top:26px;padding-top:20px;border-top:1px solid var(--pm-line)">
         <div class="pm-card-head" style="margin-bottom:12px">
           <div>

@@ -9,12 +9,12 @@ developer: "Sunshine Group / NobleX"
 types:
   - Chung cư
 status: sap
-handover: ""
-scale: "Khu đất ~59.629 m² (~6 ha), 12 tòa 40 tầng, 3 tầng hầm, ~2.060 căn (riêng CT5: 5 tòa, 870 căn). Sở hữu lâu dài; tính đến 18/12/2026 chưa ghi nhận văn bản đủ điều kiện bán của Sở Xây dựng Hà Nội."
-area: "59.629 m²"
+handover: "Chưa công bố"
+scale: "Khu đất ~59.629 m² (~6 ha), 12 tòa 40 tầng, 3 tầng hầm, ~2.060 căn (riêng CT5: 5 tòa, 870 căn)"
+area: "~59.629 m²"
 density: ""
 legal: "Sổ hồng lâu dài"
-progressNote: ""
+progressNote: "Trạng thái: Sắp mở bán"
 gallery:
   - image: https://img.mrthongtin.com/du-an/noblex-west-lake-ha-noi.webp
     label: Phối cảnh
@@ -33,23 +33,21 @@ cons:
   - "Cần kiểm chứng tiến độ thực tế và cam kết vận hành thương hiệu trước khi xuống tiền"
 ---
 
-## Tổng quan NobleX West Lake Ha Noi
+NobleX West Lake Ha Noi là dự án Branded Residences (1PN–4PN, Duplex, Sky Villa) & TTTM, văn phòng của Sunshine Group / NobleX, địa chỉ Lô CT05–CT06 KĐT Ciputra (mặt Võ Chí Công, đối diện Lotte Mall), P. Phú Thượng, Q. Tây Hồ, Hà Nội. Khu đất ~59.629 m² (~6 ha), 12 tòa 40 tầng, 3 tầng hầm, ~2.060 căn (riêng CT5: 5 tòa, 870 căn). Sở hữu lâu dài; tính đến 18/12/2026 chưa ghi nhận văn bản đủ điều kiện bán của Sở Xây dựng Hà Nội.
 
-**NobleX West Lake Ha Noi** (Branded Residences (1PN–4PN, Duplex, Sky Villa) & TTTM, văn phòng) do **Sunshine Group / NobleX** phát triển tại Lô CT05–CT06 KĐT Ciputra (mặt Võ Chí Công, đối diện Lotte Mall), P. Phú Thượng, Q. Tây Hồ, Hà Nội.
+Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và chính sách mới nhất.
 
-Bảng giá chính thức từ chủ đầu tư đang cập nhật. Anh chị nhắn Zalo để nhận thông tin và chính sách mới nhất.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Sắp mở bán |
-| **Quy mô & Pháp lý** | Khu đất ~59.629 m² (~6 ha), 12 tòa 40 tầng, 3 tầng hầm, ~2.060 căn (riêng CT5: 5 tòa, 870 căn). Sở hữu lâu dài; tính đến 18/12/2026 chưa ghi nhận văn bản đủ điều kiện bán của Sở Xây dựng Hà Nội. |
+| **Quy mô chi tiết** | Khu đất ~59.629 m² (~6 ha), 12 tòa 40 tầng, 3 tầng hầm, ~2.060 căn (riêng CT5: 5 tòa, 870 căn). Sở hữu lâu dài; tính đến 18/12/2026 chưa ghi nhận văn bản đủ điều kiện bán của Sở Xây dựng Hà Nội. |
 | **Cơ cấu diện tích** | Toàn khu từ ~40 m²; riêng CT5 diện tích lớn: 2PN 147 m², 3PN 190–341 m², Duplex 350–600 m², Sky Villa 1.377–1.585 m² |
 | **Đơn giá tham chiếu** | Đang cập nhật |
-| **Tổng giá tham chiếu** | Đang cập nhật |
+| **Tổng tiền dự kiến** | Đang cập nhật (chưa công bố bảng giá CĐT) |
+| **Loại giá** | Sắp mở bán (chưa công bố giá) |
 | **Ghi chú giá** | Chưa công bố bảng giá chính thức (thị trường tham khảo 2xx tr/m²; sự kiện 23/12/2026 có 1 căn ưu đãi 150 tr/m²). |
 
 ### Timeline tiến độ & mốc nổi bật

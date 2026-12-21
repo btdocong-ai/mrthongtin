@@ -12,12 +12,12 @@ status: giao
 priceFrom: 4.9
 priceTo: 9.5
 pricePerM2: 89.7
-handover: "30/09/2026 — Bàn giao đợt đầu đón cư dân về ở"
-scale: "KĐT 6,41 ha; riêng tòa CT2 đất 10.315 m², MĐXD 44%, 12 tầng nổi + 3 tầng hầm (>15.000 m²), 410 căn (10 thang máy, ~41 căn/thang). Sổ hồng lâu dài; đã tổ chức bàn giao đợt đầu 30/09/2026."
+handover: "Đã bàn giao"
+scale: "KĐT 6,41 ha; riêng tòa CT2 đất 10.315 m², MĐXD 44%, 12 tầng nổi + 3 tầng hầm (>15.000 m²), 410 căn (10 than…"
 area: "6,41 ha"
 density: "44%"
 legal: "Sổ hồng lâu dài"
-progressNote: ""
+progressNote: "Trạng thái: Đã bàn giao / Thứ cấp"
 gallery:
   - image: https://img.mrthongtin.com/du-an/hausman-premium-residences.webp
     label: Phối cảnh
@@ -36,23 +36,21 @@ cons:
   - "Tiến độ cấp sổ hồng thực tế sau bàn giao (dự kiến Q2/2027) cần được theo dõi thêm"
 ---
 
-## Tổng quan Hausman Premium Residences (FLC Premier Parc)
+Hausman Premium Residences (FLC Premier Parc) là dự án Căn hộ chung cư cao cấp (tòa CT2 trong KĐT hỗn hợp) của CTCP Tập đoàn FLC (phát triển: FLCHomes), địa chỉ Đường Lê Quang Đạo kéo dài, KĐT FLC Premier Parc, P. Đại Mỗ (Q. Nam Từ Liêm cũ), Hà Nội. KĐT 6,41 ha; riêng tòa CT2 đất 10.315 m², MĐXD 44%, 12 tầng nổi + 3 tầng hầm (>15.000 m²), 410 căn (10 thang máy, ~41 căn/thang). Sổ hồng lâu dài; đã tổ chức bàn giao đợt đầu 30/09/2026.
 
-**Hausman Premium Residences (FLC Premier Parc)** (Căn hộ chung cư cao cấp (tòa CT2 trong KĐT hỗn hợp)) do **CTCP Tập đoàn FLC (phát triển: FLCHomes)** phát triển tại Đường Lê Quang Đạo kéo dài, KĐT FLC Premier Parc, P. Đại Mỗ (Q. Nam Từ Liêm cũ), Hà Nội.
+Giá chào bán tham chiếu từ khoảng 4,9 tỷ đến 9,5 tỷ một căn, tuỳ loại căn, tầng và vị trí. Chuyển nhượng T12/2026 trên Batdongsan.com.vn (bảng giá CĐT T7/2026: 95–110+ tr/m²). 2PN: 4,99–5,2 tỷ; 3PN: 6,96–8,59 tỷ.
 
-Mức giá tham chiếu hiện khoảng **78.9–100.5 tr/m²** (tổng giá khoảng **4.9–9.5 tỷ**). Chuyển nhượng T12/2026 trên Batdongsan.com.vn (bảng giá CĐT T7/2026: 95–110+ tr/m²). 2PN: 4,99–5,2 tỷ; 3PN: 6,96–8,59 tỷ.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Đã bàn giao / Thứ cấp |
-| **Quy mô & Pháp lý** | KĐT 6,41 ha; riêng tòa CT2 đất 10.315 m², MĐXD 44%, 12 tầng nổi + 3 tầng hầm (>15.000 m²), 410 căn (10 thang máy, ~41 căn/thang). Sổ hồng lâu dài; đã tổ chức bàn giao đợt đầu 30/09/2026. |
+| **Quy mô chi tiết** | KĐT 6,41 ha; riêng tòa CT2 đất 10.315 m², MĐXD 44%, 12 tầng nổi + 3 tầng hầm (>15.000 m²), 410 căn (10 thang máy, ~41 căn/thang). Sổ hồng lâu dài; đã tổ chức bàn giao đợt đầu 30/09/2026. |
 | **Cơ cấu diện tích** | 1PN+1: 56,1–63,9 m²; 2PN: 63,4–98,7 m²; 2PN+1: 96,9–98,7 m²; 3PN: 84,0–117,0 m² |
-| **Đơn giá tham chiếu** | 78.9–100.5 tr/m² |
-| **Tổng giá tham chiếu** | 4.9–9.5 tỷ |
+| **Đơn giá tham chiếu** | 78,9 – 100,5 tr/m² (Chuyển nhượng T12/2026 trên Batdongsan) |
+| **Tổng tiền dự kiến** | 1PN+1: 4,4 – 6,4 tỷ; 2PN: 5 – 9,9 tỷ; 2PN+1: 7,6 – 9,9 tỷ; 3PN: 6,6 – 11,8 tỷ |
+| **Loại giá** | Đã bàn giao (Thứ cấp & Quỹ căn trực tiếp) |
 | **Ghi chú giá** | Chuyển nhượng T12/2026 trên Batdongsan.com.vn (bảng giá CĐT T7/2026: 95–110+ tr/m²). 2PN: 4,99–5,2 tỷ; 3PN: 6,96–8,59 tỷ. |
 
 ### Timeline tiến độ & mốc nổi bật

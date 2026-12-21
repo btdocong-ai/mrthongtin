@@ -12,12 +12,12 @@ status: mo
 priceFrom: 7.3
 priceTo: 25.2
 pricePerM2: 167.5
-handover: "T6/2026–T12/2026 — Qua mốc dự kiến bàn giao ban đầu (T6/2026), chưa có thông cáo xác nhận bàn giao hoàn tất toàn khu"
-scale: "4 tòa cao 16 tầng, 3 tầng hầm liên thông (24.879 m²), 418 căn hộ, DTXD 4.953 m², tổng sàn 74.324 m². Pháp lý: sổ hồng lâu dài."
+handover: "Dự kiến bàn giao T6/2026–T12/2026"
+scale: "4 tòa cao 16 tầng, 3 tầng hầm liên thông (24.879 m²), 418 căn hộ, DTXD 4.953 m², tổng sàn 74.324 m²"
 area: "24.879 m²"
 density: ""
 legal: "Sổ hồng lâu dài"
-progressNote: ""
+progressNote: "Trạng thái: Còn hàng CĐT / Đang hoàn thiện"
 gallery:
   - image: https://img.mrthongtin.com/du-an/platinum-long-bien.webp
     label: Phối cảnh
@@ -36,23 +36,21 @@ cons:
   - "Thiếu thông cáo chính thống về nghiệm thu và bàn giao thực tế dù đã qua mốc dự kiến T6/2026"
 ---
 
-## Tổng quan Platinum Long Biên
+Platinum Long Biên là dự án Căn hộ cao cấp (1PN+1 đến 4PN, Duplex) của CTCP Đầu tư Phát triển Nhà Thăng Long – Việt Nam, địa chỉ Đường Cổ Linh (gần phố Tư Đình), P. Long Biên, Q. Long Biên, Hà Nội. 4 tòa cao 16 tầng, 3 tầng hầm liên thông (24.879 m²), 418 căn hộ, DTXD 4.953 m², tổng sàn 74.324 m². Pháp lý: sổ hồng lâu dài.
 
-**Platinum Long Biên** (Căn hộ cao cấp (1PN+1 đến 4PN, Duplex)) do **CTCP Đầu tư Phát triển Nhà Thăng Long – Việt Nam** phát triển tại Đường Cổ Linh (gần phố Tư Đình), P. Long Biên, Q. Long Biên, Hà Nội.
+Giá chào bán tham chiếu từ khoảng 7,3 tỷ đến 25,2 tỷ một căn, tuỳ loại căn, tầng và vị trí. Tổng giá ước tính theo đơn giá 155–180 tr/m² (bảng giá chi tiết từng căn chưa công bố công khai).
 
-Mức giá tham chiếu hiện khoảng **155–180 tr/m²** (tổng giá khoảng **7.3–25.2 tỷ**). Tổng giá ước tính theo đơn giá 155–180 tr/m² (bảng giá chi tiết từng căn chưa công bố công khai).
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Còn hàng CĐT / Đang hoàn thiện |
-| **Quy mô & Pháp lý** | 4 tòa cao 16 tầng, 3 tầng hầm liên thông (24.879 m²), 418 căn hộ, DTXD 4.953 m², tổng sàn 74.324 m². Pháp lý: sổ hồng lâu dài. |
+| **Quy mô chi tiết** | 4 tòa cao 16 tầng, 3 tầng hầm liên thông (24.879 m²), 418 căn hộ, DTXD 4.953 m², tổng sàn 74.324 m². Pháp lý: sổ hồng lâu dài. |
 | **Cơ cấu diện tích** | 47–140 m² (1PN+1 đến 4PN, Duplex; bảng tách diện tích chi tiết từng căn chưa công bố công khai) |
-| **Đơn giá tham chiếu** | 155–180 tr/m² |
-| **Tổng giá tham chiếu** | 7.3–25.2 tỷ |
+| **Đơn giá tham chiếu** | 155 – 180 tr/m² (Tổng giá ước tính theo đơn giá 155–180 tr/m² (bảng giá chi tiết từng căn chưa công bố công khai)) |
+| **Tổng tiền dự kiến** | Tổng giá: 7,3 – 25,2 tỷ |
+| **Loại giá** | Đang mở bán (Sơ cấp CĐT) |
 | **Ghi chú giá** | Tổng giá ước tính theo đơn giá 155–180 tr/m² (bảng giá chi tiết từng căn chưa công bố công khai). |
 
 ### Timeline tiến độ & mốc nổi bật

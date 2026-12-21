@@ -13,12 +13,12 @@ status: mo
 priceFrom: 3.4
 priceTo: 8.34
 pricePerM2: 59.4
-handover: "Q1–Q2/2027 — Dự kiến hoàn thiện và bàn giao 3 tòa thương mại (trước 30/06/2027)"
-scale: "3,28 ha (34.573 m²); 4 tòa 29 tầng (NO1 tái định cư; NO2, NO3, NO4 thương mại), 3 hầm liên thông; 1.857 căn hộ & 51 shophouse. QĐ 5694/QĐ-UBND (11/2025) ĐC chủ trương đầu tư; sở hữu lâu dài (chưa bàn giao, chưa có sổ)."
+handover: "Dự kiến bàn giao Q1–Q2/2027"
+scale: "3,28 ha (34.573 m²); 4 tòa 29 tầng (NO1 tái định cư"
 area: "3,28 ha"
 density: ""
 legal: "Sổ hồng lâu dài"
-progressNote: ""
+progressNote: "Trạng thái: Đang mở bán / Chuyển nhượng HĐMB"
 gallery:
   - image: https://img.mrthongtin.com/du-an/hanoi-melody-residences.webp
     label: Phối cảnh
@@ -36,23 +36,21 @@ cons:
   - "Mật độ xây dựng khối đế tương đối dày (42,2%)"
 ---
 
-## Tổng quan Hanoi Melody Residences
+Hanoi Melody Residences là dự án Căn hộ thương mại, shophouse khối đế (kèm 1 tòa tái định cư NO1) của Tập đoàn Hưng Thịnh (phát triển: Hưng Thịnh Land; tổng thầu: Hưng Thịnh Incons), địa chỉ Ô đất PT1–PT2, KĐT mới Tây Nam hồ Linh Đàm, P. Hoàng Liệt, Q. Hoàng Mai, Hà Nội. 3,28 ha (34.573 m²); 4 tòa 29 tầng (NO1 tái định cư; NO2, NO3, NO4 thương mại), 3 hầm liên thông; 1.857 căn hộ & 51 shophouse. QĐ 5694/QĐ-UBND (11/2025) ĐC chủ trương đầu tư; sở hữu lâu dài (chưa bàn giao, chưa có sổ).
 
-**Hanoi Melody Residences** (Căn hộ thương mại, shophouse khối đế (kèm 1 tòa tái định cư NO1)) do **Tập đoàn Hưng Thịnh (phát triển: Hưng Thịnh Land; tổng thầu: Hưng Thịnh Incons)** phát triển tại Ô đất PT1–PT2, KĐT mới Tây Nam hồ Linh Đàm, P. Hoàng Liệt, Q. Hoàng Mai, Hà Nội.
+Giá chào bán tham chiếu từ khoảng 3,4 tỷ đến 8,3 tỷ một căn, tuỳ loại căn, tầng và vị trí. TB T11/2026 ~55,8 tr/m² (đã giảm từ đỉnh 75,3 tr/m² T11/2025). 2PN: 3,4–5,0 tỷ (trung vị ~4,05 tỷ); 3PN: 4,94–8,34 tỷ.
 
-Mức giá tham chiếu hiện khoảng **49.2–69.5 tr/m²** (tổng giá khoảng **3.4–8.34 tỷ**). TB T11/2026 ~55,8 tr/m² (đã giảm từ đỉnh 75,3 tr/m² T11/2025). 2PN: 3,4–5,0 tỷ (trung vị ~4,05 tỷ); 3PN: 4,94–8,34 tỷ.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Đang mở bán / Chuyển nhượng HĐMB |
-| **Quy mô & Pháp lý** | 3,28 ha (34.573 m²); 4 tòa 29 tầng (NO1 tái định cư; NO2, NO3, NO4 thương mại), 3 hầm liên thông; 1.857 căn hộ & 51 shophouse. QĐ 5694/QĐ-UBND (11/2025) ĐC chủ trương đầu tư; sở hữu lâu dài (chưa bàn giao, chưa có sổ). |
+| **Quy mô chi tiết** | 3,28 ha (34.573 m²); 4 tòa 29 tầng (NO1 tái định cư; NO2, NO3, NO4 thương mại), 3 hầm liên thông; 1.857 căn hộ & 51 shophouse. QĐ 5694/QĐ-UBND (11/2025) ĐC chủ trương đầu tư; sở hữu lâu dài (chưa bàn giao, chưa có sổ). |
 | **Cơ cấu diện tích** | 2PN: 67–89 m²; 3PN: 94–145 m² (thông thủy từ 66,42 m², tim tường tới 153,69 m²) |
-| **Đơn giá tham chiếu** | 49.2–69.5 tr/m² |
-| **Tổng giá tham chiếu** | 3.4–8.34 tỷ |
+| **Đơn giá tham chiếu** | 49,2 – 69,5 tr/m² (TB T11/2026 ~55,8 tr/m² (đã giảm từ đỉnh 75,3 tr/m² T11/2025)) |
+| **Tổng tiền dự kiến** | 2PN: 3,3 – 6,2 tỷ; 3PN: 4,6 – 10,1 tỷ |
+| **Loại giá** | Đang bán (Sơ cấp & Chuyển nhượng) |
 | **Ghi chú giá** | TB T11/2026 ~55,8 tr/m² (đã giảm từ đỉnh 75,3 tr/m² T11/2025). 2PN: 3,4–5,0 tỷ (trung vị ~4,05 tỷ); 3PN: 4,94–8,34 tỷ. |
 
 ### Timeline tiến độ & mốc nổi bật

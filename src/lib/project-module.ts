@@ -13,6 +13,7 @@ import {
   isImageMediaUrl,
   isVideoMediaUrl,
   type MilestoneStatus,
+  type ConstructionDetails,
 } from './timeline-data';
 
 export type UnitKey = 'studio' | '1pn' | '2pn' | '3pn';
@@ -111,6 +112,7 @@ export interface ProjectModuleData {
   defaultUnitKey: UnitKey;
   availableUnitKeys: UnitKey[];
   progressNodes: ProgressNode[];
+  constructionDetails?: ConstructionDetails;
   timelineCurrentStatus: string;
   timelineHandoverTarget: string;
   timelineUpdatedAt: string;
@@ -626,6 +628,7 @@ export function buildProjectModuleData(p: DuAn): ProjectModuleData {
     defaultUnitKey,
     availableUnitKeys: availableUnitKeys.length ? availableUnitKeys : UNIT_TYPE_DEFS.map((u) => u.key),
     progressNodes: buildProgressNodes(p),
+    constructionDetails: tl?.constructionDetails,
     timelineCurrentStatus: tl?.currentStatus || '',
     timelineHandoverTarget: tl?.handoverTarget || '',
     timelineUpdatedAt: formatDateVN(tl?.updatedAt),

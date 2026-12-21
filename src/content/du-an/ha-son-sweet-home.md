@@ -9,12 +9,12 @@ developer: "CTCP Đầu tư Thương mại Hà Sơn (thành viên Geleximco); T�
 types:
   - Chung cư
 status: sap
-handover: "Q2–Q3/2028 — Dự kiến hoàn thiện và bàn giao căn hộ"
-scale: "6.156 m², MĐXD ~48%, tổng sàn 75.760 m², 1 tòa 25 tầng (2 đơn nguyên A & B) + 2 hầm + 3 tầng TMDV, 560 căn; tổng vốn ~1.401,5 tỷ. Sổ hồng lâu dài; đã có TMB 8159/QHKT (2017) & GPMT 252/GPMT-SNNMT (08/05/2026)."
+handover: "Dự kiến bàn giao Q2–Q3/2028"
+scale: "6.156 m², MĐXD ~48%, tổng sàn 75.760 m², 1 tòa 25 tầng (2 đơn nguyên A & B) + 2 hầm + 3 tầng TMDV, 560 căn…"
 area: "6.156 m²"
-density: "48%"
+density: "~48%"
 legal: "Sổ hồng lâu dài"
-progressNote: ""
+progressNote: "Trạng thái: Sắp mở bán"
 gallery:
   - image: https://img.mrthongtin.com/du-an/ha-son-sweet-home.webp
     label: Phối cảnh
@@ -33,23 +33,21 @@ cons:
   - "Mật độ căn/sàn tương đối cao (16–26 căn/sàn tùy cách tính 1 hay 2 đơn nguyên)"
 ---
 
-## Tổng quan Hà Sơn Sweet Home (Trạm Trôi Tower)
+Hà Sơn Sweet Home (Trạm Trôi Tower) là dự án Căn hộ chung cư thương mại kết hợp khối đế TMDV (tên cũ: Hà Sơn Tower) của CTCP Đầu tư Thương mại Hà Sơn (thành viên Geleximco); Tổng thầu: Vạn Lộc, địa chỉ Lô E1 khu Đồng Gạc, mặt tiền Quốc lộ 32, xã Hoài Đức (TT Trạm Trôi, H. Hoài Đức cũ), Hà Nội. 6.156 m², MĐXD ~48%, tổng sàn 75.760 m², 1 tòa 25 tầng (2 đơn nguyên A & B) + 2 hầm + 3 tầng TMDV, 560 căn; tổng vốn ~1.401,5 tỷ. Sổ hồng lâu dài; đã có TMB 8159/QHKT (2017) & GPMT 252/GPMT-SNNMT (08/05/2026).
 
-**Hà Sơn Sweet Home (Trạm Trôi Tower)** (Căn hộ chung cư thương mại kết hợp khối đế TMDV (tên cũ: Hà Sơn Tower)) do **CTCP Đầu tư Thương mại Hà Sơn (thành viên Geleximco); Tổng thầu: Vạn Lộc** phát triển tại Lô E1 khu Đồng Gạc, mặt tiền Quốc lộ 32, xã Hoài Đức (TT Trạm Trôi, H. Hoài Đức cũ), Hà Nội.
+Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và chính sách mới nhất.
 
-Bảng giá chính thức từ chủ đầu tư đang cập nhật. Anh chị nhắn Zalo để nhận thông tin và chính sách mới nhất.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Sắp mở bán |
-| **Quy mô & Pháp lý** | 6.156 m², MĐXD ~48%, tổng sàn 75.760 m², 1 tòa 25 tầng (2 đơn nguyên A & B) + 2 hầm + 3 tầng TMDV, 560 căn; tổng vốn ~1.401,5 tỷ. Sổ hồng lâu dài; đã có TMB 8159/QHKT (2017) & GPMT 252/GPMT-SNNMT (08/05/2026). |
+| **Quy mô chi tiết** | 6.156 m², MĐXD ~48%, tổng sàn 75.760 m², 1 tòa 25 tầng (2 đơn nguyên A & B) + 2 hầm + 3 tầng TMDV, 560 căn; tổng vốn ~1.401,5 tỷ. Sổ hồng lâu dài; đã có TMB 8159/QHKT (2017) & GPMT 252/GPMT-SNNMT (08/05/2026). |
 | **Cơ cấu diện tích** | 2PN (460 căn): 49,2–77,9 m² (gồm 49,2; 53,1; 67,8–77,9 m²); 4PN (100 căn): 103,9–108,8 m² |
 | **Đơn giá tham chiếu** | Đang cập nhật |
-| **Tổng giá tham chiếu** | Đang cập nhật |
+| **Tổng tiền dự kiến** | Đang cập nhật (chưa công bố bảng giá CĐT) |
+| **Loại giá** | Sắp mở bán (chưa công bố giá) |
 | **Ghi chú giá** | Chưa công bố giá chính thức từ CĐT (tham khảo thị trường chênh lệch từ 6x tr/m² trên CafeLand đến rumor 8x tr/m², căn 2PN chào ~3+ tỷ). |
 
 ### Timeline tiến độ & mốc nổi bật

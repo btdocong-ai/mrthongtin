@@ -12,12 +12,12 @@ status: mo
 priceFrom: 3.24
 priceTo: 7.7
 pricePerM2: 74.5
-handover: "Cuối Q1/2027 — Kế hoạch hoàn thiện và bàn giao căn hộ"
-scale: "13.230 m², DTXD 5.600 m², 3 tòa cao 21 tầng, 4 tầng hầm, ~1.000 căn hộ. Sở hữu lâu dài (người mua cần kiểm tra hồ sơ nghiệm thu PCCC và HĐMB trước bàn giao)."
+handover: "Dự kiến bàn giao Cuối Q1/2027"
+scale: "13.230 m², DTXD 5.600 m², 3 tòa cao 21 tầng, 4 tầng hầm, ~1.000 căn hộ"
 area: "13.230 m²"
 density: ""
 legal: "Sổ hồng lâu dài"
-progressNote: ""
+progressNote: "Trạng thái: Đang mở bán"
 gallery:
   - image: https://img.mrthongtin.com/du-an/ruby-park.webp
     label: Phối cảnh
@@ -36,23 +36,21 @@ cons:
   - "Chủ đầu tư triển khai đồng thời nhiều dự án lớn tại Long Biên, cần theo dõi sát chất lượng bàn giao và nghiệm thu PCCC"
 ---
 
-## Tổng quan Ruby Park
+Ruby Park là dự án Căn hộ trung – cao cấp (1PN–3PN) của CTCP Đầu tư Phát triển Nhà Thăng Long – Việt Nam (Rubyland thi công), địa chỉ 319 Phúc Lợi, P. Phúc Lợi, Q. Long Biên, Hà Nội. 13.230 m², DTXD 5.600 m², 3 tòa cao 21 tầng, 4 tầng hầm, ~1.000 căn hộ. Sở hữu lâu dài (người mua cần kiểm tra hồ sơ nghiệm thu PCCC và HĐMB trước bàn giao).
 
-**Ruby Park** (Căn hộ trung – cao cấp (1PN–3PN)) do **CTCP Đầu tư Phát triển Nhà Thăng Long – Việt Nam (Rubyland thi công)** phát triển tại 319 Phúc Lợi, P. Phúc Lợi, Q. Long Biên, Hà Nội.
+Giá chào bán tham chiếu từ khoảng 3,2 tỷ đến 7,7 tỷ một căn, tuỳ loại căn, tầng và vị trí. Đơn giá 72–77 tr/m² chưa trừ CSBH, bàn giao nội thất cơ bản liền tường. Tổng giá ước tính 3,24–7,70 tỷ.
 
-Mức giá tham chiếu hiện khoảng **72–77 tr/m²** (tổng giá khoảng **3.24–7.7 tỷ**). Đơn giá 72–77 tr/m² chưa trừ CSBH, bàn giao nội thất cơ bản liền tường. Tổng giá ước tính 3,24–7,70 tỷ.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Đang mở bán |
-| **Quy mô & Pháp lý** | 13.230 m², DTXD 5.600 m², 3 tòa cao 21 tầng, 4 tầng hầm, ~1.000 căn hộ. Sở hữu lâu dài (người mua cần kiểm tra hồ sơ nghiệm thu PCCC và HĐMB trước bàn giao). |
+| **Quy mô chi tiết** | 13.230 m², DTXD 5.600 m², 3 tòa cao 21 tầng, 4 tầng hầm, ~1.000 căn hộ. Sở hữu lâu dài (người mua cần kiểm tra hồ sơ nghiệm thu PCCC và HĐMB trước bàn giao). |
 | **Cơ cấu diện tích** | 1PN: 45–55 m²; 2PN: 61–75 m²; 3PN: 85–100 m² |
-| **Đơn giá tham chiếu** | 72–77 tr/m² |
-| **Tổng giá tham chiếu** | 3.24–7.7 tỷ |
+| **Đơn giá tham chiếu** | 72 – 77 tr/m² (Đơn giá 72–77 tr/m² chưa trừ CSBH, bàn giao nội thất cơ bản liền tường) |
+| **Tổng tiền dự kiến** | 1PN: 3,2 – 4,2 tỷ; 2PN: 4,4 – 5,8 tỷ; 3PN: 6,1 – 7,7 tỷ |
+| **Loại giá** | Đang mở bán (Sơ cấp CĐT) |
 | **Ghi chú giá** | Đơn giá 72–77 tr/m² chưa trừ CSBH, bàn giao nội thất cơ bản liền tường. Tổng giá ước tính 3,24–7,70 tỷ. |
 
 ### Timeline tiến độ & mốc nổi bật

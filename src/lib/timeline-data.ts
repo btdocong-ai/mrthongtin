@@ -14,6 +14,17 @@ export interface TimelineMilestone {
   mediaUrl?: string;
 }
 
+export interface ConstructionDetailSection {
+  title: string;
+  lead?: string;
+  items?: string[];
+}
+
+export interface ConstructionDetails {
+  heading: string;
+  sections: ConstructionDetailSection[];
+}
+
 export interface TimelineRecord {
   stt?: number;
   slug: string;
@@ -30,6 +41,7 @@ export interface TimelineRecord {
   sourceNote?: string;
   buyerChecklist?: string[];
   milestones: TimelineMilestone[];
+  constructionDetails?: ConstructionDetails;
   sourceUrls?: string[];
   csvStatusConflict?: string;
   prosCons?: string;

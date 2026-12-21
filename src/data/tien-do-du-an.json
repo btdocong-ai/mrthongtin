@@ -1905,8 +1905,8 @@
     "hub": "Khu Nam",
     "zoneKey": "Khu_Nam",
     "csvStatus": "Sắp mở bán",
-    "currentStatus": "Đã khởi công 12/2025 · Đang GPMB & thi công móng SVD Trống Đồng",
-    "handoverTarget": "SVD T7/2027 · Toàn khu dự kiến Q4/2036",
+    "currentStatus": "Xong 8 siêu trụ 72 m, 4 khán đài lên tầng 5 · 30.000 công nhân thi công 3 ca 4 kíp",
+    "handoverTarget": "SVĐ T7/2027 · Toàn bộ siêu dự án Q4/2036",
     "keyHighlights": [
       "Siêu đô thị >9.139 ha (4 phân khu A–D, Nam Hà Nội); tổng vốn dự kiến >1,225 triệu tỷ đồng (~47 tỷ USD)",
       "Công trình hạt nhân: Sân vận động VinFast – Trống Đồng (73 ha, 135.000 chỗ) tại Phân khu B (Sport Core 520 ha)",
@@ -1914,8 +1914,8 @@
     ],
     "dataLevel": "deep_web_verified",
     "needsFieldVerification": true,
-    "updatedAt": "2026-12-20",
-    "sourceNote": "Đã tra cứu trực tuyến sâu ngày 20/12/2026 (kèm đối chiếu file Excel & CSV gốc).",
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ công trường đến 17/12/2026 (đối chiếu báo cáo kiểm tra UBND TP Hà Nội ngày 04/12/2026 & thông tin CĐT/báo chí).",
     "buyerChecklist": [
       "Xác minh tình trạng phê duyệt quy hoạch 1/500 & giấy phép xây dựng trước khi đặt cọc.",
       "Cập nhật ngày khởi công và mốc bàn giao chính thức từ thông báo chủ đầu tư.",
@@ -1923,31 +1923,59 @@
     ],
     "milestones": [
       {
-        "period": "Tháng 12/2025",
+        "period": "19/12/2025",
         "status": "completed",
-        "title": "Khởi công đại dự án & Triển khai GPMB",
-        "detail": "Khởi công từ 12/2025; đã chi trả hơn 50.000 tỷ đồng đền bù GPMB theo nguồn cập nhật T11/2026.",
+        "title": "Khởi công đại dự án & SVĐ VinFast – Trống Đồng",
+        "detail": "Khởi công đại dự án Khu đô thị thể thao Olympic (nay là Vinhomes Global Center) và SVĐ VinFast – Trống Đồng.",
         "mediaUrl": ""
       },
       {
-        "period": "Tháng 12/2026",
+        "period": "T8–T9/2026",
+        "status": "completed",
+        "title": "Chi trả GPMB >50.000 tỷ & Ép cọc khu thấp tầng",
+        "detail": "Chi trả GPMB >50.000 tỷ đồng, bàn giao ~7.700/9.171 ha; ép cọc khu thấp tầng dọc đại lộ 120 m.",
+        "mediaUrl": ""
+      },
+      {
+        "period": "21/10/2026",
+        "status": "completed",
+        "title": "Đủ điều kiện huy động vốn & Xong 902 cọc SVĐ",
+        "detail": "Sở Xây dựng xác nhận đủ điều kiện huy động ~237.000 tỷ đồng; hoàn thành 902 cọc khoan nhồi SVĐ.",
+        "mediaUrl": ""
+      },
+      {
+        "period": "25–29/11/2026",
+        "status": "completed",
+        "title": "Đổi tên, nâng vốn & Cất nóc công trình TMDV đầu tiên",
+        "detail": "Đổi tên thành Vinhomes Global Center, nâng vốn lên 1.225.011 tỷ đồng, cất nóc công trình TMDV đầu tiên.",
+        "mediaUrl": ""
+      },
+      {
+        "period": "02–17/12/2026",
         "status": "active",
-        "title": "Đẩy nhanh bàn giao mặt bằng & Móng SVD Trống Đồng",
-        "detail": "Chủ tịch TP Hà Nội yêu cầu đẩy nhanh bàn giao toàn bộ mặt bằng trong T12/2026. Sân vận động VinFast – Trống Đồng đã triển khai thi công phần móng.",
+        "title": "Xong 8 siêu trụ 72 m & 4 khán đài lên tầng 5",
+        "detail": "Xong 8 siêu trụ 72 m, 4 khán đài lên tầng 5, lắp giàn thép đỉnh trụ chuẩn bị nâng mái; 30.000 công nhân thi công 3 ca 4 kíp.",
         "mediaUrl": ""
       },
       {
-        "period": "Dự kiến Tháng 7/2027",
+        "period": "Q1/2027",
         "status": "upcoming",
-        "title": "Hoàn thiện Sân vận động VinFast – Trống Đồng",
-        "detail": "Mục tiêu hoàn thiện công trình hạt nhân SVD 135.000 chỗ tại lõi Phân khu B vào T7/2027.",
+        "title": "Kỳ vọng đợt mở bán đầu tiên",
+        "detail": "Thị trường kỳ vọng đợt mở bán đầu tiên (chưa có xác nhận chính thức từ CĐT).",
         "mediaUrl": ""
       },
       {
-        "period": "Dự kiến Q4/2036",
+        "period": "T5–T8/2027",
         "status": "upcoming",
-        "title": "Hoàn thành toàn bộ siêu đô thị 9.139 ha",
-        "detail": "Toàn khu hoàn thành dự kiến Q4/2036; mốc bàn giao riêng của các dãy thấp tầng đợt đầu cần chờ thông báo chính thức CĐT.",
+        "title": "Xong xây dựng & Khai trương SVĐ VinFast – Trống Đồng",
+        "detail": "Xong xây dựng SVĐ (T5/2027), khai trương SVĐ VinFast – Trống Đồng (T7/2027) và Khu liên hợp thể thao (T8/2027).",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q4/2036",
+        "status": "upcoming",
+        "title": "Hoàn thành toàn bộ siêu dự án",
+        "detail": "Hoàn thành toàn bộ siêu dự án Vinhomes Global Center.",
         "mediaUrl": ""
       }
     ],
@@ -1955,7 +1983,39 @@
       "https://diaocnet.vn/chu-tich-ha-noi-yeu-cau-day-nhanh-tien-do-hai-du-an-lon-tren-truc-quoc-lo-1a-va-khu-do-thi-trung-tam-the-thao-quoc-te-7927.htm",
       "https://bietthuvin.com/vinhomes-global-centre/"
     ],
-    "prosCons": "Ưu: Đang mở bán/triển khai có mốc lộ trình cụ thể. Nhược: Cần cập nhật ảnh/số tầng thực địa định kỳ và đối chiếu điều khoản HĐMB."
+    "prosCons": "Ưu: Đang mở bán/triển khai có mốc lộ trình cụ thể. Nhược: Cần cập nhật ảnh/số tầng thực địa định kỳ và đối chiếu điều khoản HĐMB.",
+    "constructionDetails": {
+      "heading": "Tiến độ thi công thực tế theo từng hạng mục (đến 17/12/2026)",
+      "sections": [
+        {
+          "title": "Sân vận động VinFast – Trống Đồng (135.000 chỗ, ~73,3 ha)",
+          "lead": "Công trường duy trì khoảng 30.000 công nhân làm việc 3 ca 4 kíp (tăng từ 20.000 người hồi T11), báo cáo tại buổi kiểm tra của lãnh đạo UBND TP Hà Nội ngày 04/12/2026. Tính đến giữa T12/2026 đã hoàn tất:",
+          "items": [
+            "902 cọc khoan nhồi và 157 cọc thí nghiệm (xong từ T10/2026).",
+            "Cả 8 siêu trụ bê tông chịu lực chính cao 72 m (đổ mẻ cuối ở trụ trục 53 ngày 02/12/2026).",
+            "4 khán đài A, B, C, D lên tầng 5.",
+            "Đang tháo giàn giáo một số khu vực mặt ngoài (lộ họa tiết trống đồng, chim Lạc) và lắp giàn thép trên đỉnh trụ chuẩn bị nâng mái thép đóng mở 40.000 tấn. Mục tiêu hoàn thành xây dựng T5/2027, khai trương T7/2027."
+          ]
+        },
+        {
+          "title": "Hạ tầng nội khu, khu thấp tầng & TMDV",
+          "items": [
+            "Trục đại lộ 120 m và các tuyến đường công vụ nội bộ tiếp tục mở rộng, máy khoan cọc và cẩu tháp hoạt động dày đặc.",
+            "Các dãy thấp tầng dọc đại lộ 120 m (Khu B) đã ép cọc bê tông ly tâm và thi công móng từ T9/2026.",
+            "Công trình TMDV đầu tiên (thuộc 3 lô TMDV ~119.034 m²) đã cất nóc ngày 29/11/2026.",
+            "Đã khởi công hạng mục Clubhouse thuộc tổ hợp 2 sân golf 18 hố."
+          ]
+        },
+        {
+          "title": "Giải phóng mặt bằng (GPMB)",
+          "lead": "Tổng chi trả bồi thường đã vượt 50.000 tỷ đồng; báo cáo T9/2026 ghi nhận khoảng 7.700/9.171 ha đã bàn giao cho nhà đầu tư. Theo nhận định của SSI, công tác GPMB có thể hoàn tất vào cuối năm 2026 hoặc đầu năm 2027."
+        },
+        {
+          "title": "Pháp lý huy động vốn",
+          "lead": "Ngày 21/10/2026, Sở Xây dựng Hà Nội xác nhận liên danh đủ điều kiện huy động khoảng 237.000 tỷ đồng cho các công trình nhà ở của dự án."
+        }
+      ]
+    }
   },
   {
     "stt": 40,

@@ -12,12 +12,12 @@ status: mo
 priceFrom: 0.81
 priceTo: 2.76
 pricePerM2: 20.1
-handover: "Q4/2026 — Mốc dự kiến hoàn thiện, bàn giao theo kế hoạch ban đầu của HUD (chờ thông cáo nghiệm thu chính thức)"
-scale: "Thuộc KĐT 55,4 ha; CT-05 & CT-06 gồm 4 đơn nguyên cao 6 tầng (~140 căn/tòa: 89 NOXH bán, 33 NOXH thuê, 18 căn hộ thương mại; CT-05 có thêm 20 căn DVTM). GPXD cấp T11/2023; sở hữu lâu dài với căn hộ để ở."
+handover: "Dự kiến bàn giao Q4/2026"
+scale: "Thuộc KĐT 55,4 ha; CT-05 & CT-06 gồm 4 đơn nguyên cao 6 tầng (~140 căn/tòa: 89 NOXH bán, 33 NOXH thuê, 18 c…"
 area: "55,4 ha"
 density: ""
 legal: "Sổ hồng lâu dài"
-progressNote: ""
+progressNote: "Trạng thái: Đang mở bán / Sắp bàn giao"
 gallery:
   - image: https://img.mrthongtin.com/du-an/hud-me-linh-central.webp
     label: Phối cảnh
@@ -34,23 +34,21 @@ cons:
   - "Quỹ căn thương mại rất ít (18 căn/tòa), nguồn cung chủ yếu là NOXH nên biên độ tăng giá và thanh khoản thứ cấp thấp"
 ---
 
-## Tổng quan HUD Mê Linh Central (CT-05 & CT-06)
+HUD Mê Linh Central (CT-05 & CT-06) là dự án Chung cư hỗn hợp (NOXH bán/thuê, căn hộ thương mại & căn dịch vụ thương mại khối đế) của Tổng công ty Đầu tư Phát triển Nhà và Đô thị (HUD), địa chỉ Ô đất CT-05 (Lilya Garden) & CT-06 (Mimosa Garden), KĐT Thanh Lâm – Đại Thịnh 2 (QL23B), Mê Linh (xã Quang Minh), Hà Nội. Thuộc KĐT 55,4 ha; CT-05 & CT-06 gồm 4 đơn nguyên cao 6 tầng (~140 căn/tòa: 89 NOXH bán, 33 NOXH thuê, 18 căn hộ thương mại; CT-05 có thêm 20 căn DVTM). GPXD cấp T11/2023; sở hữu lâu dài với căn hộ để ở.
 
-**HUD Mê Linh Central (CT-05 & CT-06)** (Chung cư hỗn hợp (NOXH bán/thuê, căn hộ thương mại & căn dịch vụ thương mại khối đế)) do **Tổng công ty Đầu tư Phát triển Nhà và Đô thị (HUD)** phát triển tại Ô đất CT-05 (Lilya Garden) & CT-06 (Mimosa Garden), KĐT Thanh Lâm – Đại Thịnh 2 (QL23B), Mê Linh (xã Quang Minh), Hà Nội.
+Giá chào bán tham chiếu từ khoảng 0,8 tỷ đến 2,8 tỷ một căn, tuỳ loại căn, tầng và vị trí. NOXH: 14,79–14,88 tr/m² (0,81–1,0 tỷ); Căn hộ thương mại tham khảo 19–25,5 tr/m² (1,44–1,86 tỷ); Căn DVTM khối đế: 1,34–2,76 tỷ.
 
-Mức giá tham chiếu hiện khoảng **14.79–25.5 tr/m²** (tổng giá khoảng **0.81–2.76 tỷ**). NOXH: 14,79–14,88 tr/m² (0,81–1,0 tỷ); Căn hộ thương mại tham khảo 19–25,5 tr/m² (1,44–1,86 tỷ); Căn DVTM khối đế: 1,34–2,76 tỷ.
+Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi tôi đi thực địa.
 
-Hồ sơ này mới có thông tin cơ bản. Phần chấm ba cửa (pháp lý, hạ tầng, dòng tiền) và nhận định có nên mua sẽ bổ sung sau khi đi thực địa.
-
-### Thông số chi tiết & Giá tham chiếu
+### Thông số chi tiết & Phân tích tham chiếu
 
 | Hạng mục | Thông tin chi tiết |
 | :--- | :--- |
-| **Trạng thái** | Đang mở bán / Sắp bàn giao |
-| **Quy mô & Pháp lý** | Thuộc KĐT 55,4 ha; CT-05 & CT-06 gồm 4 đơn nguyên cao 6 tầng (~140 căn/tòa: 89 NOXH bán, 33 NOXH thuê, 18 căn hộ thương mại; CT-05 có thêm 20 căn DVTM). GPXD cấp T11/2023; sở hữu lâu dài với căn hộ để ở. |
+| **Quy mô chi tiết** | Thuộc KĐT 55,4 ha; CT-05 & CT-06 gồm 4 đơn nguyên cao 6 tầng (~140 căn/tòa: 89 NOXH bán, 33 NOXH thuê, 18 căn hộ thương mại; CT-05 có thêm 20 căn DVTM). GPXD cấp T11/2023; sở hữu lâu dài với căn hộ để ở. |
 | **Cơ cấu diện tích** | Căn hộ NOXH & TM: 56–68,3 m² (18 căn TM CT-05 TB ~60 m²); 20 căn DVTM khối đế CT-05 TB ~39 m² |
-| **Đơn giá tham chiếu** | 14.79–25.5 tr/m² |
-| **Tổng giá tham chiếu** | 0.81–2.76 tỷ |
+| **Đơn giá tham chiếu** | 14,8 – 25,5 tr/m² (NOXH: 14,79–14,88 tr/m² (0,81–1,0 tỷ); Căn hộ thương mại tham khảo 19–25,5 tr/m² (1,44–1,86 tỷ); Căn DVTM khối đế: 1,34–2,76 tỷ) |
+| **Tổng tiền dự kiến** | Tổng giá: 0,8 – 2,8 tỷ |
+| **Loại giá** | Đang mở bán (Sơ cấp CĐT) |
 | **Ghi chú giá** | NOXH: 14,79–14,88 tr/m² (0,81–1,0 tỷ); Căn hộ thương mại tham khảo 19–25,5 tr/m² (1,44–1,86 tỷ); Căn DVTM khối đế: 1,34–2,76 tỷ. |
 
 ### Timeline tiến độ & mốc nổi bật
