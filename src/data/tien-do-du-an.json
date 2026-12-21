@@ -8564,5 +8564,1818 @@
     ],
     "csvStatusConflict": "CSV ghi 'Sắp mở bán' nhưng thực tế Solaria Rise đang mở bán và ĐÃ CẤT NÓC 07/10/2026 — cần đồng bộ sang 'Đang mở bán'.",
     "prosCons": "Ưu: Đang mở bán/triển khai có mốc lộ trình cụ thể. Nhược: Cần cập nhật ảnh/số tầng thực địa định kỳ và đối chiếu điều khoản HĐMB."
+  },
+  {
+    "stt": 200,
+    "slug": "long-bien-central",
+    "name": "Long Biên Central",
+    "hub": "Khu Đông",
+    "zoneKey": "Khu_Dong",
+    "currentStatus": "Hoàn thiện nội thất & chuẩn bị bàn giao",
+    "handoverTarget": "Dự kiến cuối Q4/2026 (T12/2026)",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "19/03/2025",
+        "status": "completed",
+        "title": "Khởi công dự án (ô A3/CT2, KĐT Phúc Đồng – Việt Hưng)",
+        "detail": "Khởi công dự án (ô A3/CT2, KĐT Phúc Đồng – Việt Hưng)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "20/05/2025",
+        "status": "completed",
+        "title": "Cấp GPXD (đất đấu giá đã có sổ đỏ dự án, Vietcombank bảo lãnh)",
+        "detail": "Cấp GPXD (đất đấu giá đã có sổ đỏ dự án, Vietcombank bảo lãnh)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T4–T6/2025",
+        "status": "completed",
+        "title": "Thi công cọc đại trà và hoàn thành phần móng",
+        "detail": "Thi công cọc đại trà và hoàn thành phần móng",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T7–T12/2025",
+        "status": "completed",
+        "title": "Thi công phần thân 2 tòa tháp 12–14 tầng",
+        "detail": "Thi công phần thân 2 tòa tháp 12–14 tầng",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q2/2026",
+        "status": "completed",
+        "title": "Hoàn tất kết cấu chính / cất nóc công trình",
+        "detail": "Hoàn tất kết cấu chính / cất nóc công trình",
+        "mediaUrl": ""
+      },
+      {
+        "period": "28/09/2026",
+        "status": "completed",
+        "title": "Taseco Land ra TB 1508./2026/TB-TASECO thông báo kế hoạch bàn giao Q4…",
+        "detail": "Taseco Land ra TB 1508./2026/TB-TASECO thông báo kế hoạch bàn giao Q4/2026",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Hoàn thiện nội thất cuối cùng, chạy thử kỹ thuật, nghiệm thu và dự ki…",
+        "detail": "Hoàn thiện nội thất cuối cùng, chạy thử kỹ thuật, nghiệm thu và dự kiến bàn giao",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Hoàn thiện nội thất & chuẩn bị bàn giao",
+          "lead": "Theo TB 1508./2026/TB-TASECO (28/09/2026) và cập nhật công trường T10/2026, các hạng mục xây dựng chính đã cơ bản xong. Công trường tăng ca đêm sơn phủ trắng, ốp đá tầng thương mại, hoàn thiện nội thất (trần thạch cao, lát đá sàn, cửa phòng, cửa kính), sảnh–hành lang, cảnh quan và chạy thử kỹ thuật để nghiệm thu."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://tasecolongbien.com.vn/lich-ban-giao-can-ho-long-bien-central-thong-bao-tu-tasecoland/",
+      "https://tasecolongbien.com.vn/tien-do-du-an-long-bien-central-cap-nhat-thang-10-2026/"
+    ]
+  },
+  {
+    "stt": 201,
+    "slug": "northern-emerald",
+    "name": "Northern Emerald",
+    "hub": "Khu Đông",
+    "zoneKey": "Khu_Dong",
+    "currentStatus": "Đã cất nóc, chuyển sang hoàn thiện",
+    "handoverTarget": "Dự kiến Q3/2027",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "T10/2021",
+        "status": "completed",
+        "title": "Sở Xây dựng Hà Nội cấp GPXD lần đầu (hiệu lực khởi công 12 tháng)",
+        "detail": "Sở Xây dựng Hà Nội cấp GPXD lần đầu (hiệu lực khởi công 12 tháng)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "14/06/2025",
+        "status": "completed",
+        "title": "Khởi công dự án tại 99 Đàm Quang Trung, Long Biên",
+        "detail": "Khởi công dự án tại 99 Đàm Quang Trung, Long Biên",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T7–T10/2025",
+        "status": "completed",
+        "title": "Thi công 2 tầng hầm (báo chí phản ánh môi giới nhận booking sớm giai…",
+        "detail": "Thi công 2 tầng hầm (báo chí phản ánh môi giới nhận booking sớm giai đoạn móng)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "25/10/2026",
+        "status": "completed",
+        "title": "CDC Construction tổ chức Lễ cất nóc tòa tháp 19 tầng",
+        "detail": "CDC Construction tổ chức Lễ cất nóc tòa tháp 19 tầng",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Chuyển sang giai đoạn hoàn thiện sau cất nóc (chưa công bố % chi tiết)",
+        "detail": "Chuyển sang giai đoạn hoàn thiện sau cất nóc (chưa công bố % chi tiết)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q3/2027",
+        "status": "upcoming",
+        "title": "Dự kiến bàn giao căn hộ",
+        "detail": "Dự kiến bàn giao căn hộ",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Đã cất nóc, chuyển sang hoàn thiện",
+          "lead": "Nhà thầu CDC Construction đã tổ chức Lễ cất nóc tòa tháp 19 tầng nổi, 2 tầng hầm vào ngày 25/10/2026. Chưa có báo cáo % sơn mặt ngoài/lắp kính/nội thất riêng cho T11–T12/2026; pháp lý từng bị phản ánh nhận booking sớm khi chưa xong móng (T10/2025) và chưa thấy công bố VB đủ ĐK bán mới."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://cdcxd.com.vn/le-ky-ket-hop-dong-trien-khai-thi-cong-du-an-khoi-nha-hon-hop-thuoc-to-hop-tttm-van-phong-va-can-ho-o-cau-vinh-tuy/",
+      "https://reatimes.vn/du-an-northern-emerald-ha-noi-chua-xong-mong-moi-gioi-da-ram-ro-moi-nop-tien-booking-202250929141006147.htm"
+    ]
+  },
+  {
+    "stt": 202,
+    "slug": "platinum-long-bien",
+    "name": "Platinum Long Biên",
+    "hub": "Khu Đông",
+    "zoneKey": "Khu_Dong",
+    "currentStatus": "Đã cất nóc 4 tòa / Giai đoạn bàn giao",
+    "handoverTarget": "Q2–Q4/2026 (chưa có thông cáo nghiệm thu công khai)",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "04/09/2024",
+        "status": "completed",
+        "title": "Ban hành QĐ số 4631/QĐ-UBND về quy hoạch/cho thuê đất",
+        "detail": "Ban hành QĐ số 4631/QĐ-UBND về quy hoạch/cho thuê đất",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T2/2025",
+        "status": "completed",
+        "title": "Thi công phần thân tầng 4–5 cả 4 tòa P1–P4",
+        "detail": "Thi công phần thân tầng 4–5 cả 4 tòa P1–P4",
+        "mediaUrl": ""
+      },
+      {
+        "period": "22/07/2025",
+        "status": "completed",
+        "title": "Ban hành QĐ số 3875/QĐ-UBND liên quan đất đai",
+        "detail": "Ban hành QĐ số 3875/QĐ-UBND liên quan đất đai",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T9/2025",
+        "status": "completed",
+        "title": "Cất nóc tòa P3 & P4; tòa P1 tầng 10, tòa P2 tầng 12",
+        "detail": "Cất nóc tòa P3 & P4; tòa P1 tầng 10, tòa P2 tầng 12",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T3/2026",
+        "status": "completed",
+        "title": "Hoàn tất cất nóc cả 4 tòa, đẩy nhanh thi công hoàn thiện",
+        "detail": "Hoàn tất cất nóc cả 4 tòa, đẩy nhanh thi công hoàn thiện",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T6–T12/2026",
+        "status": "active",
+        "title": "Giai đoạn dự kiến bàn giao (lịch cũ T6/2026; thị trường ghi Q4/2026)",
+        "detail": "Giai đoạn dự kiến bàn giao (lịch cũ T6/2026; thị trường ghi Q4/2026)",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Đã cất nóc 4 tòa / Giai đoạn bàn giao",
+          "lead": "2 tòa P3–P4 cất nóc từ T9/2025 và cả 4 tòa (16 tầng, 3 hầm) đã cất nóc hoàn tất vào T3/2026. Chưa có báo cáo ảnh công trường mới riêng T11–T12/2026; tin thị trường T12/2026 ghi đang bàn giao (lịch thanh toán cũ ghi T6/2026) nhưng CĐT chưa phát hành thông cáo nghiệm thu công khai."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://platinum-longbien.vn/tien-do-du-an-platinum-long-bien-thang-9-2025/",
+      "https://platinumlongbien.com.vn/"
+    ]
+  },
+  {
+    "stt": 203,
+    "slug": "ruby-riverside",
+    "name": "Ruby Riverside",
+    "hub": "Khu Đông",
+    "zoneKey": "Khu_Dong",
+    "currentStatus": "Hoàn thiện nội thất & lắp kính lan can",
+    "handoverTarget": "Dự kiến cuối Q1 – đầu Q2/2027",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "19/09/2023",
+        "status": "completed",
+        "title": "QĐ số 4670/QĐ-UBND chấp thuận chủ trương đầu tư",
+        "detail": "QĐ số 4670/QĐ-UBND chấp thuận chủ trương đầu tư",
+        "mediaUrl": ""
+      },
+      {
+        "period": "09/07/2024",
+        "status": "completed",
+        "title": "Cấp GPXD số 17/GPXD",
+        "detail": "Cấp GPXD số 17/GPXD",
+        "mediaUrl": ""
+      },
+      {
+        "period": "19/07/2024",
+        "status": "completed",
+        "title": "Khởi công xây dựng dự án",
+        "detail": "Khởi công xây dựng dự án",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T4/2026",
+        "status": "completed",
+        "title": "Cất nóc cả 3 tòa A1, A2, B (21 tầng)",
+        "detail": "Cất nóc cả 3 tòa A1, A2, B (21 tầng)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Hoàn thiện trần thạch cao, cửa, lát sàn gỗ và lắp kính lan can",
+        "detail": "Hoàn thiện trần thạch cao, cửa, lát sàn gỗ và lắp kính lan can",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q1–Q2/2027",
+        "status": "upcoming",
+        "title": "Dự kiến bàn giao căn hộ cho cư dân",
+        "detail": "Dự kiến bàn giao căn hộ cho cư dân",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Hoàn thiện nội thất & lắp kính lan can",
+          "lead": "Cập nhật 29/11/2026 cho T12/2026: cả 3 tòa 21 tầng (4 hầm, lô CT8 Nguyễn Lam) đã cất nóc từ T4/2026, đang hoàn thiện trần thạch cao, cửa phòng và lát sàn gỗ bên trong căn hộ. Trong T12/2026 công trường triển khai lắp đặt hệ thống cửa kính lan can căn hộ."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://ruby-riverside.com/tien-do-du-an-ruby-riverside-cap-nhat-thang-12-2026/",
+      "https://batdongsan.com.vn/ban-can-ho-chung-cu-ruby-riverside-12555"
+    ]
+  },
+  {
+    "stt": 204,
+    "slug": "ruby-park",
+    "name": "Ruby Park",
+    "hub": "Khu Đông",
+    "zoneKey": "Khu_Dong",
+    "currentStatus": "Hoàn thiện mặt ngoài & nội thất căn hộ",
+    "handoverTarget": "Dự kiến cuối Q1/2027",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "20/09/2024",
+        "status": "completed",
+        "title": "Khởi công dự án (3 tòa 21 tầng, 4 tầng hầm)",
+        "detail": "Khởi công dự án (3 tòa 21 tầng, 4 tầng hầm)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T7/2025",
+        "status": "completed",
+        "title": "Hoàn thiện phần móng, làm thủ tục đủ điều kiện bán hàng",
+        "detail": "Hoàn thiện phần móng, làm thủ tục đủ điều kiện bán hàng",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T3/2026",
+        "status": "completed",
+        "title": "Cất nóc tòa A & B (vượt tiến độ 2 tháng), tòa C thi công tầng 19",
+        "detail": "Cất nóc tòa A & B (vượt tiến độ 2 tháng), tòa C thi công tầng 19",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T4/2026",
+        "status": "completed",
+        "title": "Hoàn thành cất nóc tòa C",
+        "detail": "Hoàn thành cất nóc tòa C",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Sơn lót trắng 3 tòa, lắp cửa kính/lô gia, thiết bị vệ sinh, lát sàn g…",
+        "detail": "Sơn lót trắng 3 tòa, lắp cửa kính/lô gia, thiết bị vệ sinh, lát sàn gỗ từ 10/12",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q1/2027",
+        "status": "upcoming",
+        "title": "Dự kiến bàn giao căn hộ",
+        "detail": "Dự kiến bàn giao căn hộ",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Hoàn thiện mặt ngoài & nội thất căn hộ",
+          "lead": "Cập nhật 30/11/2026 cho T12/2026: cả 3 tòa A, B, C (ô CT2, 319 Phúc Lợi) đã phủ lót sơn nền trắng và đang lắp cửa kính, ban công lô gia bên ngoài. Bên trong đang thi công trần thạch cao, lắp thiết bị vệ sinh và bắt đầu lát sàn gỗ từ ngày 10/12/2026."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://ruby-park.vn/tien-do-du-an-ruby-park-cap-nhat-thang-12-2026/",
+      "https://rubypark.vn/phap-ly-tien-do-ruby-park/"
+    ]
+  },
+  {
+    "stt": 205,
+    "slug": "the-primavera",
+    "name": "The Primavera",
+    "hub": "Khu Đông",
+    "zoneKey": "Khu_Dong",
+    "currentStatus": "Thi công móng hầm (chuẩn bị mở bán)",
+    "handoverTarget": "Dự kiến 2028–2029",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "Q2/2025",
+        "status": "completed",
+        "title": "Phê duyệt QHCT 1/500 điều chỉnh và tổng mặt bằng",
+        "detail": "Phê duyệt QHCT 1/500 điều chỉnh và tổng mặt bằng",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q1/2026",
+        "status": "completed",
+        "title": "Khởi công phân khu cao tầng The Primavera",
+        "detail": "Khởi công phân khu cao tầng The Primavera",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T11–T12/2026",
+        "status": "active",
+        "title": "Xong ép cọc thử tải & đại trà, đang thi công phần móng hầm",
+        "detail": "Xong ép cọc thử tải & đại trà, đang thi công phần móng hầm",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Cuối 2026–2027",
+        "status": "upcoming",
+        "title": "Mở bán đợt đầu tiên và ký HĐMB sau nghiệm thu móng",
+        "detail": "Mở bán đợt đầu tiên và ký HĐMB sau nghiệm thu móng",
+        "mediaUrl": ""
+      },
+      {
+        "period": "2028–2029",
+        "status": "upcoming",
+        "title": "Dự kiến bàn giao căn hộ",
+        "detail": "Dự kiến bàn giao căn hộ",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Thi công móng hầm (chuẩn bị mở bán)",
+          "lead": "Theo cập nhật ngày 20/11/2026, công trường phân khu The Primavera (MIK Group trong KĐT Hanoi Garden City) đã hoàn thành ép cọc thử tải và ép cọc đại trà, đang thi công phần móng hầm. Chưa công bố số GPXD, văn bản đủ ĐK bán hay tiến độ riêng từng tòa."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://the-primavera.com/tien-do-the-primavera/",
+      "https://imperia.com.vn/phap-ly-va-so-huu-the-primavera/"
+    ]
+  },
+  {
+    "stt": 206,
+    "slug": "noblex-west-lake-ha-noi",
+    "name": "NobleX West Lake Ha Noi",
+    "hub": "Khu Bắc",
+    "zoneKey": "Khu_Bac",
+    "currentStatus": "Thi công móng hầm (chưa đủ ĐK bán)",
+    "handoverTarget": "Chưa công bố",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "02/03/2026",
+        "status": "completed",
+        "title": "Khởi công dự án tại lô CT05–CT06 Ciputra",
+        "detail": "Khởi công dự án tại lô CT05–CT06 Ciputra",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T5/2026",
+        "status": "completed",
+        "title": "CT6 tường vây ~30%, cọc nhồi >11%; CT5 xong cọc thí nghiệm",
+        "detail": "CT6 tường vây ~30%, cọc nhồi >11%; CT5 xong cọc thí nghiệm",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T10/2026",
+        "status": "active",
+        "title": "Cọc đại trà ~80% (CT5–CT6); CT6 xong tường vây đang đào đất; CT5 tườn…",
+        "detail": "Cọc đại trà ~80% (CT5–CT6); CT6 xong tường vây đang đào đất; CT5 tường vây ~50%",
+        "mediaUrl": ""
+      },
+      {
+        "period": "18/12/2026",
+        "status": "completed",
+        "title": "Chưa ghi nhận văn bản Sở Xây dựng xác nhận đủ điều kiện bán",
+        "detail": "Chưa ghi nhận văn bản Sở Xây dựng xác nhận đủ điều kiện bán",
+        "mediaUrl": ""
+      },
+      {
+        "period": "23/12/2026",
+        "status": "upcoming",
+        "title": "Sunshine Group tổ chức lễ ra mắt bộ sưu tập 4 dự án Tây Hồ Tây",
+        "detail": "Sunshine Group tổ chức lễ ra mắt bộ sưu tập 4 dự án Tây Hồ Tây",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Thi công móng hầm (chưa đủ ĐK bán)",
+          "lead": "Báo cáo chi tiết gần nhất T10/2026 (chưa có báo cáo riêng T11–T12/2026): đạt ~80% cọc khoan nhồi đại trà cả CT5 và CT6. CT6 xong 100% tường dẫn, 100% tường vây, đang đào đất và đục dầm bo; CT5 xong 100% tường dẫn, ~50% tường vây. Đến 18/12/2026 chưa có VB đủ ĐK bán của Sở Xây dựng."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://www.noblexwestlake.com.vn/2026/10/tien-o-thi-cong-noblex-west-lake-thang.html",
+      "https://greathouse.com.vn/du-an-sunshine-tay-ho-tay-23-12/"
+    ]
+  },
+  {
+    "stt": 207,
+    "slug": "noblex-west-lake-crown",
+    "name": "NobleX West Lake Crown",
+    "hub": "Khu Bắc",
+    "zoneKey": "Khu_Bac",
+    "currentStatus": "Thi công nền móng ban đầu (đang chuyển nhượng)",
+    "handoverTarget": "Chưa công bố",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "T10/2026",
+        "status": "active",
+        "title": "Tập kết máy móc, thiết bị và triển khai công tác nền móng ban đầu",
+        "detail": "Tập kết máy móc, thiết bị và triển khai công tác nền móng ban đầu",
+        "mediaUrl": ""
+      },
+      {
+        "period": "09/12/2026",
+        "status": "completed",
+        "title": "Sunshine Group công bố lộ trình nhận chuyển nhượng 3 dự án Starlake",
+        "detail": "Sunshine Group công bố lộ trình nhận chuyển nhượng 3 dự án Starlake",
+        "mediaUrl": ""
+      },
+      {
+        "period": "18/12/2026",
+        "status": "completed",
+        "title": "Chưa có văn bản Sở Xây dựng xác nhận đủ điều kiện bán",
+        "detail": "Chưa có văn bản Sở Xây dựng xác nhận đủ điều kiện bán",
+        "mediaUrl": ""
+      },
+      {
+        "period": "23/12/2026",
+        "status": "upcoming",
+        "title": "Sự kiện ra mắt truyền thông cùng bộ sưu tập Tây Hồ Tây",
+        "detail": "Sự kiện ra mắt truyền thông cùng bộ sưu tập Tây Hồ Tây",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Thi công nền móng ban đầu (đang chuyển nhượng)",
+          "lead": "Tư liệu thực địa mới nhất T10/2026 ghi nhận máy móc đã tập kết tại khu đất góc Tây Nam Starlake và triển khai nền móng chung, chưa lên kết cấu hầm hay tầng nổi. Ngày 09/12/2026 Sunshine Group công bố lộ trình nhận chuyển nhượng; đến 18/12/2026 chưa có GPXD công khai hay VB đủ ĐK bán."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://noblexwestlakecrown.com/tien-do/",
+      "https://greathouse.com.vn/du-an-sunshine-tay-ho-tay-23-12/"
+    ]
+  },
+  {
+    "stt": 208,
+    "slug": "noblex-west-lake-legacy",
+    "name": "NobleX West Lake Legacy",
+    "hub": "Khu Bắc",
+    "zoneKey": "Khu_Bac",
+    "currentStatus": "Thi công nền móng ban đầu (đang chuyển nhượng)",
+    "handoverTarget": "Chưa công bố",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "T10/2026",
+        "status": "active",
+        "title": "Tập kết máy móc tại ô K1-HH2 Starlake, triển khai nền móng ban đầu",
+        "detail": "Tập kết máy móc tại ô K1-HH2 Starlake, triển khai nền móng ban đầu",
+        "mediaUrl": ""
+      },
+      {
+        "period": "09/12/2026",
+        "status": "completed",
+        "title": "Sunshine Group công bố lộ trình nhận chuyển nhượng 3 dự án Starlake",
+        "detail": "Sunshine Group công bố lộ trình nhận chuyển nhượng 3 dự án Starlake",
+        "mediaUrl": ""
+      },
+      {
+        "period": "18/12/2026",
+        "status": "completed",
+        "title": "Chưa có văn bản Sở Xây dựng xác nhận đủ điều kiện bán",
+        "detail": "Chưa có văn bản Sở Xây dựng xác nhận đủ điều kiện bán",
+        "mediaUrl": ""
+      },
+      {
+        "period": "23/12/2026",
+        "status": "upcoming",
+        "title": "Sự kiện giới thiệu truyền thông bộ 4 dự án Tây Hồ Tây",
+        "detail": "Sự kiện giới thiệu truyền thông bộ 4 dự án Tây Hồ Tây",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Thi công nền móng ban đầu (đang chuyển nhượng)",
+          "lead": "Tư liệu thực địa mới nhất T10/2026 tại ô K1-HH2 Starlake ghi nhận máy móc tập kết triển khai nền móng ban đầu, chưa có mốc xong móng hay lên tầng hầm/nổi. Ngày 09/12/2026 Sunshine Group công bố lộ trình nhận chuyển nhượng; đến 18/12/2026 chưa có GPXD công khai hay VB đủ ĐK bán."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://noblexwestlakelegacy.com/tien-do/",
+      "https://greathouse.com.vn/du-an-sunshine-tay-ho-tay-23-12/"
+    ]
+  },
+  {
+    "stt": 209,
+    "slug": "kagital-landmark-55",
+    "name": "Kagital Landmark 55",
+    "hub": "Khu Bắc",
+    "zoneKey": "Khu_Bac",
+    "currentStatus": "Đất trống / Đang thương thảo chuyển nhượng",
+    "handoverTarget": "Chưa công bố",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "2020",
+        "status": "completed",
+        "title": "Taseco Invest nhận chuyển nhượng lô B3-CC2 Starlake từ THT",
+        "detail": "Taseco Invest nhận chuyển nhượng lô B3-CC2 Starlake từ THT",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Cuối 2024",
+        "status": "completed",
+        "title": "Taseco Land bán khối văn phòng cho nhà đầu tư Singapore",
+        "detail": "Taseco Land bán khối văn phòng cho nhà đầu tư Singapore",
+        "mediaUrl": ""
+      },
+      {
+        "period": "30/09/2026",
+        "status": "completed",
+        "title": "Chi phí XDCB dở dang khối khách sạn B3-CC2-B đạt 546 tỷ đồng",
+        "detail": "Chi phí XDCB dở dang khối khách sạn B3-CC2-B đạt 546 tỷ đồng",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Khu đất vẫn trống, chưa công bố hoàn tất chuyển nhượng sang Sunshine…",
+        "detail": "Khu đất vẫn trống, chưa công bố hoàn tất chuyển nhượng sang Sunshine Group",
+        "mediaUrl": ""
+      },
+      {
+        "period": "23/12/2026",
+        "status": "upcoming",
+        "title": "Sunshine Group dự kiến giới thiệu dự án trong sự kiện Tây Hồ Tây",
+        "detail": "Sunshine Group dự kiến giới thiệu dự án trong sự kiện Tây Hồ Tây",
+        "mediaUrl": ""
+      },
+      {
+        "period": "2027",
+        "status": "upcoming",
+        "title": "Vietcap dự báo Taseco Land ghi nhận lợi nhuận chuyển nhượng vào 2027",
+        "detail": "Vietcap dự báo Taseco Land ghi nhận lợi nhuận chuyển nhượng vào 2027",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Đất trống / Đang thương thảo chuyển nhượng",
+          "lead": "Phần khách sạn 55 tầng (lô B3-CC2-B, 10.000 m²) vẫn là đất trống, chưa thi công phần thân; theo BCTC Q3/2026 của Taseco Land, chi phí XDCB dở dang đạt 546 tỷ đồng. Sunshine Group đưa vào danh sách ra mắt 23/12/2026 nhưng đến giữa T12/2026 chưa công bố hoàn tất chuyển nhượng pháp nhân."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://cafef.vn/taseco-land-ban-toa-khach-san-landmark-55-starlake-tay-ho-tay-cho-sunshine-group-188261211135409684.chn",
+      "https://greathouse.com.vn/du-an-sunshine-tay-ho-tay-23-12/"
+    ]
+  },
+  {
+    "stt": 210,
+    "slug": "sun-grand-city-quang-an-residence",
+    "name": "Sun Grand City Quảng An Residence",
+    "hub": "Khu Bắc",
+    "zoneKey": "Khu_Bac",
+    "currentStatus": "Hoàn thiện nội thất & nghiệm thu trước sử dụng",
+    "handoverTarget": "Chưa công bố (dự kiến mở bán 2026–2027)",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "Q2/2017",
+        "status": "completed",
+        "title": "Khởi công tổ hợp dự án tại 58 Quảng Bá",
+        "detail": "Khởi công tổ hợp dự án tại 58 Quảng Bá",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Đầu 2025",
+        "status": "completed",
+        "title": "Khu trung tâm hội nghị chính thức đi vào hoạt động",
+        "detail": "Khu trung tâm hội nghị chính thức đi vào hoạt động",
+        "mediaUrl": ""
+      },
+      {
+        "period": "19/09/2025",
+        "status": "completed",
+        "title": "Khai trương Sun Gallery Tây Hồ (tầng 36 Ascott Tây Hồ)",
+        "detail": "Khai trương Sun Gallery Tây Hồ (tầng 36 Ascott Tây Hồ)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T9/2026",
+        "status": "completed",
+        "title": "Hoàn thiện cơ bản mặt ngoài, kính Low-E, sảnh và cảnh quan 9 tháp",
+        "detail": "Hoàn thiện cơ bản mặt ngoài, kính Low-E, sảnh và cảnh quan 9 tháp",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Hoàn thiện nội thất bên trong, đồng bộ MEP và nghiệm thu PCCC",
+        "detail": "Hoàn thiện nội thất bên trong, đồng bộ MEP và nghiệm thu PCCC",
+        "mediaUrl": ""
+      },
+      {
+        "period": "2026–2027",
+        "status": "upcoming",
+        "title": "Dự kiến mở bán chính thức khối căn hộ và khách sạn",
+        "detail": "Dự kiến mở bán chính thức khối căn hộ và khách sạn",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Hoàn thiện nội thất & nghiệm thu trước sử dụng",
+          "lead": "Tổ hợp 9 tòa tháp (16–39 tầng, 3–4 hầm) tại 58 Quảng Bá đã hoàn thành toàn bộ kết cấu thô, mặt ngoài, kính Low-E, sảnh đón và cảnh quan cơ bản. Trung tâm hội nghị đã vận hành từ đầu 2025; các khối căn hộ/khách sạn đang hoàn thiện nội thất, MEP và nghiệm thu PCCC, chưa mở bán đại trà."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://sungrandcityquangan.com/tien-do/",
+      "https://sungrandcityquangan.com/phap-ly/"
+    ]
+  },
+  {
+    "stt": 211,
+    "slug": "hud-me-linh-central",
+    "name": "HUD Mê Linh Central (CT-05 & CT-06)",
+    "hub": "Khu Bắc",
+    "zoneKey": "Khu_Bac",
+    "currentStatus": "CT-05 đã cất nóc / CT-06 chậm phần móng",
+    "handoverTarget": "Chưa công bố mốc mới (đã trễ kế hoạch cũ Q1/2026)",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "T11/2023",
+        "status": "completed",
+        "title": "Cấp GPXD phân khu NOXH CT-05 và CT-06",
+        "detail": "Cấp GPXD phân khu NOXH CT-05 và CT-06",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2023",
+        "status": "completed",
+        "title": "Khởi công xây dựng 2 tòa CT-05 & CT-06 (6 tầng)",
+        "detail": "Khởi công xây dựng 2 tòa CT-05 & CT-06 (6 tầng)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T1/2026",
+        "status": "completed",
+        "title": "Báo chí phản ánh phần móng CT-06 đình trệ, cỏ mọc phủ thép",
+        "detail": "Báo chí phản ánh phần móng CT-06 đình trệ, cỏ mọc phủ thép",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T6/2026",
+        "status": "completed",
+        "title": "Tòa CT-05 cất nóc, cơ bản hoàn thiện phần thô",
+        "detail": "Tòa CT-05 cất nóc, cơ bản hoàn thiện phần thô",
+        "mediaUrl": ""
+      },
+      {
+        "period": "10/12/2026",
+        "status": "active",
+        "title": "HUD công khai 371 hồ sơ đủ ĐK mua NOXH đợt 1 (CT-05: 189; CT-06: 182)",
+        "detail": "HUD công khai 371 hồ sơ đủ ĐK mua NOXH đợt 1 (CT-05: 189; CT-06: 182)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Chưa rõ",
+        "status": "upcoming",
+        "title": "Hoàn thiện CT-06, nghiệm thu toàn khu và bàn giao",
+        "detail": "Hoàn thiện CT-06, nghiệm thu toàn khu và bàn giao",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "CT-05 đã cất nóc / CT-06 chậm phần móng",
+          "lead": "Tiến độ 2 tòa chênh lệch: CT-05 (Lilya Garden) đã cất nóc và xong thô từ T6/2026, còn CT-06 (Mimosa Garden) từng ghi nhận đình trệ, trơ thép phần móng đầu 2026 (chưa có báo cáo T11–T12 xác nhận CT-06 đã lên tầng). Ngày 10/12/2026 HUD công khai 371/378 hồ sơ đủ ĐK mua NOXH đợt 1."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://congthuong.vn/cong-khai-ho-so-du-dieu-kien-mua-nha-o-xa-hoi-tai-khu-do-thi-moi-thanh-lam-dai-thinh-2-484781.html",
+      "https://vietnamfinance.vn/sau-2-nam-khoi-cong-noxh-dinh-tre-va-tro-mong-o-hud-me-linh-central-d139521.html"
+    ]
+  },
+  {
+    "stt": 212,
+    "slug": "galia-hanoi",
+    "name": "Galia Hanoi",
+    "hub": "Khu Nam",
+    "zoneKey": "Khu_Nam",
+    "currentStatus": "Thi công phần thân tầng 3",
+    "handoverTarget": "Dự kiến Q1/2028",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "2011",
+        "status": "completed",
+        "title": "UBND TP Hà Nội chấp thuận CĐT (dự án Đầm Liễng cũ)",
+        "detail": "UBND TP Hà Nội chấp thuận CĐT (dự án Đầm Liễng cũ)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "06/2025",
+        "status": "completed",
+        "title": "MeyLand tổ chức lễ khởi công dự án Galia Hanoi",
+        "detail": "MeyLand tổ chức lễ khởi công dự án Galia Hanoi",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T7/2025–Q2/2026",
+        "status": "completed",
+        "title": "Thi công cọc, móng và 3 tầng hầm",
+        "detail": "Thi công cọc, móng và 3 tầng hầm",
+        "mediaUrl": ""
+      },
+      {
+        "period": "10/11/2026",
+        "status": "active",
+        "title": "Thi công kết cấu bê tông cốt thép đến tầng 3 phần thân (chậm hơn kế h…",
+        "detail": "Thi công kết cấu bê tông cốt thép đến tầng 3 phần thân (chậm hơn kế hoạch cũ)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q3/2027",
+        "status": "upcoming",
+        "title": "Dự kiến hoàn thành phần thô theo lộ trình website dự án",
+        "detail": "Dự kiến hoàn thành phần thô theo lộ trình website dự án",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q1/2028",
+        "status": "upcoming",
+        "title": "Dự kiến hoàn thiện nội thất và bàn giao căn hộ",
+        "detail": "Dự kiến hoàn thiện nội thất và bàn giao căn hộ",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Thi công phần thân tầng 3",
+          "lead": "Ghi nhận thực địa ngày 10/11/2026 (CafeLand): đã hoàn thành móng và 3 tầng hầm, đang thi công kết cấu cột, dầm, sàn bê tông cốt thép đến tầng 3 phần thân (tổng 33 tầng). Tiến độ thực tế chậm hơn mục tiêu cũ (Q3/2026 lên tầng 10); CĐT chưa công bố VB đủ ĐK bán nhà HTTL."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://cafeland.vn/tin-tuc/tien-do-du-an-hon-2500-ty-cua-tan-a-dai-thanh-tai-ha-noi-156626.html",
+      "https://galia.com.vn/"
+    ]
+  },
+  {
+    "stt": 213,
+    "slug": "hanoi-melody-residences",
+    "name": "Hanoi Melody Residences",
+    "hub": "Khu Nam",
+    "zoneKey": "Khu_Nam",
+    "currentStatus": "NO4 cất nóc (trát ngoài) / NO2 tầng 27 / NO3 tầng 29",
+    "handoverTarget": "Dự kiến Q1–Q2/2027 (cam kết toàn bộ trước 30/06/2027)",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "T7/2023",
+        "status": "completed",
+        "title": "Tạm dừng thi công và kinh doanh theo chỉ đạo của thành phố",
+        "detail": "Tạm dừng thi công và kinh doanh theo chỉ đạo của thành phố",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T11/2024",
+        "status": "completed",
+        "title": "Quận Hoàng Mai cho phép tiếp tục thi công và bán hàng",
+        "detail": "Quận Hoàng Mai cho phép tiếp tục thi công và bán hàng",
+        "mediaUrl": ""
+      },
+      {
+        "period": "11/08/2025",
+        "status": "completed",
+        "title": "Cất nóc tòa NO4 (tòa đầu tiên của dự án)",
+        "detail": "Cất nóc tòa NO4 (tòa đầu tiên của dự án)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T11/2025",
+        "status": "completed",
+        "title": "Phê duyệt điều chỉnh chủ trương đầu tư (QĐ 5694/QĐ-UBND)",
+        "detail": "Phê duyệt điều chỉnh chủ trương đầu tư (QĐ 5694/QĐ-UBND)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T11–T12/2026",
+        "status": "active",
+        "title": "NO4 trát ngoài tầng 17–22; NO2 tầng 27; NO3 đổ sàn tầng 29; chưa bàn…",
+        "detail": "NO4 trát ngoài tầng 17–22; NO2 tầng 27; NO3 đổ sàn tầng 29; chưa bàn giao",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q1–Q2/2027",
+        "status": "upcoming",
+        "title": "Hoàn thiện và bàn giao 3 tòa thương mại (trước 30/06/2027)",
+        "detail": "Hoàn thiện và bàn giao 3 tòa thương mại (trước 30/06/2027)",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "NO4 cất nóc (trát ngoài) / NO2 tầng 27 / NO3 tầng 29",
+          "lead": "Ảnh công trường đăng ngày 09/12/2026 (kỳ T11/2026): tòa NO4 đã cất nóc, đang trát ngoài tầng 17–22, xây tường ngăn tầng 6 và làm mái; tòa NO2 thi công tầng 27; tòa NO3 đổ bê tông sàn tầng 29. Đến 15/12/2026 chưa bàn giao căn nào và chưa có sổ hồng."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://hanoimelodyresidences.com.vn/tiendo/Hinh-anh-thi-cong-den-thang-11-2026.html",
+      "https://melodyresidence.com.vn/"
+    ]
+  },
+  {
+    "stt": 214,
+    "slug": "handico-riverside",
+    "name": "Handico Riverside (Điểm X2 Trần Phú)",
+    "hub": "Khu Nam",
+    "zoneKey": "Khu_Nam",
+    "currentStatus": "CT1 & CT2 cất nóc (sơn mặt ngoài) / CT3 chưa khởi công",
+    "handoverTarget": "CT1 & CT2: Q1/2027; CT3: dự kiến Q4/2028",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "22/09/2020",
+        "status": "completed",
+        "title": "Chấp thuận chủ trương đầu tư (QĐ 4270/QĐ-UBND)",
+        "detail": "Chấp thuận chủ trương đầu tư (QĐ 4270/QĐ-UBND)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T7/2024 & T3/2026",
+        "status": "completed",
+        "title": "Điều chỉnh chủ trương đầu tư (QĐ 3771 & 1431/QĐ-UBND)",
+        "detail": "Điều chỉnh chủ trương đầu tư (QĐ 3771 & 1431/QĐ-UBND)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T7/2026",
+        "status": "completed",
+        "title": "Cất nóc phần thô 17 tầng tòa CT1 và CT2",
+        "detail": "Cất nóc phần thô 17 tầng tòa CT1 và CT2",
+        "mediaUrl": ""
+      },
+      {
+        "period": "31/07/2026",
+        "status": "completed",
+        "title": "Handico công khai thông tin NOXH CT2",
+        "detail": "Handico công khai thông tin NOXH CT2",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T11–T12/2026",
+        "status": "active",
+        "title": "CT1 & CT2 sơn mặt ngoài, lắp MEP, lát gạch; CT3 chưa khởi công",
+        "detail": "CT1 & CT2 sơn mặt ngoài, lắp MEP, lát gạch; CT3 chưa khởi công",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q1/2027",
+        "status": "upcoming",
+        "title": "Dự kiến bàn giao tòa CT1 và CT2 (tòa CT3 dự kiến Q4/2028)",
+        "detail": "Dự kiến bàn giao tòa CT1 và CT2 (tòa CT3 dự kiến Q4/2028)",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "CT1 & CT2 cất nóc (sơn mặt ngoài) / CT3 chưa khởi công",
+          "lead": "Ghi nhận T11/2026: tòa thương mại CT1 (240 căn) và NOXH CT2 (150 căn) đã cất nóc từ T7/2026, đang sơn màu mặt ngoài, lắp khung sắt ban công, đi MEP, ống chờ điều hòa và lát gạch. Riêng tòa NOXH CT3 chưa thi công do điều chỉnh thiết kế/giao đất; đường kết nối 512 m² ra Đỗ Mười đang GPMB."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://reatimes.vn/ha-noi-can-canh-nha-o-xa-hoi-vua-cat-noc-tai-du-an-handico-riverside-hon-1000-ty-dong-202260720010602926.htm",
+      "https://www.handico.com.vn/vi/tin-handico/cong-khai-thong-tin-ve-nha-o-xa-hoi-ct2-thuoc-du-an-khu-nha-o-tai-diem-x2-phuong-tran-phu-quan-hoang-mai-ha-noi-nay-thuoc-phuong-linh-nam-ha-noi-ns1927.html"
+    ]
+  },
+  {
+    "stt": 215,
+    "slug": "mandarin-garden-3-yen-so",
+    "name": "Mandarin Garden 3 Yên Sở",
+    "hub": "Khu Nam",
+    "zoneKey": "Khu_Nam",
+    "currentStatus": "Thi công nền móng, cọc đại trà & HTKT",
+    "handoverTarget": "Chưa công bố chính thức",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "13/05/2026",
+        "status": "completed",
+        "title": "UBND TP ban hành QĐ 2505/QĐ-UBND chấp thuận CTĐT và nhà đầu tư",
+        "detail": "UBND TP ban hành QĐ 2505/QĐ-UBND chấp thuận CTĐT và nhà đầu tư",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T8/2026",
+        "status": "completed",
+        "title": "Dọn mặt bằng, tập kết máy móc ép cọc, triển khai nền móng ban đầu",
+        "detail": "Dọn mặt bằng, tập kết máy móc ép cọc, triển khai nền móng ban đầu",
+        "mediaUrl": ""
+      },
+      {
+        "period": "16/09/2026",
+        "status": "completed",
+        "title": "QĐ 5023/QĐ-UBND cho phép chuyển mục đích sử dụng 14.969 m² đất",
+        "detail": "QĐ 5023/QĐ-UBND cho phép chuyển mục đích sử dụng 14.969 m² đất",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q4/2026",
+        "status": "active",
+        "title": "Hoàn thiện thủ tục môi trường/xây dựng/tài chính, chưa lên tầng nổi",
+        "detail": "Hoàn thiện thủ tục môi trường/xây dựng/tài chính, chưa lên tầng nổi",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Chưa công bố",
+        "status": "upcoming",
+        "title": "Cấp GPXD, mở bán chính thức và bàn giao",
+        "detail": "Cấp GPXD, mở bán chính thức và bàn giao",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Thi công nền móng, cọc đại trà & HTKT",
+          "lead": "Khu đất ~1,7 ha mặt đường Đỗ Mười đã tập kết máy móc ép cọc, dọn mặt bằng và triển khai nền móng ban đầu (kỳ T8–T9/2026); chưa ghi nhận lên tầng nổi trong T11–T12/2026. Đã có QĐ chấp thuận CTĐT (13/05/2026) và chuyển mục đích 14.969 m² đất (16/09/2026), chưa công bố số GPXD & VB đủ ĐK bán."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://nguoiquansat.vn/sau-khu-do-thi-da-muc-tieu-va-khu-do-thi-dinh-cu-hoa-phat-hpg-tiep-tuc-duoc-bat-den-xanh-cho-du-an-tai-yen-so-ha-noi-317711.html",
+      "https://newhomeland.com.vn/mandarin-garden-3/"
+    ]
+  },
+  {
+    "stt": 216,
+    "slug": "d-patrimony",
+    "name": "D'. Patrimony (94 Lò Đúc)",
+    "hub": "Khu Nam",
+    "zoneKey": "Khu_Nam",
+    "currentStatus": "Quây tôn, thi công cọc nhồi / tường vây 5 hầm",
+    "handoverTarget": "Chưa công bố",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "2013",
+        "status": "completed",
+        "title": "Halico di dời nhà máy, giải phóng mặt bằng khu đất 94 Lò Đúc",
+        "detail": "Halico di dời nhà máy, giải phóng mặt bằng khu đất 94 Lò Đúc",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Cuối 2024",
+        "status": "completed",
+        "title": "UBND TP Hà Nội chỉ đạo tháo gỡ vướng mắc pháp lý dự án",
+        "detail": "UBND TP Hà Nội chỉ đạo tháo gỡ vướng mắc pháp lý dự án",
+        "mediaUrl": ""
+      },
+      {
+        "period": "25/04/2026",
+        "status": "completed",
+        "title": "Động thổ dự án D'. Patrimony (tổng thầu Delta Group)",
+        "detail": "Động thổ dự án D'. Patrimony (tổng thầu Delta Group)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "29/09/2026–T12/2026",
+        "status": "active",
+        "title": "Quây tôn kín, thi công cọc nhồi và tường vây chuẩn bị khối 5 tầng hầm",
+        "detail": "Quây tôn kín, thi công cọc nhồi và tường vây chuẩn bị khối 5 tầng hầm",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Chưa công bố",
+        "status": "upcoming",
+        "title": "Hoàn thành hầm, cất nóc, mở bán chính thức và bàn giao",
+        "detail": "Hoàn thành hầm, cất nóc, mở bán chính thức và bàn giao",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Quây tôn, thi công cọc nhồi / tường vây 5 hầm",
+          "lead": "Sau lễ động thổ ngày 25/04/2026 cùng tổng thầu Delta Group trên đất 11.200 m² (Nhà máy rượu Halico cũ), ghi nhận thực địa 29/09/2026 cho thấy công trường đã quây tôn kín và triển khai khoan cọc nhồi, tường vây phục vụ 5 tầng hầm liên thông. Chưa có cập nhật hoàn thành hầm T11–T12/2026, chưa công bố số GPXD/VB đủ ĐK bán."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://nguoiquansat.vn/tan-hoang-minh-dong-tho-du-an-11-200m2-tren-dat-vang-pho-lo-duc-288443.html",
+      "https://www.tanhoangminhloduc.vn/2026/09/tien-do-thi-cong.html"
+    ]
+  },
+  {
+    "stt": 217,
+    "slug": "the-gloria-by-silk-path",
+    "name": "The Gloria by Silk Path (08 Nguyên Hồng)",
+    "hub": "Khu Tây",
+    "zoneKey": "Khu_Tay",
+    "currentStatus": "Đã bàn giao, vận hành & đã có sổ hồng",
+    "handoverTarget": "Đã bàn giao từ T7/2024 (sẵn sổ hồng)",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "T7/2024",
+        "status": "completed",
+        "title": "Hoàn thiện xây dựng và bàn giao 110 căn hộ kèm full nội thất",
+        "detail": "Hoàn thiện xây dựng và bàn giao 110 căn hộ kèm full nội thất",
+        "mediaUrl": ""
+      },
+      {
+        "period": "2024–2025",
+        "status": "completed",
+        "title": "Cấp sổ hồng sở hữu lâu dài từng căn, vận hành bởi Silk Path",
+        "detail": "Cấp sổ hồng sở hữu lâu dài từng căn, vận hành bởi Silk Path",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T10/2026",
+        "status": "completed",
+        "title": "Mở bán đợt cuối quỹ ~23 căn còn lại sẵn sang tên sổ hồng",
+        "detail": "Mở bán đợt cuối quỹ ~23 căn còn lại sẵn sang tên sổ hồng",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Vận hành ổn định, giao dịch chuyển nhượng thứ cấp sẵn sổ",
+        "detail": "Vận hành ổn định, giao dịch chuyển nhượng thứ cấp sẵn sổ",
+        "mediaUrl": ""
+      },
+      {
+        "period": "08/05/2029",
+        "status": "upcoming",
+        "title": "Kết thúc thời hạn bảo hành công trình",
+        "detail": "Kết thúc thời hạn bảo hành công trình",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Đã bàn giao, vận hành & đã có sổ hồng",
+          "lead": "Tòa căn hộ 12 tầng (110 căn) và 5 căn thấp tầng đã hoàn thiện 100%, bàn giao full nội thất từ T7/2024 và vận hành ổn định bởi Silk Path. Đã cấp sổ hồng sở hữu lâu dài từng căn; thời hạn bảo hành công trình đến 08/05/2029, đang giao dịch chuyển nhượng và quỹ đợt cuối (~23 căn mở bán T10/2026)."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://chungcuthegloria.com.vn/",
+      "https://nhadepthudo.com.vn/chung-cu-gloria-8-nguyen-hong.html"
+    ]
+  },
+  {
+    "stt": 218,
+    "slug": "the-ninety-complex",
+    "name": "The Ninety Complex (90 Đường Láng)",
+    "hub": "Khu Tây",
+    "zoneKey": "Khu_Tay",
+    "currentStatus": "Đã hoàn thiện & đang vận hành",
+    "handoverTarget": "Đã bàn giao thực tế từ 27/09–T10/2025",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "10/11/2020",
+        "status": "completed",
+        "title": "Cấp GPXD số 80/GPXD cho Công ty TNHH Điện tử Ánh Sao",
+        "detail": "Cấp GPXD số 80/GPXD cho Công ty TNHH Điện tử Ánh Sao",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T7/2024",
+        "status": "completed",
+        "title": "Đã cất nóc, lắp kính Low-E và hoàn thiện nội thất bên trong",
+        "detail": "Đã cất nóc, lắp kính Low-E và hoàn thiện nội thất bên trong",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T7/2025",
+        "status": "completed",
+        "title": "Hoàn thiện nội thất liền tường, tiểu cảnh và tầng trệt",
+        "detail": "Hoàn thiện nội thất liền tường, tiểu cảnh và tầng trệt",
+        "mediaUrl": ""
+      },
+      {
+        "period": "27/09–T10/2025",
+        "status": "completed",
+        "title": "Chính thức bàn giao căn hộ đợt đầu và đi vào vận hành (CBRE)",
+        "detail": "Chính thức bàn giao căn hộ đợt đầu và đi vào vận hành (CBRE)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Vận hành ổn định, giao dịch chuyển nhượng và cho thuê thứ cấp",
+        "detail": "Vận hành ổn định, giao dịch chuyển nhượng và cho thuê thứ cấp",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Đã hoàn thiện & đang vận hành",
+          "lead": "Tòa tháp 27 tầng nổi, 4 tầng hầm (480 căn hộ du lịch) đã hoàn tất xây dựng, kính Low-E, nội thất liền tường và tiện ích tầng 3 (bể bơi 4 mùa, gym, xông hơi). Dự án chính thức bàn giao và vận hành bởi CBRE từ 27/09–T10/2025; đến T12/2026 chưa ghi nhận đợt công bố cấp sổ hồng mới."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://vov.vn/kinh-te/bat-dong-san/ha-noi-them-mot-du-an-bat-dong-san-cao-cap-di-vao-van-hanh-tu-thang-10-post1236012.vov",
+      "https://cafeland.vn/du-an/the-ninety-complex-du-an-can-ho-tai-ha-noi-4603.html"
+    ]
+  },
+  {
+    "stt": 219,
+    "slug": "the-ritz-carlton-residences-hanoi",
+    "name": "The Ritz-Carlton Residences, Hanoi (The Grand Hanoi)",
+    "hub": "Khu Nam",
+    "zoneKey": "Khu_Nam",
+    "currentStatus": "Đã hoàn thiện, đang bàn giao & vận hành",
+    "handoverTarget": "Đã khai trương từ T5/2024, đang bàn giao các căn còn lại",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "23/12/2020",
+        "status": "completed",
+        "title": "Sở Xây dựng Hà Nội cấp GPXD số 84/GPXD",
+        "detail": "Sở Xây dựng Hà Nội cấp GPXD số 84/GPXD",
+        "mediaUrl": ""
+      },
+      {
+        "period": "03/02/2021",
+        "status": "completed",
+        "title": "Khởi công dự án (Thời Đại Mới T&T & Masterise Homes)",
+        "detail": "Khởi công dự án (Thời Đại Mới T&T & Masterise Homes)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "03/03/2023",
+        "status": "completed",
+        "title": "Chính thức cất nóc khu căn hộ hàng hiệu",
+        "detail": "Chính thức cất nóc khu căn hộ hàng hiệu",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T5/2024",
+        "status": "completed",
+        "title": "Khai trương và bắt đầu bàn giao căn hộ chuẩn 6 sao",
+        "detail": "Khai trương và bắt đầu bàn giao căn hộ chuẩn 6 sao",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Tiếp tục bàn giao các căn còn lại và vận hành chuẩn The Ritz-Carlton",
+        "detail": "Tiếp tục bàn giao các căn còn lại và vận hành chuẩn The Ritz-Carlton",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Đã hoàn thiện, đang bàn giao & vận hành",
+          "lead": "Tổ hợp 2 tòa (8 tầng nổi, 6 tầng hầm, 104 căn hộ hàng hiệu tại 22–24 Hàng Bài) đã hoàn thiện xây dựng và khai trương từ T5/2024. Đến T12/2026 không còn thi công kết cấu/mặt ngoài, đang bàn giao các căn hoàn thiện full nội thất chuẩn The Ritz-Carlton và vận hành khép kín; chưa có thông báo công khai về việc cấp sổ hồng."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://cafeland.vn/du-an/can-ho-chung-cu-the-grand-ha-noi-3074.html",
+      "https://tapchitoaan.vn/khu-can-ho-hang-hieu-the-ritz-carlton-residences-hanoi-tai-the-grand-chinh-thuc-khai-truong11017.html"
+    ]
+  },
+  {
+    "stt": 220,
+    "slug": "hinode-suite",
+    "name": "Hinode Suite / Hinode Solera (28A Phạm Hùng)",
+    "hub": "Khu Tây",
+    "zoneKey": "Khu_Tay",
+    "currentStatus": "Hoàn thiện nội thất, MEP & tiện ích tầng 5",
+    "handoverTarget": "Dự kiến T6/2027 (lùi từ kế hoạch cũ Q4/2026–Q1/2027)",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "26/07/2023",
+        "status": "completed",
+        "title": "Khởi công dự án 28A Phạm Hùng (tổng thầu CDC)",
+        "detail": "Khởi công dự án 28A Phạm Hùng (tổng thầu CDC)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "18/07/2024",
+        "status": "completed",
+        "title": "Sở Xây dựng cấp VB 5773/SXD-QLN đủ điều kiện bán nhà HTTL",
+        "detail": "Sở Xây dựng cấp VB 5773/SXD-QLN đủ điều kiện bán nhà HTTL",
+        "mediaUrl": ""
+      },
+      {
+        "period": "20/05/2025",
+        "status": "completed",
+        "title": "Cất nóc tòa tháp 25 tầng",
+        "detail": "Cất nóc tòa tháp 25 tầng",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T5/2026",
+        "status": "completed",
+        "title": "Lắp kính mặt ngoài đạt ~80%, chuyển sang hoàn thiện nội thất",
+        "detail": "Lắp kính mặt ngoài đạt ~80%, chuyển sang hoàn thiện nội thất",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Sơn xong mặt ngoài; đang lắp kính Low-E, MEP, thang Mitsubishi & tiện…",
+        "detail": "Sơn xong mặt ngoài; đang lắp kính Low-E, MEP, thang Mitsubishi & tiện ích tầng 5",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T6/2027",
+        "status": "upcoming",
+        "title": "Dự kiến bàn giao căn hộ theo kế hoạch mới nhất",
+        "detail": "Dự kiến bàn giao căn hộ theo kế hoạch mới nhất",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Hoàn thiện nội thất, MEP & tiện ích tầng 5",
+          "lead": "Dự án 25 tầng nổi, 3 hầm (300 căn, đổi tên thương mại sang Hinode Solera) đã hoàn thiện sơn mặt ngoài. Tính đến T12/2026, tổng thầu CDC đang lắp kính Low-E, MEP, PCCC, 11 thang máy Mitsubishi (8 căn hộ + 2 TMDV + 1 PCCC) và thi công tiện ích tầng 5 (bể bơi 234 m²). Đã có VB đủ ĐK bán số 5773/SXD-QLN (18/07/2024)."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://hinode-solera.com.vn/tien-do-du-an-hinode-solera-28a-pham-hung-thang-12-2026/",
+      "https://greathouse.com.vn/du-an/hinode-solera-28a-pham-hung/"
+    ]
+  },
+  {
+    "stt": 221,
+    "slug": "hausman-premium-residences",
+    "name": "Hausman Premium Residences (FLC Premier Parc)",
+    "hub": "Khu Tây",
+    "zoneKey": "Khu_Tay",
+    "currentStatus": "Đang bàn giao căn hộ theo đợt",
+    "handoverTarget": "Đã bắt đầu bàn giao từ 30/09/2026 (sổ hồng dự kiến sau 12–18 tháng)",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "14/03/2025",
+        "status": "completed",
+        "title": "Sở Xây dựng Hà Nội cấp GPXD số 17/GPXD",
+        "detail": "Sở Xây dựng Hà Nội cấp GPXD số 17/GPXD",
+        "mediaUrl": ""
+      },
+      {
+        "period": "03/06/2025",
+        "status": "completed",
+        "title": "Ban hành VB 6633/SXD-QLN đủ điều kiện bán nhà HTTL cho tòa CT2",
+        "detail": "Ban hành VB 6633/SXD-QLN đủ điều kiện bán nhà HTTL cho tòa CT2",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T11/2025",
+        "status": "completed",
+        "title": "Cất nóc tòa nhà 12 tầng",
+        "detail": "Cất nóc tòa nhà 12 tầng",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T5/2026",
+        "status": "completed",
+        "title": "Hoàn thiện tổng thể đạt ~95%, thi công sảnh và cảnh quan",
+        "detail": "Hoàn thiện tổng thể đạt ~95%, thi công sảnh và cảnh quan",
+        "mediaUrl": ""
+      },
+      {
+        "period": "30/09/2026",
+        "status": "completed",
+        "title": "FLC tổ chức lễ bàn giao những căn hộ đầu tiên",
+        "detail": "FLC tổ chức lễ bàn giao những căn hộ đầu tiên",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T11–T12/2026",
+        "status": "active",
+        "title": "Tiếp tục bàn giao theo đợt và hỗ trợ cư dân thi công nội thất về ở",
+        "detail": "Tiếp tục bàn giao theo đợt và hỗ trợ cư dân thi công nội thất về ở",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Đang bàn giao căn hộ theo đợt",
+          "lead": "Tòa CT2 (12 tầng, 3 hầm >15.000 m², 410 căn) đã hoàn thiện xây dựng, cảnh quan và tổ chức lễ bàn giao những căn đầu tiên ngày 30/09/2026. Trong T11–T12/2026 tiếp tục bàn giao theo đợt (miễn phí dịch vụ/gửi xe/điện nước thi công 3 tháng đầu) và đón cư dân vào hoàn thiện nội thất; chưa xác nhận bàn giao 100%."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://theleader.vn/flc-ban-giao-can-ho-hausman-premium-residences-don-nhung-cu-dan-dau-tien-d47875.html",
+      "https://cafeland.vn/du-an/hausman-premium-residences-du-an-can-ho-tai-ha-noi-5792.html"
+    ]
+  },
+  {
+    "stt": 222,
+    "slug": "imperia-smart-city-the-victoria",
+    "name": "Imperia Smart City – The Victoria",
+    "hub": "Khu Tây",
+    "zoneKey": "Khu_Tay",
+    "currentStatus": "Đã cất nóc, đang hoàn thiện mặt ngoài & MEP",
+    "handoverTarget": "Lệch nguồn: MIK Group ghi 2028; đại lý ghi Q2/2027 (cần soát HĐMB)",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "T6/2024",
+        "status": "completed",
+        "title": "Khởi công phân khu The Victoria (3 tòa 38 tầng, 2 hầm)",
+        "detail": "Khởi công phân khu The Victoria (3 tòa 38 tầng, 2 hầm)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T9/2024",
+        "status": "completed",
+        "title": "Mở bán / nhận booking chính thức",
+        "detail": "Mở bán / nhận booking chính thức",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T7–T9/2025",
+        "status": "completed",
+        "title": "Hoàn thành móng (T7), đẩy nhanh phần thân lên tầng 16–18 (T9)",
+        "detail": "Hoàn thành móng (T7), đẩy nhanh phần thân lên tầng 16–18 (T9)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "06/02/2026",
+        "status": "completed",
+        "title": "MIK Group cất nóc vượt tiến độ 1 tháng cả 3 tòa V1, V2, V3",
+        "detail": "MIK Group cất nóc vượt tiến độ 1 tháng cả 3 tòa V1, V2, V3",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Hoàn thiện mặt ngoài, MEP, nội thất và cảnh quan nội khu",
+        "detail": "Hoàn thiện mặt ngoài, MEP, nội thất và cảnh quan nội khu",
+        "mediaUrl": ""
+      },
+      {
+        "period": "2027–2028",
+        "status": "upcoming",
+        "title": "Dự kiến bàn giao (chênh giữa đại lý Q2/2027 và thông cáo MIK Group 2028)",
+        "detail": "Dự kiến bàn giao (chênh giữa đại lý Q2/2027 và thông cáo MIK Group 2028)",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Đã cất nóc, đang hoàn thiện mặt ngoài & MEP",
+          "lead": "Cả 3 tòa V1, V2, V3 (38 tầng, 2 hầm, 1.836 căn, tổng thầu Ricons & Phục Hưng) đã cất nóc vượt tiến độ 1 tháng vào ngày 06/02/2026. Hiện công trường đang hoàn thiện mặt ngoài, MEP, nội thất và cảnh quan (chưa công bố % riêng T11–T12/2026); chưa bàn giao, giao dịch dạng chuyển nhượng HĐMB."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "http://mikgroup.vn/mik-group-cat-noc-phan-khu-imperia-smart-city-the-victoria-vuot-tien-do/",
+      "https://chungcuvinsmartcity.vn/tien-do-ban-giao-vinhomes-smart-city/"
+    ]
+  },
+  {
+    "stt": 223,
+    "slug": "lumi-hanoi",
+    "name": "Lumi Hanoi",
+    "hub": "Khu Tây",
+    "zoneKey": "Khu_Tay",
+    "currentStatus": "Đang bàn giao Signature / Hoàn thiện Prestige & Elite",
+    "handoverTarget": "Signature: đã bàn giao từ 08/09/2026; Prestige & Elite: dự kiến Q1–Q2/2027",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "01/03/2024",
+        "status": "completed",
+        "title": "Khởi công dự án Lumi Hanoi (CapitaLand)",
+        "detail": "Khởi công dự án Lumi Hanoi (CapitaLand)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T2/2025",
+        "status": "completed",
+        "title": "Hoàn thành hầm cả 3 phân khu, phần thân lên tầng 4–8",
+        "detail": "Hoàn thành hầm cả 3 phân khu, phần thân lên tầng 4–8",
+        "mediaUrl": ""
+      },
+      {
+        "period": "20/10/2025",
+        "status": "completed",
+        "title": "Cất nóc đồng loạt cả 9 tòa tháp",
+        "detail": "Cất nóc đồng loạt cả 9 tòa tháp",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T6–T7/2026",
+        "status": "completed",
+        "title": "Hoàn thiện mặt ngoài 3 phân khu; nội thất Prestige & Elite tới tầng 27",
+        "detail": "Hoàn thiện mặt ngoài 3 phân khu; nội thất Prestige & Elite tới tầng 27",
+        "mediaUrl": ""
+      },
+      {
+        "period": "08/09/2026",
+        "status": "completed",
+        "title": "Bắt đầu bàn giao ~2.375 căn phân khu Lumi Signature (S1–S6)",
+        "detail": "Bắt đầu bàn giao ~2.375 căn phân khu Lumi Signature (S1–S6)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Tiếp tục bàn giao/vận hành Signature; hoàn thiện nội thất Prestige &…",
+        "detail": "Tiếp tục bàn giao/vận hành Signature; hoàn thiện nội thất Prestige & Elite",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q1–Q2/2027",
+        "status": "upcoming",
+        "title": "Dự kiến bàn giao Prestige & Elite (chờ CĐT chốt ngày chính thức)",
+        "detail": "Dự kiến bàn giao Prestige & Elite (chờ CĐT chốt ngày chính thức)",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Đang bàn giao Signature / Hoàn thiện Prestige & Elite",
+          "lead": "Cả 9 tòa (29–35 tầng, ~4.000 căn) đã cất nóc ngày 20/10/2025. Phân khu Lumi Signature (~2.375 căn) chính thức bàn giao từ 08/09/2026 (cư dân đang nhận nhà, chưa cấp sổ hồng). Hai phân khu Prestige & Elite đã xong mặt ngoài từ T6/2026, hoàn thiện nội thất tới tầng 27 (kỳ T7/2026) và T12/2026 chưa bàn giao."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://batdongsanhpr.com/lumi-hanoi/tien-do/",
+      "https://lumihanoicapitaland.com.vn/ban-giao-lumi-hanoi/"
+    ]
+  },
+  {
+    "stt": 224,
+    "slug": "ha-son-sweet-home",
+    "name": "Hà Sơn Sweet Home (Trạm Trôi Tower)",
+    "hub": "Khu Tây",
+    "zoneKey": "Khu_Tay",
+    "currentStatus": "Đã xong móng hầm, chuẩn bị lên phần thân",
+    "handoverTarget": "Dự kiến Q3/2028 (theo phân phối, CĐT chưa công bố chính thức)",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "24/11/2017",
+        "status": "completed",
+        "title": "Sở QHKT cấp VB 8159/QHKT-TMB-PAKT chấp thuận TMB và kiến trúc",
+        "detail": "Sở QHKT cấp VB 8159/QHKT-TMB-PAKT chấp thuận TMB và kiến trúc",
+        "mediaUrl": ""
+      },
+      {
+        "period": "17/04/2026",
+        "status": "completed",
+        "title": "UBND TP Hà Nội ban hành QĐ số 2021/QĐ-UBND liên quan dự án",
+        "detail": "UBND TP Hà Nội ban hành QĐ số 2021/QĐ-UBND liên quan dự án",
+        "mediaUrl": ""
+      },
+      {
+        "period": "08/05/2026",
+        "status": "completed",
+        "title": "Sở NN&MT cấp Giấy phép môi trường số 252/GPMT-SNNMT",
+        "detail": "Sở NN&MT cấp Giấy phép môi trường số 252/GPMT-SNNMT",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T7/2026",
+        "status": "active",
+        "title": "Hoàn thành phần móng hầm, chuẩn bị lên phần thân (chưa có tin mới T10…",
+        "detail": "Hoàn thành phần móng hầm, chuẩn bị lên phần thân (chưa có tin mới T10–T12)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q3/2028",
+        "status": "upcoming",
+        "title": "Dự kiến bàn giao theo thông tin phân phối",
+        "detail": "Dự kiến bàn giao theo thông tin phân phối",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Đã xong móng hầm, chuẩn bị lên phần thân",
+          "lead": "Ghi nhận mới nhất vào T7/2026 tại khu Đồng Gạc, Hoài Đức (1 tòa 25 tầng, 2 hầm, 560 căn, Geleximco/Hà Sơn): đã hoàn tất thi công phần móng hầm và chuẩn bị chuyển sang thi công phần thân. Đến T10–T12/2026 chưa có ảnh/báo cáo mới xác nhận đang xây lên tầng mấy."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://cafeland.vn/du-an/ha-son-sweet-home-du-an-can-ho-tai-ha-noi-6030.html",
+      "https://nhadep-hanoi.com/du-an/hasonsweethome/"
+    ]
+  },
+  {
+    "stt": 225,
+    "slug": "ecity-phu-dien",
+    "name": "Ecity Phú Diễn",
+    "hub": "Khu Tây",
+    "zoneKey": "Khu_Tay",
+    "currentStatus": "Đã GPMB, quây tôn & chọn thầu vật tư",
+    "handoverTarget": "Chưa công bố",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "24/01/2024",
+        "status": "completed",
+        "title": "UBND TP ban hành QĐ 486/QĐ-UBND điều chỉnh CTĐT (vốn 4.079,7 tỷ)",
+        "detail": "UBND TP ban hành QĐ 486/QĐ-UBND điều chỉnh CTĐT (vốn 4.079,7 tỷ)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "2024",
+        "status": "completed",
+        "title": "Hoàn tất GPMB, quây tôn toàn khu và đưa vào kế hoạch sử dụng đất",
+        "detail": "Hoàn tất GPMB, quây tôn toàn khu và đưa vào kế hoạch sử dụng đất",
+        "mediaUrl": ""
+      },
+      {
+        "period": "23/03/2026",
+        "status": "completed",
+        "title": "Tổng thầu EPC Xuân Mai ra TB 95/2026/TM/XMC-TTMS mời chọn nhà cung cấ…",
+        "detail": "Tổng thầu EPC Xuân Mai ra TB 95/2026/TM/XMC-TTMS mời chọn nhà cung cấp vật tư",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T8–T12/2026",
+        "status": "active",
+        "title": "Chuẩn bị triển khai / hoàn thiện thủ tục kỹ thuật, chưa ghi nhận xây…",
+        "detail": "Chuẩn bị triển khai / hoàn thiện thủ tục kỹ thuật, chưa ghi nhận xây dựng cao tầng",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Đã GPMB, quây tôn & chọn thầu vật tư",
+          "lead": "Dự án thật (~8,69 ha, 2 khối chung cư 8 tầng + 14 biệt thự 3 tầng, CĐT AIDECO, EPC Xuân Mai — đã lọc bỏ hoàn toàn tin copy nhầm Lumi Hanoi) đã xong GPMB và quây tôn từ 2024. Mốc mới nhất là 23/03/2026 (Xuân Mai ra TB 95/2026/TM/XMC-TTMS mời chọn đơn vị cung cấp vật tư); chưa ghi nhận thi công móng/thân mới trong T9–T12/2026."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://cafeland.vn/du-an/ecity-phu-dien-du-an-can-ho-va-biet-thu-tai-ha-noi-5901.html",
+      "https://greendragon.com.vn/ecity-phu-dien/"
+    ]
+  },
+  {
+    "stt": 226,
+    "slug": "hoa-lac-metro-city",
+    "name": "Hòa Lạc Metro City",
+    "hub": "Khu Tây",
+    "zoneKey": "Khu_Tay",
+    "currentStatus": "Thi công san nền & hạ tầng kỹ thuật",
+    "handoverTarget": "Dự kiến Q4/2027 (thấp tầng xây thô hoàn thiện mặt ngoài)",
+    "dataLevel": "deep_web_verified",
+    "needsFieldVerification": true,
+    "updatedAt": "2026-12-21",
+    "sourceNote": "Cập nhật tiến độ thực tế và timeline chi tiết đến T12/2026 (21/12/2026).",
+    "milestones": [
+      {
+        "period": "09/07/2008",
+        "status": "completed",
+        "title": "QĐ 1647/QĐ-UBND chấp thuận CTĐT Khu nhà ở Hòa Lạc lần đầu",
+        "detail": "QĐ 1647/QĐ-UBND chấp thuận CTĐT Khu nhà ở Hòa Lạc lần đầu",
+        "mediaUrl": ""
+      },
+      {
+        "period": "22/05/2025",
+        "status": "completed",
+        "title": "ĐC QH 1/500 (QĐ 2926/QĐ-UBND) và triển khai san nền mặt bằng",
+        "detail": "ĐC QH 1/500 (QĐ 2926/QĐ-UBND) và triển khai san nền mặt bằng",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T3–T4/2026",
+        "status": "completed",
+        "title": "Thi công hạ tầng kỹ thuật, điện nước và san nền nội khu",
+        "detail": "Thi công hạ tầng kỹ thuật, điện nước và san nền nội khu",
+        "mediaUrl": ""
+      },
+      {
+        "period": "12/06/2026",
+        "status": "completed",
+        "title": "UBND TP phê duyệt ĐC CTĐT (QĐ 2979/QĐ-UBND)",
+        "detail": "UBND TP phê duyệt ĐC CTĐT (QĐ 2979/QĐ-UBND)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "30/10/2026",
+        "status": "completed",
+        "title": "Nghiệm thu hạ tầng kỹ thuật, đủ ĐK bán hàng (CV 26965/SXD-QLN)",
+        "detail": "Nghiệm thu hạ tầng kỹ thuật, đủ ĐK bán hàng (CV 26965/SXD-QLN)",
+        "mediaUrl": ""
+      },
+      {
+        "period": "T12/2026",
+        "status": "active",
+        "title": "Đang mở bán phân khu thấp tầng, chưa có ảnh xây thô hàng loạt T11–T12",
+        "detail": "Đang mở bán phân khu thấp tầng, chưa có ảnh xây thô hàng loạt T11–T12",
+        "mediaUrl": ""
+      },
+      {
+        "period": "Q4/2027",
+        "status": "upcoming",
+        "title": "Dự kiến bàn giao phân khu thấp tầng",
+        "detail": "Dự kiến bàn giao phân khu thấp tầng",
+        "mediaUrl": ""
+      }
+    ],
+    "constructionDetails": {
+      "heading": "Hiện trạng công trường T12/2026",
+      "sections": [
+        {
+          "title": "Thi công san nền & hạ tầng kỹ thuật",
+          "lead": "Khu đô thị 8,34 ha (192 căn thấp tầng + 1 tòa chung cư + 1 tòa TMDV, Thành Tín / KITA Group) đã hoàn thiện pháp lý điều chỉnh (ĐC 1/500 T5/2025, ĐC CTĐT T6/2026, CV đủ ĐK bán 26965/SXD-QLN). Công trường công khai gần nhất (T3–T4/2026 & nghiệm thu HTKT 30/10/2026) ghi nhận thi công san nền, điện nước nội khu; chưa ghi nhận xây thô hàng loạt T11–T12/2026."
+        }
+      ]
+    },
+    "sourceUrls": [
+      "https://cafeland.vn/du-an/hoa-lac-metro-city-du-an-nha-pho-biet-thu-tai-ha-noi-5353.html",
+      "https://hoalacmetrocity.com.vn/kita-hoa-lac-hdmb.html"
+    ]
   }
 ]
