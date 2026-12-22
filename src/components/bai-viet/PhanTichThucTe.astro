@@ -1,10 +1,10 @@
 ---
 /**
- * Khối "Phân tích thực tế": bài phân tích dự án gắn nhãn Điểm trừ / So sánh / Bảng giá.
- * Theo gói thiết kế khoi-bai-viet (DAC-TA.md 20/12/2026), bản mẫu mau-chay-thu/index.html là chuẩn giao diện.
- * Từ 768px: bài nổi bật bên trái, 3 bài phụ bên phải. Dưới 768px: chip lọc + thẻ cuộn ngang.
+ * Chuyên mục "Phân tích thực tế" (nội dung chính của /tra-cuu-du-an/bai-phan-tich/).
+ * Theo gói khoi-bai-viet-claude-code, DAC-TA.md cập nhật 22/12/2026; mau-chay-thu/index.html là chuẩn giao diện.
+ * Từ 768px: lưới 3 cột × 3 hàng (9 bài). Dưới 768px: lưới 2 cột × 3 hàng (6 bài). Lọc theo nhãn + tên dự án.
+ * Đây đã là trang danh sách nên "Xem tất cả bài" / "Xem thêm" mở tiếp bài tại chỗ, hết bài thì ẩn nút.
  * Dữ liệu: collection bai-phan-tich (kind = diem-tru | so-sanh | bang-gia). Ảnh bìa theo nhãn, xem lib/anh-bia.ts.
- * Từ 22/12/2026 khối này là nội dung chính của trang con /tra-cuu-du-an/bai-phan-tich/ (không còn ở trang Tra cứu).
  * Đặt khối ngoài .wrap của trang (khối tự canh lề theo .wrap). `sprite={false}` nếu trang đã có <AnhBiaSprite />.
  */
 import { getEntry } from 'astro:content';
@@ -47,79 +47,49 @@ const tabs = [
   { id: 'all', ten: 'Tất cả', cham: '#C89B2B' },
   ...NHAN.map((n) => ({ id: n as string, ten: NHAN_INFO[n].ten, cham: NHAN_INFO[n].cham })),
 ];
-const views = tabs.map((t) => ({ ...t, list: t.id === 'all' ? items : items.filter((i) => i.nhan === t.id) }));
+const count = (id: string) => (id === 'all' ? items.length : items.filter((i) => i.nhan === id).length);
+const WEB = 9, MOBILE = 6;
 ---
 {items.length > 0 && (
-  <section class="ptt" aria-labelledby="ptt-title" data-ptt>
+  <section class="ptt" aria-labelledby="ptt-title" data-ptt data-web={WEB} data-mobile={MOBILE}>
     {sprite && <AnhBiaSprite />}
-    <div class="ptt-head">
-      <h1 id="ptt-title" class="ptt-title">Phân tích thực tế</h1>
-      <p class="ptt-lede">Điểm trừ sale ít nói, so sánh cùng tầm tiền và bảng giá thực tế của từng dự án.</p>
+    <div class="ptt-top">
+      <div class="ptt-head">
+        <h1 id="ptt-title" class="ptt-title">Phân tích thực tế</h1>
+        <button type="button" class="ptt-find" data-find-btn aria-label="Tìm dự án" title="Tìm dự án" aria-expanded="false" aria-controls="ptt-find-row"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 21.5h9" /><path d="M4 21.5V5l6-2.5v8" /><path d="M6.5 8h1.5M6.5 11h1.5M6.5 14h1.5M6.5 17h1.5" /><circle cx="15" cy="14" r="4.6" /><path d="M13.2 12.4h3.6M13.2 15.4h3.6" stroke-width="1.4" /><path d="M18.4 17.4l3.1 3.1" stroke-width="2.4" /></svg></button>
+      </div>
+      <div class="ptt-find-row" id="ptt-find-row" data-find-row hidden>
+        <label><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg><span class="ptt-sr">Tìm theo tên dự án</span><input type="search" data-find placeholder="Nhập tên dự án, ví dụ: Alumi" autocomplete="off" /></label>
+      </div>
+      <div class="ptt-tabs" role="group" aria-label="Lọc theo loại bài">
+        {tabs.map((v) => (
+          <button type="button" class="ptt-tab" data-ptt-tab={v.id} aria-pressed={v.id === 'all' ? 'true' : 'false'} disabled={count(v.id) === 0}>
+            <span class="ptt-dot" style={`background:${v.cham}`}></span>{v.ten}<span class="ptt-n">{count(v.id)}</span>
+          </button>
+        ))}
+      </div>
     </div>
 
-    <div class="ptt-tabs" role="group" aria-label="Lọc theo loại bài">
-      {views.map((v) => (
-        <button type="button" class="ptt-tab" data-ptt-tab={v.id} aria-pressed={v.id === 'all' ? 'true' : 'false'} disabled={v.list.length === 0}>
-          <span class="ptt-dot" style={`background:${v.cham}`}></span>{v.ten}<span class="ptt-n">{v.list.length}</span>
-        </button>
+    <div class="ptt-grid">
+      {items.map((p, i) => (
+        <a class:list={['ptt-card', { 'ptt-m-off': i >= MOBILE && i < WEB }]} href={p.href} data-nhan={p.nhan} data-du-an={p.duAn} hidden={i >= WEB}>
+          <div class="ptt-cover"><AnhBia nhan={p.nhan} soDiem={p.soDiem} /><span class="ptt-label" style={`background:${p.mau}`}>{p.ten}</span></div>
+          <div class="ptt-body">
+            <h2>{p.title}</h2>
+            <div class="ptt-foot">
+              <span class="ptt-meta"><span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{p.doc}</span>{p.ngay}</span>
+              <span class="ptt-go"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
+            </div>
+          </div>
+        </a>
       ))}
+      <p class="ptt-empty" data-empty role="status" hidden></p>
     </div>
 
-    {views.filter((v) => v.list.length > 0 || v.id === 'all').map((v) => {
-      const [f, ...rest] = v.list;
-      return (
-        <div data-ptt-view={v.id} hidden={v.id !== 'all'}>
-          <div class="ptt-grid">
-            <a class="ptt-card ptt-feat" href={f.href}>
-              <div class="ptt-cover">
-                <AnhBia nhan={f.nhan} soDiem={f.soDiem} />
-                <span class="ptt-label" style={`background:${f.mau}`}>{f.ten}</span>
-                <span class="ptt-pin">Bài nổi bật</span>
-              </div>
-              <div class="ptt-feat-body">
-                <span class="ptt-feat-proj">{f.duAn}</span>
-                <h3>{f.title}</h3>
-                <div class="ptt-feat-foot">
-                  <span class="ptt-meta"><span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{f.doc}</span>{f.ngay}</span>
-                  <span class="ptt-read">Đọc bài<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-                </div>
-              </div>
-            </a>
-            {rest.length > 0 && (
-              <div class="ptt-side">
-                {rest.slice(0, 3).map((p) => (
-                  <a class="ptt-card ptt-row" href={p.href}>
-                    <div class="ptt-cover"><AnhBia nhan={p.nhan} soDiem={p.soDiem} /></div>
-                    <div class="ptt-row-body">
-                      <span class="ptt-label" style={`background:${p.mau}`}>{p.ten}</span>
-                      <h3>{p.title}</h3>
-                      <span class="ptt-meta"><span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{p.doc}</span>{p.ngay}</span>
-                    </div>
-                  </a>
-                ))}
-              </div>
-            )}
-          </div>
-          <div class="ptt-rail">
-            {v.list.map((p) => (
-              <a class:list={['ptt-card', 'ptt-mcard', { only: v.list.length === 1 }]} href={p.href}>
-                <div class="ptt-cover">
-                  <AnhBia nhan={p.nhan} soDiem={p.soDiem} />
-                  <span class="ptt-label" style={`background:${p.mau}`}>{p.ten}</span>
-                </div>
-                <div class="ptt-mbody">
-                  <h3>{p.title}</h3>
-                  <div class="ptt-mfoot">
-                    <span class="ptt-meta"><span><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>{p.doc}</span>{p.ngay}</span>
-                    <span class="ptt-go"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-                  </div>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      );
-    })}
+    <div class="ptt-more" data-more hidden>
+      <button type="button" class="ptt-more-web" data-more-btn>Xem tất cả bài<i><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></i></button>
+      <button type="button" class="ptt-more-mobile" data-more-btn>Xem thêm<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C89B2B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></button>
+    </div>
   </section>
 )}
 
@@ -128,12 +98,20 @@ const views = tabs.map((t) => ({ ...t, list: t.id === 'all' ? items : items.filt
     max-width:calc(var(--container) + 48px);margin:0 auto;padding:24px 24px 56px;display:flex;flex-direction:column;gap:28px;
     color:var(--navy);font-family:var(--f-body)}
   .ptt *{box-sizing:border-box}
+  .ptt [hidden]{display:none!important}
   .ptt :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  .ptt-head{display:flex;flex-direction:column;gap:10px}
-  .ptt-lede{margin:0;max-width:640px;font-size:17px;line-height:1.6;color:var(--slate)}
-  .ptt-title{margin:0;font-family:var(--ptt-head);font-weight:800;font-size:40px;line-height:1.12;letter-spacing:-.025em;color:var(--navy)}
+  .ptt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .ptt-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+  .ptt-head{display:contents}
+  .ptt-title{order:1;margin:0;font-family:var(--ptt-head);font-weight:800;font-size:40px;line-height:1.12;letter-spacing:-.025em;color:var(--navy)}
+  .ptt-tabs{order:2;margin-left:auto;display:flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  .ptt-find{order:3;display:flex;flex:none;width:52px;height:52px;padding:0;border:1px solid var(--line);border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(15,23,42,.08);align-items:center;justify-content:center;cursor:pointer}
+  .ptt-find-row{order:4;flex-basis:100%;max-width:520px}
+  .ptt-find-row label{display:flex;align-items:center;gap:10px;height:56px;padding:0 14px;border-radius:14px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.05)}
+  .ptt-find-row label:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,155,43,.18)}
+  .ptt .ptt-find-row input:focus-visible{outline:none} /* chỉ 1 viền vàng ở khung ngoài */
+  .ptt-find-row input{flex:1;min-width:0;height:44px;border:0;background:transparent;font:400 16px/1.4 var(--f-body);color:var(--navy);outline:none}
 
-  .ptt-tabs{align-self:flex-start;display:flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.05)}
   .ptt-tab{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--slate);font:600 14px/1 var(--f-body);cursor:pointer}
   .ptt-tab::after{content:"";position:absolute;inset:-2px} /* vùng bấm đủ 44px, giữ nguyên hình dạng */
   .ptt-dot{width:8px;height:8px;border-radius:50%;flex:none}
@@ -142,66 +120,106 @@ const views = tabs.map((t) => ({ ...t, list: t.id === 'all' ? items : items.filt
   .ptt-tab[aria-pressed="true"] .ptt-n{background:rgba(255,255,255,.16);color:#fff}
   .ptt-tab:disabled{opacity:.45;cursor:not-allowed}
 
-  .ptt-label{display:inline-block;color:#fff;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-  .ptt-cover{position:relative;overflow:hidden;background:var(--navy)}
+  .ptt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+  .ptt-card{display:flex;flex-direction:column;padding:8px;border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 28px rgba(15,23,42,.07);color:var(--navy);text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .ptt-card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(15,23,42,.12)}
+  .ptt-cover{position:relative;overflow:hidden;height:190px;border-radius:18px;background:var(--navy)}
+  .ptt-label{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:9px;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .ptt-body{flex:1;padding:16px 10px 8px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+  .ptt-card h2{margin:0;font-family:var(--ptt-head);font-weight:700;font-size:18px;line-height:1.35;letter-spacing:normal;color:var(--navy)}
+  .ptt-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}
   .ptt-meta{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--muted)}
   .ptt-meta span{display:flex;align-items:center;gap:5px}
-  .ptt-card{display:block;background:#fff;border:1px solid var(--line);color:var(--navy);text-decoration:none;transition:transform .15s,box-shadow .15s}
-  .ptt-card:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(15,23,42,.12)}
-  @media (prefers-reduced-motion:reduce){.ptt-card{transition:none}.ptt-card:hover{transform:none}}
+  .ptt-go{width:36px;height:36px;flex:none;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+  .ptt-empty{grid-column:1/-1;margin:0;padding:24px;text-align:center;color:var(--muted);font-size:14px}
 
-  /* Bản web */
-  .ptt-grid{display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
-  .ptt-feat{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;border-radius:28px;box-shadow:0 12px 32px rgba(15,23,42,.08);padding:10px}
-  .ptt-feat .ptt-cover{height:320px;border-radius:20px}
-  .ptt-feat .ptt-label{position:absolute;left:16px;top:16px;padding:7px 12px;border-radius:10px;font-size:12px}
-  .ptt-pin{position:absolute;right:16px;top:16px;padding:7px 12px;border-radius:10px;background:rgba(248,250,252,.92);font-size:13px;font-weight:600;color:var(--navy)}
-  .ptt-feat-body{padding:20px 14px 14px;display:flex;flex-direction:column;gap:12px}
-  .ptt-feat-proj{font-size:13px;font-weight:600;color:var(--slate)}
-  .ptt-feat h3{margin:0;font-family:var(--ptt-head);font-weight:800;font-size:28px;line-height:1.25;letter-spacing:-.02em;color:var(--navy)}
-  .ptt-feat-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
-  .ptt-feat .ptt-meta{font-size:14px;gap:14px}
-  .ptt-read{display:flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:14px;background:var(--gold);color:#fff;font-weight:600;font-size:15px}
-  .ptt-side{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:14px}
-  .ptt-row{flex:1 1 0;display:flex;gap:16px;align-items:stretch;border-radius:22px;box-shadow:0 8px 24px rgba(15,23,42,.06);padding:10px}
-  .ptt-row .ptt-cover{width:136px;min-height:108px;flex:none;border-radius:16px}
-  .ptt-row-body{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:8px;padding-right:8px}
-  .ptt-row .ptt-label{align-self:flex-start;padding:4px 9px;border-radius:8px;font-size:11px}
-  .ptt-row h3{margin:0;font-family:var(--ptt-head);font-weight:700;font-size:17px;line-height:1.35;color:var(--navy)}
-  .ptt-rail{display:none}
+  .ptt-more{display:flex;justify-content:center}
+  .ptt-more-web{display:flex;align-items:center;gap:10px;height:52px;padding:0 8px 0 24px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.06);color:var(--navy);font:600 16px/1 var(--f-body);cursor:pointer}
+  .ptt-more-web i{width:38px;height:38px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+  .ptt-more-mobile{display:none;flex:1;align-items:center;justify-content:center;gap:6px;height:44px;border:0;background:none;color:var(--navy);font:700 15px/1 var(--f-body);cursor:pointer}
+  @media (prefers-reduced-motion:reduce){.ptt-card{transition:none}.ptt-card:hover{transform:none}}
 
   /* Bản mobile */
   @media (max-width:767px){
     .ptt{padding:16px 0 28px;gap:18px}
-    .ptt-head{padding:0 16px;gap:8px}
-    .ptt-lede{font-size:15px}
+    .ptt-top{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:18px}
+    .ptt-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px}
     .ptt-title{font-size:26px;line-height:1.2;letter-spacing:-.02em}
-    .ptt-grid{display:none}
-    .ptt-tabs{align-self:stretch;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:0 16px;border:0;border-radius:0;background:none;box-shadow:none}
-    .ptt-tabs::-webkit-scrollbar,.ptt-rail::-webkit-scrollbar{display:none}
+    .ptt-find{width:48px;height:48px}
+    .ptt-find-row{order:0;flex-basis:auto;max-width:none;padding:0 16px}
+    .ptt-find-row label{height:48px}
+    .ptt-tabs{order:0;margin-left:0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:4px 16px;border:0;border-radius:0;background:none;box-shadow:none}
+    .ptt-tabs::-webkit-scrollbar{display:none}
     .ptt-tab{flex:none;gap:7px;padding:0 14px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px rgba(15,23,42,.05)}
     .ptt-tab[aria-pressed="true"]{border-color:var(--navy)}
     .ptt-n{min-width:0;height:auto;padding:0;background:none!important;opacity:.75}
-    .ptt-rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;padding:4px 16px 14px}
-    .ptt-mcard{flex:none;width:300px;display:flex;flex-direction:column;border-radius:24px;box-shadow:0 10px 26px rgba(15,23,42,.08);padding:8px;scroll-snap-align:start;scroll-margin-left:16px}
-    .ptt-mcard.only{width:calc(100vw - 32px)}
-    .ptt-mcard .ptt-cover{height:176px;border-radius:18px}
-    .ptt-mcard .ptt-label{position:absolute;left:12px;top:12px;padding:5px 10px;border-radius:9px;font-size:11px}
-    .ptt-mbody{padding:14px 8px 8px;display:flex;flex-direction:column;gap:10px}
-    .ptt-mcard h3{margin:0;font-family:var(--ptt-head);font-weight:700;font-size:18px;line-height:1.32;min-height:48px;color:var(--navy)}
-    .ptt-mfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .ptt-go{width:36px;height:36px;flex:none;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+    .ptt-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px}
+    .ptt-m-off{display:none}
+    .ptt-card{padding:6px;border-radius:18px;box-shadow:0 8px 22px rgba(15,23,42,.07)}
+    .ptt-cover{height:112px;border-radius:13px}
+    .ptt-label{left:8px;top:8px;padding:3px 7px;border-radius:7px;font-size:10px;letter-spacing:.05em}
+    .ptt-body{padding:10px 6px 6px;gap:8px}
+    .ptt-card h2{font-size:14px}
+    .ptt-meta{font-size:11px;gap:8px}
+    .ptt-go,.ptt-more-web{display:none}
+    .ptt-more{padding:0 16px}
+    .ptt-more-mobile{display:flex}
   }
 </style>
 
 <script>
-  // Thanh lọc: đổi nhóm bài đang hiện, không tải lại trang
+  // Lọc bài theo nhãn và tên dự án ngay tại trang, chỉ trong chuyên mục này
+  const fold = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
   document.querySelectorAll<HTMLElement>('[data-ptt]').forEach((root) => {
-    const tabs = root.querySelectorAll<HTMLButtonElement>('[data-ptt-tab]');
-    const views = root.querySelectorAll<HTMLElement>('[data-ptt-view]');
+    const $ = <T extends HTMLElement>(s: string) => root.querySelector<T>(s)!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-ptt-tab]')];
+    const cards = [...root.querySelectorAll<HTMLAnchorElement>('.ptt-card')];
+    const btn = $<HTMLButtonElement>('[data-find-btn]'), row = $('[data-find-row]'), find = $<HTMLInputElement>('[data-find]');
+    const empty = $('[data-empty]'), more = $('[data-more]');
+    const mobile = matchMedia('(max-width:767px)');
+    let tab = 'all', all = false;
+
+    const render = () => {
+      const q = fold(find.value);
+      const limit = all ? Infinity : Number(mobile.matches ? root.dataset.mobile : root.dataset.web);
+      let n = 0;
+      cards.forEach((c) => {
+        const ok = (tab === 'all' || c.dataset.nhan === tab) && (!q || fold(c.dataset.duAn ?? '').includes(q));
+        if (ok) n++;
+        c.classList.remove('ptt-m-off');
+        c.hidden = !ok || n > limit;
+      });
+      empty.hidden = n > 0;
+      empty.textContent = n > 0 ? '' : `Chưa có bài phân tích nào về dự án “${find.value.trim()}”.`;
+      more.hidden = n <= limit;
+    };
     tabs.forEach((b) => b.addEventListener('click', () => {
+      tab = b.dataset.pttTab!;
+      all = false;
       tabs.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      views.forEach((v) => { v.hidden = v.dataset.pttView !== b.dataset.pttTab; });
+      render();
     }));
+    const setFind = (open: boolean) => {
+      row.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) find.focus();
+      else if (find.value) { find.value = ''; render(); }
+    };
+    btn.addEventListener('click', () => setFind(row.hidden));
+    // Không tìm nữa thì tự thu gọn: rời ô khi đang trống, hoặc bấm Esc. Còn chữ thì giữ để thấy đang lọc theo gì.
+    // Chờ 250ms để cú bấm vào thẻ, nút lọc kịp nhận trước khi bố cục dịch lên.
+    find.addEventListener('blur', () => setTimeout(() => {
+      if (!row.hidden && !find.value.trim() && document.activeElement !== find) setFind(false);
+    }, 250));
+    find.addEventListener('keydown', (e) => { if (e.key === 'Escape') { setFind(false); btn.focus(); } });
+    find.addEventListener('input', () => { all = false; render(); });
+    root.querySelectorAll('[data-more-btn]').forEach((b) => b.addEventListener('click', () => {
+      const next = cards.filter((c) => !c.hidden).length;
+      all = true;
+      render();
+      cards.filter((c) => !c.hidden)[next]?.focus();
+    }));
+    mobile.addEventListener('change', render);
+    render();
   });
 </script>

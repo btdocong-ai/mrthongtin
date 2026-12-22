@@ -98,9 +98,9 @@
 .pa-rd b{display:block;font:700 17px/1.4 var(--f-head)}
 .pa-rd span{font-size:13px;color:var(--muted)}
 .pa-rd>svg{width:20px;height:20px;color:var(--muted)}
-/* Thẻ quà tặng trang chủ (mẫu anh gửi 22/12/2026): viền vàng chuyển sắc, nền kem */
+/* Thẻ quà tặng trang chủ (mẫu anh gửi 22/12/2026): viền vàng chuyển sắc, nền trắng cùng màu thẻ kết quả .pa-res */
 .pa-gift{border:3px solid transparent;border-radius:var(--r-bento);padding:28px 28px 22px;text-align:center;box-shadow:0 14px 36px rgba(138,106,28,.16);
-  background:linear-gradient(#FBF9F3,#FBF9F3) padding-box,linear-gradient(115deg,#D9A94A,#F7E3B4 28%,#DDB057 50%,#F3DCA4 72%,#C99A3C) border-box}
+  background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(115deg,#D9A94A,#F7E3B4 28%,#DDB057 50%,#F3DCA4 72%,#C99A3C) border-box}
 .pa-gift .tag svg,.pa-gift .safe svg{flex:none}
 .pa-gift .tag{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid #E8C27A;background:linear-gradient(90deg,#FDF3DD,#FBEBCB);color:#8A5A0F;font:700 13px/1.2 var(--f-head);text-transform:uppercase;letter-spacing:.02em}
 .pa-gift h3{font-size:27px;line-height:1.25;letter-spacing:-.015em;color:#0B0F19;margin:16px 0 8px}
