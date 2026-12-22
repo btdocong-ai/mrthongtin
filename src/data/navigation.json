@@ -15,6 +15,7 @@
     { "label": "Tính dòng tiền", "href": "/kho-cong-cu/tinh-dong-tien/", "icon": "calc" }
   ],
   "footerExplore": [
+    { "label": "Về chúng tôi", "href": "/ve-chung-toi/" },
     { "label": "Trang chủ", "href": "/" },
     { "label": "Góc nhìn Mr.Thông tin", "href": "/goc-nhin/" },
     { "label": "Tra cứu dự án", "href": "/tra-cuu-du-an/" },

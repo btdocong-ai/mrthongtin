@@ -4,7 +4,6 @@ import { routes } from '@/lib/routes';
 import { settings, links, display } from '@/lib/site';
 import { getNav } from '@/lib/nav';
 const nav = await getNav(Astro.url.pathname);
-const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 const year = new Date().getFullYear();
 
 const hanoiHubs = nav.hubs.filter((h) => h.group === 'Hà Nội');
@@ -17,17 +16,10 @@ const regionalHubs = nav.hubs.filter((h) => h.group !== 'Hà Nội');
       <div class="ftr-brand">
         <img src="/assets/logo/header-logo-nen-toi.svg" alt="Mr Thông tin. Thông thị trường, vững dòng tiền" width="215" height="44" loading="lazy" />
         <p>{settings.footer.intro}</p>
-        {/* Liên hệ dạng inline trên Desktop */}
+        {/* Liên hệ dạng inline trên Desktop (bỏ số Zalo vì trùng hotline, đã có nút Zalo nổi). Mobile ẩn cả hàng này vì đã có nút Gọi, Zalo nổi (anh chốt 22/12/2026) */}
         <div class="ftr-contact-inline">
           <a href={links.tel}><Icon name="phone" /><span>{display.hotline}</span></a>
-          <a href={links.zalo} data-zalo {...ext}><i class="zl">Zalo</i><span>{display.zalo}</span></a>
           <a href={links.mail}><Icon name="mail" /><span>{display.email}</span></a>
-        </div>
-        {/* 3 ô liên hệ vuông trên Mobile */}
-        <div class="ftr-contact-grid">
-          <a href={links.tel}><Icon name="phone" /><span>Gọi</span></a>
-          <a href={links.zalo} data-zalo {...ext}><i class="zl">Zalo</i><span>Zalo</span></a>
-          <a href={links.mail}><Icon name="mail" /><span>Email</span></a>
         </div>
       </div>
 
@@ -35,7 +27,7 @@ const regionalHubs = nav.hubs.filter((h) => h.group !== 'Hà Nội');
       <div class="ftr-col">
         <h4>Khám phá</h4>
         <ul class="ftr-explore">
-          {nav.footerExplore.slice(0, 4).map((f) => <li><a href={f.href}>{f.label}</a></li>)}
+          {nav.footerExplore.map((f) => <li><a href={f.href}>{f.label}</a></li>)}
         </ul>
       </div>
 

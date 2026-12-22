@@ -1,0 +1,22 @@
+---
+/** Trang giới thiệu cá nhân (link "Về chúng tôi" ở chân trang, sửa trong navigation.json). */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import AboutUsCard from '@/components/AboutUsCard.astro';
+import { routes } from '@/lib/routes';
+import { settings, SITE_URL } from '@/lib/site';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  url: SITE_URL + routes.veChungToi(),
+  mainEntity: { '@type': 'Person', name: settings.author.name, jobTitle: settings.author.title, image: new URL(settings.author.avatar, SITE_URL).href, url: SITE_URL + routes.veChungToi() },
+};
+---
+<BaseLayout title="Về chúng tôi: Minh Thông, người sáng lập" description="Minh Thông là ai, vì sao lập nên mrthongtin.com và anh chị nhận được gì: Dữ liệu dự án, công cụ tính dòng tiền, góc nhìn thẳng thắn và tư vấn 1-1." jsonLd={[person]}>
+  <Fragment slot="head">
+    {/* Playfair Display chỉ trang này dùng nên không đưa vào bộ phông chung */}
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" />
+  </Fragment>
+  <AboutUsCard />
+</BaseLayout>

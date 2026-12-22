@@ -7,6 +7,7 @@ export const GET: APIRoute = async () => {
   const [khu, duAn, gn, bpt, ht] = await Promise.all([getKhuList(), getDuAnList(), getGocNhinList(), getBaiPhanTichList(), getHaTangList()]);
   const items = [
     { g: 'Trang', t: 'Trang chủ', d: 'Bắt đầu từ con số của anh chị', u: routes.home() },
+    { g: 'Trang', t: 'Về chúng tôi', d: 'Minh Thông, người sáng lập mrthongtin.com', u: routes.veChungToi() },
     { g: 'Trang', t: 'Góc nhìn Mr.Thông tin', d: 'Quy hoạch, dòng tiền, thực địa, kinh nghiệm', u: routes.gocNhin() },
     { g: 'Trang', t: 'Tra cứu dự án', d: 'Lọc theo khu, tầm tiền, loại hình', u: routes.traCuu() },
     { g: 'Trang', t: 'Phân tích thực tế', d: 'Điểm trừ, so sánh, bảng giá từng dự án', u: routes.baiPhanTichList() },

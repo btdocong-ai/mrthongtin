@@ -85,6 +85,7 @@ export const routes = {
   /** File hướng dẫn công cụ Tính dòng tiền (public/tai-lieu/) */
   huongDanTinhDongTien: () => '/tai-lieu/huong-dan-tinh-dong-tien-v3.docx',
   heThongGiaoDien: () => '/he-thong-giao-dien/',
+  veChungToi: () => '/ve-chung-toi/',
   mienTru: () => '/mien-tru-trach-nhiem/',
   baoMat: () => '/chinh-sach-bao-mat/',
   lienHe: () => '#lien-he',

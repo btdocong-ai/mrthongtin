@@ -1,0 +1,500 @@
+---
+/**
+ * Thẻ "Về chúng tôi" (gói aboutuscard, anh gửi 22/12/2026), dùng ở /ve-chung-toi/. Không JavaScript.
+ * Khác gói gốc: bỏ phần đầu thẻ (logo, slogan) và dải cam kết cuối thẻ (anh chốt 22/12/2026), nút vàng chữ trắng, chữ vàng cỡ nhỏ đổi sang vàng đậm cho dễ đọc,
+ * link lấy từ routes / settings (Zalo, ảnh đại diện sửa trong CMS).
+ */
+import { routes } from '@/lib/routes';
+import { settings, links } from '@/lib/site';
+
+export interface Props {
+  /** 'warm' = Ngà ấm & Vàng kim (mặc định) | 'navy' = Navy trầm & Vàng kim */
+  theme?: 'warm' | 'navy';
+  /** Đường dẫn ảnh chân dung thật, ví dụ: '/images/minh-thong-portrait.webp' */
+  portraitSrc?: string;
+  /** Link Zalo tư vấn trực tiếp */
+  zaloUrl?: string;
+  /** Link nút phụ (mặc định dẫn tới kho tra cứu dự án) */
+  projectsUrl?: string;
+}
+
+const {
+  theme = 'warm',
+  portraitSrc = settings.author.avatar,
+  zaloUrl = links.zalo,
+  projectsUrl = routes.traCuu(),
+} = Astro.props;
+---
+
+<section class="w-full pt-5 sm:pt-8 pb-8 sm:pb-12 px-3 sm:px-6" aria-labelledby="about-minh-thong-heading">
+  <article
+    data-about-theme={theme}
+    class="mt-about-card max-w-5xl mx-auto rounded-3xl overflow-hidden transition-all duration-300"
+  >
+    <!-- Dải nhấn vàng kim trên cùng -->
+    <div class="mt-gold-top-accent" aria-hidden="true"></div>
+
+    <!-- Nội dung chính -->
+    <div class="p-5 sm:p-9 lg:p-11">
+      <!-- Lưới 2 cột (Desktop) / Thẻ châm ngôn mở đầu + Nội dung (Mobile) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-start">
+        <!-- CỘT TRÁI: Hồ sơ cá nhân & Câu châm ngôn -->
+        <div class="lg:col-span-4">
+          <!-- BẢN MOBILE (< 1024px): Thẻ trích dẫn châm ngôn liền mạch -->
+          <div class="lg:hidden">
+            <div class="mt-mobile-motto-shell rounded-2xl p-5 relative overflow-hidden">
+              <span class="pointer-events-none absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-[#C89B2B]/55 rounded-tl-[2px]"></span>
+              <span class="pointer-events-none absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-[#C89B2B]/55 rounded-tr-[2px]"></span>
+              <span class="pointer-events-none absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-[#C89B2B]/55 rounded-bl-[2px]"></span>
+              <span class="pointer-events-none absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-[#C89B2B]/55 rounded-br-[2px]"></span>
+
+              <div class="text-center px-1">
+                <span class="inline-block mt-font-serif text-4xl leading-none text-[#C89B2B]/80 select-none -mb-2" aria-hidden="true">“</span>
+                <blockquote class="mt-font-serif italic text-[15.5px] leading-[1.72] mt-text-heading">
+                  Mua một căn nhà hay một tài sản tiền tỷ không nên bắt đầu từ lời chào mời vội vã — mà nên bắt đầu từ những con số biết nói và một người dám nói thẳng điều anh chị cần nghe.
+                </blockquote>
+              </div>
+
+              <div class="mt-mobile-motto-divider h-px w-3/4 mx-auto my-4" aria-hidden="true"></div>
+
+              <div class="flex items-center gap-3.5 justify-center">
+                <div class="mt-mobile-avatar-ring w-16 h-16 rounded-full p-0.5 overflow-hidden flex items-center justify-center shadow-sm shrink-0">
+                  {portraitSrc ? (
+                    <img
+                      src={portraitSrc}
+                      alt="Chân dung Minh Thông — Người sáng lập mrthongtin.com"
+                      class="w-full h-full rounded-full object-cover object-top"
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div class="w-full h-full rounded-full flex items-center justify-center">
+                      <svg viewBox="0 0 24 24" class="w-7 h-7 text-[#C89B2B]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="5" />
+                        <path d="M20 21a8 8 0 0 0-16 0" />
+                      </svg>
+                    </div>
+                  )}
+                </div>
+
+                <div class="text-left leading-snug min-w-0">
+                  <p class="mt-font-serif text-lg font-bold mt-text-heading tracking-tight">Minh Thông</p>
+                  <p class="text-[11px] font-bold mt-text-gold uppercase tracking-wider mt-0.5">Người sáng lập mrthongtin.com</p>
+                  <p class="text-xs mt-text-subtle mt-0.5">Giám đốc Dự án • Hà Nội, Hưng Yên &amp; Bắc Ninh</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BẢN DESKTOP (>= 1024px): Khung chân dung 4:5 + Trích dẫn -->
+          <div class="hidden lg:flex flex-col gap-5">
+            <div class="mt-portrait-shell rounded-2xl p-2.5 shadow-sm">
+              <div class="relative w-full aspect-[4/5] min-h-[270px] rounded-xl overflow-hidden flex flex-col items-center justify-center text-center">
+                {portraitSrc ? (
+                  <img
+                    src={portraitSrc}
+                    alt="Chân dung Minh Thông — Người sáng lập mrthongtin.com"
+                    class="w-full h-full object-cover object-top"
+                    loading="lazy"
+                  />
+                ) : (
+                  <div class="w-full h-full flex flex-col items-center justify-center px-5 py-6 relative">
+                    <span class="absolute top-3.5 left-3.5 w-4 h-4 border-t-2 border-l-2 border-[#C89B2B]/60 rounded-tl-sm"></span>
+                    <span class="absolute top-3.5 right-3.5 w-4 h-4 border-t-2 border-r-2 border-[#C89B2B]/60 rounded-tr-sm"></span>
+                    <span class="absolute bottom-3.5 left-3.5 w-4 h-4 border-b-2 border-l-2 border-[#C89B2B]/60 rounded-bl-sm"></span>
+                    <span class="absolute bottom-3.5 right-3.5 w-4 h-4 border-b-2 border-r-2 border-[#C89B2B]/60 rounded-br-sm"></span>
+
+                    <div class="w-16 h-16 rounded-full bg-[#C89B2B]/15 border border-[#C89B2B]/40 flex items-center justify-center mb-3.5">
+                      <svg viewBox="0 0 24 24" class="w-8 h-8 text-[#C89B2B]" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="5" />
+                        <path d="M20 21a8 8 0 0 0-16 0" />
+                      </svg>
+                    </div>
+                    <p class="mt-font-serif text-base font-semibold mt-text-heading">Minh Thông</p>
+                    <p class="text-xs mt-text-subtle mt-1 leading-relaxed max-w-[200px]">
+                      Truyền prop <code>portraitSrc</code> để hiển thị ảnh chân dung thực tế.
+                    </p>
+                  </div>
+                )}
+              </div>
+
+              <div class="pt-3.5 pb-1.5 px-2 text-center">
+                <p class="mt-font-serif text-xl font-bold mt-text-heading tracking-tight">Minh Thông</p>
+                <p class="text-xs font-semibold mt-text-gold mt-0.5 uppercase tracking-wider">Người sáng lập mrthongtin.com</p>
+                <p class="text-xs mt-text-subtle mt-1.5">Giám đốc Dự án • BĐS Hà Nội, Hưng Yên &amp; Bắc Ninh</p>
+              </div>
+            </div>
+
+            <blockquote class="mt-quote-box rounded-r-2xl px-4 py-4">
+              <p class="mt-font-serif italic text-[15px] leading-relaxed">
+                "Mua một căn nhà hay một tài sản tiền tỷ không nên bắt đầu từ lời chào mời vội vã — mà nên bắt đầu từ những con số biết nói và một người dám nói thẳng điều anh chị cần nghe."
+              </p>
+            </blockquote>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: Câu chuyện lập web + 4 giá trị khách hàng nhận được -->
+        <div class="lg:col-span-8 flex flex-col gap-7">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-[0.14em] text-[#B85D43] mb-2">
+              Vì sao tôi lập nên trang web này?
+            </p>
+            <h1
+              id="about-minh-thong-heading"
+              class="mt-font-serif text-2xl sm:text-[30px] font-bold mt-text-heading leading-[1.28] tracking-tight"
+            >
+              Một điểm tựa thông tin minh bạch để anh chị luôn vững tâm trước khi xuống tiền.
+            </h1>
+
+            <div class="mt-4 space-y-3.5 text-sm sm:text-[15px] leading-[1.75] mt-text-body">
+              <p>
+                Chào anh chị, tôi là <strong class="font-semibold mt-text-heading">Minh Thông</strong>. Nhiều năm làm nghề trực tiếp tại thị trường bất động sản Hà Nội, Hưng Yên và Bắc Ninh, tôi hiểu rõ cảm giác mệt mỏi của người đi mua nhà hay đầu tư khi đứng giữa ma trận tin đăng: nơi nào cũng khen đẹp, bảng tính nào cũng hứa lời, còn những điểm nghẽn về pháp lý, tiến độ hay áp lực lãi suất thả nổi lại ít khi được nói tới.
+              </p>
+              <p>
+                Tôi xây dựng <strong class="font-semibold mt-text-heading">mrthongtin.com</strong> không phải để mở thêm một sàn rao vặt. Tôi muốn đây là một <span class="underline decoration-[#C89B2B]/60 underline-offset-4">bàn làm việc mở và tử tế</span> — nơi tôi hệ thống hóa lại dữ liệu dự án, chia sẻ công cụ tự tính dòng tiền chuẩn thực tế và viết ra những góc nhìn thẳng thắn. Dù anh chị có mua qua tôi hay không, tôi vẫn mong anh chị rời khỏi trang web này với sự rõ ràng và an tâm hơn.
+              </p>
+            </div>
+          </div>
+
+          <div class="border-t mt-divider-line"></div>
+
+          <div>
+            <div class="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+              <div>
+                <p class="text-xs font-bold uppercase tracking-[0.14em] mt-text-gold">Giá trị dành cho anh chị</p>
+                <h2 class="mt-font-serif text-xl sm:text-2xl font-bold mt-text-heading mt-0.5">
+                  Ghé mrthongtin.com, anh chị sẽ nhận được gì?
+                </h2>
+              </div>
+              <span class="text-xs mt-text-subtle">Hoàn toàn miễn phí &amp; minh bạch</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Giá trị 1 -->
+              <div class="mt-surface-elevated rounded-2xl p-4 transition-all duration-200">
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-[#C89B2B]/15 text-[#C89B2B] flex items-center justify-center shrink-0 mt-0.5">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z" />
+                      <path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+                      <path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2" />
+                      <path d="M10 6h4" /><path d="M10 10h4" /><path d="M10 14h4" /><path d="M10 18h4" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold mt-text-heading leading-snug">Kho dữ liệu hơn 220 dự án</h3>
+                    <p class="text-xs sm:text-[13px] mt-text-subtle mt-1 leading-relaxed">
+                      Tra cứu nhanh vị trí, mặt bằng giá, pháp lý và tiến độ tại 4 khu Hà Nội và 3 miền Bắc, Trung, Nam — ghi rõ mức xác minh của từng dự án.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Giá trị 2 -->
+              <div class="mt-surface-elevated rounded-2xl p-4 transition-all duration-200">
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-[#B85D43]/15 text-[#B85D43] flex items-center justify-center shrink-0 mt-0.5">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="16" height="20" x="4" y="2" rx="2" />
+                      <line x1="8" x2="16" y1="6" y2="6" />
+                      <line x1="16" x2="16" y1="14" y2="18" />
+                      <path d="M16 10h.01" /><path d="M12 10h.01" /><path d="M8 10h.01" />
+                      <path d="M12 14h.01" /><path d="M8 14h.01" /><path d="M12 18h.01" /><path d="M8 18h.01" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold mt-text-heading leading-snug">Công cụ tính dòng tiền chuẩn thực tế</h3>
+                    <p class="text-xs sm:text-[13px] mt-text-subtle mt-1 leading-relaxed">
+                      Tự mô phỏng gốc lãi từng tháng, kịch bản hết ân hạn và vùng an toàn tài chính để không bao giờ bị "ngợp" dòng tiền.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Giá trị 3 -->
+              <div class="mt-surface-elevated rounded-2xl p-4 transition-all duration-200">
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-[#C89B2B]/15 text-[#C89B2B] flex items-center justify-center shrink-0 mt-0.5">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 7v14" />
+                      <path d="M16 12h2" /><path d="M16 8h2" />
+                      <path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" />
+                      <path d="M6 12h2" /><path d="M6 8h2" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold mt-text-heading leading-snug">Góc nhìn Minh Thông — Đọc chậm, hiểu sâu</h3>
+                    <p class="text-xs sm:text-[13px] mt-text-subtle mt-1 leading-relaxed">
+                      Phân tích thẳng thắn về quy hoạch hạ tầng, chu kỳ thị trường và góc khuất dự án; nói đủ cả điểm sáng lẫn rủi ro.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Giá trị 4 -->
+              <div class="mt-surface-elevated rounded-2xl p-4 transition-all duration-200">
+                <div class="flex items-start gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-[#B85D43]/15 text-[#B85D43] flex items-center justify-center shrink-0 mt-0.5">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+                      <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" />
+                      <path d="m21 3 1 11h-2" />
+                      <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+                      <path d="M3 4h8" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 class="text-sm font-bold mt-text-heading leading-snug">Đồng hành 1-1 chân thành, không áp lực</h3>
+                    <p class="text-xs sm:text-[13px] mt-text-subtle mt-1 leading-relaxed">
+                      Ngồi lại bóc tách bài toán riêng theo nhu cầu ở thực hay đầu tư của gia đình anh chị — không chèo kéo, không giục cọc.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHẦN CUỐI: Thư ngỏ khung viền vàng kép + Chữ ký SVG Minh Thông + 2 nút hành động -->
+    <div class="px-5 sm:px-9 lg:px-11 pb-7 sm:pb-10 pt-1">
+      <div class="mt-letter-outer-frame">
+        <div class="mt-letter-inner-frame">
+          <span class="pointer-events-none absolute top-2.5 left-2.5 w-3.5 h-3.5 border-t-2 border-l-2 border-[#C89B2B]/70 rounded-tl-[2px]"></span>
+          <span class="pointer-events-none absolute top-2.5 right-2.5 w-3.5 h-3.5 border-t-2 border-r-2 border-[#C89B2B]/70 rounded-tr-[2px]"></span>
+          <span class="pointer-events-none absolute bottom-2.5 left-2.5 w-3.5 h-3.5 border-b-2 border-l-2 border-[#C89B2B]/70 rounded-bl-[2px]"></span>
+          <span class="pointer-events-none absolute bottom-2.5 right-2.5 w-3.5 h-3.5 border-b-2 border-r-2 border-[#C89B2B]/70 rounded-br-[2px]"></span>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b mt-divider-line">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-full bg-[#C89B2B]/15 border border-[#C89B2B]/40 text-[#C89B2B] flex items-center justify-center shrink-0">
+                <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z" />
+                  <path d="M16 8 2 22" /><path d="M17.5 15H9" />
+                </svg>
+              </span>
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-[0.16em] mt-text-gold">Thư ngỏ từ người sáng lập</p>
+                <h3 class="mt-font-serif text-lg sm:text-xl font-bold mt-text-heading leading-snug">
+                  Đôi lời gửi anh chị trước khi bắt đầu
+                </h3>
+              </div>
+            </div>
+            <span class="text-xs italic mt-font-serif mt-text-subtle">Hà Nội, dành tặng anh chị ghé thăm mrthongtin.com</span>
+          </div>
+
+          <div class="mt-4 space-y-3 text-sm sm:text-[15px] leading-[1.8] mt-text-body">
+            <p class="mt-font-serif italic text-base mt-text-heading">Thưa anh chị,</p>
+            <p>
+              Một quyết định mua nhà hay đầu tư bất động sản có thể đồng hành cùng gia đình mình suốt 5 năm, 10 năm hoặc cả một chặng đường dài. Thế nên tôi luôn tin rằng sự tử tế lớn nhất của người làm nghề không phải là thuyết phục anh chị xuống tiền thật nhanh, mà là giúp anh chị nhìn thật rõ cả cơ hội lẫn rủi ro trước khi cầm bút ký.
+            </p>
+            <p>
+              Bất cứ khi nào anh chị cần một góc nhìn khách quan, một bảng tính dòng tiền sát thực tế hay đơn giản là một cuộc trò chuyện thẳng thắn về khu vực mình quan tâm, tôi luôn sẵn lòng lắng nghe — chân thành, minh bạch và hoàn toàn không áp lực.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-5 border-t mt-divider-line flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <!-- Chữ ký viết tay SVG Minh Thông -->
+            <div class="flex flex-col items-start">
+              <span class="text-xs italic mt-font-serif mt-text-subtle mb-1">Trân trọng đồng hành cùng anh chị,</span>
+              <svg viewBox="0 0 265 66" class="h-14 w-auto mt-letter-sig-color -ml-1" fill="none" role="img" aria-label="Chữ ký viết tay Minh Thông">
+                <path d="M10 47 C15 26, 21 11, 25 11 C28 11, 25 36, 29 36 C33 36, 42 13, 46 13 C49 13, 44 43, 50 43" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M55 34 C54 40, 56 42, 60 40 C63 38, 66 32, 68 32 C70 32, 68 41, 71 41 C74 41, 78 33, 81 33 C84 33, 82 41, 86 41 C90 41, 95 25, 99 15 C101 10, 98 10, 96 18 C93 29, 92 41, 95 41 C98 41, 102 33, 105 33 C108 33, 106 42, 112 41" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="57" cy="24" r="1.4" fill="currentColor" />
+                <path d="M126 16 C141 13, 158 11, 173 12" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+                <path d="M148 14 C144 26, 140 39, 138 46" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" />
+                <path d="M153 38 C158 26, 164 14, 167 14 C169 14, 162 42, 166 42 C169 42, 173 33, 176 33 C179 33, 177 42, 182 41 C186 40, 189 34, 194 34 C199 34, 199 42, 194 42 C189 42, 189 35, 195 34 C201 33, 204 33, 206 33 C208 33, 206 41, 209 41 C212 41, 216 33, 219 33 C222 33, 220 41, 225 41 C229 41, 234 34, 238 34 C242 34, 242 41, 237 42 C233 43, 232 36, 237 35 C242 34, 244 37, 243 45 C242 54, 235 61, 227 59 C221 57, 225 49, 238 46 C246 44, 253 42, 258 40" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M190 27 L194 23 L198 27" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M18 54 C75 49, 152 47, 222 50" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
+              </svg>
+              <div class="mt-0.5 leading-tight">
+                <p class="mt-font-serif text-base font-bold mt-text-heading">Minh Thông</p>
+                <p class="text-xs mt-text-subtle">Người sáng lập mrthongtin.com • Giám đốc Dự án</p>
+              </div>
+            </div>
+
+            <!-- Hành động: 1 nút chính gọn + 1 link chữ (anh chốt 22/12/2026) -->
+            <div class="mt-cta">
+              <a class="mt-cta-main" href={zaloUrl} target="_blank" rel="noopener noreferrer" data-zalo>Trò chuyện cùng Minh Thông</a>
+              <a class="mt-cta-link" href={projectsUrl}>
+                Khám phá dự án &amp; công cụ
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<style>
+  .mt-font-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+  }
+
+  .mt-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
+  .mt-cta-main, .mt-cta-link { position: relative; display: inline-flex; align-items: center; font: 600 13.5px/1 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif; text-decoration: none; white-space: nowrap; }
+  .mt-cta-main { height: 40px; padding: 0 20px; border-radius: 999px; background: #C89B2B; color: #fff; transition: background .15s; }
+  .mt-cta-main::after { content: ''; position: absolute; inset: -2px 0; } /* vùng bấm đủ 44px */
+  .mt-cta-main:hover { background: #B8891F; }
+  .mt-cta-link { height: 44px; gap: 6px; color: #0F172A; }
+  .mt-cta-link svg { color: #C89B2B; transition: transform .15s; }
+  .mt-cta-link:hover svg { transform: translateX(3px); }
+  .mt-cta a:focus-visible { outline: 2px solid #C89B2B; outline-offset: 3px; }
+  .mt-about-card[data-about-theme='navy'] .mt-cta-link { color: #FDFBF7; }
+  @media (prefers-reduced-motion: reduce) { .mt-cta-main, .mt-cta-link svg { transition: none; } }
+
+  .mt-gold-top-accent {
+    height: 4px;
+    background: linear-gradient(90deg, #0F172A 0%, #C89B2B 38%, #E0B442 62%, #B85D43 100%);
+  }
+
+  /* ===== THEME WARM (Ngà ấm & Vàng kim - Mặc định) ===== */
+  .mt-about-card[data-about-theme='warm'] {
+    background: linear-gradient(165deg, #FFFDF9 0%, #FBF8F1 55%, #F7F2E7 100%);
+    border: 1px solid #E6DCC8;
+    box-shadow:
+      0 24px 60px -20px rgba(15, 23, 42, 0.14),
+      0 4px 16px -4px rgba(200, 155, 43, 0.08);
+    color: #1E293B;
+  }
+
+  .mt-about-card[data-about-theme='warm'] .mt-text-heading { color: #0F172A; }
+  .mt-about-card[data-about-theme='warm'] .mt-text-body { color: #334155; }
+  .mt-about-card[data-about-theme='warm'] .mt-text-subtle { color: #64748B; }
+  .mt-about-card[data-about-theme='warm'] .mt-text-gold { color: #8A6A1C; }
+  .mt-about-card[data-about-theme='warm'] .mt-divider-line { border-color: #E8DFCE; }
+
+  .mt-about-card[data-about-theme='warm'] .mt-portrait-shell {
+    background: linear-gradient(160deg, #F4EFE4 0%, #EAE1CF 100%);
+    border: 1px solid #DFD3BC;
+  }
+
+  .mt-about-card[data-about-theme='warm'] .mt-quote-box {
+    background: linear-gradient(135deg, #F9F4E8 0%, #F5ECE0 100%);
+    border-left: 3px solid #C89B2B;
+    color: #2C3545;
+  }
+
+  .mt-about-card[data-about-theme='warm'] .mt-surface-elevated {
+    background: rgba(255, 255, 255, 0.86);
+    border: 1px solid #EAE1D0;
+  }
+
+  .mt-about-card[data-about-theme='warm'] .mt-surface-elevated:hover {
+    border-color: rgba(200, 155, 43, 0.55);
+    box-shadow: 0 10px 26px -12px rgba(200, 155, 43, 0.22);
+  }
+
+  .mt-about-card[data-about-theme='warm'] .mt-mobile-motto-shell {
+    background: linear-gradient(160deg, #FBF7EE 0%, #F5EFE1 100%);
+    border: 1px solid #E3D6BC;
+    box-shadow: 0 10px 26px -16px rgba(166, 124, 30, 0.28);
+  }
+
+  .mt-about-card[data-about-theme='warm'] .mt-mobile-avatar-ring {
+    background: linear-gradient(145deg, #F3EBDC 0%, #E7D9BE 100%);
+    border: 2px solid rgba(200, 155, 43, 0.7);
+  }
+
+  .mt-about-card[data-about-theme='warm'] .mt-mobile-motto-divider {
+    background: linear-gradient(90deg, transparent 0%, rgba(200, 155, 43, 0.45) 50%, transparent 100%);
+  }
+
+  .mt-about-card[data-about-theme='warm'] .mt-letter-outer-frame {
+    position: relative;
+    padding: 6px;
+    border-radius: 1.25rem;
+    background: linear-gradient(145deg, #FBF6E9 0%, #F6EFE0 100%);
+    border: 1.5px solid rgba(200, 155, 43, 0.62);
+    box-shadow: 0 12px 32px -18px rgba(166, 124, 30, 0.25);
+  }
+
+  .mt-about-card[data-about-theme='warm'] .mt-letter-inner-frame {
+    position: relative;
+    border-radius: 0.95rem;
+    padding: 1.35rem 1.25rem;
+    background: linear-gradient(180deg, rgba(255, 253, 249, 0.92) 0%, rgba(251, 247, 237, 0.88) 100%);
+    border: 1px solid rgba(200, 155, 43, 0.38);
+  }
+
+  @media (min-width: 640px) {
+    .mt-about-card[data-about-theme='warm'] .mt-letter-inner-frame,
+    .mt-about-card[data-about-theme='navy'] .mt-letter-inner-frame {
+      padding: 1.75rem 2rem;
+    }
+  }
+
+  .mt-about-card[data-about-theme='warm'] .mt-letter-sig-color { color: #9E7418; }
+
+  /* ===== THEME NAVY (Navy trầm & Vàng kim - Tùy chọn) ===== */
+  .mt-about-card[data-about-theme='navy'] {
+    background:
+      radial-gradient(circle at 85% 15%, rgba(200, 155, 43, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(184, 93, 67, 0.10) 0%, transparent 40%),
+      linear-gradient(165deg, #0F172A 0%, #131E35 58%, #10192D 100%);
+    border: 1px solid rgba(200, 155, 43, 0.3);
+    box-shadow: 0 28px 65px -20px rgba(15, 23, 42, 0.45);
+    color: #F7F6F2;
+  }
+
+  .mt-about-card[data-about-theme='navy'] .mt-text-heading { color: #FDFBF7; }
+  .mt-about-card[data-about-theme='navy'] .mt-text-body { color: #CBD5E1; }
+  .mt-about-card[data-about-theme='navy'] .mt-text-subtle { color: #94A3B8; }
+  .mt-about-card[data-about-theme='navy'] .mt-text-gold { color: #E0B442; }
+  .mt-about-card[data-about-theme='navy'] .mt-divider-line { border-color: rgba(226, 211, 179, 0.16); }
+
+  .mt-about-card[data-about-theme='navy'] .mt-portrait-shell {
+    background: linear-gradient(160deg, #1B2844 0%, #111B30 100%);
+    border: 1px solid rgba(200, 155, 43, 0.32);
+  }
+
+  .mt-about-card[data-about-theme='navy'] .mt-quote-box {
+    background: rgba(200, 155, 43, 0.09);
+    border-left: 3px solid #E0B442;
+    color: #EFECE5;
+  }
+
+  .mt-about-card[data-about-theme='navy'] .mt-surface-elevated {
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(226, 211, 179, 0.14);
+  }
+
+  .mt-about-card[data-about-theme='navy'] .mt-surface-elevated:hover {
+    background: rgba(255, 255, 255, 0.075);
+    border-color: rgba(224, 180, 66, 0.45);
+  }
+
+  .mt-about-card[data-about-theme='navy'] .mt-mobile-motto-shell {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.055) 0%, rgba(200, 155, 43, 0.08) 100%);
+    border: 1px solid rgba(224, 180, 66, 0.34);
+  }
+
+  .mt-about-card[data-about-theme='navy'] .mt-mobile-avatar-ring {
+    background: linear-gradient(145deg, #1E2D4C 0%, #121D34 100%);
+    border: 2px solid rgba(224, 180, 66, 0.72);
+  }
+
+  .mt-about-card[data-about-theme='navy'] .mt-mobile-motto-divider {
+    background: linear-gradient(90deg, transparent 0%, rgba(224, 180, 66, 0.5) 50%, transparent 100%);
+  }
+
+  .mt-about-card[data-about-theme='navy'] .mt-letter-outer-frame {
+    position: relative;
+    padding: 6px;
+    border-radius: 1.25rem;
+    background: linear-gradient(145deg, rgba(200, 155, 43, 0.11) 0%, rgba(15, 23, 42, 0.55) 100%);
+    border: 1.5px solid rgba(224, 180, 66, 0.58);
+  }
+
+  .mt-about-card[data-about-theme='navy'] .mt-letter-inner-frame {
+    position: relative;
+    border-radius: 0.95rem;
+    padding: 1.35rem 1.25rem;
+    background: linear-gradient(180deg, rgba(19, 30, 53, 0.88) 0%, rgba(15, 23, 42, 0.92) 100%);
+    border: 1px solid rgba(224, 180, 66, 0.32);
+  }
+
+  .mt-about-card[data-about-theme='navy'] .mt-letter-sig-color { color: #E5BC50; }
+</style>
