@@ -53,6 +53,20 @@ const nav = await getNav(Astro.url.pathname);
               ))}
             </div>
           </div>
+        ) : m.children.length > 0 ? (
+          <div class="tab-dd" data-dd>
+            <button type="button" class="tab-dd-btn" aria-haspopup="true" aria-expanded="false" aria-current={m.active ? 'page' : undefined}>
+              {m.label}<Icon name="chev" class="chev" size={14} />
+            </button>
+            <div class="tab-menu tab-menu-sm" role="menu" aria-label={m.label}>
+              {m.children.map((c) => (
+                <a href={c.href} role="menuitem" aria-current={c.active ? 'page' : undefined}>
+                  <span class="ico"><Icon name={c.icon} /></span>
+                  <span><b>{c.label}</b><small>{c.desc}</small></span>
+                </a>
+              ))}
+            </div>
+          </div>
         ) : (
           <a href={m.href} aria-current={m.active ? 'page' : undefined}>{m.label}</a>
         ),

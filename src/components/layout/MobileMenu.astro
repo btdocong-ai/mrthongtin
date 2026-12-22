@@ -48,6 +48,17 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
               ))}
             </div>
           </>
+        ) : m.children.length > 0 ? (
+          <>
+            <p class="drawer-h">{m.label}</p>
+            <div class="drawer-hubs">
+              {m.children.map((c) => (
+                <a href={c.href} aria-current={c.active ? 'page' : undefined}>
+                  <span class="ico"><Icon name={c.icon} /></span><span><b>{c.label}</b><small>{c.desc}</small></span>
+                </a>
+              ))}
+            </div>
+          </>
         ) : (
           <a href={m.href} aria-current={m.active ? 'page' : undefined}><Icon name={m.icon} />{m.label}</a>
         ),

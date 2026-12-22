@@ -4,6 +4,7 @@
  * Theo gói thiết kế khoi-bai-viet (DAC-TA.md 20/12/2026), bản mẫu mau-chay-thu/index.html là chuẩn giao diện.
  * Từ 768px: bài nổi bật bên trái, 3 bài phụ bên phải. Dưới 768px: chip lọc + thẻ cuộn ngang.
  * Dữ liệu: collection bai-phan-tich (kind = diem-tru | so-sanh | bang-gia). Ảnh bìa theo nhãn, xem lib/anh-bia.ts.
+ * Từ 22/12/2026 khối này là nội dung chính của trang con /tra-cuu-du-an/bai-phan-tich/ (không còn ở trang Tra cứu).
  * Đặt khối ngoài .wrap của trang (khối tự canh lề theo .wrap). `sprite={false}` nếu trang đã có <AnhBiaSprite />.
  */
 import { getEntry } from 'astro:content';
@@ -47,15 +48,13 @@ const tabs = [
   ...NHAN.map((n) => ({ id: n as string, ten: NHAN_INFO[n].ten, cham: NHAN_INFO[n].cham })),
 ];
 const views = tabs.map((t) => ({ ...t, list: t.id === 'all' ? items : items.filter((i) => i.nhan === t.id) }));
-const tatCa = routes.baiPhanTichList();
 ---
 {items.length > 0 && (
   <section class="ptt" aria-labelledby="ptt-title" data-ptt>
     {sprite && <AnhBiaSprite />}
     <div class="ptt-head">
-      <h2 id="ptt-title" class="ptt-title">Phân tích thực tế</h2>
-      <a class="ptt-all-web" href={tatCa}>Xem tất cả bài<i><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></i></a>
-      <a class="ptt-all-mobile" href={tatCa}>Tất cả<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6" /></svg></a>
+      <h1 id="ptt-title" class="ptt-title">Phân tích thực tế</h1>
+      <p class="ptt-lede">Điểm trừ sale ít nói, so sánh cùng tầm tiền và bảng giá thực tế của từng dự án.</p>
     </div>
 
     <div class="ptt-tabs" role="group" aria-label="Lọc theo loại bài">
@@ -126,15 +125,13 @@ const tatCa = routes.baiPhanTichList();
 
 <style>
   .ptt{--navy:#0F172A;--gold:#C89B2B;--slate:#475569;--muted:#64748B;--line:#E2E8F0;--ptt-head:'Plus Jakarta Sans',sans-serif;
-    max-width:calc(var(--container) + 48px);margin:0 auto;padding:56px 24px;display:flex;flex-direction:column;gap:28px;
+    max-width:calc(var(--container) + 48px);margin:0 auto;padding:24px 24px 56px;display:flex;flex-direction:column;gap:28px;
     color:var(--navy);font-family:var(--f-body)}
   .ptt *{box-sizing:border-box}
   .ptt :focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  .ptt-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+  .ptt-head{display:flex;flex-direction:column;gap:10px}
+  .ptt-lede{margin:0;max-width:640px;font-size:17px;line-height:1.6;color:var(--slate)}
   .ptt-title{margin:0;font-family:var(--ptt-head);font-weight:800;font-size:40px;line-height:1.12;letter-spacing:-.025em;color:var(--navy)}
-  .ptt-all-web{display:flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 20px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.06);color:var(--navy);text-decoration:none;font-weight:600;font-size:15px}
-  .ptt-all-web i{width:34px;height:34px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
-  .ptt-all-mobile{display:none;align-items:center;gap:6px;height:44px;padding:0 14px 0 18px;border-radius:999px;background:var(--gold);box-shadow:0 8px 20px rgba(200,155,43,.35);font-size:15px;font-weight:700;color:#fff;text-decoration:none;flex:none}
 
   .ptt-tabs{align-self:flex-start;display:flex;flex-wrap:wrap;gap:4px;padding:5px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 6px 18px rgba(15,23,42,.05)}
   .ptt-tab{position:relative;display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--slate);font:600 14px/1 var(--f-body);cursor:pointer}
@@ -175,11 +172,11 @@ const tatCa = routes.baiPhanTichList();
 
   /* Bản mobile */
   @media (max-width:767px){
-    .ptt{padding:28px 0;gap:18px}
-    .ptt-head{padding:0 16px;flex-wrap:nowrap;gap:12px}
+    .ptt{padding:16px 0 28px;gap:18px}
+    .ptt-head{padding:0 16px;gap:8px}
+    .ptt-lede{font-size:15px}
     .ptt-title{font-size:26px;line-height:1.2;letter-spacing:-.02em}
-    .ptt-all-web,.ptt-grid{display:none}
-    .ptt-all-mobile{display:flex}
+    .ptt-grid{display:none}
     .ptt-tabs{align-self:stretch;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:0 16px;border:0;border-radius:0;background:none;box-shadow:none}
     .ptt-tabs::-webkit-scrollbar,.ptt-rail::-webkit-scrollbar{display:none}
     .ptt-tab{flex:none;gap:7px;padding:0 14px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px rgba(15,23,42,.05)}

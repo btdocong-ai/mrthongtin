@@ -9,8 +9,6 @@
 .h3-h p{color:var(--ink-2);font-size:17px}
 .h3-samp{display:flex;gap:8px;align-items:center;margin-top:28px;font-size:13px;color:var(--muted)}
 .h3-samp svg{width:16px;height:16px;flex:none}
-.pa-small{display:flex;gap:6px;align-items:center;justify-content:center;font-size:12.5px;color:var(--muted);margin-top:10px}
-.pa-small svg{width:14px;height:14px}
 .pa-hero{padding:48px 0 8px;background:linear-gradient(180deg,var(--gold-tint),var(--bg) 70%)}
 .pa-hero .in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch}
 .pa-hero .in>.r{display:flex;flex-direction:column}
@@ -51,17 +49,23 @@
 .pa-lf{min-width:0;display:flex;flex-direction:column;gap:8px}
 .pa-lf .h{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pa-lf label{font:700 14px/1.2 var(--f-head);color:var(--navy)}
-.pa-lf .in{display:flex;align-items:center;gap:6px}
-.pa-lf .in i{font-style:normal;font-size:12.5px;color:var(--muted)}
-.pa-lf input{width:64px;height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--line-2);background:#fff;color:var(--navy);font:700 16px/1 var(--f-head);text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
-.pa-lf input::-webkit-inner-spin-button,.pa-lf input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pa-ln{display:none}
+.pa-lf input{width:64px;height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--line-2);background:#fff;color:var(--navy);font:700 16px/1 var(--f-head);text-align:center;font-variant-numeric:tabular-nums}
 .pa-lf input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,155,43,.18)}
 .pa-lf .cs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 .pa-lf .cs button{min-height:44px;padding:0;border-radius:12px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);font:700 13.5px/1 var(--f-head);cursor:pointer;transition:border-color .15s,background .15s}
 .pa-lf .cs button:hover{border-color:var(--gold)}
 .pa-lf .cs button[aria-pressed="true"]{background:var(--gold-tint);border-color:var(--gold);color:var(--navy)}
 .pa-lf .cs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media (max-width:760px){.pa-loan{grid-template-columns:minmax(0,1fr);gap:14px}}
+/* Mobile: đúng mẫu anh gửi 22/12/2026, giống khối Kéo thử (.cfq-rate): 2 ô ngang hàng + ghi chú, không có nút chọn nhanh */
+@media (max-width:760px){
+  .pa-loan{gap:10px;padding:14px 12px;border:1px solid #E2E6F2;border-radius:16px;background:#fff;box-shadow:0 2px 5px rgba(15,23,42,.08)}
+  .pa-lf .cs{display:none}
+  .pa-lf .h{flex-direction:column;align-items:stretch;gap:8px}
+  .pa-lf label{font:600 14px/1.3 var(--f-body);color:#1E2A47}
+  .pa-lf input{width:100%;height:46px;padding:0 13px;border-color:#E2E6F2;font:600 17px/1 var(--f-body);text-align:left}
+  .pa-ln{display:block;grid-column:1/-1;margin:0;font-size:min(12.5px,3.2vw);line-height:1.45;color:#64748B}
+}
 .pa-res{background:var(--surface);color:var(--ink-2);border:2px solid var(--gold);box-shadow:var(--shadow-pop);border-radius:var(--r-bento);padding:26px;margin-top:8px;flex:1;display:flex;flex-direction:column}
 .pa-res .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .pa-live{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
@@ -87,16 +91,32 @@
 .pa-path{display:flex;flex-direction:column;gap:10px}
 .pa-path p{font-size:15px;color:var(--ink-2);flex:1}
 .pa-path.on{border:2px solid var(--gold);background:var(--gold-tint)}
-.pa-two{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:start}
+.pa-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:40px;align-items:start}
 .pa-rd{display:flex;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid var(--line)}
 .pa-rd .n{font:800 28px/1 var(--f-head);color:var(--gold);width:28px}
 .pa-rd div{flex:1}
 .pa-rd b{display:block;font:700 17px/1.4 var(--f-head)}
 .pa-rd span{font-size:13px;color:var(--muted)}
 .pa-rd>svg{width:20px;height:20px;color:var(--muted)}
-.pa-cta{background:var(--surface);border:2px solid var(--gold);border-radius:var(--r-bento);padding:28px;box-shadow:var(--shadow-pop)}
-.pa-cta h3{font-size:22px;margin:14px 0 8px}
-.pa-cta p{font-size:15px;color:var(--ink-2);margin-bottom:18px}
+/* Thẻ quà tặng trang chủ (mẫu anh gửi 22/12/2026): viền vàng chuyển sắc, nền kem */
+.pa-gift{border:3px solid transparent;border-radius:var(--r-bento);padding:28px 28px 22px;text-align:center;box-shadow:0 14px 36px rgba(138,106,28,.16);
+  background:linear-gradient(#FBF9F3,#FBF9F3) padding-box,linear-gradient(115deg,#D9A94A,#F7E3B4 28%,#DDB057 50%,#F3DCA4 72%,#C99A3C) border-box}
+.pa-gift .tag svg,.pa-gift .safe svg{flex:none}
+.pa-gift .tag{display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:999px;border:1px solid #E8C27A;background:linear-gradient(90deg,#FDF3DD,#FBEBCB);color:#8A5A0F;font:700 13px/1.2 var(--f-head);text-transform:uppercase;letter-spacing:.02em}
+.pa-gift h3{font-size:27px;line-height:1.25;letter-spacing:-.015em;color:#0B0F19;margin:16px 0 8px}
+.pa-gift .sub{font-size:15px;color:#5B5B57;margin:0}
+.pa-gift ul{list-style:none;margin:22px 0 0;padding:0;display:flex;flex-direction:column;gap:18px;text-align:left}
+.pa-gift li{display:flex;align-items:center;gap:16px}
+.pa-gift li svg{flex:none}
+.pa-gift li b{display:block;font:700 15.5px/1.35 var(--f-head);color:#0B0F19}
+.pa-gift li span{display:block;margin-top:3px;font-size:13.5px;line-height:1.45;color:#5B5B57}
+.pa-gift .go{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;margin-top:10px;padding:0 20px;border-radius:14px;color:#C24E18;font:800 22px/1 var(--f-head);text-transform:uppercase;text-decoration:none;transition:color .15s,background .15s}
+.pa-gift .go svg{transition:transform .15s}
+.pa-gift .go:hover{color:#9A3A0E;background:rgba(194,78,24,.07)}
+.pa-gift .go:hover svg{transform:translateX(4px)}
+.pa-gift .go:focus-visible{outline:2px solid #C24E18;outline-offset:2px}
+.pa-gift .safe{display:flex;align-items:center;justify-content:center;gap:7px;margin:8px 0 0;font-size:13px;color:#5B5B57}
+@media (prefers-reduced-motion:reduce){.pa-gift .go,.pa-gift .go svg{transition:none}}
 .pa-more{margin:18px 0 0}
 .pa-sub{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px}
 .pa-sub span{font:700 12px/1.3 var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
@@ -217,7 +237,6 @@
   .pa-paths{grid-template-columns:1fr;gap:10px}
   .pa-two{grid-template-columns:1fr;gap:24px}
   .pa-rd b{font-size:15.5px}
-  .pa-cta{padding:20px}
   .pa-vcs{grid-template-columns:1fr;gap:8px}
   .pa-bars li{grid-template-columns:1fr 54px;gap:6px 10px}
   .pa-bars .n{grid-column:1/-1}

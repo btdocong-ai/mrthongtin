@@ -38,7 +38,12 @@ export async function getNav(pathname: string) {
     const h = norm(href.split(/[?#]/)[0]);
     return h === '/' ? path === '/' : path.startsWith(h);
   };
-  const main = nav.main.map((m) => ({ ...m, icon: m.icon as NavIcon, active: isActive(m.type, m.href) }));
+  // Mục con (ô children): mục có đường dẫn dài nhất khớp trang đang xem thì sáng
+  const kids = (list: { label: string; desc: string; href: string; icon: string }[] = []) => {
+    const on = list.filter((c) => path.startsWith(norm(c.href))).sort((a, b) => b.href.length - a.href.length)[0];
+    return list.map((c) => ({ ...c, icon: c.icon as NavIcon, active: c === on }));
+  };
+  const main = nav.main.map((m) => ({ ...m, icon: m.icon as NavIcon, active: isActive(m.type, m.href), children: kids('children' in m ? m.children : []) }));
   // Chỉ một tab sáng: ưu tiên đường dẫn dài nhất
   const act = main.filter((m) => m.active).sort((a, b) => b.href.length - a.href.length)[0];
   main.forEach((m) => (m.active = m === act));

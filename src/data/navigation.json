@@ -3,12 +3,15 @@
     { "label": "Trang chủ", "mobileLabel": "Trang chủ", "href": "/", "icon": "home", "type": "link" },
     { "label": "Góc nhìn Mr.Thông tin", "mobileLabel": "Góc nhìn", "href": "/goc-nhin/", "icon": "eye", "type": "goc-nhin" },
     { "label": "Hub khu vực", "mobileLabel": "Hub khu vực", "href": "", "icon": "mapPin", "type": "hub" },
-    { "label": "Tra cứu dự án", "mobileLabel": "Dự án", "href": "/tra-cuu-du-an/", "icon": "building", "type": "link" },
+    { "label": "Tra cứu dự án", "mobileLabel": "Dự án", "href": "/tra-cuu-du-an/", "icon": "building", "type": "link",
+      "children": [
+        { "label": "Tất cả dự án", "desc": "Lọc theo khu, giá, loại hình, tình trạng", "href": "/tra-cuu-du-an/", "icon": "building" },
+        { "label": "Phân tích thực tế", "desc": "Điểm trừ, so sánh, bảng giá", "href": "/tra-cuu-du-an/bai-phan-tich/", "icon": "doc" }
+      ] },
     { "label": "Kho công cụ", "mobileLabel": "Công cụ", "href": "/kho-cong-cu/", "icon": "calc", "type": "link" }
   ],
   "headerCta": "Liên hệ",
   "drawerExtra": [
-    { "label": "Bài phân tích dự án", "href": "/tra-cuu-du-an/bai-phan-tich/", "icon": "doc" },
     { "label": "Tính dòng tiền", "href": "/kho-cong-cu/tinh-dong-tien/", "icon": "calc" }
   ],
   "footerExplore": [

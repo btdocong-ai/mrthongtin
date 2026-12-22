@@ -117,7 +117,13 @@ a.pa-row:hover{border-color:rgba(224,180,66,.6)}
   .tab-menu a,.tab-menu a>span:last-child{min-width:0}
   .tab-menu small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+/* Menu sổ ít mục (Tra cứu dự án): 1 cột hẹp */
+@media (min-width:761px){
+  .tab-dd:hover .tab-menu-sm,.tab-dd:focus-within .tab-menu-sm,.tab-dd.open .tab-menu-sm{grid-template-columns:minmax(0,1fr)}
+  .tab-menu-sm{width:350px}
+}
 @media (max-width:760px){.tb-sheet{max-height:70vh;overflow:auto}}
+.tb-dd:focus-within .tb-sheet-1,.tb-dd.open .tb-sheet-1{grid-template-columns:minmax(0,1fr)}
 
 /* ===== Thanh lọc Tra cứu dự án: 5 nút thả xuống trên một hàng ===== */
 .pf{padding:12px 0}

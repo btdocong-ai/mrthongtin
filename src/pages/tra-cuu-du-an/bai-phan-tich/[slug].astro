@@ -49,7 +49,7 @@ const seo = seoProps({ title: d.title, description: d.lede, image: ogNhan ?? d.c
 <BaseLayout {...seo} type="article" publishedTime={d.date} modifiedTime={d.updated} jsonLd={[articleLd({ title: d.title, description: seo.description, url, image: d.seo.ogImage || ogNhan || d.cover, date: d.date, updated: d.updated })]}>
   <div class="readbar" aria-hidden="true" data-readbar></div>
   <div class="bg wrap page">
-    <Breadcrumb sep="›" items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Tra cứu dự án', href: routes.traCuu() }, { label: 'Bài phân tích dự án', href: routes.baiPhanTichList() }, { label: p.data.name, href: routes.duAn(p.data.slug) }, { label: d.title }]} />
+    <Breadcrumb sep="›" items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Tra cứu dự án', href: routes.traCuu() }, { label: 'Phân tích thực tế', href: routes.baiPhanTichList() }, { label: p.data.name, href: routes.duAn(p.data.slug) }, { label: d.title }]} />
     <div class="art" style="margin-top:-24px">
       <div class="toc-col">
         <nav class="toc" aria-label="Trong bài" data-toc>

@@ -35,10 +35,12 @@ const sliders = [
       </div>
     ))}
 
-    <div class="grid grid-cols-2 gap-2">
+    {/* Mobile: 1 khung bo gồm 2 ô và ghi chú, không có nút lãi nhanh (mẫu anh gửi 22/12/2026) */}
+    <div class="cfq-rate space-y-2.5 lg:space-y-5">
+    <div class="grid grid-cols-2 gap-2.5 lg:gap-2">
       <div class="flex flex-col gap-1">
         <label for={`${uid}-lai`} class="text-[13px] lg:text-sm font-semibold text-slate-600">Lãi suất (%/năm)</label>
-        <input id={`${uid}-lai`} class="cfq-in" type="number" inputmode="decimal" min="0" max="25" step="0.1" value={c.laiNhanh} data-q="lai" />
+        <input id={`${uid}-lai`} class="cfq-in" type="text" inputmode="decimal" pattern="[0-9]{1,2}([.,][0-9]{1,2})?" autocomplete="off" value={vn(c.laiNhanh)} data-q="lai" />
       </div>
       <div class="flex flex-col gap-1">
         <label for={`${uid}-nam`} class="text-[13px] lg:text-sm font-semibold text-slate-600">Kỳ hạn (năm)</label>
@@ -46,13 +48,14 @@ const sliders = [
       </div>
     </div>
 
-    <div class="grid grid-cols-4 gap-2" role="group" aria-label="Chọn nhanh lãi suất">
+    <div class="hidden lg:grid grid-cols-4 gap-2" role="group" aria-label="Chọn nhanh lãi suất">
       {LAI_NHANH.map((l) => (
         <button type="button" class="cfq-chip" data-lai={l} aria-pressed={l === c.laiNhanh ? 'true' : 'false'}>{vn(l)}%</button>
       ))}
     </div>
 
-    <p class="text-[11px] tracking-tight lg:tracking-normal lg:text-xs leading-snug text-slate-500" data-note>*Thuê ròng đã trừ tháng trống, sửa chữa, môi giới, bảo hiểm, thuế (như công cụ đầy đủ).<span class="hidden lg:inline"> Trả ngân hàng tính đều hằng tháng (gốc + lãi). Kết quả để tham khảo.</span></p>
+    <p class="cfq-note lg:text-xs lg:leading-snug text-slate-500" data-note>*Thuê ròng đã trừ tháng trống, sửa chữa, môi giới, bảo hiểm, thuế (như công cụ đầy đủ).<span class="hidden lg:inline"> Trả ngân hàng tính đều hằng tháng (gốc + lãi). Kết quả để tham khảo.</span></p>
+    </div>
   </div>
 
   {/* ===== Cột kết quả ===== */}
@@ -76,7 +79,7 @@ const sliders = [
       <span data-v="read"></span>
     </div>
 
-    <a class="cfq-full flex items-center justify-center gap-2 h-11 rounded-xl bg-[#0F172A] text-white text-[15px] font-semibold no-underline" href={routes.tinhDongTien()} data-full>Mở công cụ đầy đủ →</a>
+    <a class="cfq-full flex items-center justify-center gap-2 h-11 rounded-xl border border-slate-300 bg-transparent text-[#0F172A] text-[15px] font-semibold no-underline" href={routes.tinhDongTien()} data-full>Mở công cụ đầy đủ →</a>
   </div>
 </div>
 
@@ -97,7 +100,16 @@ const sliders = [
   .cfq-chip{height:44px;border-radius:12px;border:1px solid #E2E8F0;background:#fff;color:#8A6818;font:700 14px/1 'Plus Jakarta Sans',var(--f-head);cursor:pointer;transition:background .15s,color .15s}
   .cfq-chip:hover{background:#FBF6E9}
   .cfq-chip[aria-pressed="true"]{background:#0F172A;border-color:#0F172A;color:#fff}
-  .cfq-full:hover{background:#1E293B}
+  /* Nền trong suốt = cùng màu ô kết quả, chữ xanh than (anh chốt 22/12/2026) */
+  .cfq-full{transition:border-color .15s}
+  .cfq-full:hover{border-color:#0F172A}
+  /* Mobile: đúng mẫu anh gửi 22/12/2026 (giống .pa-loan trong pages.css) */
+  @media (max-width:1023px){
+    .cfq-rate{padding:14px 12px;border:1px solid #E2E6F2;border-radius:16px;background:#fff;box-shadow:0 2px 5px rgba(15,23,42,.08)}
+    .cfq-rate label{margin-bottom:4px;font:600 14px/1.3 var(--f-body);color:#1E2A47}
+    .cfq-in{height:46px;padding:0 13px;border-color:#E2E6F2;font:600 17px/1 var(--f-body)}
+    .cfq-note{font-size:min(12.5px,3.2vw);line-height:1.45}
+  }
   @media (prefers-reduced-motion:reduce){.cfq *{transition:none!important}}
 </style>
 
@@ -127,7 +139,7 @@ const sliders = [
     const run = () => {
       const gia = Number(q('gia').value), vay = Number(q('vay').value), thue = Number(q('thue').value);
       // Ô nhập: để trống / ngoài khoảng thì tính theo giá trị gần nhất hợp lệ
-      const lai = clamp(Number(q('lai').value) || 0, 0, 25);
+      const lai = clamp(Number(q('lai').value.replace(',', '.')) || 0, 0, 25);
       const nam = clamp(Number(q('nam').value) || 1, 1, 35);
       root.querySelectorAll<HTMLInputElement>('input[type=range]').forEach((el) =>
         el.style.setProperty('--p', `${((Number(el.value) - Number(el.min)) / (Number(el.max) - Number(el.min))) * 100}%`));
@@ -174,7 +186,7 @@ const sliders = [
       (window as any).mrtTrack?.('cashflow_interact', { field: 'quick', page_path: location.pathname });
     };
     root.querySelectorAll('input').forEach((el) => el.addEventListener('input', () => { run(); track(); }));
-    chips.forEach((b) => b.addEventListener('click', () => { q('lai').value = b.dataset.lai!; run(); track(); }));
+    chips.forEach((b) => b.addEventListener('click', () => { q('lai').value = Number(b.dataset.lai).toLocaleString('vi-VN'); run(); track(); }));
     run();
   });
 </script>

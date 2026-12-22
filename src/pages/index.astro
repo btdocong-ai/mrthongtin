@@ -31,12 +31,26 @@ const reads = posts.slice(0, 6);
           ))}
         </div>
       </div>
-      <div class="pa-cta hide-m">{/* Ẩn trên điện thoại (anh chốt 20/12/2026) */}
-        <span class="pa-live g"><i></i><span data-cta-state>Trả lời 3 câu ở trên để tôi tính đúng</span></span>
-        <h3>Nhận bảng tính 25 năm cho đúng 3 dự án hợp với anh chị</h3>
-        <p>Tôi gửi qua Zalo: dòng tiền từng năm, mốc dòng tiền dương, và phương án vay tôi đề xuất. Không cần nhập lại gì.</p>
-        <a class="btn btn-navy btn-lg btn-block" href={links.zalo} data-zalo {...ext}>Nhận qua Zalo</a>
-        <span class="pa-small"><Icon name="lock" size={14} />Không chia sẻ số của anh chị cho bên thứ ba</span>
+      <div class="pa-gift hide-m">{/* Thẻ quà tặng vẽ theo mẫu anh gửi 22/12/2026. Ẩn trên điện thoại (anh chốt 20/12/2026) */}
+        <span class="tag"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 7C9 7 6.500 6 6.500 4S9.500 1.500 12 7c2.500-5.500 5.500-5 5.500-3S15 7 12 7z" fill="none" stroke="#C62828" stroke-width="1.900" /><rect x="3" y="11" width="18" height="11" rx="1.500" fill="#D9822B" /><rect x="2" y="7" width="20" height="5" rx="1.200" fill="#EFA23B" /><path d="M10 7h4v15h-4z" fill="#D32F2F" /></svg><span data-cta-state>Quà tặng • Trả lời 3 câu ở trên</span></span>
+        <h3>Nhận Bảng Tính 25 Năm<br />& Kho Công Cụ Tài Chính</h3>
+        <p class="sub">Tối ưu dòng tiền cho 3 dự án phù hợp nhất với anh chị</p>
+        <ul>
+          <li>
+            <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="pg-b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7FB2F5" /><stop offset="1" stop-color="#2F62B8" /></linearGradient></defs><g fill="url(#pg-b)"><rect x="4" y="32" width="7" height="11" rx="1.4" /><rect x="15" y="23" width="7" height="20" rx="1.4" /><rect x="26" y="27" width="7" height="16" rx="1.4" /><rect x="37" y="15" width="7" height="28" rx="1.4" /><rect x="1" y="42.5" width="46" height="2.6" rx="1.3" /></g><path d="M5 24L18 11l9 8L43 3M35 2.6h8.6v8.6" fill="none" stroke="#5B95E8" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <div><b>Điểm hòa vốn & năm bắt đầu có dòng tiền dương</b><span>Dự phóng thu - chi ròng 25 năm, biết chính xác khi nào sinh lời thực tế</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="pg-c" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F0AE35" /><stop offset="1" stop-color="#BE6418" /></linearGradient></defs><rect x="7" y="1.5" width="34" height="45" rx="4.5" fill="url(#pg-c)" /><g fill="#FFF0CF"><rect x="11.5" y="6" width="25" height="9" rx="2" /><rect x="11.5" y="19.5" width="6.4" height="5.6" rx="1.6" /><rect x="20.8" y="19.5" width="6.4" height="5.6" rx="1.6" /><rect x="30.1" y="19.5" width="6.4" height="5.6" rx="1.6" /><rect x="11.5" y="28" width="6.4" height="5.6" rx="1.6" /><rect x="20.8" y="28" width="6.4" height="5.6" rx="1.6" /><rect x="11.5" y="36.5" width="6.4" height="5.6" rx="1.6" /><rect x="20.8" y="36.5" width="6.4" height="5.6" rx="1.6" /></g><rect x="30.1" y="28" width="6.4" height="14.1" rx="1.6" fill="#FFD98A" /></svg>
+            <div><b>Tối ưu bài toán vay (50% - 65% - 70%) tìm mức trả thấp nhất</b><span>Tính toán điểm cân bằng để giảm tối đa áp lực gốc + lãi hàng tháng</span></div>
+          </li>
+          <li>
+            <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><defs><linearGradient id="pg-s" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#74CB95" /><stop offset="1" stop-color="#2B8653" /></linearGradient></defs><path d="M24 1.5c5 4 11 5.600 18.500 6v16C42.500 35 34 42.500 24 46.500 14 42.500 5.500 35 5.500 23.500v-16C13 7.100 19 5.500 24 1.500z" fill="url(#pg-s)" /><path d="M24 1.500c5 4 11 5.600 18.500 6v16C42.500 35 34 42.500 24 46.500z" fill="#14532D" fill-opacity=".16" /><path d="M13 17l8 8 5-5 9 9M35.500 22.500V29H29" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            <div><b>Kịch bản chịu tải tài chính khi lãi suất thả nổi biến động</b><span>Dự phòng rủi ro, kiểm tra sức chống chịu để không bị gãy dòng tiền</span></div>
+          </li>
+        </ul>
+        <a class="go" href={links.zalo} data-zalo {...ext}>Nhận qua Zalo<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M16 6l6 6-6 6" /></svg></a>
+        <p class="safe"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M7 11V7.500a5 5 0 0 1 10 0V11" fill="none" stroke="#9AA3AF" stroke-width="2.400" /><rect x="4" y="10.500" width="16" height="11.500" rx="2" fill="#B9A05A" /></svg>Bảo mật 100% • Không chia sẻ cho bên thứ ba</p>
       </div>
     </div>
   </div></section>
@@ -66,9 +80,9 @@ const reads = posts.slice(0, 6);
     });
     const t = document.querySelector('[data-read-title]');
     if (t) t.textContent = a.tam ? `3 bài người có ${labels[a.tam]} đọc nhiều nhất tuần này` : 'Bài người mua nhà đọc nhiều nhất tuần này';
-    const done = ['tam', 'md', 'khu'].every((k) => k in a);
+    const n = ['tam', 'md', 'khu'].filter((k) => k in a).length;
     const s = document.querySelector('[data-cta-state]');
-    if (s) s.textContent = done ? 'Anh chị đã trả lời 3 câu' : 'Trả lời 3 câu ở trên để tôi tính đúng';
+    if (s) s.textContent = n === 0 ? 'Quà tặng • Trả lời 3 câu ở trên' : `Quà tặng • ${n === 3 ? 'Đã hoàn thành' : 'Đã trả lời'} ${n}/3 câu`;
   }
   document.addEventListener('mrt:quiz', (e) => applyQuiz((e as CustomEvent).detail));
   applyQuiz(JSON.parse(sessionStorage.getItem('mrt-quiz') || '{}'));

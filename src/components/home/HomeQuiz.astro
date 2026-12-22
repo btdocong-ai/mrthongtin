@@ -46,13 +46,14 @@ const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
         </div>
         <div class="pa-loan">
           <div class="pa-lf" role="group" aria-labelledby="pa-lai-l">
-            <div class="h"><label id="pa-lai-l" for="pa-lai">Lãi suất vay</label><span class="in"><input id="pa-lai" type="number" inputmode="decimal" min="0" max="25" step="0.1" value={c.laiNhanh} data-loan="lai" /><i>%/năm</i></span></div>
+            <div class="h"><label id="pa-lai-l" for="pa-lai">Lãi suất (%/năm)</label><input id="pa-lai" type="text" inputmode="decimal" autocomplete="off" value={c.laiNhanh.toLocaleString('vi-VN')} data-loan="lai" /></div>
             <div class="cs">{LAI.map((v) => <button type="button" data-set="lai" data-val={v} aria-pressed={v === c.laiNhanh ? 'true' : 'false'}>{v.toLocaleString('vi-VN')}%</button>)}</div>
           </div>
           <div class="pa-lf" role="group" aria-labelledby="pa-nam-l">
-            <div class="h"><label id="pa-nam-l" for="pa-nam">Thời gian vay</label><span class="in"><input id="pa-nam" type="number" inputmode="numeric" min="1" max="35" step="1" value={c.soNam} data-loan="nam" /><i>năm</i></span></div>
+            <div class="h"><label id="pa-nam-l" for="pa-nam">Kỳ hạn (năm)</label><input id="pa-nam" type="text" inputmode="numeric" autocomplete="off" value={c.soNam} data-loan="nam" /></div>
             <div class="cs">{NAM.map((v) => <button type="button" data-set="nam" data-val={v} aria-pressed={v === c.soNam ? 'true' : 'false'}>{v}</button>)}</div>
           </div>
+          <p class="pa-ln">*Thuê ròng đã trừ tháng trống, sửa chữa, môi giới, bảo hiểm, thuế (như công cụ đầy đủ).</p>
         </div>
       </div>
     </div>
@@ -84,6 +85,7 @@ const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
     const LIM = { lai: [0, 25], nam: [1, 35] } as const;
     const loan: { lai: number; nam: number } = { lai: cfs.laiNhanh, nam: cfs.soNam, ...JSON.parse(sessionStorage.getItem('mrt-quiz-vay') || '{}') };
     const loanChanged = () => loan.lai !== cfs.laiNhanh || loan.nam !== cfs.soNam;
+    const vn = (x: number) => x.toLocaleString('vi-VN');
     const loanInput = (k: 'lai' | 'nam') => root.querySelector<HTMLInputElement>(`[data-loan="${k}"]`)!;
     function recalc() {
       projects.forEach((p) => {
@@ -178,15 +180,15 @@ const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
     });
     root.querySelectorAll<HTMLElement>('[data-set]').forEach((b) => b.addEventListener('click', () => {
       const k = b.dataset.set as 'lai' | 'nam';
-      loanInput(k).value = b.dataset.val!;
+      loanInput(k).value = vn(Number(b.dataset.val));
       setLoan(k, Number(b.dataset.val));
     }));
     (['lai', 'nam'] as const).forEach((k) => {
       const el = loanInput(k);
-      el.value = String(loan[k]);
+      el.value = vn(loan[k]);
       // đang gõ dở (ô trống) thì giữ số cũ; rời ô thì hiện lại đúng số đang tính
-      el.addEventListener('input', () => { if (el.value !== '' && Number.isFinite(el.valueAsNumber)) setLoan(k, el.valueAsNumber); });
-      el.addEventListener('change', () => { el.value = String(loan[k]); });
+      el.addEventListener('input', () => { const x = parseFloat(el.value.replace(',', '.')); if (Number.isFinite(x)) setLoan(k, x); });
+      el.addEventListener('change', () => { el.value = vn(loan[k]); });
     });
     if (loanChanged()) recalc();
     renderQuiz();

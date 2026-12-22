@@ -159,12 +159,26 @@ content:
               values:
                 - { value: link, label: Liên kết thường }
                 - { value: hub, label: Bảng sổ 4 Hub khu vực }
+                - { value: goc-nhin, label: Bảng sổ chuyên mục Góc nhìn }
           - { name: href, label: Đường dẫn (ví dụ /goc-nhin/, để trống nếu là bảng sổ Hub), type: string }
           - name: icon
             label: Biểu tượng
             type: select
             required: true
-            options: { values: [home, book, pin, search, calc, doc, building, chart, compass, key] }
+            options: { values: [home, book, pin, search, calc, doc, building, chart, compass, key, eye, mapPin] }
+          - name: children
+            label: Mục con (có mục con thì bấm vào sẽ sổ ra)
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Tên, type: string, required: true }
+              - { name: desc, label: Dòng mô tả ngắn, type: string, required: true }
+              - { name: href, label: Đường dẫn, type: string, required: true }
+              - name: icon
+                label: Biểu tượng
+                type: select
+                required: true
+                options: { values: [home, book, pin, search, calc, doc, building, chart, compass, key] }
       - { name: headerCta, label: Chữ nút vàng đầu trang (mở Zalo), type: string, required: true }
       - name: drawerExtra
         label: Mục thêm trong menu 3 gạch (điện thoại)

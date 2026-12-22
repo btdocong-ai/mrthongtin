@@ -5,8 +5,7 @@ import Icon from '@/components/chung/Icon.astro';
 import ProjectCard from '@/components/du-an/ProjectCard.astro';
 import { routes } from '@/lib/routes';
 import { links } from '@/lib/site';
-import PhanTichThucTe from '@/components/bai-viet/PhanTichThucTe.astro';
-import { getDuAnList, getKhuList, getBaiPhanTichList } from '@/lib/data';
+import { getDuAnList, getKhuList } from '@/lib/data';
 import { TAM_TIEN, TAM_TIEN_LABEL, STATUS_LABEL, LOAI_HINH, TINH_TRANG, tamTienOf } from '@/lib/labels';
 
 const projects = await getDuAnList();
@@ -16,7 +15,6 @@ const has = (f: (p: (typeof projects)[number]) => boolean) => projects.some(f);
 type P = (typeof projects)[number];
 const cnt = (f: (p: P) => boolean) => projects.filter(f).length;
 const giaOf = (p: P) => (p.data.priceFrom == null ? 'cap-nhat' : tamTienOf(p.data.priceFrom));
-const bpt = await getBaiPhanTichList();
 const loaiOpts = LOAI_HINH.filter((t) => has((p) => p.data.types.includes(t))).map((t) => [t, t, cnt((p) => p.data.types.includes(t))] as [string, string, number]);
 const giaOpts = ([...TAM_TIEN.map((t) => [t, TAM_TIEN_LABEL[t]]), ['cap-nhat', 'Đang cập nhật']] as [string, string][]).map(([v, l]) => [v, l, cnt((p) => giaOf(p) === v)] as [string, string, number]).filter((o) => o[2] > 0);
 const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s) => [s, STATUS_LABEL[s], cnt((p) => p.data.status === s)] as [string, string, number]);
@@ -138,8 +136,6 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
     </div>
 
   </div>
-
-  <PhanTichThucTe posts={bpt} />
 </BaseLayout>
 
 <script>

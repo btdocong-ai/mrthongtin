@@ -68,7 +68,7 @@ export async function readingPathFor(p: DuAn) {
     { kind: 'Hồ sơ dự án', title: `Hồ sơ ${p.data.name}: bảng giá và dòng tiền`, href: routes.duAn(p.data.slug) },
     cmp
       ? { kind: 'So sánh', title: cmp.data.title, href: routes.baiPhanTich(cmp.data.slug), minutes: cmp.data.readingTime }
-      : { kind: 'So sánh', title: 'Bài phân tích dự án', href: routes.baiPhanTichList() },
+      : { kind: 'So sánh', title: 'Phân tích thực tế', href: routes.baiPhanTichList() },
     { kind: 'Hub khu vực', title: khu ? `Hub ${khu.data.name}: hạ tầng và giá theo quý` : 'Hub khu vực', href: routes.hub(p.data.khu.id as KhuSlug) },
     (() => {
       const gia = p.data.sampleUnitPrice ?? p.data.priceFrom;
