@@ -123,7 +123,7 @@ a.pa-row:hover{border-color:rgba(224,180,66,.6)}
   .tab-menu-sm{width:350px}
 }
 @media (max-width:760px){.tb-sheet{max-height:70vh;overflow:auto}}
-.tb-dd:focus-within .tb-sheet-1,.tb-dd.open .tb-sheet-1{grid-template-columns:minmax(0,1fr)}
+.tb-dd.open .tb-sheet-1{grid-template-columns:minmax(0,1fr)}
 
 /* ===== Thanh lọc Tra cứu dự án: 5 nút thả xuống trên một hàng ===== */
 .pf{padding:12px 0}

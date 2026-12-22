@@ -2,8 +2,11 @@
 import Icon from '@/components/chung/Icon.astro';
 import { getNav } from '@/lib/nav';
 const nav = await getNav(Astro.url.pathname);
+const on = nav.main.findIndex((m) => m.active);
 ---
-<nav class="tabbar" aria-label="Chuyên mục chính (điện thoại)">
+{/* Viên nang như menu bản web: nền xám, viên trắng (.tb-ind) trượt sang mục được bấm (anh chốt 22/12/2026) */}
+<nav class="tabbar" aria-label="Chuyên mục chính (điện thoại)" data-tabbar data-on={on} style={`--n:${nav.main.length};--i:${Math.max(on, 0)}`}>
+  <span class:list={["tb-ind", { off: on < 0 }]} aria-hidden="true"></span>
   {nav.main.map((m) =>
     m.type === 'hub' ? (
       <div class="tb-dd" data-dd>
@@ -16,7 +19,7 @@ const nav = await getNav(Astro.url.pathname);
             {h.groupStart && <span class="hub-grp" role="presentation">{h.group}</span>}
             <a href={h.href} role="menuitem" aria-current={h.active ? 'page' : undefined}>
               <span class="ico"><Icon name={h.slug} /></span>
-              <span><b>{h.name}</b><small>{h.districts}</small></span>
+              <span><b>{h.name}</b></span>
             </a>
           </>))}
         </div>
@@ -30,14 +33,13 @@ const nav = await getNav(Astro.url.pathname);
           <p class="tb-sheet-h">{m.label}</p>
           <a class="tb-sheet-all" href={nav.gocNhinAllHref} role="menuitem" aria-current={nav.gocNhinAllActive ? 'page' : undefined}>
             <span class="ico"><Icon name="eye" /></span>
-            <span><b>Tất cả Góc nhìn</b><small>{nav.gocNhinAllCount} bài phân tích bằng số liệu</small></span>
+            <span><b>Tất cả Góc nhìn</b></span>
           </a>
           {nav.gocNhinTopics.map((t) => (
             <a href={t.href} role="menuitem" aria-current={t.active ? 'page' : undefined}>
               <span class="ico"><Icon name={t.icon} /></span>
               <span>
                 <b>{t.title}{t.isNew && <span class="tab-menu-new">Mới</span>}</b>
-                <small>{t.count} bài viết</small>
               </span>
             </a>
           ))}
@@ -53,7 +55,7 @@ const nav = await getNav(Astro.url.pathname);
           {m.children.map((c) => (
             <a href={c.href} role="menuitem" aria-current={c.active ? 'page' : undefined}>
               <span class="ico"><Icon name={c.icon} /></span>
-              <span><b>{c.label}</b><small>{c.desc}</small></span>
+              <span><b>{c.label}</b></span>
             </a>
           ))}
         </div>
@@ -63,3 +65,27 @@ const nav = await getNav(Astro.url.pathname);
     ),
   )}
 </nav>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-tabbar]');
+  const ind = bar?.querySelector<HTMLElement>('.tb-ind');
+  if (bar && ind) {
+    const items = [...bar.children].filter((el) => el !== ind) as HTMLElement[];
+    const home = Number(bar.dataset.on);
+    const move = (i: number) => {
+      ind.classList.toggle('off', i < 0);
+      if (i >= 0) bar.style.setProperty('--i', String(i));
+      items.forEach((el, k) => el.classList.toggle('is-on', k === i));
+    };
+    // Bảng sổ đang mở thì viên trắng đứng ở mục đó, đóng bảng thì về mục của trang
+    const sync = () => { const i = items.findIndex((el) => el.classList.contains('open')); move(i >= 0 ? i : home); };
+    const mo = new MutationObserver(sync);
+    items.forEach((el, k) => {
+      if (el.matches('[data-dd]')) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+      else el.addEventListener('click', () => move(k));
+    });
+    window.addEventListener('pageshow', sync); // bấm Quay lại: về đúng mục của trang
+    sync();
+    bar.classList.add('js');
+  }
+</script>
