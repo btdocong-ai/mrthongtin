@@ -3,9 +3,8 @@
  * Trang chủ · Phương án A "Bắt đầu từ con số của anh chị": 3 câu (tầm tiền, mục đích, khu vực), bỏ qua được,
  * kết quả 3 dự án hợp tầm tiền kèm dòng tiền ở 2 mức vay 65% và 50%. Câu trả lời lưu sessionStorage để
  * các form tư vấn gửi kèm (anh biết khách trước khi gọi).
+ * Khách chọn được lãi suất và thời gian vay (mặc định theo settings.cashflow), dòng tiền tính lại ngay trên trình duyệt.
  */
-import Avatar from '@/components/chung/Avatar.astro';
-import Signature from '@/components/chung/Signature.astro';
 import { getDuAnList, getKhuList, projectCashflow } from '@/lib/data';
 import { tamTienOf, TAM_TIEN, TAM_TIEN_LABEL, MUC_DICH, MUC_DICH_LABEL, STATUS_LABEL } from '@/lib/labels';
 import { settings } from '@/lib/site';
@@ -16,7 +15,7 @@ const data = projects.map((p) => {
   const a = projectCashflow(p, 65), b = projectCashflow(p, 50);
   return {
     slug: p.data.slug, name: p.data.name, khu: p.data.khu.id, district: p.data.district, status: STATUS_LABEL[p.data.status].toLowerCase(),
-    gia: a.gia, tam: tamTienOf(a.gia), gates: p.data.gates, img: p.data.gallery.find((g) => g.image)?.image ?? '',
+    gia: a.gia, thue: a.thue, tam: tamTienOf(a.gia), gates: p.data.gates, img: p.data.gallery.find((g) => g.image)?.image ?? '',
     cf65: a.dongTien, cf50: b.dongTien, tra65: a.tra, tra50: b.tra, von65: a.tienMat, von50: b.tienMat, nam65: a.namDuong, nam50: b.namDuong,
   };
 });
@@ -27,11 +26,12 @@ const questions = [
 ];
 const khuName = Object.fromEntries(khu.map((k) => [k.data.slug, k.data.name]));
 const c = settings.cashflow;
+const LAI = [...new Set([6.5, 7.5, c.laiNhanh, 10])].sort((a, b) => a - b);
+const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
 ---
-<div class="pa-hero" data-quiz data-projects={JSON.stringify(data)} data-questions={JSON.stringify(questions)} data-khu={JSON.stringify(khuName)}>
+<div class="pa-hero" data-quiz data-projects={JSON.stringify(data)} data-questions={JSON.stringify(questions)} data-khu={JSON.stringify(khuName)} data-cf-settings={JSON.stringify(c)}>
   <div class="wrap in">
     <div class="l">
-      <span class="eyebrow">Trang chủ</span>
       <h1>Bắt đầu từ <em>con số của anh chị</em>, không phải từ dự án</h1>
       <p class="lede">Trả lời 3 câu, mất khoảng 20 giây. Trang đổi theo đúng tầm tiền và mục đích của anh chị, kèm dòng tiền tính sẵn.</p>
       <div class="pa-quiz bento">
@@ -44,16 +44,24 @@ const c = settings.cashflow;
           </div>
           <button type="button" class="btn btn-text" data-skip style="margin-top:10px">Bỏ qua câu này →</button>
         </div>
+        <div class="pa-loan">
+          <div class="pa-lf" role="group" aria-labelledby="pa-lai-l">
+            <div class="h"><label id="pa-lai-l" for="pa-lai">Lãi suất vay</label><span class="in"><input id="pa-lai" type="number" inputmode="decimal" min="0" max="25" step="0.1" value={c.laiNhanh} data-loan="lai" /><i>%/năm</i></span></div>
+            <div class="cs">{LAI.map((v) => <button type="button" data-set="lai" data-val={v} aria-pressed={v === c.laiNhanh ? 'true' : 'false'}>{v.toLocaleString('vi-VN')}%</button>)}</div>
+          </div>
+          <div class="pa-lf" role="group" aria-labelledby="pa-nam-l">
+            <div class="h"><label id="pa-nam-l" for="pa-nam">Thời gian vay</label><span class="in"><input id="pa-nam" type="number" inputmode="numeric" min="1" max="35" step="1" value={c.soNam} data-loan="nam" /><i>năm</i></span></div>
+            <div class="cs">{NAM.map((v) => <button type="button" data-set="nam" data-val={v} aria-pressed={v === c.soNam ? 'true' : 'false'}>{v}</button>)}</div>
+          </div>
+        </div>
       </div>
     </div>
     <div class="r">
       <div class="pa-res">
         <div class="hd"><span class="pa-live"><i></i>Kết quả xem trước</span><span class="ch" data-chip>Chưa chọn</span></div>
         <h3>3 dự án hợp tầm tiền của anh chị</h3>
-        <p class="pa-note">Căn mẫu, lãi {c.laiNhanh.toLocaleString('vi-VN')}%, vay {c.soNam} năm. Dòng tiền là tiền thuê ròng trừ khoản trả ngân hàng mỗi tháng.</p>
         <div data-rows></div>
         <div class="pa-more" data-more></div>
-        <div class="pa-say"><Avatar size={56} /><div><b>Nhận định của {settings.author.name}</b><p data-say>Trả lời 3 câu bên trái, tôi gợi ý dự án và mức vay an toàn cho đúng trường hợp của anh chị.</p><Signature /></div></div>
       </div>
     </div>
   </div>
@@ -61,7 +69,8 @@ const c = settings.cashflow;
 
 <script>
   import { fmtTr, fmtTyFromTr, fmtNum } from '@/lib/cashflow';
-  type P = { slug: string; name: string; khu: string; district: string; status: string; gia: number; tam: string; gates: { phapLy: number; haTang: number; dongTien: number }; img: string; cf65: number; cf50: number; tra65: number; tra50: number; von65: number; von50: number; nam65: number | null; nam50: number | null };
+  import { quickCashflow, type CashflowSettings } from '@/lib/cashflow-v3';
+  type P = { slug: string; name: string; khu: string; district: string; status: string; gia: number; thue: number; tam: string; gates: { phapLy: number; haTang: number; dongTien: number }; img: string; cf65: number; cf50: number; tra65: number; tra50: number; von65: number; von50: number; nam65: number | null; nam50: number | null };
   type Q = { key: 'tam' | 'md' | 'khu'; title: string; q: string; opts: { v: string; b: string; s: string }[] };
   const root = document.querySelector<HTMLElement>('[data-quiz]');
   if (root) {
@@ -70,6 +79,34 @@ const c = settings.cashflow;
     const khuName: Record<string, string> = JSON.parse(root.dataset.khu!);
     const $ = (s: string) => root.querySelector<HTMLElement>(s)!;
     const ans: Record<string, string> = JSON.parse(sessionStorage.getItem('mrt-quiz') || '{}');
+    // Lãi suất và thời gian vay khách chọn: tính lại dòng tiền 2 mức vay cho mọi dự án
+    const cfs = JSON.parse(root.dataset.cfSettings!) as CashflowSettings;
+    const LIM = { lai: [0, 25], nam: [1, 35] } as const;
+    const loan: { lai: number; nam: number } = { lai: cfs.laiNhanh, nam: cfs.soNam, ...JSON.parse(sessionStorage.getItem('mrt-quiz-vay') || '{}') };
+    const loanChanged = () => loan.lai !== cfs.laiNhanh || loan.nam !== cfs.soNam;
+    const loanInput = (k: 'lai' | 'nam') => root.querySelector<HTMLInputElement>(`[data-loan="${k}"]`)!;
+    function recalc() {
+      projects.forEach((p) => {
+        const a = quickCashflow(cfs, p.gia, 65, loan.lai, loan.nam, p.thue), b = quickCashflow(cfs, p.gia, 50, loan.lai, loan.nam, p.thue);
+        Object.assign(p, { cf65: a.dongTien, cf50: b.dongTien, tra65: a.tra, tra50: b.tra, nam65: a.namDuong, nam50: b.namDuong });
+      });
+      root!.querySelectorAll<HTMLElement>('[data-set]').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.val) === loan[b.dataset.set as 'lai' | 'nam'])));
+    }
+    let loanTracked = false;
+    function setLoan(k: 'lai' | 'nam', v: number) {
+      const x = Math.min(LIM[k][1], Math.max(LIM[k][0], v));
+      loan[k] = k === 'nam' ? Math.round(x) : x;
+      sessionStorage.setItem('mrt-quiz-vay', JSON.stringify(loan));
+      recalc();
+      saveAnswers();
+      renderRes();
+      if (!loanTracked) { loanTracked = true; (window as any).mrtTrack?.('cashflow_interact', { field: 'quiz', page_path: location.pathname }); }
+    }
+    function saveAnswers() {
+      const parts = qs.filter((q) => q.key in ans).map((q) => `${q.title}: ${label(q, ans[q.key])}`);
+      if (loanChanged()) parts.push(`Tính với lãi ${fmtNum(loan.lai)}%, vay ${loan.nam} năm`);
+      sessionStorage.setItem('mrt-answers', parts.join(' · '));
+    }
     let cur = qs.findIndex((q) => !(q.key in ans));
     const label = (q: Q, v: string) => (v === '' ? 'Bỏ qua' : v === 'chua-biet' ? 'Chưa biết khu nào' : q.opts.find((o) => o.v === v)?.b ?? v);
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
@@ -104,7 +141,7 @@ const c = settings.cashflow;
       }
       $('[data-edit]') && root!.querySelectorAll<HTMLElement>('[data-edit]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); cur = qs.findIndex((q) => q.key === a.dataset.edit); renderQuiz(); }));
       sessionStorage.setItem('mrt-quiz', JSON.stringify(ans));
-      sessionStorage.setItem('mrt-answers', qs.filter((q) => q.key in ans).map((q) => `${q.title}: ${label(q, ans[q.key])}`).join(' · '));
+      saveAnswers();
       renderRes();
     }
     function renderRes() {
@@ -122,11 +159,6 @@ const c = settings.cashflow;
         $('[data-more]').innerHTML = `<div class="pa-sub"><span>Nên vay bao nhiêu? Ví dụ căn ${fmtNum(t.gia)} tỷ</span></div>
           <div class="pa-vcs"><div class="pa-vc${t.cf65 >= 0 ? ' on' : ''}"><div class="t"><b>Vay 65%</b></div><dl><div><dt>Vốn tự có</dt><dd>${fmtTyFromTr(t.von65)}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(t.tra65)}/tháng</dd></div><div><dt>Dòng tiền dương</dt><dd class="${t.nam65 === 1 ? 'pos' : 'neg'}">${t.nam65 === 1 ? 'ngay năm đầu' : t.nam65 ? `từ năm thứ ${t.nam65}` : 'chưa dương'}</dd></div></dl></div>
           <div class="pa-vc${t.cf65 < 0 ? ' on' : ''}"><div class="t"><b>Vay 50%</b>${t.cf65 < 0 ? '<span class="tg">Tôi gợi ý</span>' : ''}</div><dl><div><dt>Vốn tự có</dt><dd>${fmtTyFromTr(t.von50)}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(t.tra50)}/tháng</dd></div><div><dt>Dòng tiền dương</dt><dd class="${t.nam50 === 1 ? 'pos' : 'neg'}">${t.nam50 === 1 ? 'ngay năm đầu' : t.nam50 ? `từ năm thứ ${t.nam50}` : 'chưa dương'}</dd></div></dl></div></div>`;
-        const negAll = top.every((p) => p.cf65 < 0);
-        const best = [...top].sort((a, b) => b.cf50 - a.cf50)[0];
-        $('[data-say]').textContent = Object.keys(ans).length === 0
-          ? 'Trả lời 3 câu bên trái, tôi gợi ý dự án và mức vay an toàn cho đúng trường hợp của anh chị.'
-          : `${negAll ? `Vay 65% thì cả ${top.length} căn đều phải bù hằng tháng.` : 'Có căn đã tự nuôi được khoản vay 65%.'} Nếu anh chị chuẩn bị được 50% vốn, ${best.name} là lựa chọn tôi ưu tiên${ans.md === 'de-o' ? ' cho gia đình ở thật' : ''}.`;
       }
       document.dispatchEvent(new CustomEvent('mrt:quiz', { detail: { ...ans } }));
     }
@@ -144,6 +176,19 @@ const c = settings.cashflow;
         renderQuiz();
       }
     });
+    root.querySelectorAll<HTMLElement>('[data-set]').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.set as 'lai' | 'nam';
+      loanInput(k).value = b.dataset.val!;
+      setLoan(k, Number(b.dataset.val));
+    }));
+    (['lai', 'nam'] as const).forEach((k) => {
+      const el = loanInput(k);
+      el.value = String(loan[k]);
+      // đang gõ dở (ô trống) thì giữ số cũ; rời ô thì hiện lại đúng số đang tính
+      el.addEventListener('input', () => { if (el.value !== '' && Number.isFinite(el.valueAsNumber)) setLoan(k, el.valueAsNumber); });
+      el.addEventListener('change', () => { el.value = String(loan[k]); });
+    });
+    if (loanChanged()) recalc();
     renderQuiz();
   }
 </script>

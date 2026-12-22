@@ -46,6 +46,22 @@
 .pa-unk .ico svg{width:20px;height:20px}
 .pa-unk .tx{flex:1}
 .pa-unk>svg{flex:none;width:18px;height:18px;color:var(--gold-ink)}
+/* Lãi suất và thời gian vay trong thẻ 3 câu hỏi (22/12/2026) */
+.pa-loan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding-top:14px;border-top:1px solid var(--line)}
+.pa-lf{min-width:0;display:flex;flex-direction:column;gap:8px}
+.pa-lf .h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pa-lf label{font:700 14px/1.2 var(--f-head);color:var(--navy)}
+.pa-lf .in{display:flex;align-items:center;gap:6px}
+.pa-lf .in i{font-style:normal;font-size:12.5px;color:var(--muted)}
+.pa-lf input{width:64px;height:44px;padding:0 6px;border-radius:12px;border:1px solid var(--line-2);background:#fff;color:var(--navy);font:700 16px/1 var(--f-head);text-align:center;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield}
+.pa-lf input::-webkit-inner-spin-button,.pa-lf input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.pa-lf input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(200,155,43,.18)}
+.pa-lf .cs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.pa-lf .cs button{min-height:44px;padding:0;border-radius:12px;border:1px solid var(--line-2);background:#fff;color:var(--ink-2);font:700 13.5px/1 var(--f-head);cursor:pointer;transition:border-color .15s,background .15s}
+.pa-lf .cs button:hover{border-color:var(--gold)}
+.pa-lf .cs button[aria-pressed="true"]{background:var(--gold-tint);border-color:var(--gold);color:var(--navy)}
+.pa-lf .cs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (max-width:760px){.pa-loan{grid-template-columns:minmax(0,1fr);gap:14px}}
 .pa-res{background:var(--surface);color:var(--ink-2);border:2px solid var(--gold);box-shadow:var(--shadow-pop);border-radius:var(--r-bento);padding:26px;margin-top:8px;flex:1;display:flex;flex-direction:column}
 .pa-res .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .pa-live{display:inline-flex;align-items:center;gap:8px;font:700 12px/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink)}
@@ -54,7 +70,6 @@
 .pa-live.g i{background:var(--pos);box-shadow:0 0 0 4px rgba(21,128,61,.15)}
 .pa-res .ch{font:600 12px/1 var(--f-head);padding:7px 10px;border-radius:var(--r-pill);background:var(--mist);border:1px solid var(--line-2);color:var(--ink)}
 .pa-res h3{color:var(--navy);font-size:22px;margin:16px 0 6px}
-.pa-note{font-size:13px;color:var(--slate);margin-bottom:14px}
 .pa-row{display:grid;grid-template-columns:72px 1fr auto;gap:14px;align-items:center;padding:12px;border-radius:18px;background:var(--mist);border:1px solid var(--line-2);margin-top:10px}
 .pa-row.top{background:var(--gold-tint);border-color:var(--gold)}
 .pa-th{aspect-ratio:1;border-radius:12px}
@@ -68,10 +83,6 @@
 .pa-row .cf b{font:800 16px/1 var(--f-head);font-variant-numeric:tabular-nums}
 .pa-res .neg{color:var(--neg)}
 .pa-res .pos{color:var(--pos)}
-.pa-say{display:flex;gap:14px;margin-top:auto;padding:16px;border-radius:18px;background:var(--mist);border:1px solid var(--line-2)}
-.pa-say b{color:var(--navy);font:700 14px/1.3 var(--f-head)}
-.pa-say p{font-size:14px;line-height:1.55;margin:4px 0 2px;color:var(--ink-2)}
-.pa-say .sig{color:var(--gold-ink);font-size:26px}
 .pa-paths{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .pa-path{display:flex;flex-direction:column;gap:10px}
 .pa-path p{font-size:15px;color:var(--ink-2);flex:1}
@@ -86,7 +97,7 @@
 .pa-cta{background:var(--surface);border:2px solid var(--gold);border-radius:var(--r-bento);padding:28px;box-shadow:var(--shadow-pop)}
 .pa-cta h3{font-size:22px;margin:14px 0 8px}
 .pa-cta p{font-size:15px;color:var(--ink-2);margin-bottom:18px}
-.pa-more{margin:18px 0 18px}
+.pa-more{margin:18px 0 0}
 .pa-sub{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 10px}
 .pa-sub span{font:700 12px/1.3 var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
 .pa-sub small{font-size:12px;color:var(--muted)}
@@ -211,7 +222,6 @@
   .pa-bars li{grid-template-columns:1fr 54px;gap:6px 10px}
   .pa-bars .n{grid-column:1/-1}
   .pa-bars .tr{grid-column:1}
-  .pa-say{margin-top:18px}
   .fx-top{flex-direction:column;align-items:flex-start}
   .fx-top h1{font-size:26px}
   .fx-chips{justify-content:flex-start}
