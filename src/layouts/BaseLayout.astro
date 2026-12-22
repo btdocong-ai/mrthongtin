@@ -100,5 +100,35 @@ const org = {
     <FabCallZalo />
     <TabBar />
     <SearchOverlay />
+    <script>
+      // Link do JS vẽ ra sau (kết quả 3 câu hỏi, danh sách công cụ, bộ lọc…): Astro chỉ quét link lúc mở trang nên tự theo dõi thêm
+      import { prefetch } from 'astro:prefetch';
+      const io = new IntersectionObserver((es) => es.forEach((e) => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        prefetch((e.target as HTMLAnchorElement).href);
+      }));
+      const watch = (n: Node) => {
+        if (!(n instanceof Element)) return;
+        const list = n.matches('a[href]') ? [n] : [...n.querySelectorAll('a[href]')];
+        list.filter((a) => !a.hasAttribute('download') && a.getAttribute('data-astro-prefetch') !== 'false').forEach((a) => io.observe(a));
+      };
+      new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(watch))).observe(document.getElementById('main')!, { childList: true, subtree: true });
+      // HTML của trang kế tiếp tải ngầm xong thì tải luôn CSS riêng của trang đó (không có thì chữ vẫn phải chờ CSS mới hiện)
+      const seen = new Set([...document.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute('href')));
+      const css = async (url: string) => {
+        const html = await (await fetch(url, { cache: 'force-cache', priority: 'low' } as RequestInit)).text();
+        for (const [, href] of html.matchAll(/<link rel="stylesheet" href="(\/_astro\/[^"]+)"/g)) {
+          if (seen.has(href)) continue;
+          seen.add(href);
+          document.head.append(Object.assign(document.createElement('link'), { rel: 'prefetch', as: 'style', href }));
+        }
+      };
+      const doc = (n: Node) => {
+        if (n instanceof HTMLLinkElement && n.rel === 'prefetch' && n.as !== 'style') n.addEventListener('load', () => css(n.href).catch(() => {}), { once: true });
+      };
+      document.head.querySelectorAll('link[rel=prefetch]').forEach(doc);
+      new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach(doc))).observe(document.head, { childList: true });
+    </script>
   </body>
 </html>

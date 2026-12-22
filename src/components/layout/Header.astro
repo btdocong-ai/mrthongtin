@@ -34,7 +34,7 @@ const nav = await getNav(Astro.url.pathname);
               {m.label}<Icon name="chev" class="chev" size={14} />
             </button>
             <div class="tab-menu tab-menu-gn" role="menu" aria-label={m.label}>
-              <a class="tab-menu-all" href={nav.gocNhinAllHref} role="menuitem" aria-current={nav.gocNhinAllActive ? 'page' : undefined}>
+              <a class="tab-menu-all" data-astro-prefetch="load" href={nav.gocNhinAllHref} role="menuitem" aria-current={nav.gocNhinAllActive ? 'page' : undefined}>
                 <span class="ico"><Icon name="eye" /></span>
                 <span><b>Tất cả Góc nhìn Mr.Thông tin</b><small>{nav.gocNhinAllCount} bài phân tích thị trường bằng số liệu</small></span>
                 <Icon name="arrow" class="tab-menu-go" size={16} />
@@ -60,7 +60,7 @@ const nav = await getNav(Astro.url.pathname);
             </button>
             <div class="tab-menu tab-menu-sm" role="menu" aria-label={m.label}>
               {m.children.map((c) => (
-                <a href={c.href} role="menuitem" aria-current={c.active ? 'page' : undefined}>
+                <a data-astro-prefetch="load" href={c.href} role="menuitem" aria-current={c.active ? 'page' : undefined}>
                   <span class="ico"><Icon name={c.icon} /></span>
                   <span><b>{c.label}</b><small>{c.desc}</small></span>
                 </a>
@@ -68,7 +68,7 @@ const nav = await getNav(Astro.url.pathname);
             </div>
           </div>
         ) : (
-          <a href={m.href} aria-current={m.active ? 'page' : undefined}>{m.label}</a>
+          <a data-astro-prefetch="load" href={m.href} aria-current={m.active ? 'page' : undefined}>{m.label}</a>
         ),
       )}
     </nav>

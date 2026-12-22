@@ -11,6 +11,9 @@ export default defineConfig({
   trailingSlash: 'ignore',
   devToolbar: { enabled: false }, // thanh công cụ dev che thanh tab dưới trên điện thoại
   build: { format: 'directory' },
+  // Tải ngầm trang trước khi bấm: link nào hiện trên màn hình thì tải trước HTML của trang đó (ưu tiên thấp,
+  // tự tắt khi mạng 2G hoặc bật tiết kiệm dữ liệu). Mục menu chính tải ngay khi vào web, xem Header.astro.
+  prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   integrations: [
     sitemap({
       // Trang nội bộ và trang chuyển hướng không đưa vào sitemap
