@@ -2,26 +2,23 @@
 /**
  * Thẻ "Về chúng tôi" (gói aboutuscard, anh gửi 22/12/2026), dùng ở /ve-chung-toi/. Không JavaScript.
  * Khác gói gốc: bỏ phần đầu thẻ (logo, slogan) và dải cam kết cuối thẻ (anh chốt 22/12/2026), nút vàng chữ trắng, chữ vàng cỡ nhỏ đổi sang vàng đậm cho dễ đọc,
- * link lấy từ routes / settings (Zalo, ảnh đại diện sửa trong CMS).
+ * link lấy từ routes, ảnh đại diện sửa trong CMS.
  */
 import { routes } from '@/lib/routes';
-import { settings, links } from '@/lib/site';
+import { settings } from '@/lib/site';
 
 export interface Props {
   /** 'warm' = Ngà ấm & Vàng kim (mặc định) | 'navy' = Navy trầm & Vàng kim */
   theme?: 'warm' | 'navy';
   /** Đường dẫn ảnh chân dung thật, ví dụ: '/images/minh-thong-portrait.webp' */
   portraitSrc?: string;
-  /** Link Zalo tư vấn trực tiếp */
-  zaloUrl?: string;
-  /** Link nút phụ (mặc định dẫn tới kho tra cứu dự án) */
+  /** Link cuối thư ngỏ (mặc định dẫn tới kho tra cứu dự án) */
   projectsUrl?: string;
 }
 
 const {
   theme = 'warm',
   portraitSrc = settings.author.avatar,
-  zaloUrl = links.zalo,
   projectsUrl = routes.traCuu(),
 } = Astro.props;
 ---
@@ -145,10 +142,10 @@ const {
 
             <div class="mt-4 space-y-3.5 text-base sm:text-[15px] leading-[1.75] mt-text-body">
               <p>
-                Chào anh chị, tôi là <strong class="font-semibold mt-text-heading">Minh Thông</strong>. Nhiều năm làm nghề trực tiếp tại thị trường bất động sản Hà Nội, Hưng Yên và Bắc Ninh, tôi hiểu rõ cảm giác mệt mỏi của người đi mua nhà hay đầu tư khi đứng giữa ma trận tin đăng: nơi nào cũng khen đẹp, bảng tính nào cũng hứa lời, còn những điểm nghẽn về pháp lý, tiến độ hay áp lực lãi suất thả nổi lại ít khi được nói tới.
+                Chào anh chị, tôi là <strong class="font-semibold mt-text-heading">Minh Thông</strong>. Nhiều năm làm nghề trực tiếp tại thị trường Bất Động Sản Hà Nội và các tỉnh. Tôi hiểu cảm giác mệt mỏi của người đi mua nhà hay đầu tư khi đứng giữa ma trận thông tin: Nơi nào cũng khen đẹp, con số dòng tiền nào cũng như mơ, còn những điểm nghẽn về pháp lý, tiến độ hay áp lực lãi suất thả nổi lại ít khi được nói tới.
               </p>
               <p>
-                Tôi xây dựng <strong class="font-semibold mt-text-heading">mrthongtin.com</strong> không phải để mở thêm một sàn rao vặt. Tôi muốn đây là một <span class="underline decoration-[#C89B2B]/60 underline-offset-4">bàn làm việc mở và tử tế</span> — nơi tôi hệ thống hóa lại dữ liệu dự án, chia sẻ công cụ tự tính dòng tiền chuẩn thực tế và viết ra những góc nhìn thẳng thắn. Dù anh chị có mua qua tôi hay không, tôi vẫn mong anh chị rời khỏi trang web này với sự rõ ràng và an tâm hơn.
+                Tôi xây dựng <strong class="font-semibold mt-text-heading">mrthongtin.com</strong> không phải để mở thêm một sàn đăng tin dự án. Tôi muốn đây là một <span class="underline decoration-[#C89B2B]/60 underline-offset-4">bàn làm việc mở</span>, nơi tôi hệ thống hóa lại dữ liệu dự án thực địa, chia sẻ công cụ tự tính dòng tiền chuẩn thực tế và viết ra những góc nhìn thẳng thắn. Dù anh chị có mua qua tôi hay không, tôi vẫn mong anh chị rời khỏi trang web này với sự rõ ràng và yên tâm hơn.
               </p>
             </div>
           </div>
@@ -179,7 +176,7 @@ const {
                   <div>
                     <h3 class="text-base sm:text-sm font-bold mt-text-heading leading-snug">Kho dữ liệu hơn 220 dự án</h3>
                     <p class="text-sm sm:text-[13px] mt-text-subtle mt-1 leading-relaxed">
-                      Tra cứu nhanh vị trí, mặt bằng giá, pháp lý và tiến độ tại 4 khu Hà Nội và 3 miền Bắc, Trung, Nam — ghi rõ mức xác minh của từng dự án.
+                      Tra cứu nhanh tiến độ được cập nhật thường xuyên, mặt bằng giá, pháp lý tại 4 khu Hà Nội và 3 miền Bắc, Trung, Nam — Ghi rõ mức xác minh của từng dự án.
                     </p>
                   </div>
                 </div>
@@ -200,7 +197,7 @@ const {
                   <div>
                     <h3 class="text-base sm:text-sm font-bold mt-text-heading leading-snug">Công cụ tính dòng tiền chuẩn thực tế</h3>
                     <p class="text-sm sm:text-[13px] mt-text-subtle mt-1 leading-relaxed">
-                      Tự mô phỏng gốc lãi từng tháng, kịch bản hết ân hạn và vùng an toàn tài chính để không bao giờ bị "ngợp" dòng tiền.
+                      Khả năng mô phỏng các kịch bản tài chính trong thực tế. Xác định vùng an toàn tài chính để không bao giờ bị "ngợp" dòng tiền. Cùng hơn 30 bộ công cụ toàn diện hữu ích khác.
                     </p>
                   </div>
                 </div>
@@ -252,7 +249,7 @@ const {
       </div>
     </div>
 
-    <!-- PHẦN CUỐI: Thư ngỏ khung viền vàng kép + Chữ ký SVG Minh Thông + 2 nút hành động -->
+    <!-- PHẦN CUỐI: Thư ngỏ khung viền vàng kép + Chữ ký SVG Minh Thông + link sang kho dự án -->
     <div class="px-5 sm:px-9 lg:px-11 pb-7 sm:pb-10 pt-1">
       <div class="mt-letter-outer-frame">
         <div class="mt-letter-inner-frame">
@@ -281,10 +278,10 @@ const {
           <div class="mt-4 space-y-3 text-base sm:text-[15px] leading-[1.8] mt-text-body">
             <p class="mt-font-serif italic text-lg sm:text-base mt-text-heading">Thưa anh chị,</p>
             <p>
-              Một quyết định mua nhà hay đầu tư bất động sản có thể đồng hành cùng gia đình mình suốt 5 năm, 10 năm hoặc cả một chặng đường dài. Thế nên tôi luôn tin rằng sự tử tế lớn nhất của người làm nghề không phải là thuyết phục anh chị xuống tiền thật nhanh, mà là giúp anh chị nhìn thật rõ cả cơ hội lẫn rủi ro trước khi cầm bút ký.
+              Một quyết định mua nhà hay đầu tư Bất Động Sản có thể đồng hành cùng gia đình mình suốt 5 năm, 10 năm hoặc cả một chặng đường dài. Thế nên tôi luôn tin rằng sự tử tế lớn nhất của người làm nghề không phải là thuyết phục anh chị xuống tiền thật nhanh, mà là giúp anh chị nhìn thật rõ cả cơ hội lẫn rủi ro trước khi cầm bút ký.
             </p>
             <p>
-              Bất cứ khi nào anh chị cần một góc nhìn khách quan, một bảng tính dòng tiền sát thực tế hay đơn giản là một cuộc trò chuyện thẳng thắn về khu vực mình quan tâm, tôi luôn sẵn lòng lắng nghe — chân thành, minh bạch và hoàn toàn không áp lực.
+              Bất cứ khi nào anh chị cần một góc nhìn khách quan, một bảng tính dòng tiền sát thực tế. Hay đơn giản là một cuộc trò chuyện thẳng thắn, vui vẻ về khu vực mình quan tâm. Tôi luôn sẵn lòng lắng nghe - Chân thành, minh bạch và hoàn toàn không chút áp lực.
             </p>
           </div>
 
@@ -304,9 +301,8 @@ const {
               </svg>
             </div>
 
-            <!-- Hành động: 1 nút chính gọn + 1 link chữ (anh chốt 22/12/2026) -->
+            <!-- Hành động: chỉ còn 1 link chữ, bỏ nút Zalo (anh chốt 23/12/2026) -->
             <div class="mt-cta">
-              <a class="mt-cta-main" href={zaloUrl} target="_blank" rel="noopener noreferrer" data-zalo>Trò chuyện cùng Minh Thông</a>
               <a class="mt-cta-link" href={projectsUrl}>
                 Khám phá dự án &amp; công cụ
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
@@ -324,18 +320,15 @@ const {
     font-family: 'Playfair Display', Georgia, serif;
   }
 
-  .mt-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; }
-  .mt-cta-main, .mt-cta-link { position: relative; display: inline-flex; align-items: center; font: 600 13.5px/1 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif; text-decoration: none; white-space: nowrap; }
-  .mt-cta-main { height: 40px; padding: 0 20px; border-radius: 999px; background: #C89B2B; color: #fff; transition: background .15s; }
-  .mt-cta-main::after { content: ''; position: absolute; inset: -2px 0; } /* vùng bấm đủ 44px */
-  .mt-cta-main:hover { background: #B8891F; }
+  .mt-cta { display: flex; }
+  .mt-cta-link { display: inline-flex; align-items: center; font: 600 13.5px/1 'Plus Jakarta Sans', 'Be Vietnam Pro', sans-serif; text-decoration: none; white-space: nowrap; }
   .mt-cta-link { height: 44px; gap: 6px; color: #0F172A; }
   .mt-cta-link svg { color: #C89B2B; transition: transform .15s; }
   .mt-cta-link:hover svg { transform: translateX(3px); }
   .mt-cta a:focus-visible { outline: 2px solid #C89B2B; outline-offset: 3px; }
   .mt-about-card[data-about-theme='navy'] .mt-cta-link { color: #FDFBF7; }
   @media (max-width: 760px) { .mt-cta { display: none; } } /* mobile đã có nút Gọi, Zalo nổi và thanh menu dưới (anh chốt 22/12/2026) */
-  @media (prefers-reduced-motion: reduce) { .mt-cta-main, .mt-cta-link svg { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .mt-cta-link svg { transition: none; } }
 
   .mt-gold-top-accent {
     height: 4px;
