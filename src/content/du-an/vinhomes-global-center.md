@@ -4,7 +4,9 @@ name: Vinhomes Global Center
 khu: khu-nam
 district: Thường Tín
 province: Hà Nội
-address: Khu vực phía Nam Hà Nội (Thanh Trì / Thường Tín — cần đối chiếu ranh giới quy hoạch chính thức)
+address: >-
+  Khu vực phía Nam Hà Nội (Thanh Trì / Thường Tín — cần đối chiếu ranh giới quy
+  hoạch chính thức)
 developer: Vinhomes (Vingroup)
 types:
   - Chung cư
@@ -15,27 +17,47 @@ status: sap
 priceFrom: 2.5
 priceTo: 18
 pricePerM2: 165
-handover: "Dự kiến SVĐ T7/2027 · Toàn bộ siêu dự án Q4/2036"
-scale: Quy mô đại đô thị (dự kiến hàng trăm ha gồm thấp tầng, cao tầng & tổ hợp thương mại — đang hoàn thiện quy hoạch chi tiết)
+handover: Dự kiến SVĐ T7/2027 · Toàn bộ siêu dự án Q4/2036
+scale: >-
+  Quy mô đại đô thị (dự kiến hàng trăm ha gồm thấp tầng, cao tầng & tổ hợp
+  thương mại — đang hoàn thiện quy hoạch chi tiết)
 area: 9.171 ha
-density: ""
+density: Chưa công bố
 legal: Sổ hồng lâu dài (đất ở)
+gates:
+  phapLy: 5
+  haTang: 5
+  dongTien: 2
 serviceFee: 14000
-progressNote: "Tính đến 17/12/2026: xong 8 siêu trụ 72 m, 4 khán đài SVĐ lên tầng 5, đang lắp giàn thép đỉnh trụ chuẩn bị nâng mái; 30.000 công nhân thi công 3 ca 4 kíp."
+pros:
+  - >-
+    Tầm vóc siêu đô thị quy hoạch ~9.171 ha (Sport Core 520 ha, SVĐ 135.000 chỗ,
+    Safari, TOD Ga Ngọc Hồi)
+  - >-
+    Nút giao 5 trục huyết mạch (QL1A, Pháp Vân, Vành đai 3.5–4, QL21) tạo cực
+    tăng trưởng mới phía Nam
+cons:
+  - >-
+    Mới ở giai đoạn quy hoạch dài hạn (2026–2032+), chưa có sản phẩm mở bán,
+    bảng giá hay pháp lý chi tiết
+  - Tên gọi rất dễ nhầm lẫn với Vinhomes Global Gate (Đông Anh)
+  - >-
+    Rủi ro tiến độ giải phóng mặt bằng quy mô cực lớn, không phù hợp dòng vốn
+    ngắn hạn
+progressNote: >-
+  Tính đến 17/12/2026: xong 8 siêu trụ 72 m, 4 khán đài SVĐ lên tầng 5, đang lắp
+  giàn thép đỉnh trụ chuẩn bị nâng mái; 30.000 công nhân thi công 3 ca 4 kíp.
 gallery:
   - image: https://img.mrthongtin.com/du-an/vinhomes-global-center.webp
     label: Phối cảnh
     alt: Phối cảnh dự án Vinhomes Global Center
 updated: 2026-12-21
-pros:
-  - "Tầm vóc siêu đô thị quy hoạch ~9.171 ha (Sport Core 520 ha, SVĐ 135.000 chỗ, Safari, TOD Ga Ngọc Hồi)"
-  - "Nút giao 5 trục huyết mạch (QL1A, Pháp Vân, Vành đai 3.5–4, QL21) tạo cực tăng trưởng mới phía Nam"
-cons:
-  - "Mới ở giai đoạn quy hoạch dài hạn (2026–2032+), chưa có sản phẩm mở bán, bảng giá hay pháp lý chi tiết"
-  - "Tên gọi rất dễ nhầm lẫn với Vinhomes Global Gate (Đông Anh)"
-  - "Rủi ro tiến độ giải phóng mặt bằng quy mô cực lớn, không phù hợp dòng vốn ngắn hạn"
+seo:
+  noindex: false
+sample: false
+infra: []
+compare: []
 ---
-
 Vinhomes Global Center là dự án thấp tầng của Vinhomes, địa chỉ Khu vực Ngọc Hồi – Thanh Trì, kéo dài qua địa bàn các xã/ phường thuộc Thanh Trì, Thường Tín, Thanh Oai. Dự án có tổng diện tích 9.171 ha.
 
 Giá bán đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá và chính sách mới nhất.
