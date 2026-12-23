@@ -193,7 +193,8 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
     huongNote.querySelector('[data-huong-close]')?.addEventListener('click', () => { huongNote.hidden = true; huong = ''; tang = ''; apply(false); });
   }
 
-  const PAGE_SIZE = 12;
+  // Anh chốt 23/12/2026: mỗi lần hiện tối đa 6 dự án, cả máy tính và điện thoại
+  const PAGE_SIZE = 6;
   let visibleLimit = PAGE_SIZE;
 
   function syncControlsFromState() {
