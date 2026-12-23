@@ -85,6 +85,7 @@ Title/description/canonical/OG/Twitter tự sinh (BaseLayout). JSON-LD: Organiza
 - **Một nguồn giả định**: `settings.cashflow` (lãi, kỳ hạn, `cachTra`, `tySuatThue` 2,6%/năm) dùng cho trang chủ, trang dự án, bài viết, công cụ. Không gõ tay lãi, giá thuê trong component.
 - **Giá thuê**: chưa có giá thật thì để trống `rentPerMonth`, web ước tính bằng `thueUocTinh()` và ghi rõ "ước tính". Có giá thật thì nhập kèm `rentSource`, `rentDate`. Thấp tầng không ước tính tiền thuê, chỉ hiện khoản trả ngân hàng.
 - **Giá căn hộ và thấp tầng tách riêng**: `giaCanHo`, `giaThapTang` (trống thì `lib/gia.ts` đọc từ bảng "Thông số chi tiết" trong hồ sơ). Hiện giá qua `giaTheoLoai()`, `giaChinh()`; không hiện `pricePerM2` trần.
+- **Giá trên bản đồ Hub** (thẻ, ghim, ô thông tin): dự án có `detailUrl` thì lấy từ hồ sơ qua `giaBanDo()` (tổng tiền theo loại, dòng "Tổng tiền dự kiến"). Giá trong `src/data/maps/*.json` chỉ dùng cho dự án chưa có hồ sơ.
 - **Kiểm tra tự động** `lib/kiem-tra.ts`, chạy trong mỗi lần build: căn mẫu ngoài khoảng giá, dự án gợi ý sai tầm tiền, hạ tầng ghi trạng thái mâu thuẫn → dừng build. Số trong bài lệch giả định → chỉ in NHẮC.
 - Phút đọc tính tự động (200 chữ/phút). Số dự án trên Hub đếm từ kho Tra cứu. Ô nhập số lẻ dùng dấu phẩy (`scripts/dau-phay.ts`).
 - Không tự bịa giá, giá thuê, tiến độ, nguồn: thiếu thì "Đang cập nhật".

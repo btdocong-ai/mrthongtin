@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import Icon from '@/components/chung/Icon.astro';
 import RegionalInfraMap, { type RegionalMapData } from '@/components/map/RegionalInfraMap.astro';
 import mapDongData from '@/data/maps/khu-dong.json';
 import mapNamData from '@/data/maps/khu-nam.json';
@@ -57,14 +58,23 @@ const anchorOnly = infra.filter((h) => {
 const soDuAn = (await getDuAnList()).filter((p) => p.data.khu.id === slug).length;
 const stats = d.stats.map((s) => (/^dự án đang theo dõi/i.test(s.label) ? { ...s, value: `${soDuAn} dự án`, note: isMien(slug) ? s.note : 'Có hồ sơ trong Tra cứu' } : s));
 
+/** Biểu tượng cho dòng số liệu trên điện thoại, chọn theo chữ của nhãn (nhãn sửa trong CMS) */
+const statIcon = (label: string) =>
+  /tỷ suất/i.test(label) ? 'coins'
+  : /giá/i.test(label) ? 'trend'
+  : /cầu|metro|hạ tầng|tuyến/i.test(label) ? 'mapPin'
+  : /mở bán/i.test(label) ? 'key'
+  : /nhiều dự án/i.test(label) ? 'pin'
+  : 'building';
+
 const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và dự án đáng chú ý`, description: d.lede, seo: d.seo });
 ---
 <BaseLayout {...seo}>
   <div class="wrap"><Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: `Hub ${d.name}` }]} /></div>
 
-  <section class="hero" style="padding-top:28px"><div class="wrap">
+  <section class="hero hub-hero"><div class="wrap">
     <h1>{d.titleLead} {d.titleEm && <em>{d.titleEm}</em>} {d.titleTail}</h1>
-    <div class="stats">{stats.map((s) => <div class="bento"><span>{s.label}</span><b>{s.value}</b>{s.note && <small>{s.note}</small>}</div>)}</div>
+    <div class="stats hub-stats">{stats.map((s) => <div class="bento"><i class="hub-st-ico" aria-hidden="true"><Icon name={statIcon(s.label)} size={17} /></i><span>{s.label}</span><b>{s.value}</b>{s.note && <small>{s.note}</small>}</div>)}</div>
     {d.statsNote && <p class="hub-stats-note">{d.statsNote}</p>}
   </div></section>
 
@@ -144,6 +154,8 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
 </BaseLayout>
 
 <style>
+  .hub-hero{padding-top:28px}
+  .hub-st-ico{display:none}
   .hub-map-sec{padding-top:28px}
   .hub-stats-note{margin:12px 0 0;text-align:left;font:500 12.5px/1.45 var(--f-body);color:#64748B}
 
@@ -247,6 +259,30 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
 
   @media (max-width:1023px){
     .hub-spokes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+
+  /* Số liệu đầu trang trên điện thoại: 1 thẻ, mỗi chỉ số 1 dòng (nhãn trái, số phải, ghi chú dưới) */
+  @media (max-width:760px){
+    .hub-hero{padding-top:8px}
+    .hub-hero h1{margin-top:12px;font-size:22px;line-height:1.3;text-wrap:balance}
+    .hub-stats{
+      grid-template-columns:minmax(0,1fr);gap:0;margin-top:16px;
+      border-radius:16px;border:1px solid rgba(226,232,240,.85);
+      background:#FFFFFF;overflow:hidden;box-shadow:0 1px 2px 0 rgba(15,23,42,.05);
+    }
+    .hub-stats .bento{
+      display:grid;grid-template-columns:30px minmax(0,1fr) auto;column-gap:8px;row-gap:2px;align-items:center;
+      padding:10px 12px;border:0;border-radius:0;box-shadow:none;border-bottom:1px solid #F1F5F9;
+    }
+    .hub-stats .bento:last-child{border-bottom:0}
+    .hub-st-ico{
+      grid-row:1 / span 2;display:grid;place-items:center;width:30px;height:30px;
+      border-radius:10px;background:#FBF6E9;color:#8A6A1C;
+    }
+    .hub-stats .bento span{font-size:12.5px;line-height:1.35}
+    .hub-stats .bento b{margin:0;font-size:15px;line-height:1.25;white-space:nowrap;text-align:right}
+    .hub-stats .bento small{grid-column:2 / -1;margin:0;font-size:12px;line-height:1.4}
+    .hub-stats-note{margin-top:8px;font-size:12px}
   }
 
   @media (max-width:767px){

@@ -25,9 +25,8 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
 
     {/* 1. Unified iOS Bento Header + Search + Filter Block */}
     <section class="tc-bento" aria-label="Tìm kiếm và lọc dự án">
-      <div class="tc-bento-hd">
-        <h1>Tra cứu dự án</h1>
-      </div>
+      {/* Anh chốt 23/12/2026: không hiện tiêu đề. Giữ h1 ẩn cho Google và trình đọc màn hình */}
+      <h1 class="sr-only">Tra cứu dự án</h1>
 
       {/* Search bar with clear button */}
       <div class="tc-search-wrap">
@@ -324,9 +323,6 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
     overflow:hidden;min-width:0;display:flex;flex-direction:column;gap:12px;
   }
 
-  .tc-bento-hd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-width:0}
-  .tc-bento-hd h1{margin:0;font:700 26px/1.2 var(--f-head);color:#0F172A}
-
   /* Search input */
   .tc-search-wrap{
     display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;
@@ -409,7 +405,6 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
 
   @media (max-width:639px){
     .tc-bento{padding:14px;border-radius:16px;gap:10px;margin:10px 0 14px}
-    .tc-bento-hd h1{font-size:21px}
     .tc-bento-foot{display:none}
     .tc-mob-ctrl{display:flex;align-items:center;gap:8px;min-width:0}
     .tc-filter-toggle{

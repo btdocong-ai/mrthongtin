@@ -12,9 +12,9 @@ export type LoaiGia = 'canHo' | 'thapTang';
 export const LOAI_GIA_LABEL: Record<LoaiGia, string> = { canHo: 'Căn hộ', thapTang: 'Thấp tầng' };
 export interface KhoangGia { tu: number; den: number }
 
-const THAP_RE = /thấp tầng|liền kề|shophouse|biệt thự|nhà phố|song lập|đơn lập|dinh thự|villa|đất nền|(^|[\s/])(lk|sh|bt)(?=$|[\s/])/i;
+const THAP_RE = /thấp tầng|liền kề|shophouse|biệt thự|nhà phố|song lập|đơn lập|dinh thự|villa|townhouse|đất nền|(^|[\s/])(lk|sh|bt)(?=$|[\s/])/i;
 const CAN_HO_RE = /cao tầng|chung cư|căn hộ|studio|duplex|penthouse|\d\s*pn|(^|\s)cc(?=$|\s)/i;
-export const laThapTang = (label: string) => THAP_RE.test(label) && !/shophouse khối đế/i.test(label);
+export const laThapTang = (label: string) => THAP_RE.test(label) && !/shophouse khối đế|sky villa/i.test(label);
 
 const dong = (body: string | undefined, ten: string) => {
   for (const l of (body ?? '').split(/\r?\n/)) {
@@ -32,6 +32,7 @@ export interface LoaiCan { label: string; loai: LoaiGia; tong: KhoangGia }
 /** Các dòng sản phẩm và tổng tiền (tỷ) ghi trong hồ sơ: "2PN: 3,3–5,2 tỷ; Thấp tầng: 18–80+ tỷ" */
 export function cacLoaiCan(p: DuAn): LoaiCan[] {
   const chiThap = p.data.types.every((t) => t !== 'Chung cư');
+  let truoc: LoaiGia = 'canHo';
   return dong(p.body, 'Tổng tiền dự kiến')
     .replace(/\([^)]*\)/g, '')
     .split(/[;·]/)
@@ -40,8 +41,37 @@ export function cacLoaiCan(p: DuAn): LoaiCan[] {
       if (i < 0) return [];
       const label = seg.slice(0, i).trim();
       const tong = khoang(seg.slice(i + 1));
-      return tong ? [{ label: label.replace(/^CC\s+/i, ''), loai: chiThap || laThapTang(label) ? ('thapTang' as const) : ('canHo' as const), tong }] : [];
+      if (!tong) return [];
+      // Nhãn không nói rõ loại ("Căn góc 105–138m²", "180–247m²") thì theo loại của dòng ngay trước
+      const loai: LoaiGia = chiThap || laThapTang(label) ? 'thapTang' : CAN_HO_RE.test(label) || /sky villa/i.test(label) ? 'canHo' : truoc;
+      truoc = loai;
+      return [{ label: label.replace(/^CC\s+/i, ''), loai, tong }];
     });
+}
+
+/** Tổng tiền (tỷ) thấp nhất – cao nhất của từng loại, gộp từ các dòng sản phẩm trong hồ sơ. */
+export function tongTheoLoai(p: DuAn): Partial<Record<LoaiGia, KhoangGia>> {
+  const out: Partial<Record<LoaiGia, KhoangGia>> = {};
+  for (const { loai, tong } of cacLoaiCan(p)) {
+    const k = out[loai];
+    out[loai] = k ? { tu: Math.min(k.tu, tong.tu), den: Math.max(k.den, tong.den) } : { ...tong };
+  }
+  return out;
+}
+
+/** Giá hiện trên bản đồ Hub, lấy từ hồ sơ (anh chốt 23/12/2026): dòng đủ loại cho thẻ và ô thông tin, chữ ngắn cho ghim. */
+export function giaBanDo(p: DuAn): { priceRange: string; priceTag: string } {
+  const tong = tongTheoLoai(p);
+  const loai = (['canHo', 'thapTang'] as const).filter((l) => tong[l]);
+  const { priceFrom: tu, priceTo: den } = p.data;
+  if (!loai.length) {
+    const gia = tu != null ? fmtKhoang({ tu, den: den ?? tu }, ' tỷ') : '';
+    return { priceRange: gia || 'Đang cập nhật', priceTag: gia || 'Đang cập nhật' };
+  }
+  return {
+    priceRange: loai.map((l) => `${LOAI_GIA_LABEL[l]} ${tong[l]!.tu === tong[l]!.den ? 'từ ' : ''}${fmtKhoang(tong[l]!, ' tỷ')}`).join(' · '),
+    priceTag: loai.length === 1 ? fmtKhoang(tong[loai[0]]!, ' tỷ') : `Từ ${fmtNum(Math.min(...loai.map((l) => tong[l]!.tu)))} tỷ`,
+  };
 }
 
 /** Đơn giá tr/m² theo từng loại. Dự án có cả 2 loại mà hồ sơ chỉ ghi 1 khoảng không rõ loại thì để ở `chung`. */

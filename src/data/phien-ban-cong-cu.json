@@ -50,16 +50,20 @@
       { "date": "2026-12-23", "fixes": 1, "note": "Ô số dùng dấu phẩy" }
     ],
     "/kho-cong-cu/ban-do-ha-tang-khu-dong/": [
-      { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" }
+      { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" },
+      { "date": "2026-12-23", "fixes": 3, "note": "Thanh chọn khu và loại hình không còn tràn ngang trên điện thoại; ô thông tin dự án hiện trọn trong bản đồ; giá lấy theo hồ sơ dự án" }
     ],
     "/kho-cong-cu/ban-do-ha-tang-khu-tay/": [
-      { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" }
+      { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" },
+      { "date": "2026-12-23", "fixes": 3, "note": "Thanh chọn khu và loại hình không còn tràn ngang trên điện thoại; ô thông tin dự án hiện trọn trong bản đồ; giá lấy theo hồ sơ dự án" }
     ],
     "/kho-cong-cu/ban-do-ha-tang-khu-nam/": [
-      { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" }
+      { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" },
+      { "date": "2026-12-23", "fixes": 3, "note": "Thanh chọn khu và loại hình không còn tràn ngang trên điện thoại; ô thông tin dự án hiện trọn trong bản đồ; giá lấy theo hồ sơ dự án" }
     ],
     "/kho-cong-cu/ban-do-ha-tang-khu-bac/": [
-      { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" }
+      { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" },
+      { "date": "2026-12-23", "fixes": 3, "note": "Thanh chọn khu và loại hình không còn tràn ngang trên điện thoại; ô thông tin dự án hiện trọn trong bản đồ; giá lấy theo hồ sơ dự án" }
     ]
   }
 }

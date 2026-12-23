@@ -18,7 +18,8 @@ const side = posts.filter((p) => p !== lead).slice(0, 3);
 const fmtD = (x: Date) => x.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' });
 const accessKey = settings.forms.web3formsAccessKey;
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
-const extraPostCount = Math.max(0, posts.length - 3);
+/** Điện thoại hiện trước 5 bài, còn lại bấm Xem thêm (khớp MOB_CAP trong script) */
+const extraPostCount = Math.max(0, posts.length - 5);
 ---
 <BaseLayout title="Góc nhìn Mr.Thông tin: Nói thẳng về thị trường bằng số liệu" description="Quy hoạch và chu kỳ, bài toán dòng tiền, thẩm định thực địa, góc khuất và kinh nghiệm mua bất động sản Hà Nội." mode="editorial">
   <div class="wrap"><Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Góc nhìn Mr.Thông tin' }]} /></div>
@@ -100,18 +101,29 @@ const extraPostCount = Math.max(0, posts.length - 3);
     </div></section>
   )}
 
-  {/* Mới nhất: bộ lọc + thẻ bài viết (Desktop: 3 cột · Mobile: thumbnail trái + chữ phải + hộp "Xem thêm") */}
+  {/* Mới nhất: bộ lọc + thẻ bài viết (ảnh nhỏ bên trái, chữ bên phải; máy tính 2 cột, điện thoại 1 cột) */}
   <section class="sec gn-sec" id="moi-nhat"><div class="wrap">
     <div class="sec-hl"><div><span class="eyebrow">Mới nhất</span></div></div>
     <div class="gn-filter-bar">
-      <div class="pills gn-pills" data-filter="topic" role="group" aria-label="Lọc theo chuyên đề">
-        <button class="pill" type="button" aria-pressed="true" data-f="all">Tất cả</button>
-        {cds.map((c) => <button class="pill" type="button" aria-pressed="false" data-f={c.id}>{getTopicLabel(c.id, c.data.name)}</button>)}
+      {/* Máy tính: nút chuyên đề + ô mục đích trên 1 hàng. Màn hẹp: 2 ô chọn, không phải vuốt ngang */}
+      <div class="gn-pills" data-filter="topic" role="group" aria-label="Lọc theo chuyên đề">
+        <button class="gn-pill" type="button" aria-pressed="true" data-f="all">Tất cả</button>
+        {cds.map((c) => <button class="gn-pill" type="button" aria-pressed="false" data-f={c.id}>{getTopicLabel(c.id, c.data.name)}</button>)}
       </div>
-      <div class="pills gn-pills gn-pills-sub" data-filter="mucdich" role="group" aria-label="Lọc theo mục đích">
-        <button class="pill pill-sm" type="button" aria-pressed="true" data-f="all">Mọi mục đích</button>
-        {MUC_DICH.map((m) => <button class="pill pill-sm" type="button" aria-pressed="false" data-f={m}>{MUC_DICH_LABEL[m]}</button>)}
-      </div>
+      <label class="gn-sel gn-sel-topic">
+        <select data-filter-sel="topic" aria-label="Lọc theo chuyên đề">
+          <option value="all">Mọi chuyên đề</option>
+          {cds.map((c) => <option value={c.id}>{getTopicLabel(c.id, c.data.name)}</option>)}
+        </select>
+        <Icon name="chev" size={14} />
+      </label>
+      <label class="gn-sel">
+        <select data-filter-sel="mucdich" aria-label="Lọc theo mục đích">
+          <option value="all">Mọi mục đích</option>
+          {MUC_DICH.map((m) => <option value={m}>{MUC_DICH_LABEL[m]}</option>)}
+        </select>
+        <Icon name="chev" size={14} />
+      </label>
     </div>
     <div class="alist gn-alist" data-agrid>{posts.map((p) => <ArticleCard a={p} />)}</div>
 
@@ -125,7 +137,7 @@ const extraPostCount = Math.max(0, posts.length - 3);
       <button type="button" class="gn-more-btn" data-gn-showmore>Xem thêm <Icon name="chev" size={14} /></button>
     </div>
 
-    <p class="empty" data-aempty>Chưa có bài cho bộ lọc này. Anh chị gửi câu hỏi ở dưới, tôi viết thành bài.</p>
+    <p class="empty" data-aempty>Chưa có bài cho bộ lọc này.</p>
   </div></section>
 </BaseLayout>
 
@@ -191,10 +203,38 @@ const extraPostCount = Math.max(0, posts.length - 3);
   .gn-sft{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:10px;border-top:1px solid var(--line);font:500 12.5px/1 var(--f-head);color:var(--muted)}
   .gn-sft .go{white-space:nowrap}
 
-  /* Filter pills */
-  .gn-filter-bar{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
-  .gn-pills{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
-  .gn-pills::-webkit-scrollbar{display:none}
+  /* Thanh lọc: 1 thẻ, 1 hàng */
+  .gn-filter-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;padding:5px;
+    border-radius:16px;background:#FFFFFF;border:1px solid var(--line);box-shadow:0 2px 10px rgba(15,23,42,.04);
+  }
+  .gn-pills{display:flex;gap:2px;min-width:0}
+  .gn-pill{
+    height:38px;padding:0 14px;border:0;border-radius:11px;background:transparent;cursor:pointer;
+    font:600 13.5px/1 var(--f-head);color:var(--ink-2);white-space:nowrap;transition:background .15s ease,color .15s ease;
+  }
+  .gn-pill:hover{background:var(--bg);color:var(--ink)}
+  .gn-pill[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-ink)}
+  .gn-sel{position:relative;display:block;flex:none;min-width:0;color:var(--ink-2)}
+  .gn-sel select{
+    appearance:none;-webkit-appearance:none;width:100%;height:38px;padding:0 34px 0 14px;border:0;border-radius:11px;
+    background:var(--bg);font:600 13.5px/1 var(--f-head);color:var(--ink);cursor:pointer;text-overflow:ellipsis;
+  }
+  .gn-sel select.is-on{background:var(--sel-bg);color:var(--sel-ink)}
+  .gn-sel select.is-on option{background:#FFFFFF;color:var(--ink)}
+  .gn-sel :global(svg){position:absolute;right:12px;top:12px;pointer-events:none}
+  .gn-sel:has(.is-on){color:var(--sel-ink)}
+  .gn-sel-topic{display:none}
+
+  /* Thẻ bài: ảnh nhỏ bên trái, chữ bên phải */
+  .gn-alist{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .gn-alist :global(.acard){display:grid;grid-template-columns:152px minmax(0,1fr);gap:16px;align-items:center;padding:12px;border-radius:16px;background:#FFFFFF}
+  .gn-alist :global(.acard.hide){display:none}
+  .gn-alist :global(.acard .ph){display:block;width:100%;height:auto;min-height:0;aspect-ratio:16/10;border-radius:11px;overflow:hidden}
+  .gn-alist :global(.acard .in){padding:0;gap:6px;min-width:0}
+  .gn-alist :global(.acard .tag){padding:0;background:none;border:0;font-size:11px}
+  .gn-alist :global(.acard h3){flex:none;font-size:15.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .gn-alist :global(.acard .meta){font-size:12.5px;gap:12px}
   .gn-alist :global(.acard .meta span){white-space:nowrap}
 
   /* Bottom compact dark inline Q&A band (Desktop) */
@@ -213,6 +253,14 @@ const extraPostCount = Math.max(0, posts.length - 3);
   .gn-ask-msg{grid-column:1/-1;margin:4px 0 0;font:500 13.5px/1.4 var(--f-body);color:#E0B442}
   .gn-ask-msg a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
 
+  @media (max-width:1023px){
+    .gn-pills{display:none}
+    .gn-sel-topic{display:block}
+    .gn-filter-bar{gap:5px}
+    .gn-sel{flex:1 1 0}
+    .gn-alist :global(.acard){grid-template-columns:120px minmax(0,1fr);gap:12px}
+    .gn-alist :global(.acard h3){font-size:14.5px}
+  }
   @media (max-width:1080px){
     .gn-topics{grid-template-columns:repeat(3,minmax(0,1fr))}
     .gn-ask-band{grid-template-columns:minmax(0,1fr)}
@@ -224,7 +272,7 @@ const extraPostCount = Math.max(0, posts.length - 3);
     .gn-hero h1{font-size:28px;line-height:1.22}
     .gn-hero .lede{font-size:14.5px;line-height:1.5;margin-top:10px;max-width:340px;margin-inline:auto}
     .gn-sec{padding:30px 0 0}
-    .gn-desk-only,.gn-pills-sub{display:none!important}
+    .gn-desk-only{display:none!important}
 
     /* 5 white rounded horizontal rows with matching SVG thumbnail on the left */
     .gn-topics{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:20px}
@@ -257,23 +305,17 @@ const extraPostCount = Math.max(0, posts.length - 3);
     .gn-scard h3{font-size:14.5px;line-height:1.35}
     .gn-sft{display:none}
 
-    /* Mới nhất: Horizontal THUMBNAIL (left) + TEXT (right) cards matching screenshot! */
-    .gn-filter-bar{gap:8px;margin-bottom:14px}
-    .gn-alist{grid-template-columns:minmax(0,1fr);gap:10px}
-    .gn-alist :global(.acard){
-      display:grid!important;grid-template-columns:108px minmax(0,1fr);
-      gap:0;border-radius:14px;background:#FFFFFF;overflow:hidden;align-items:stretch;
-    }
-    .gn-alist :global(.acard.hide),
-    .gn-alist :global(.acard.mob-cap-hide){display:none!important}
-    .gn-alist :global(.acard .ph){display:block!important;aspect-ratio:auto;min-height:92px;height:100%;border-radius:0}
-    .gn-alist :global(.acard .ph .lb){display:none}
-    .gn-alist :global(.acard .in){padding:11px 12px;gap:5px;justify-content:center}
-    .gn-alist :global(.acard .tag){padding:3px 7px;font-size:9.5px;align-self:flex-start}
-    .gn-alist :global(.acard h3){font-size:13.5px;line-height:1.32;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-    .gn-alist :global(.acard p){display:none}
-    .gn-alist :global(.acard .meta){font-size:11px;gap:8px}
-    .gn-alist :global(.acard .meta .byline){display:none}
+    /* Mới nhất: thẻ 1 cột gọn */
+    .gn-filter-bar{margin-bottom:10px}
+    .gn-sel select{font-size:13px;padding:0 28px 0 12px}
+    .gn-sel :global(svg){right:9px}
+    .gn-alist{grid-template-columns:minmax(0,1fr);gap:8px}
+    .gn-alist :global(.acard){grid-template-columns:104px minmax(0,1fr);gap:12px;padding:10px;border-radius:14px}
+    .gn-alist :global(.acard.mob-cap-hide){display:none}
+    .gn-alist :global(.acard .in){gap:4px}
+    .gn-alist :global(.acard .tag){font-size:10px}
+    .gn-alist :global(.acard h3){font-size:14px;line-height:1.32}
+    .gn-alist :global(.acard .meta){font-size:11.5px;gap:10px}
 
     /* "Còn X bài nữa · Xem thêm ›" white box (exact match to screenshot) */
     .gn-more-box{
@@ -315,6 +357,8 @@ const extraPostCount = Math.max(0, posts.length - 3);
   const moreBox = document.querySelector<HTMLElement>('[data-gn-morebox]');
   const moreCountEl = document.querySelector<HTMLElement>('[data-gn-morecount]');
   const moreBtn = document.querySelector<HTMLButtonElement>('[data-gn-showmore]');
+  const MOB_CAP = 5;
+  const selEls = [...document.querySelectorAll<HTMLSelectElement>('[data-filter-sel]')];
   let mobExpanded = false;
 
   function apply(scroll = false) {
@@ -324,18 +368,23 @@ const extraPostCount = Math.max(0, posts.length - 3);
       c.classList.toggle('hide', !ok);
       if (ok) {
         n++;
-        c.classList.toggle('mob-cap-hide', !mobExpanded && n > 3);
+        c.classList.toggle('mob-cap-hide', !mobExpanded && n > MOB_CAP);
       } else {
         c.classList.remove('mob-cap-hide');
       }
     });
-    const rem = Math.max(0, n - 3);
+    const rem = Math.max(0, n - MOB_CAP);
     if (moreBox) moreBox.hidden = mobExpanded || rem === 0;
     if (moreCountEl) moreCountEl.textContent = `Còn ${rem} bài nữa`;
 
     document.querySelector('[data-aempty]')!.classList.toggle('show', n === 0);
     document.querySelectorAll<HTMLElement>('[data-filter]').forEach((g) => g.querySelectorAll('[data-f]').forEach((b) =>
       b.setAttribute('aria-pressed', String((sel[g.dataset.filter!] ?? 'all') === (b as HTMLElement).dataset.f))));
+    selEls.forEach((s) => {
+      const v = sel[s.dataset.filterSel!];
+      s.value = v ?? 'all';
+      s.classList.toggle('is-on', Boolean(v));
+    });
     const q = new URLSearchParams();
     if (sel.mucdich) q.set('muc-dich', sel.mucdich);
     if (sel.topic) q.set('chuyen-de', sel.topic);
@@ -353,6 +402,11 @@ const extraPostCount = Math.max(0, posts.length - 3);
     mobExpanded = false;
     apply();
   })));
+  selEls.forEach((s) => s.addEventListener('change', () => {
+    if (s.value === 'all') delete sel[s.dataset.filterSel!]; else sel[s.dataset.filterSel!] = s.value;
+    mobExpanded = false;
+    apply();
+  }));
   apply(Boolean(sel.topic || sel.mucdich));
 
   // Mobile Q&A toggle: click "Gửi câu hỏi" button to reveal inputs smoothly
