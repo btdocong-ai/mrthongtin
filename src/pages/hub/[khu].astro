@@ -8,7 +8,7 @@ import mapNamData from '@/data/maps/khu-nam.json';
 import mapTayData from '@/data/maps/khu-tay.json';
 import mapBacData from '@/data/maps/khu-bac.json';
 import { routes, type KhuSlug } from '@/lib/routes';
-import { getDuAnList, getKhuList, getHaTangList, getGocNhinList, getChuyenDeList, resolveMany } from '@/lib/data';
+import { getDuAnList, getKhuList, getHaTangList, resolveMany } from '@/lib/data';
 import { TAM_TIEN_LABEL, isMien } from '@/lib/labels';
 import { seoProps } from '@/lib/seo';
 
@@ -22,10 +22,6 @@ const slug = d.slug as KhuSlug;
 const allKhu = await getKhuList();
 const infra = (await getHaTangList()).filter((h) => h.data.khu.id === slug);
 const tiers = await Promise.all(d.capitalTiers.map(async (t) => ({ ...t, list: await resolveMany(t.projects) })));
-const cds = await getChuyenDeList();
-const posts = await getGocNhinList();
-const local = posts.filter((p) => p.data.khu.some((x) => x.id === slug));
-const spokes = cds.map((c) => ({ c, list: (local.filter((p) => p.data.chuyenDe.id === c.id).length ? local : posts).filter((p) => p.data.chuyenDe.id === c.id).slice(0, 3) }));
 const other = allKhu.find((x) => x.data.slug !== slug && x.data.order === (d.order % allKhu.length) + 1) ?? allKhu.find((x) => x.data.slug !== slug)!;
 
 const MAP_BY_KHU: Partial<Record<KhuSlug, RegionalMapData>> = {
@@ -89,7 +85,7 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
 
   <section class="sec"><div class="wrap">
     <div class="hub-cap-head">
-      <h2>Với số vốn của anh chị, {d.name} có gì?</h2>
+      <h2>Với số vốn của anh chị, <span class="hub-cap-khu">{d.name} có gì?</span></h2>
     </div>
     <div class="hub-cap3">
       {tiers.map((t) => (
@@ -122,35 +118,6 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
       ))}
     </div>
   </div></section>
-
-  <section class="sec"><div class="wrap">
-    <div class="hub-sec-hd">
-      <div class="hub-sec-title">
-        <h2>Đọc theo câu hỏi của anh chị</h2>
-      </div>
-      <a class="hub-sec-link" href={routes.gocNhin()}>Góc nhìn Mr.Thông tin →</a>
-    </div>
-    <div class="hub-spokes">
-      {spokes.map(({ c, list }, idx) => {
-        const num = String(idx + 1).padStart(2, '0');
-        const leadTitle = list[0]?.data.title || 'Bài đang viết, xem chuyên đề';
-        return (
-          <a class="hub-spoke-card" href={routes.chuyenDe(c.data.slug)}>
-            <span class="hub-spoke-num">{num}</span>
-            <div class="hub-spoke-body">
-              <div class="hub-spoke-top">
-                <h3>{c.data.name}</h3>
-                <span class="hub-spoke-badge">{num}</span>
-              </div>
-              <p class="hub-spoke-q">{leadTitle}</p>
-              <span class="hub-spoke-go">Tất cả bài →</span>
-            </div>
-            <span class="hub-spoke-chev" aria-hidden="true">›</span>
-          </a>
-        );
-      })}
-    </div>
-  </div></section>
 </BaseLayout>
 
 <style>
@@ -162,6 +129,7 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
   /* Theo số vốn (iOS Bento 3-column cards) */
   .hub-cap-head{display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
   .hub-cap-head h2{margin:0;font:700 24px/1.25 var(--f-head);color:#0F172A}
+  .hub-cap-khu{display:inline-block} /* hết dòng thì ngắt sau dấu phẩy, không ngắt giữa chữ "anh chị" */
 
   .hub-cap3{
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;
@@ -212,55 +180,6 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
   }
   .hub-cap-card:hover .hub-cap-btn{background:#1E293B}
 
-  .hub-sec-hd{
-    display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;
-  }
-  .hub-sec-title{display:flex;flex-direction:column;gap:6px}
-  .hub-sec-title h2{margin:0;font:700 24px/1.25 var(--f-head);color:#0F172A}
-  .hub-sec-link{
-    display:inline-flex;align-items:center;gap:4px;
-    padding:7px 13px;border-radius:999px;
-    border:1px solid #E2E8F0;background:#FFFFFF;
-    font:600 12.5px/1 var(--f-head);color:#0F172A;text-decoration:none;white-space:nowrap;
-    transition:border-color .15s ease,background .15s ease;
-  }
-  .hub-sec-link:hover{border-color:#C89B2B;background:#FBF6E9}
-
-  /* Ma trận bài viết (4-col desktop, 2-col tablet, iOS hairline list mobile) */
-  .hub-spokes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-  .hub-spoke-card{
-    display:flex;flex-direction:column;padding:16px;border-radius:16px;
-    border:1px solid rgba(226,232,240,.85);background:#FFFFFF;
-    text-decoration:none;color:inherit;
-    box-shadow:0 1px 2px 0 rgba(15,23,42,.05);
-    transition:border-color .16s ease,box-shadow .16s ease;
-    min-width:0;
-  }
-  .hub-spoke-card:hover{border-color:rgba(200,155,43,.6);box-shadow:0 6px 18px -6px rgba(15,23,42,.1)}
-  .hub-spoke-num,.hub-spoke-chev{display:none}
-  .hub-spoke-body{display:flex;flex-direction:column;flex:1;min-width:0}
-  .hub-spoke-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
-  .hub-spoke-top h3{margin:0;font:700 14px/1.35 var(--f-head);color:#0F172A}
-  .hub-spoke-badge{
-    flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
-    padding:2px 7px;border-radius:999px;background:#FBF6E9;color:#8A6818;
-    font:700 10.5px/1.2 var(--f-head);
-  }
-  .hub-spoke-q{
-    margin:8px 0 0;font:400 12px/1.55 var(--f-body);color:#475569;
-    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
-  }
-  .hub-spoke-go{
-    margin-top:auto;padding-top:12px;
-    font:600 12px/1 var(--f-head);color:#8A6818;
-    transition:color .15s ease;
-  }
-  .hub-spoke-card:hover .hub-spoke-go{color:#C89B2B}
-
-  @media (max-width:1023px){
-    .hub-spokes{grid-template-columns:repeat(2,minmax(0,1fr))}
-  }
-
   /* Số liệu đầu trang trên điện thoại: 1 thẻ, mỗi chỉ số 1 dòng (nhãn trái, số phải, ghi chú dưới) */
   @media (max-width:760px){
     .hub-hero{padding-top:8px}
@@ -287,35 +206,31 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
 
   @media (max-width:767px){
     .hub-map-sec{padding-top:20px}
-    /* Theo số vốn Mobile: 1 column bento cards */
-    .hub-cap-head h2,.hub-sec-title h2{font-size:20px}
-    .hub-cap3{grid-template-columns:minmax(0,1fr);gap:12px}
-
-    /* Ma trận bài viết Mobile: iOS hairline list inside 1 white card */
-    .hub-spokes{
-      grid-template-columns:minmax(0,1fr);gap:0;
-      border-radius:16px;border:1px solid rgba(226,232,240,.85);
-      background:#FFFFFF;overflow:hidden;box-shadow:0 1px 2px 0 rgba(15,23,42,.05);
+    /* Theo số vốn trên điện thoại: 1 thẻ 3 dòng, ô mức tiền bên trái, bấm cả dòng để xem dự án */
+    .hub-cap-head{margin-bottom:12px}
+    .hub-cap-head h2{font-size:20px}
+    .hub-cap3{
+      grid-template-columns:minmax(0,1fr);gap:0;overflow:hidden;
+      border-radius:18px;border:1px solid rgba(226,232,240,.85);background:#FFFFFF;box-shadow:0 1px 2px 0 rgba(15,23,42,.05);
     }
-    .hub-spoke-card{
-      flex-direction:row;align-items:center;gap:12px;
-      padding:13px 14px;border:0;border-radius:0;box-shadow:none;
-      border-bottom:1px solid #F1F5F9;
+    .hub-cap-card{flex-direction:row;align-items:center;gap:12px;padding:12px;border:0;border-radius:0;box-shadow:none}
+    .hub-cap-card+.hub-cap-card{border-top:1px solid #F1F5F9}
+    .hub-cap-card:hover{box-shadow:none}
+    .hub-cap-card:active{background:#F8FAFC}
+    .hub-cap-card::after{
+      content:"";flex:none;width:7px;height:7px;margin-right:3px;
+      border:solid #C89B2B;border-width:2px 2px 0 0;transform:rotate(45deg);
     }
-    .hub-spoke-card:last-child{border-bottom:0}
-    .hub-spoke-card:hover{box-shadow:none;background:#F8FAFC}
-    .hub-spoke-num{
-      display:inline-flex;align-items:center;justify-content:center;
-      flex:0 0 auto;width:24px;font:700 12px/1 var(--f-head);color:#C89B2B;
-    }
-    .hub-spoke-badge,.hub-spoke-go{display:none}
-    .hub-spoke-q{
-      margin:2px 0 0;font-size:12px;line-height:1.35;
-      -webkit-line-clamp:1;
-    }
-    .hub-spoke-chev{
-      display:inline-flex;flex:0 0 auto;color:#94A3B8;font:500 20px/1 var(--f-head);
-    }
+    .hub-cap-strip{flex:none;flex-direction:column;justify-content:center;gap:5px;width:78px;height:64px;padding:0;border:0;border-radius:14px}
+    .hub-cap-ico svg{width:20px;height:20px}
+    .hub-cap-badge{padding:0;border:0;background:none;font-size:13px}
+    .hub-cap-body{min-width:0;padding:0}
+    .hub-cap-desc{margin-top:2px;line-height:1.45;-webkit-line-clamp:3}
+    .hub-cap-foot{display:block;margin:0;padding:0}
+    .hub-cap-btn{display:none}
+    .hub-cap-chips{display:block;margin-top:3px;font:600 12px/1.45 var(--f-body);color:#0F172A}
+    .hub-cap-chips span{display:inline;padding:0;background:none;color:inherit;font:inherit;white-space:normal}
+    .hub-cap-chips span+span::before{content:"\00a0· ";color:#94A3B8}
   }
 </style>
 
