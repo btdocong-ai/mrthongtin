@@ -210,7 +210,12 @@
   .pa-unk{flex-direction:row;align-items:center;gap:12px}
   .pa-unk .ico{width:36px;height:36px}
   .pa-res{padding:18px;border-radius:24px;margin:0 -8px}
-  .pa-res .hd{flex-direction:column;align-items:flex-start}
+  /* Đầu thẻ kết quả: chấm vàng + tiêu đề 1 dòng; lựa chọn của khách thành dòng chữ nhỏ, chưa chọn thì ẩn */
+  .pa-res .hd{display:contents}
+  .pa-res .pa-live,.pa-res .ch.trong{display:none}
+  .pa-res h3{order:-2;display:flex;align-items:center;gap:11px;margin:0 0 2px;padding-left:4px;font-size:18px;line-height:1.35}
+  .pa-res h3::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(200,155,43,.18)}
+  .pa-res .ch{order:-1;margin:0 0 2px 23px;padding:0;border:0;background:none;font:500 13px/1.45 var(--f-body);color:var(--slate)}
   .pa-row{grid-template-columns:56px 1fr;gap:12px}
   .pa-row .cf{grid-column:1/-1;display:flex;justify-content:space-between;text-align:left;padding-top:10px;border-top:1px solid var(--line)}
   .pa-row .cf.tra{display:grid;grid-template-columns:1fr auto!important;gap:8px}

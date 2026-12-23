@@ -69,7 +69,7 @@ const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
     </div>
     <div class="r">
       <div class="pa-res">
-        <div class="hd"><span class="pa-live"><i></i>Kết quả xem trước</span><span class="ch" data-chip>Chưa chọn</span></div>
+        <div class="hd"><span class="pa-live"><i></i>Kết quả xem trước</span><span class="ch trong" data-chip>Chưa chọn</span></div>
         <h3 data-res-title>Gợi ý 3 dự án tham khảo</h3>
         <p class="pa-note" data-res-note hidden></p>
         <div data-rows></div>
@@ -161,6 +161,7 @@ const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
       const top = pick();
       const chip = qs.filter((q) => ans[q.key]).map((q) => label(q, ans[q.key]).replace('Cho thuê lấy dòng tiền', 'Cho thuê')).join(' · ');
       $('[data-chip]').textContent = chip || 'Chưa chọn';
+      $('[data-chip]').classList.toggle('trong', !chip);
       const dots = (n: number) => `<span class="dots">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>`;
       const cls = (x: number) => (x >= 0 ? 'pos' : 'neg');
       const tamTen = ans.tam ? label(qs.find((q) => q.key === 'tam')!, ans.tam).toLowerCase() : '';
