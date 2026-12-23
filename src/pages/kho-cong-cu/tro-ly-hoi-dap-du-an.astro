@@ -1,4 +1,5 @@
 ---
+import { giaChinh } from '@/lib/gia';
 import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
@@ -52,7 +53,7 @@ const projects = rawProjects
       types: d.types,
       statusLabel: STATUS_LABEL[d.status],
       priceFrom: d.priceFrom,
-      pricePerM2: d.pricePerM2 ?? unit2pn?.pricePerM2 ?? null,
+      donGia: giaChinh(p) ? `${giaChinh(p)!.nhan.toLowerCase()} ${giaChinh(p)!.gia}`.trim() : '',
       units: d.units,
       handover: d.handover || 'Đang cập nhật',
       area: d.area || 'Đang cập nhật',
@@ -157,7 +158,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
           <small>Chưa gắn biến <code>PUBLIC_AI_WORKER_URL</code>. Câu trả lời hiện trích trực tiếp từ hồ sơ dự án trên trình duyệt để không lộ API key.</small>
         </div>
 
-        <a class="btn btn-navy btn-sm btn-block" href={links.zalo} data-zalo {...ext}>
+        <a class="btn btn-gold btn-sm btn-block" href={links.zalo} data-zalo {...ext}>
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
           Hỏi thẳng anh Thông
         </a>
@@ -263,6 +264,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 </style>
 
 <script>
+  import { cashflow as GD } from '@/data/settings.json';
   interface Unit { type: string; area: number; pricePerM2: number; }
   interface ProgressItem { label: string; percent: number; }
   interface FaqItem { q: string; a: string; }
@@ -276,7 +278,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     types: string[];
     statusLabel: string;
     priceFrom: number;
-    pricePerM2: number | null;
+    donGia: string;
     units: Unit[];
     handover: string;
     area: string;
@@ -338,7 +340,8 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     const totalTy = unit2pn ? (unit2pn.area * unit2pn.pricePerM2) / 1000 : p.sampleUnitPrice ?? p.priceFrom;
     const down30 = totalTy * 0.3;
     const loan70 = totalTy * 0.7;
-    const estMonth = (loan70 * 1000 * 0.0091) ; // ước tính nhanh trả đều ~9.5-10% 25 năm
+    const r = GD.laiNhanh / 1200;
+    const estMonth = (loan70 * 1000 * r) / (1 - (1 + r) ** (-GD.soNam * 12)); // trả đều, giả định chung
 
     const list: ChatMsg[] = [];
 
@@ -346,14 +349,14 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
       list.push({ role: 'me', html: esc(`Căn ${unit2pn.type} khoảng ${unit2pn.area} m² giá bao nhiêu, trả trước bao nhiêu?`) });
       list.push({
         role: 'ai',
-        html: `Căn ${esc(unit2pn.type)} khoảng ${unit2pn.area} m² đang chào <b>${fmtVN(totalTy, 2)} tỷ</b>, tương đương <b>${fmtVN(unit2pn.pricePerM2)} tr/m²</b>. Trả trước 30% là <b>${fmtVN(down30, 2)} tỷ</b>, phần còn lại vay ngân hàng trả ước tính khoảng <b>${fmtVN(estMonth, 1)} tr/tháng</b> theo giả định cơ bản.`,
+        html: `Căn ${esc(unit2pn.type)} khoảng ${unit2pn.area} m² đang chào <b>${fmtVN(totalTy, 2)} tỷ</b>, tương đương <b>${fmtVN(unit2pn.pricePerM2)} tr/m²</b>. Trả trước 30% là <b>${fmtVN(down30, 2)} tỷ</b>, phần còn lại vay ngân hàng trả ước tính khoảng <b>${fmtVN(estMonth, 1)} tr/tháng</b> (trả đều, lãi ${fmtVN(GD.laiNhanh)}%/năm, ${GD.soNam} năm).`,
         source: `Hồ sơ dự án ${p.name} · Bảng giá & Dòng tiền · cập nhật ${p.updated}${p.sample ? ' (số liệu mẫu)' : ''}`,
       });
     } else {
       list.push({ role: 'me', html: esc(`Giá bán ${p.name} hiện khoảng bao nhiêu?`) });
       list.push({
         role: 'ai',
-        html: `Hồ sơ dự án ghi mức giá khởi điểm từ <b>${fmtVN(p.priceFrom)} tỷ</b>${p.pricePerM2 != null ? `, đơn giá trung bình khoảng <b>${fmtVN(p.pricePerM2)} tr/m²</b>` : ''}.`,
+        html: `Hồ sơ dự án ghi mức giá khởi điểm từ <b>${fmtVN(p.priceFrom)} tỷ</b>${p.donGia ? `, đơn giá <b>${esc(p.donGia)}</b>` : ''}.`,
         source: `Hồ sơ dự án ${p.name} · cập nhật ${p.updated}${p.sample ? ' (số liệu mẫu)' : ''}`,
       });
     }
@@ -456,7 +459,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     if (q.includes('gia') || q.includes('bao nhieu tien') || q.includes('loai can') || q.includes('2pn') || q.includes('3pn') || q.includes('1pn')) {
       const unitTxt = p.units.length
         ? p.units.map((u) => `<b>${esc(u.type)}</b> (${u.area} m²): ${fmtVN(u.pricePerM2)} tr/m² (~${fmtVN((u.area * u.pricePerM2) / 1000, 2)} tỷ)`).join('<br/>')
-        : `Giá khởi điểm từ <b>${fmtVN(p.priceFrom)} tỷ</b>${p.pricePerM2 != null ? ` (${fmtVN(p.pricePerM2)} tr/m²)` : ''}.`;
+        : `Giá khởi điểm từ <b>${fmtVN(p.priceFrom)} tỷ</b>${p.donGia ? ` (${esc(p.donGia)})` : ''}.`;
       return {
         role: 'ai',
         html: `Mặt bằng giá trong hồ sơ ${esc(p.name)}:<br/>${unitTxt}`,

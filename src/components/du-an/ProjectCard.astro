@@ -6,6 +6,7 @@ import { routes } from '@/lib/routes';
 import { STATUS_LABEL, tamTienOrEmpty } from '@/lib/labels';
 import { fmtNum } from '@/lib/cashflow';
 import { giaSapXep, type DuAn } from '@/lib/data';
+import { giaChinh } from '@/lib/gia';
 import { getTimelineBySlug } from '@/lib/timeline-data';
 
 interface Props { p: DuAn }
@@ -19,16 +20,11 @@ const score = d.gates ? d.gates.phapLy + d.gates.haTang + d.gates.dongTien : 0;
 const locationLine = [d.district, d.province].filter(Boolean).join(', ');
 const devShort = d.developer && d.developer.length > 26 ? `${d.developer.slice(0, 24).trim()}…` : d.developer;
 const metaLine = [locationLine, devShort].filter(Boolean).join(' · ');
-const secondaryLabel = d.pricePerM2 && d.status !== 'giao' && (d.priceFrom ?? 0) < 8
-  ? 'Đơn giá'
-  : d.handover || !d.scale
-    ? 'Bàn giao'
-    : 'Quy mô';
-const secondaryValue = d.pricePerM2 && d.status !== 'giao' && (d.priceFrom ?? 0) < 8
-  ? `${fmtNum(d.pricePerM2)} tr/m²`
-  : d.handover || !d.scale
-    ? (d.handover || '—')
-    : d.scale;
+// Đơn giá luôn kèm loại (căn hộ / thấp tầng), không dùng một số trung bình chung
+const gia = giaChinh(p);
+const hienGia = gia && d.status !== 'giao';
+const secondaryLabel = hienGia ? `Đơn giá ${gia.nhan.toLowerCase()}`.trim() : d.handover || !d.scale ? 'Bàn giao' : 'Quy mô';
+const secondaryValue = hienGia ? gia.gia : d.handover || !d.scale ? d.handover || '—' : d.scale;
 ---
 <a class="card pcard" href={routes.duAn(d.slug)}
   data-p={d.slug} data-name={d.name} data-search={`${d.name} ${d.district} ${d.province} ${d.developer} ${d.address}`}
@@ -83,7 +79,7 @@ const secondaryValue = d.pricePerM2 && d.status !== 'giao' && (d.priceFrom ?? 0)
       <div><span>{secondaryLabel}</span><b class="clamp1">{secondaryValue}</b></div>
     </div>
     <div class="pc-mfoot">
-      <span class="pc-mprice"><b>{d.priceFrom != null ? `${fmtNum(d.priceFrom)} tỷ` : 'Đang cập nhật'}</b>{d.pricePerM2 ? ` · ${fmtNum(d.pricePerM2)} tr/m²` : ''}</span>
+      <span class="pc-mprice"><b>{d.priceFrom != null ? `${fmtNum(d.priceFrom)} tỷ` : 'Đang cập nhật'}</b>{gia ? ` · ${gia.gia}` : ''}</span>
       <span class="pc-marrow" aria-hidden="true">→</span>
     </div>
     <div class="ft">

@@ -8,7 +8,6 @@ mucDich: [cho-thue, de-o]
 tamTien: [4-8]
 khu: [khu-dong]
 date: 2026-12-09
-readingTime: 6
 summary:
   - Hết 24 tháng ưu đãi, khoản trả căn 5,2 tỷ vay 60% tăng khoảng 7 triệu mỗi tháng
   - Lãi thả nổi bằng lãi tiết kiệm 12 tháng cộng biên độ 3,5–4,5 điểm
@@ -21,7 +20,7 @@ sample: true
 
 ## Khoản trả nhảy bao nhiêu {#khoan-tra}
 
-Căn 5,2 tỷ, vay 60%, trả gốc đều 25 năm. Tháng đầu trả khoảng 27,3 triệu. Tháng 25, khi lãi lên 10%, khoản trả lên khoảng 34,3 triệu.
+Căn 5,2 tỷ, vay 60%, trả đều hằng tháng trong 25 năm. Tháng đầu trả khoảng 21,1 triệu. Tháng 25, khi lãi lên 10%, khoản trả lên khoảng 27,9 triệu.
 
 ## Chuẩn bị thế nào {#chuan-bi}
 

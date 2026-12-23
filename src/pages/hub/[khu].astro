@@ -7,7 +7,7 @@ import mapNamData from '@/data/maps/khu-nam.json';
 import mapTayData from '@/data/maps/khu-tay.json';
 import mapBacData from '@/data/maps/khu-bac.json';
 import { routes, type KhuSlug } from '@/lib/routes';
-import { getKhuList, getHaTangList, getGocNhinList, getChuyenDeList, resolveMany } from '@/lib/data';
+import { getDuAnList, getKhuList, getHaTangList, getGocNhinList, getChuyenDeList, resolveMany } from '@/lib/data';
 import { TAM_TIEN_LABEL, isMien } from '@/lib/labels';
 import { seoProps } from '@/lib/seo';
 
@@ -53,6 +53,10 @@ const anchorOnly = infra.filter((h) => {
   return true;
 });
 
+/** Số dự án đếm từ kho Tra cứu, không gõ tay (cùng nguồn với trang Tra cứu) */
+const soDuAn = (await getDuAnList()).filter((p) => p.data.khu.id === slug).length;
+const stats = d.stats.map((s) => (/^dự án đang theo dõi/i.test(s.label) ? { ...s, value: `${soDuAn} dự án`, note: isMien(slug) ? s.note : 'Có hồ sơ trong Tra cứu' } : s));
+
 const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và dự án đáng chú ý`, description: d.lede, seo: d.seo });
 ---
 <BaseLayout {...seo}>
@@ -60,7 +64,7 @@ const seo = seoProps({ title: `Hub ${d.name}: Hạ tầng, giá theo quý và d�
 
   <section class="hero" style="padding-top:28px"><div class="wrap">
     <h1>{d.titleLead} {d.titleEm && <em>{d.titleEm}</em>} {d.titleTail}</h1>
-    <div class="stats">{d.stats.map((s) => <div class="bento"><span>{s.label}</span><b>{s.value}</b>{s.note && <small>{s.note}</small>}</div>)}</div>
+    <div class="stats">{stats.map((s) => <div class="bento"><span>{s.label}</span><b>{s.value}</b>{s.note && <small>{s.note}</small>}</div>)}</div>
     {d.statsNote && <p class="hub-stats-note">{d.statsNote}</p>}
   </div></section>
 

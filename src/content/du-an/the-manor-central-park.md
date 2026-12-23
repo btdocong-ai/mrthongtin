@@ -24,17 +24,11 @@ gates:
   phapLy: 5
   haTang: 4
   dongTien: 3
-units:
-  - type: 2PN
-    area: 72
-    pricePerM2: 72
-  - type: 3PN
-    area: 95
-    pricePerM2: 70
 serviceFee: 20000
 commuteMinutes: 30
-sampleUnitPrice: 5.2
-rentPerMonth: 26
+giaThapTang:
+  m2Tu: 280
+  m2Den: 390
 progress:
   - label: Bàn giao
     percent: 100
@@ -55,7 +49,7 @@ pros:
   - "Đón đầu hạ tầng Vành đai 3.5 đoạn phía Nam và cầu Ngọc Hồi trong tương lai"
   - "Phù hợp gia đình mua ở thực tìm kiếm môi trường sống văn minh, an ninh tốt"
 cons:
-  - "Tỷ suất sinh lời và cho thuê thấp do mặt bằng giá đã tăng cao (~70–72 tr/m², 2PN ~5,18 tỷ)"
+  - "Tỷ suất sinh lời và cho thuê thấp do mặt bằng giá đã tăng cao (thấp tầng 280–390 tr/m²)"
   - "Trục Nguyễn Xiển (Vành đai 3) thường xuyên ùn tắc nặng, tiếng ồn và bụi mịn cao"
   - "Phí dịch vụ khá cao (18.000 đ/m²) trong khi tốc độ lấp đầy kinh doanh shophouse còn chậm"
 ---

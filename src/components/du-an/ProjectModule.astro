@@ -9,6 +9,7 @@ import { links, settings } from '@/lib/site';
 import { unitRow, projectCashflow, type DuAn, type HaTang, type KhuVuc, type BaiPhanTich } from '@/lib/data';
 import { HA_TANG_STATUS } from '@/lib/labels';
 import { fmtNum, fmtTr } from '@/lib/cashflow';
+import { CACH_TRA_LABEL } from '@/lib/cashflow-v3';
 import { UNIT_TYPE_DEFS, type ProjectModuleData, type CompareProjectDTO } from '@/lib/project-module';
 
 interface Props {
@@ -39,6 +40,11 @@ const othersText =
     ? otherNames[0]
     : 'các dự án cùng phân khúc';
 
+/** Dự án đang xem có căn hộ hay chỉ có thấp tầng (khi đó không hỏi "loại căn hộ") */
+const coCanHo = UNIT_TYPE_DEFS.some((u) => m.unitPrices[u.key] !== '—');
+/** Đủ căn mẫu hoặc giá thuê thật mới tính dòng tiền, thiếu thì ghi "Đang cập nhật" */
+const coDongTien = rows.length > 0 || d.rentPerMonth != null;
+const gd = settings.cashflow;
 const colCountClass = initialCompare.length === 2 ? 'is-2col' : '';
 const initPayload = {
   currentSlug: d.slug,
@@ -48,6 +54,7 @@ const initPayload = {
   defaultUnitKey: m.defaultUnitKey,
   unitDefs: UNIT_TYPE_DEFS,
   sliderRanges: m.sliderRanges,
+  coCanHo,
   initialCompare,
 };
 ---
@@ -239,15 +246,15 @@ const initPayload = {
       </div>
     </div>
 
-    <!-- TẦNG 2 · ĐẶT LÊN BÀN CÂN -->
+    <!-- So sánh với dự án cùng tầm -->
     <div id="so-sanh" class="pm-card pm-card-gold">
-      <div class="pm-eyebrow">TẦNG 2 · ĐẶT LÊN BÀN CÂN</div>
+      <div class="pm-eyebrow">So sánh với dự án cùng tầm</div>
       <h2 class="pm-h2" data-pm-compare-heading style="margin:10px 0 14px">
-        Với căn {defaultUnitDef.label} ({currentPriceLabel}), {d.name} chênh gì so với {othersText}?
+        {coCanHo ? `Với căn ${defaultUnitDef.label} (${currentPriceLabel}), ${d.name}` : `${d.name} (${currentPriceLabel})`} chênh gì so với {othersText}?
       </h2>
 
       <!-- Unit type pills bar -->
-      <div class="pm-unit-bar">
+      {coCanHo && <div class="pm-unit-bar">
         <div class="pm-unit-pills">
           <span class="pm-unit-pills-label">Chọn loại căn hộ:</span>
           <div style="display:inline-flex;flex-wrap:wrap;gap:6px" data-pm-unit-pills-top>
@@ -262,7 +269,7 @@ const initPayload = {
             ))}
           </div>
         </div>
-      </div>
+      </div>}
 
       <!-- Desktop 4-column table -->
       <div class="pm-compare-desktop">
@@ -271,7 +278,7 @@ const initPayload = {
             <tr>
               <th>CHỈ SỐ</th>
               {initialCompare.map((proj, idx) => (
-                <th class:list={{ 'is-hl': idx === 0 }}>{proj.name}</th>
+                <th class:list={{ 'is-hl': idx === 0 }}>{proj.name}{idx === 0 && <span class="pm-th-badge">Đang xem</span>}</th>
               ))}
             </tr>
           </thead>
@@ -279,7 +286,7 @@ const initPayload = {
             <tr>
               <td>Vị trí</td>
               {initialCompare.map((proj, idx) => (
-                <td class:list={{ 'is-hl': idx === 0 }}>{idx === 0 ? 'Đang xem' : proj.location}</td>
+                <td class:list={{ 'is-hl': idx === 0 }}>{proj.location}</td>
               ))}
             </tr>
             <tr>
@@ -289,22 +296,19 @@ const initPayload = {
               ))}
             </tr>
             <tr>
-              <td>Giá trung bình/m²</td>
+              <td>Đơn giá căn hộ/m²</td>
               {initialCompare.map((proj, idx) => (
-                <td class:list={{ 'is-hl': idx === 0 }}>{proj.avgPrice}</td>
+                <td class:list={{ 'is-hl': idx === 0 }}>{proj.aptPrice}</td>
               ))}
             </tr>
             <tr>
-              <td>
-                <div style="display:flex;flex-direction:column;gap:4px">
-                  <span style="font-weight:600">Chọn loại căn hộ</span>
-                  <select class="pm-compare-select" data-pm-unit-select aria-label="Chọn loại căn hộ">
-                    {UNIT_TYPE_DEFS.map((u) => (
-                      <option value={u.key} selected={u.key === m.defaultUnitKey}>Căn {u.label}</option>
-                    ))}
-                  </select>
-                </div>
-              </td>
+              <td>Đơn giá thấp tầng/m²</td>
+              {initialCompare.map((proj, idx) => (
+                <td class:list={{ 'is-hl': idx === 0 }}>{proj.lowPrice}</td>
+              ))}
+            </tr>
+            <tr>
+              <td>Tổng tiền căn {defaultUnitDef.label}</td>
               {initialCompare.map((proj, idx) => (
                 <td class:list={['is-unit-val', { 'is-hl': idx === 0 }]}>{proj.units[m.defaultUnitKey] || '—'}</td>
               ))}
@@ -346,7 +350,7 @@ const initPayload = {
             <div class="pm-cm-label">Vị trí</div>
             <div class:list={['pm-cm-vals', colCountClass]}>
               {initialCompare.map((proj, idx) => (
-                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{idx === 0 ? 'Đang xem' : proj.location}</div>
+                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.location}</div>
               ))}
             </div>
           </div>
@@ -359,22 +363,23 @@ const initPayload = {
             </div>
           </div>
           <div class="pm-cm-row">
-            <div class="pm-cm-label">Giá trung bình/m²</div>
+            <div class="pm-cm-label">Đơn giá căn hộ/m²</div>
             <div class:list={['pm-cm-vals', colCountClass]}>
               {initialCompare.map((proj, idx) => (
-                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.avgPrice}</div>
+                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.aptPrice}</div>
               ))}
             </div>
           </div>
           <div class="pm-cm-row">
-            <div class="pm-cm-label">
-              <div>Loại căn đang chọn</div>
-              <div class="pm-cm-unit-pills">
-                {UNIT_TYPE_DEFS.map((u) => (
-                  <button type="button" data-pm-unit-btn={u.key} class:list={['pm-cm-unit-btn', { 'is-active': u.key === m.defaultUnitKey }]}>{u.short}</button>
-                ))}
-              </div>
+            <div class="pm-cm-label">Đơn giá thấp tầng/m²</div>
+            <div class:list={['pm-cm-vals', colCountClass]}>
+              {initialCompare.map((proj, idx) => (
+                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.lowPrice}</div>
+              ))}
             </div>
+          </div>
+          <div class="pm-cm-row">
+            <div class="pm-cm-label">Tổng tiền căn {defaultUnitDef.label}</div>
             <div class:list={['pm-cm-vals', colCountClass]}>
               {initialCompare.map((proj, idx) => (
                 <div class:list={['pm-cm-val-cell', 'is-unit', { 'is-hl': idx === 0 }]}>{proj.units[m.defaultUnitKey] || '—'}</div>
@@ -415,8 +420,8 @@ const initPayload = {
           <span>Chọn dự án so sánh</span>
         </button>
 
-        <button type="button" class="pm-btn pm-btn-navy" data-pm-open-finance>
-          <svg viewBox="0 0 24 24" fill="none" stroke="var(--pm-gold-light)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+        <button type="button" class="pm-btn pm-btn-gold" data-pm-open-finance>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
           <span>Phương án tài chính chi tiết</span>
         </button>
 
@@ -429,7 +434,7 @@ const initPayload = {
     </div>
 
     <!-- Dữ liệu dòng tiền / bảng căn mẫu (chỉ hiện nếu dự án có dữ liệu trong CMS) -->
-    {(rows.length > 0 || d.rentPerMonth) && (
+    {coDongTien ? (
       <div class="pm-card">
         <div class="pm-eyebrow-plain">Hồ sơ thẩm định dòng tiền</div>
         <h3 class="pm-living-title" style="margin-top:4px">Bảng căn mẫu &amp; Ước tính khi vay</h3>
@@ -437,27 +442,40 @@ const initPayload = {
           <div class="pm-sub-table-wrap">
             <table class="tbl">
               <thead><tr><th>Loại căn</th><th>Diện tích</th><th>Giá/m²</th><th>Tổng giá</th><th>Trả trước 30%</th><th>Trả mỗi tháng</th></tr></thead>
-              <tbody>{rows.map((r) => <tr><td>{r.type}</td><td>{fmtNum(r.area)} m²</td><td>{fmtNum(r.pricePerM2)} tr</td><td>{fmtNum(r.tong, 2)} tỷ</td><td>{fmtNum(r.traTruoc, 2)} tỷ</td><td>{fmtNum(r.thang)} tr</td></tr>)}</tbody>
+              <tbody>{rows.map((r) => <tr><td>{r.type}</td><td data-l="Diện tích">{fmtNum(r.area)} m²</td><td data-l="Giá/m²">{fmtNum(r.pricePerM2)} tr</td><td data-l="Tổng giá">{fmtNum(r.tong, 2)} tỷ</td><td data-l="Trả trước 30%">{fmtNum(r.traTruoc, 2)} tỷ</td><td data-l="Trả mỗi tháng">{fmtNum(r.thang)} tr</td></tr>)}</tbody>
             </table>
           </div>
         )}
-        {d.rentPerMonth && (
+        {rows.length > 0 && <p class="pm-src">Căn mẫu lấy ở giữa khoảng diện tích và tổng tiền tham chiếu của dự án. Trả mỗi tháng tính khi vay 70% trong {gd.soNam} năm, lãi {fmtNum(gd.laiNhanh)}%/năm, trả đều.</p>}
+        <p class="pm-src"><b>Căn mẫu {fmtNum(cf65.gia, 2)} tỷ, thuê {fmtNum(cf65.thue)} tr/tháng{cf65.uocTinh && ' (ước tính)'}</b></p>
+        {(
           <div class="pm-sub-table-wrap">
             <table class="tbl">
-              <thead><tr><th>Căn mẫu {fmtNum(cf65.gia)} tỷ, thuê {fmtNum(cf65.thue)} tr</th><th>Vay 65%</th><th class="hl">Vay 50%</th></tr></thead>
+              <thead><tr><th>Khi vay</th><th>Vay 65%</th><th class="hl">Vay 50%</th></tr></thead>
               <tbody>
-                <tr><td>Trả ngân hàng mỗi tháng</td><td>{fmtTr(cf65.tra)}</td><td class="hl">{fmtTr(cf50.tra)}</td></tr>
-                <tr><td>Dòng tiền ròng mỗi tháng</td><td class={cf65.dongTien < 0 ? 'neg' : 'pos'}>{fmtTr(cf65.dongTien, true)}</td><td class:list={['hl', cf50.dongTien < 0 ? 'neg' : 'pos']}>{fmtTr(cf50.dongTien, true)}</td></tr>
-                <tr><td>Dòng tiền dương từ</td><td>{cf65.namDuong ? `Năm ${cf65.namDuong}` : 'Chưa dương'}</td><td class="hl">{cf50.namDuong ? `Năm ${cf50.namDuong}` : 'Chưa dương'}</td></tr>
+                <tr><td>Trả ngân hàng mỗi tháng</td><td data-l="Vay 65%">{fmtTr(cf65.tra)}</td><td data-l="Vay 50%" class="hl">{fmtTr(cf50.tra)}</td></tr>
+                <tr><td>Dòng tiền ròng mỗi tháng</td><td data-l="Vay 65%" class={cf65.dongTien < 0 ? 'neg' : 'pos'}>{fmtTr(cf65.dongTien, true)}</td><td data-l="Vay 50%" class:list={['hl', cf50.dongTien < 0 ? 'neg' : 'pos']}>{fmtTr(cf50.dongTien, true)}</td></tr>
+                <tr><td>Dòng tiền dương từ</td><td data-l="Vay 65%">{cf65.namDuong ? `Năm ${cf65.namDuong}` : `Chưa dương trong ${gd.soNam} năm`}</td><td data-l="Vay 50%" class="hl">{cf50.namDuong ? `Năm ${cf50.namDuong}` : `Chưa dương trong ${gd.soNam} năm`}</td></tr>
               </tbody>
             </table>
           </div>
         )}
+        <p class="pm-src">
+          {cf65.uocTinh
+            ? `Giá thuê thật đang cập nhật. Tạm ước tính theo tỷ suất ${fmtNum(gd.tySuatThue)}%/năm, trung bình Hà Nội.`
+            : `Giá thuê: ${d.rentSource || 'nguồn đang cập nhật'}${d.rentDate ? `, ngày ${d.rentDate.toLocaleDateString('vi-VN')}` : ''}.`}
+          {' '}Lãi {fmtNum(gd.laiNhanh)}%/năm, {gd.soNam} năm, {CACH_TRA_LABEL['nien-kim']}.
+        </p>
         <div class="pm-cta-row" style="margin-top:14px">
           <a class="pm-btn pm-btn-outline" href={d.rentPerMonth && cf50.gia ? routes.tinhDongTien({ gia: cf50.gia, tyLeVay: 50, tienThue: cf50.thue, cachTra: 'nien-kim', lai: settings.cashflow.laiNhanh, soNam: settings.cashflow.soNam }) : routes.tinhDongTien()}>Mở công cụ tính dòng tiền đầy đủ</a>
         </div>
       </div>
-    )}
+    ) : d.gates ? (
+      <div class="pm-card">
+        <div class="pm-eyebrow-plain">Hồ sơ thẩm định dòng tiền</div>
+        <h3 class="pm-living-title" style="margin-top:4px">Giá căn mẫu và giá thuê: Đang cập nhật</h3>
+      </div>
+    ) : null}
   </section>
 
   <!-- ===================================================================== -->
@@ -537,16 +555,6 @@ const initPayload = {
           </h2>
         </div>
       </div>
-
-      {m.csvStatusConflict && (
-        <div class="pm-conflict-alert" role="note">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-          <div>
-            <b>Cảnh báo nội bộ · Sai lệch trạng thái CSV:</b>
-            <span>{m.csvStatusConflict}</span>
-          </div>
-        </div>
-      )}
 
       {(m.timelineCurrentStatus || m.timelineHandoverTarget || m.timelineUpdatedAt) && (
         <div class="pm-tl-meta-grid">
@@ -654,7 +662,7 @@ const initPayload = {
   <!-- ===================================================================== -->
   <section id="co-nen-mua" data-pm-panel="faq" class="pm-panel" hidden>
     <div class="pm-card">
-      <div class="pm-eyebrow">MỤC 5 · CÓ NÊN MUA GIAI ĐOẠN NÀY?</div>
+      <div class="pm-eyebrow">CÓ NÊN MUA GIAI ĐOẠN NÀY?</div>
       <h2 class="pm-faq-title">Câu hỏi khách hay hỏi tôi về {d.name}</h2>
 
       <div class="pm-faq-list" data-pm-faq>
@@ -678,7 +686,7 @@ const initPayload = {
 
       <div class="pm-faq-cta">
         <a class="pm-btn pm-btn-gold" href={links.zalo} data-zalo {...ext}>
-          Hỏi anh qua Zalo
+          Hỏi tôi qua Zalo
         </a>
         {d.verdict && (
           <a class="pm-btn pm-btn-outline" href="#nhan-dinh">Xem nhận định nhanh</a>
@@ -713,7 +721,7 @@ const initPayload = {
       </div>
 
       <div class="pm-modal-foot is-end">
-        <button type="button" class="pm-btn pm-btn-navy" data-pm-close-compare>
+        <button type="button" class="pm-btn pm-btn-gold" data-pm-close-compare>
           Áp dụng so sánh
         </button>
       </div>
@@ -776,16 +784,16 @@ const initPayload = {
           <div>
             <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px">
               <span>Thời hạn vay</span>
-              <span style="color:var(--pm-gold);font-weight:700" data-pm-term-val>20 năm</span>
+              <span style="color:var(--pm-gold);font-weight:700" data-pm-term-val>{gd.soNam} năm</span>
             </div>
-            <input type="range" min="10" max="35" step="5" value="20" class="pm-slider" data-pm-term-slider aria-label="Thời hạn vay" />
+            <input type="range" min="10" max="35" step="5" value={gd.soNam} class="pm-slider" data-pm-term-slider aria-label="Thời hạn vay" />
           </div>
           <div>
             <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px">
               <span>Lãi suất sau HTLS</span>
-              <span style="color:var(--pm-gold);font-weight:700" data-pm-rate-val>9,5%/năm</span>
+              <span style="color:var(--pm-gold);font-weight:700" data-pm-rate-val>{fmtNum(gd.laiThaNoi)}%/năm</span>
             </div>
-            <input type="range" min="8" max="12" step="0.5" value="9.5" class="pm-slider" data-pm-rate-slider aria-label="Lãi suất sau HTLS" />
+            <input type="range" min="8" max="12" step="0.5" value={gd.laiThaNoi} class="pm-slider" data-pm-rate-slider aria-label="Lãi suất sau HTLS" />
           </div>
         </div>
 
@@ -854,7 +862,8 @@ const initPayload = {
     locationFull: string;
     priceFrom: string;
     priceFromNum: number | null;
-    avgPrice: string;
+    aptPrice: string;
+    lowPrice: string;
     serviceFee: string;
     oldQuarter: string;
     threeDoors: string;
@@ -877,6 +886,7 @@ const initPayload = {
     defaultUnitKey: 'studio' | '1pn' | '2pn' | '3pn';
     unitDefs: UnitDef[];
     sliderRanges: Record<'studio' | '1pn' | '2pn' | '3pn', SliderRange>;
+    coCanHo: boolean;
     initialCompare: CompareProject[];
   }
 
@@ -978,7 +988,7 @@ const initPayload = {
 
       const headingEl = root.querySelector<HTMLElement>('[data-pm-compare-heading]');
       if (headingEl) {
-        headingEl.textContent = `Với căn ${unitObj.label} (${curUnitPrice}), ${data.currentName} chênh gì so với ${othersText}?`;
+        headingEl.textContent = `${data.coCanHo ? `Với căn ${unitObj.label} (${curUnitPrice}), ${data.currentName}` : `${data.currentName} (${data.currentPriceRange})`} chênh gì so với ${othersText}?`;
       }
 
       // Sync top unit pills
@@ -989,8 +999,9 @@ const initPayload = {
       const metrics: { label: string; key: keyof CompareProject | 'unitPrice'; isUnit?: boolean; isProsCons?: boolean }[] = [
         { label: 'Vị trí', key: 'location' },
         { label: 'Giá từ', key: 'priceFrom' },
-        { label: 'Giá trung bình/m²', key: 'avgPrice' },
-        { label: 'Loại căn đang chọn', key: 'unitPrice', isUnit: true },
+        { label: 'Đơn giá căn hộ/m²', key: 'aptPrice' },
+        { label: 'Đơn giá thấp tầng/m²', key: 'lowPrice' },
+        { label: `Tổng tiền căn ${unitObj.label}`, key: 'unitPrice', isUnit: true },
         { label: 'Phí dịch vụ/m²/tháng', key: 'serviceFee' },
         { label: 'Đến phố cổ giờ cao điểm', key: 'oldQuarter' },
         { label: 'Ba cửa (pháp lý · hạ tầng · dòng tiền)', key: 'threeDoors' },
@@ -1002,7 +1013,7 @@ const initPayload = {
         thead.innerHTML =
           '<tr><th>CHỈ SỐ</th>' +
           activeProjects
-            .map((p, idx) => `<th class="${idx === 0 ? 'is-hl' : ''}">${esc(p.name)}</th>`)
+            .map((p, idx) => `<th class="${idx === 0 ? 'is-hl' : ''}">${esc(p.name)}${idx === 0 ? '<span class="pm-th-badge">Đang xem</span>' : ''}</th>`)
             .join('') +
           '</tr>';
       }
@@ -1011,18 +1022,12 @@ const initPayload = {
       if (tbody) {
         tbody.innerHTML = metrics
           .map((m) => {
-            const labelHtml = m.isUnit
-              ? `<div style="display:flex;flex-direction:column;gap:4px"><span style="font-weight:600">Chọn loại căn hộ</span><select class="pm-compare-select" data-pm-unit-select aria-label="Chọn loại căn hộ">${data.unitDefs
-                  .map((u) => `<option value="${u.key}"${u.key === selectedUnitKey ? ' selected' : ''}>Căn ${esc(u.label)}</option>`)
-                  .join('')}</select></div>`
-              : esc(m.label);
+            const labelHtml = esc(m.label);
 
             const cells = activeProjects
               .map((p, idx) => {
                 const rawVal = m.isUnit
                   ? p.units[selectedUnitKey] || '—'
-                  : m.key === 'location' && idx === 0
-                  ? 'Đang xem'
                   : String(p[m.key as keyof CompareProject] || '—');
                 const cls = [m.isUnit ? 'is-unit-val' : '', m.isProsCons ? 'is-proscons' : '', idx === 0 ? 'is-hl' : ''].filter(Boolean).join(' ');
                 return `<td class="${cls}">${esc(rawVal)}</td>`;
@@ -1032,11 +1037,6 @@ const initPayload = {
           })
           .join('');
 
-        tbody.querySelector<HTMLSelectElement>('[data-pm-unit-select]')?.addEventListener('change', (e) => {
-          const val = (e.target as HTMLSelectElement).value as InitPayload['defaultUnitKey'];
-          selectedUnitKey = val;
-          renderComparison();
-        });
       }
 
       // Mobile 3-col stacked layout
@@ -1058,23 +1058,12 @@ const initPayload = {
       if (cmBody) {
         cmBody.innerHTML = metrics
           .map((m) => {
-            const labelInner = m.isUnit
-              ? `<div>${esc(m.label)}</div><div class="pm-cm-unit-pills">${data.unitDefs
-                  .map(
-                    (u) =>
-                      `<button type="button" data-pm-unit-btn="${u.key}" class="pm-cm-unit-btn${
-                        u.key === selectedUnitKey ? ' is-active' : ''
-                      }">${esc(u.short)}</button>`,
-                  )
-                  .join('')}</div>`
-              : esc(m.label);
+            const labelInner = esc(m.label);
 
             const cells = activeProjects
               .map((p, idx) => {
                 const rawVal = m.isUnit
                   ? p.units[selectedUnitKey] || '—'
-                  : m.key === 'location' && idx === 0
-                  ? 'Đang xem'
                   : String(p[m.key as keyof CompareProject] || '—');
                 const cls = ['pm-cm-val-cell', m.isUnit ? 'is-unit' : '', m.isProsCons ? 'is-proscons' : '', idx === 0 ? 'is-hl' : ''].filter(Boolean).join(' ');
                 return `<div class="${cls}">${esc(rawVal)}</div>`;
@@ -1085,12 +1074,6 @@ const initPayload = {
           })
           .join('');
 
-        cmBody.querySelectorAll<HTMLButtonElement>('[data-pm-unit-btn]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            selectedUnitKey = btn.dataset.pmUnitBtn as InitPayload['defaultUnitKey'];
-            renderComparison();
-          });
-        });
       }
     }
 
@@ -1101,10 +1084,6 @@ const initPayload = {
       });
     });
 
-    root.querySelector<HTMLSelectElement>('[data-pm-unit-select]')?.addEventListener('change', (e) => {
-      selectedUnitKey = (e.target as HTMLSelectElement).value as InitPayload['defaultUnitKey'];
-      renderComparison();
-    });
 
     // ===== MODAL 1: COMPARE PICKER (LOADS ALL 199 PROJECTS) =====
     const compareModal = root.querySelector<HTMLElement>('[data-pm-compare-modal]');
@@ -1178,7 +1157,7 @@ const initPayload = {
           }>
             <div style="min-width:0">
               <div class="pm-pick-name">${esc(p.name)}${isFixed ? '<span class="pm-pick-badge">Mặc định</span>' : ''}</div>
-              <div class="pm-pick-meta">${esc(p.locationFull)} · Giá TB ${esc(p.avgPrice)}/m²</div>
+              <div class="pm-pick-meta">${esc(p.locationFull)} · ${esc([p.aptPrice !== '—' ? `Căn hộ ${p.aptPrice}/m²` : '', p.lowPrice !== '—' ? `Thấp tầng ${p.lowPrice}/m²` : ''].filter(Boolean).join(' · ') || 'Giá đang cập nhật')}</div>
             </div>
             <div class="pm-pick-check">${
               isSelected

@@ -5,7 +5,7 @@
  * link lấy từ routes, ảnh đại diện sửa trong CMS.
  */
 import { routes } from '@/lib/routes';
-import { settings } from '@/lib/site';
+import { avatar } from '@/lib/site';
 
 export interface Props {
   /** 'warm' = Ngà ấm & Vàng kim (mặc định) | 'navy' = Navy trầm & Vàng kim */
@@ -18,7 +18,7 @@ export interface Props {
 
 const {
   theme = 'warm',
-  portraitSrc = settings.author.avatar,
+  portraitSrc = avatar(800),
   projectsUrl = routes.traCuu(),
 } = Astro.props;
 ---

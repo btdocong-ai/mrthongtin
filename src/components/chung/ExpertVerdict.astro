@@ -1,5 +1,6 @@
 ---
 /** Khung "Nhận định nhanh của chuyên gia": ảnh thật, câu nhận định, 3 nút kết luận, chữ ký, ngày cập nhật. */
+import '@/styles/bangiao.css';
 import Avatar from './Avatar.astro';
 import Signature from './Signature.astro';
 import { KET_LUAN, KET_LUAN_LABEL, type KetLuan } from '@/lib/labels';
@@ -21,7 +22,7 @@ const date = updated?.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-di
       </div>
       <div class="sign-row">
         <div><Signature /><div class="sig-meta">{settings.siteName}{date && ` · cập nhật ${date}`}</div></div>
-        <a class="btn btn-line btn-sm" href={links.zalo} data-zalo {...ext}>Hỏi anh qua Zalo</a>
+        <a class="btn btn-line btn-sm" href={links.zalo} data-zalo {...ext}>Hỏi tôi qua Zalo</a>
       </div>
     </div>
   </aside>

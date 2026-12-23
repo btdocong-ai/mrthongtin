@@ -9,7 +9,7 @@
 import Icon from '@/components/chung/Icon.astro';
 import Avatar from '@/components/chung/Avatar.astro';
 import Signature from '@/components/chung/Signature.astro';
-import { settings, links } from '@/lib/site';
+import { settings, links, avatar } from '@/lib/site';
 import { routes } from '@/lib/routes';
 import {
   PROPERTY_PRESETS,
@@ -94,7 +94,7 @@ const propIcon: Record<string, string> = {
   serviced_house: 'M5 21V8l7-5 7 5v13 M3 21h18 M9 10h2 M13 10h2 M9 13.5h2 M13 13.5h2 M10.5 21v-4h3v4',
 };
 ---
-<div class="cf3" data-cf data-defaults={JSON.stringify(d)} data-urlmap={JSON.stringify(urlMap)} data-scenarios={JSON.stringify(scenarios)} data-zalo={links.zalo} data-avatar={settings.author.avatar} data-author={JSON.stringify({ name: settings.author.fullName, title: settings.author.title })}>
+<div class="cf3" data-cf data-defaults={JSON.stringify(d)} data-urlmap={JSON.stringify(urlMap)} data-scenarios={JSON.stringify(scenarios)} data-zalo={links.zalo} data-avatar={avatar(800)} data-author={JSON.stringify({ name: settings.author.fullName, title: settings.author.title })}>
   <div class="cf3-presets" role="group" aria-label="Kịch bản và loại hình">
     <div class="cf3-scn" role="group" aria-label="Kịch bản mua">
       {scenarios.map((s) => (
@@ -210,6 +210,7 @@ const propIcon: Record<string, string> = {
 </div>
 
 <script>
+  import { dauPhay } from '@/scripts/dau-phay';
   import {
     simulateCashflow, yearlyRows, calculateExitStrategy, compareEarlyDiscountVsHTLS, buildActionableSolutions, readResult, refMonthOf,
     applyPropertyPreset, applyScenarioPreset, PROPERTY_PRESETS, SCENARIO_PRESETS,
@@ -305,6 +306,7 @@ const propIcon: Record<string, string> = {
         <label><span>Số tiền, tr</span><input class="inp" type="number" min="0" step="10" data-pp="amount" value="${Math.round(p.amount / 1e6)}" /></label>
         <label><span>Phí phạt, %</span><input class="inp" type="number" min="0" max="5" step="0.5" data-pp="penaltyRate" value="${p.penaltyRate}" /></label>
         <button type="button" class="cf3-pp-x" data-pp-del aria-label="Xoá lần trả này">×</button></div>`).join('');
+      dauPhay(ppBox);
       ppBox.querySelectorAll<HTMLInputElement>('[data-pp]').forEach((el) => el.addEventListener('input', () => {
         const i = Number(el.closest<HTMLElement>('[data-i]')!.dataset.i);
         const key = el.dataset.pp as keyof LumpSumPrepayment;
@@ -624,8 +626,8 @@ const propIcon: Record<string, string> = {
     font:600 14px/1.2 var(--f-head);color:var(--ink-2);cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
   .cf3-type svg{flex:none;color:var(--muted)}
   .cf3-type:hover{color:var(--navy)}
-  .cf3-type[aria-pressed="true"]{background:#fff;color:var(--navy);box-shadow:0 1px 3px rgba(15,23,42,.12),0 0 0 1px var(--gold) inset}
-  .cf3-type[aria-pressed="true"] svg{color:var(--gold-ink)}
+  .cf3-type[aria-pressed="true"]{background:var(--sel-bg);color:var(--sel-ink)}
+  .cf3-type[aria-pressed="true"] svg{color:var(--champagne)}
   .cf3-type:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .cf3 .cf3-warn{color:#B42318}
   .cf3 .cf3-seg-sm{margin-top:10px}

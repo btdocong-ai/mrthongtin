@@ -2,16 +2,6 @@
   "badges": { "hot": "Dùng nhiều", "pop": "Phổ biến", "apt": "Cho chung cư", "deal": "Sắp giao dịch", "new": "Mới", "soon": "Sắp có" },
   "featured": {
     "name": "Tính dòng tiền khi vay mua nhà",
-    "example": {
-      "gia_can": "5,2 tỷ",
-      "vay": "60%",
-      "tra_thang_dau": "27,3 tr",
-      "dong_tien_thang": "−13,8 tr",
-      "tong_phai_tra": "6,82 tỷ",
-      "tien_goc": "3,12 tỷ",
-      "tien_lai_25_nam": "3,7 tỷ",
-      "ghi_chu": "Căn 5,2 tỷ, vay 60%, ưu đãi 6,5% 24 tháng rồi thả nổi 10%."
-    },
     "buttons": ["Mở công cụ", "So gốc đều, trả đều"]
   },
   "groups": [
@@ -20,8 +10,8 @@
       "short": "Tài chính, dòng tiền",
       "name": "Tài chính và dòng tiền",
       "desc": "Vay, trả, cho thuê, tiền mặt cần có.",
-      "tint": "#FBF3DE",
-      "ink": "#8A6A14",
+      "tint": "#FBF6E9",
+      "ink": "#0F172A",
       "tools": [
         ["Tính dòng tiền khi vay mua nhà", "hot"],
         ["So sánh thanh toán sớm vs Vay 0%", "new"],
@@ -37,8 +27,8 @@
       "short": "Bản đồ, định giá",
       "name": "Bản đồ và định giá",
       "desc": "Hạ tầng, giá theo khu, lịch sử giá.",
-      "tint": "#DDF3EF",
-      "ink": "#0F766E",
+      "tint": "#FBF6E9",
+      "ink": "#0F172A",
       "tools": [
         ["Bản đồ hạ tầng Khu Đông", "new"],
         ["Bản đồ hạ tầng Khu Nam", "new"],
@@ -53,8 +43,8 @@
       "short": "Pháp lý, hồ sơ",
       "name": "Pháp lý và hồ sơ",
       "desc": "Đọc giấy tờ trước khi xuống tiền.",
-      "tint": "#E4E9FF",
-      "ink": "#3730A3",
+      "tint": "#FBF6E9",
+      "ink": "#0F172A",
       "tools": [
         ["Bảng kiểm trước khi đặt cọc", ""],
         ["Đọc nhanh hợp đồng mua bán", ""],
@@ -67,8 +57,8 @@
       "short": "Phong thủy, xây dựng",
       "name": "Phong thủy và xây dựng",
       "desc": "Bát Trạch, Lỗ Ban, tuổi làm nhà. Tham khảo, không thay thế chuyên gia.",
-      "tint": "#F4E9E4",
-      "ink": "#B85D43",
+      "tint": "#FBF6E9",
+      "ink": "#0F172A",
       "tools": [
         ["Hướng nhà theo tuổi", "new"],
         ["Tuổi mua nhà & mượn tuổi", "new"],
@@ -85,8 +75,8 @@
       "short": "Trực quan và AI",
       "name": "Trực quan và AI",
       "desc": "Hỏi đáp, so sánh, tóm tắt.",
-      "tint": "#EEE9FE",
-      "ink": "#6D28D9",
+      "tint": "#FBF6E9",
+      "ink": "#0F172A",
       "tools": [
         ["Trợ lý hỏi đáp dự án", ""],
         ["So sánh hai dự án", ""],
@@ -98,10 +88,9 @@
       "short": "Môi giới, chủ nhà",
       "name": "Môi giới và chủ nhà",
       "desc": "Cho thuê, định giá thuê, mẫu giấy tờ.",
-      "tint": "#E2E8F0",
+      "tint": "#FBF6E9",
       "ink": "#0F172A",
       "tools": [
-        ["Lợi suất cho thuê", ""],
         ["Gợi ý giá cho thuê", ""],
         ["Mẫu hợp đồng thuê nhà", ""]
       ]

@@ -28,17 +28,25 @@ gates:
 units:
   - type: Studio
     area: 30
-    pricePerM2: 60
+    pricePerM2: 68
+  - type: 1PN+
+    area: 45
+    pricePerM2: 68
   - type: 2PN
-    area: 70
-    pricePerM2: 55
+    area: 63
+    pricePerM2: 67.5
   - type: 3PN
-    area: 90
-    pricePerM2: 53
+    area: 87
+    pricePerM2: 70.5
 serviceFee: 12500
 commuteMinutes: 40
-sampleUnitPrice: 5
-rentPerMonth: 26
+sampleUnitPrice: 4.25
+giaCanHo:
+  m2Tu: 58
+  m2Den: 83
+giaThapTang:
+  m2Tu: 210
+  m2Den: 350
 progress:
   - label: Bàn giao căn hộ
     percent: 100
@@ -47,7 +55,7 @@ progress:
 progressNote: Đã vận hành. Tôi đi xem ngày 05/12/2026.
 siteVisit: 2026-12-05
 verdict:
-  quote: Dòng tiền cho thuê dễ nhất khu Đông. Vay 50% thì dương ngay năm đầu.
+  quote: Dòng tiền cho thuê dễ nhất khu Đông.
   conclusion: nen-mua-o
   updated: 2026-12-05
 infra:
@@ -59,10 +67,6 @@ compare:
 gallery:
   - image: https://img.mrthongtin.com/du-an/vinhomes-ocean-park.webp
     label: Phối cảnh tổng
-  - image: ""
-    label: Căn mẫu
-  - image: ""
-    label: Hồ điều hoà
 updated: 2026-12-20
 sample: true
 pros:

@@ -7,7 +7,6 @@ topic: Điểm trừ
 kind: diem-tru
 soDiem: 4
 date: 2026-12-14
-readingTime: 8
 visited: True
 khu: [khu-dong]
 series: { name: Chuỗi Alumi Alluvia City, order: 2, total: 3 }

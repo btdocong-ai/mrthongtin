@@ -5,5 +5,4 @@
 @import "./site.css" layer(components);
 @import "./mobile.css" layer(components);
 @import "./pages.css" layer(components);
-@import "./bangiao.css" layer(components);
 @import "./extras.css" layer(components);

@@ -173,3 +173,7 @@ export const GOC_NHIN_TOPIC_ART: Record<string, string> = {
     </g>
   </svg>`,
 };
+
+/** Hình minh hoạ theo chuyên mục, dùng khi bài chưa có ảnh bìa thật (cắt phủ kín khung) */
+export const topicArt = (slug: string) =>
+  (GOC_NHIN_TOPIC_ART[slug] ?? GOC_NHIN_TOPIC_ART['quy-hoach-chu-ky']).replace(/<svg (?![^>]*preserveAspectRatio)/, '<svg preserveAspectRatio="xMidYMid slice" ');

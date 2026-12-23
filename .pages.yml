@@ -97,7 +97,15 @@ content:
           - { name: soNam, label: Số năm vay, type: number }
           - { name: tyLeVay, label: Tỷ lệ vay mặc định (%), type: number }
           - { name: giaCan, label: Giá căn mặc định (tỷ), type: number }
-          - { name: tienThue, label: Giá thuê mặc định (triệu/tháng), type: number }
+          - { name: tySuatThue, label: "Tỷ suất thuê gộp để ước tính tiền thuê (%/năm)", type: number }
+          - name: cachTra
+            label: Cách trả nợ mặc định
+            type: select
+            required: true
+            options:
+              values:
+              - { value: nien-kim, label: Trả đều hằng tháng }
+              - { value: goc-deu, label: Trả gốc đều }
           - { name: chiPhiVanHanh, label: Chi phí vận hành (% tiền thuê), type: number }
           - { name: thangTrong, label: Tháng trống mỗi năm, type: number }
           - { name: tangGiaThue, label: Tăng giá thuê (%/năm), type: number }
@@ -180,18 +188,6 @@ content:
                 required: true
                 options: { values: [home, book, pin, search, calc, doc, building, chart, compass, key] }
       - { name: headerCta, label: Chữ nút vàng đầu trang (mở Zalo), type: string, required: true }
-      - name: drawerExtra
-        label: Mục thêm trong menu 3 gạch (điện thoại)
-        type: object
-        list: true
-        fields:
-          - { name: label, label: Tên, type: string, required: true }
-          - { name: href, label: Đường dẫn, type: string, required: true }
-          - name: icon
-            label: Biểu tượng
-            type: select
-            required: true
-            options: { values: [home, book, pin, search, calc, doc, building, chart, compass, key] }
       - name: footerExplore
         label: Cột "Khám phá" ở chân trang
         type: object
@@ -278,7 +274,21 @@ content:
       - { name: serviceFee, label: Phí dịch vụ (đồng/m²/tháng), type: number }
       - { name: commuteMinutes, label: Đến phố cổ giờ cao điểm (phút), type: number }
       - { name: sampleUnitPrice, label: Giá căn mẫu để tính dòng tiền (tỷ), type: number }
-      - { name: rentPerMonth, label: Giá thuê căn mẫu (triệu/tháng), type: number }
+      - { name: rentPerMonth, label: "Giá thuê THẬT căn mẫu (triệu/tháng), để trống thì web ước tính", type: number }
+      - { name: rentSource, label: Nguồn giá thuê, type: string }
+      - { name: rentDate, label: Ngày ghi nhận giá thuê, type: date }
+      - name: giaCanHo
+        label: Đơn giá CĂN HỘ (triệu/m²)
+        type: object
+        fields:
+          - { name: m2Tu, label: Từ, type: number }
+          - { name: m2Den, label: Đến, type: number }
+      - name: giaThapTang
+        label: Đơn giá THẤP TẦNG (triệu/m²)
+        type: object
+        fields:
+          - { name: m2Tu, label: Từ, type: number }
+          - { name: m2Den, label: Đến, type: number }
       - { name: pros, label: Ưu điểm, type: string, list: true }
       - { name: cons, label: Điểm trừ, type: string, list: true }
       - name: progress
@@ -497,7 +507,6 @@ content:
         options: { collection: khu-vuc, multiple: true, value: '{fields.slug}', label: '{fields.name}', search: name }
       - { name: date, label: Ngày đăng, type: date, required: true, options: { format: yyyy-MM-dd } }
       - { name: updated, label: Ngày cập nhật, type: date, options: { format: yyyy-MM-dd } }
-      - { name: readingTime, label: Thời gian đọc (phút), type: number }
       - { name: cover, label: 'Link ảnh bìa R2, ví dụ https://img.mrthongtin.com/goc-nhin/ten-anh.webp', type: string, pattern: '^(https://img\.mrthongtin\.com/\S+|/uploads/\S+|/assets/\S+)?$' }
       - { name: coverLabel, label: Chú thích ảnh bìa, type: string }
       - { name: coverAlt, label: Mô tả ảnh bìa (Alt), type: string }
@@ -541,7 +550,6 @@ content:
             - { value: bang-gia, label: Bảng giá }
       - { name: date, label: Ngày đăng, type: date, required: true, options: { format: yyyy-MM-dd } }
       - { name: updated, label: Ngày cập nhật, type: date, options: { format: yyyy-MM-dd } }
-      - { name: readingTime, label: Thời gian đọc (phút), type: number }
       - { name: visited, label: Đã đi xem tận nơi, type: boolean, default: false }
       - name: khu
         label: Khu vực

@@ -9,6 +9,6 @@ import { getBaiPhanTichList } from '@/lib/data';
 const list = await getBaiPhanTichList();
 ---
 <BaseLayout title="Phân tích thực tế dự án: Điểm trừ, so sánh, bảng giá" description="Bài phân tích thực tế từng dự án: Điểm trừ sale ít nói, so sánh cùng tầm tiền, bảng giá thực tế và có nên mua.">
-  <div class="wrap"><Breadcrumb sep="›" items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Tra cứu dự án', href: routes.traCuu() }, { label: 'Phân tích thực tế' }]} /></div>
+  <div class="wrap"><Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Tra cứu dự án', href: routes.traCuu() }, { label: 'Phân tích thực tế' }]} /></div>
   <PhanTichThucTe posts={list} />
 </BaseLayout>

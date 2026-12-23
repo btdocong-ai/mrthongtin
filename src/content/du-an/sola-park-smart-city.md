@@ -23,16 +23,24 @@ gates:
   haTang: 4
   dongTien: 4
 units:
-  - type: 1PN
-    area: 50
-    pricePerM2: 72
+  - type: Studio
+    area: 32
+    pricePerM2: 80
+  - type: 1PN+
+    area: 45
+    pricePerM2: 80
   - type: 2PN
-    area: 70
-    pricePerM2: 70
+    area: 59
+    pricePerM2: 80.5
+  - type: 3PN
+    area: 76
+    pricePerM2: 82
 serviceFee: 17000
 commuteMinutes: 25
-sampleUnitPrice: 4.9
-rentPerMonth: 25
+sampleUnitPrice: 4.75
+giaCanHo:
+  m2Tu: 72
+  m2Den: 88
 progress:
   - label: Phần thân
     percent: 80
@@ -50,9 +58,9 @@ sample: true
 pros:
   - "Nằm trong đại đô thị Vinhomes Smart City vận hành sôi động (công viên, Vincom, Vinschool, Vinmec)"
   - "Tệp khách mua ở thực và thuê dồi dào, kết nối thuận tiện trục Đại lộ Thăng Long"
-  - "Đơn giá ~70 tr/m² mềm hơn đáng kể so với khu Mỹ Đình – Cầu Giấy"
+  - "Đơn giá 72–88 tr/m² mềm hơn đáng kể so với khu Mỹ Đình – Cầu Giấy"
 cons:
-  - "Dòng tiền âm nếu dùng đòn bẩy (căn 2PN ~4,9 tỷ vay 65% âm ~6,9 triệu/tháng, dự kiến dương từ năm thứ 12)"
+  - "Dòng tiền âm nếu dùng đòn bẩy, xem bảng ước tính khi vay ở mục Bảng giá và Dòng tiền"
   - "Nguồn cung căn hộ đại đô thị quá lớn khiến cạnh tranh gay gắt và biên tăng giá ngắn hạn chậm"
   - "Áp lực quá tải thang máy, chỗ đỗ ô tô và ùn tắc cửa ngõ giờ cao điểm"
 ---

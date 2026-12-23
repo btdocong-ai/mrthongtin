@@ -7,10 +7,6 @@
   .tk-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--white);font:600 13.5px/1.2 var(--f-head);color:var(--ink-2);cursor:pointer}
   .tk-chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
   .tk-calc{margin-top:4px}
-  .tk-duo2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:end}
-  .tk-duo2 .seg{height:48px;align-items:stretch}
-  .tk-duo2 .seg button{display:flex;align-items:center;justify-content:center}
-  .tk-tight .hint{margin-top:-6px}
   .tk-sample{display:inline-block;padding:5px 9px;border-radius:7px;background:var(--gold-tint);color:var(--gold-ink);font:700 11px/1 var(--f-head);white-space:nowrap}
   .tk-card{padding:24px;display:flex;flex-direction:column;gap:16px;min-width:0}
   .tk-card h3{font-size:18px}
@@ -48,38 +44,6 @@
   .tk-proj-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-radius:var(--r-card);background:var(--gold-tint);border:1px solid var(--gold-ring);margin-bottom:20px;flex-wrap:wrap}
   .tk-proj-bar b{font:700 14px/1.4 var(--f-head);color:var(--ink)}
   .tk-proj-bar span{font-size:13px;color:var(--ink-2)}
-  .tk-comp{width:100%;max-width:340px;height:auto;margin:0 auto;display:block}
-  .tk-comp .cl{font:700 12px/1 var(--f-head)}
-  .tk-comp .cc{font:800 15px/1 var(--f-head);fill:#fff}
-  .tk-comp .cs{font:600 11px/1 var(--f-head);fill:#E0B442}
-  .tk-compcard{align-items:center}
-  .tk-compcard .lg{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font:600 13px/1 var(--f-head);color:var(--ink-2)}
-  .tk-compcard .lg span{display:inline-flex;align-items:center;gap:6px}
-  .tk-compcard .lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
-  .tk-dirs{list-style:none;margin:0;padding:0}
-  .tk-dirs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
-  .tk-dirs li:first-child{border-top:0}
-  .tk-dirs b{font:700 16px/1.2 var(--f-head)}
-  .tk-dirs small{grid-column:1/-1;font-size:13px;color:var(--muted)}
-  .tk-years{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .tk-year{padding:18px;border-radius:18px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
-  .tk-year>b{font:800 26px/1 var(--f-head);font-variant-numeric:tabular-nums}
-  .tk-year>small{font:600 13px/1.3 var(--f-head);color:var(--ink-2)}
-  .tk-year ul{list-style:none;margin:4px 0;padding:0;font-size:13.5px;line-height:1.7}
-  .tk-year li.x{color:var(--neg)}
-  .tk-year li.v{color:var(--ink-2)}
-  .tk-year.good{border-color:rgba(21,128,61,.35);background:var(--pos-bg)}
-  .tk-year.best{box-shadow:0 0 0 2px rgba(21,128,61,.4)}
-  .tk-nam-desktop .tk-sl-ticks{display:flex;flex-direction:row;justify-content:space-between;font:500 12px/1 var(--f-head);color:var(--muted)}
-  .tk-who{display:none}
-  .tk-yr-wrap{display:none}
-  .tk-yr{display:flex;align-items:center;gap:8px;padding:4px;border-radius:var(--r-ctl);background:var(--track)}
-  .tk-yr button{flex:none;width:48px;height:44px;padding:0;border:0;border-radius:9px;background:var(--white);color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(15,23,42,.10);cursor:pointer}
-  .tk-yr button:disabled{opacity:.4;cursor:not-allowed}
-  .tk-yr button svg{width:18px;height:18px}
-  .tk-yr span{flex:1;min-width:0;text-align:center;line-height:1.2}
-  .tk-yr b{display:block;font:700 20px/1.2 var(--f-head);color:var(--ink);font-variant-numeric:tabular-nums}
-  .tk-yr small{display:block;font-size:12px;color:var(--muted);font-weight:500}
   .tk-step{font:800 12px/1 var(--f-head);letter-spacing:.06em;text-transform:uppercase;color:var(--gold-ink);margin:6px 0 -8px}
   .tk-doc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:36px 44px;font:15px/1.75 var(--f-body);color:var(--ink)}
   .tk-doc .c{text-align:center;font:700 13px/1.6 var(--f-head)}
@@ -97,38 +61,15 @@
   .tk-sib small{display:block;font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45}
   .tk-sib>svg{width:18px;height:18px;color:var(--gold-ink)}
   a.tk-sib:hover{border-color:var(--gold-ring)}
-  .tk-sib-soon{opacity:.82}
   .tk-reset{align-self:flex-start}
-  .tk-err{font-size:12.5px;color:var(--neg);margin-top:-6px}
-  .tk-head-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
   .tk-out-acts{display:flex;gap:10px;flex-wrap:wrap}
   /* ===== Dự toán sửa nhà ===== */
-  .tk-eds{display:block}
-  .tk-er{padding:14px 0;border-top:1px solid var(--line)}
-  .tk-er:first-child{border-top:0;padding-top:4px}
-  .tk-er1{display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .tk-er1>b{flex:1 1 auto;min-width:0;font:700 15px/1.3 var(--f-head);color:var(--ink)}
-  .seg.tk-mseg{flex:none;width:auto;height:34px;padding:2px}
-  .seg.tk-mseg button{flex:none;width:72px;padding:0 6px;font-size:12.5px;white-space:nowrap}
-  .tk-er2{display:flex;align-items:center;gap:8px;margin-top:10px}
   .tk-ein{display:flex;align-items:center;height:42px;padding:0 10px;border:1px solid var(--line-2);border-radius:var(--r-ctl);background:var(--white);transition:border-color .15s,box-shadow .15s}
   .tk-ein:focus-within{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-ring)}
   .tk-ein input{flex:1 1 auto;outline:0;border:0;padding:0;height:100%;background:none;font:700 15px/1 var(--f-head);font-variant-numeric:tabular-nums;min-width:0;width:100%;box-shadow:none;color:var(--ink)}
   .tk-ein em{flex:none;font-style:normal;font-size:12.5px;color:var(--muted);margin-left:6px;white-space:nowrap}
   .tk-ein.q{flex:0 0 150px}
   .tk-ein.p{flex:1 1 auto;min-width:0}
-  .tk-er2 .x{flex:none;color:var(--muted);font-weight:700}
-  .tk-er2>b{flex:none;width:96px;text-align:right;font:800 16px/1.2 var(--f-head);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
-  .tk-etot{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px;border-top:2px solid var(--navy);margin-top:4px}
-  .tk-etot span{font:800 15px/1 var(--f-head)}
-  .tk-etot b{font:800 20px/1 var(--f-head);font-variant-numeric:tabular-nums}
-  .tk-eds .tk-reset{margin-top:12px}
-  .tk-cnt{display:none;font:600 12.5px/1.3 var(--f-body);color:var(--gold-ink)}
-  .tk-ticks{display:none}
-  .tk-empty-items{padding:16px;border-radius:var(--r-ctl);background:var(--bg);color:var(--muted);font-size:14px;text-align:center}
-  .tk-prog-num b{font-variant-numeric:tabular-nums}
-  .tk-prog-time div{grid-template-columns:minmax(0,1fr) minmax(80px,1.2fr)}
-  .tk-prog-time b{display:none}
   /* ===== Phase 4: Gợi ý giá thuê, Định giá căn hộ, Lịch sử giá ===== */
   .tk-lines{display:flex;flex-direction:column}
   .tk-lines>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:15px}
@@ -159,8 +100,6 @@
   .prog.tk-progw span{flex:none;width:128px;font:700 15px/1.3 var(--f-head);color:var(--ink);font-variant-numeric:tabular-nums}
   .prog.tk-progw i{flex:1 1 auto;min-width:0;height:10px;border-radius:5px}
   .prog.tk-progw b{flex:none;width:136px;text-align:right;white-space:nowrap;font:600 14px/1.3 var(--f-body);color:var(--ink-2)}
-  .tk-maptop{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:20px}
-  .tk-filt{display:none}
   .tk-lsg-mobile{display:none}
   .tk-lsg-desktop{display:block}
   .tk-pinhint{display:none}
@@ -181,10 +120,6 @@
   .tk-dchip.flat{background:var(--track);color:var(--ink-2)}
   .tk-qtag{display:inline-block;margin-left:6px;padding:2px 7px;border-radius:6px;background:var(--track);color:var(--ink-2);font:600 11px/1.3 var(--f-head);font-style:normal;white-space:nowrap}
   .tk-qtag.up{background:var(--gold-tint);color:var(--gold-ink)}
-  .tk-lvl{display:flex;align-items:center;gap:10px}
-  .tk-lvl b{width:46px;flex:none;font-variant-numeric:tabular-nums}
-  .tk-lvl i{flex:1;height:8px;border-radius:4px;background:var(--track);overflow:hidden;display:block;min-width:80px}
-  .tk-lvl s{display:block;height:100%;background:var(--gold);border-radius:4px}
   .tk-gap{display:flex;align-items:center;gap:0}
   .tk-gap i{display:flex;width:60px;height:8px;background:var(--track);overflow:hidden}
   .tk-gap i.l{justify-content:flex-end;border-radius:4px 0 0 4px;border-right:2px solid var(--line-2)}
@@ -203,12 +138,8 @@
   .tk-ch .lg{display:flex;gap:14px;flex-wrap:wrap;font:600 13px/1 var(--f-head);color:var(--ink-2);align-items:center}
   .tk-ch .lg span{display:inline-flex;align-items:center;gap:6px}
   .tk-ch .lg i{width:14px;height:4px;border-radius:2px;display:inline-block}
-  .tk-doc-note{font-size:12.5px;color:var(--muted);margin-top:-4px}
 
   @media (max-width:760px){
-    .tk-tight{padding:18px;gap:14px}
-    .tk-tight h3{font-size:16px}
-    .tk-tight .ig{gap:8px}
     .tool{display:flex;flex-direction:column;gap:20px}
     .tool>*,.out,.out>*{min-width:0;max-width:100%}
     .inputs{position:static;width:100%}
@@ -222,43 +153,17 @@
     .tk-ch{flex-direction:column;gap:8px}
     .tk-two,.tk-ckgrid{grid-template-columns:minmax(0,1fr)}
     .tk-side{position:static}
-    .tk-years{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
-    .tk-year{padding:14px}
-    .tk-year>b{font-size:22px}
-    .tk-year ul{font-size:12.5px}
     .tk-doc{padding:20px 16px;font-size:14px;line-height:1.7}
     .tk-sibs{grid-template-columns:minmax(0,1fr);gap:10px}
     .tk-sib{padding:14px}
     .tk-more{padding-top:40px}
     .tk-more .sec-hl{flex-direction:column;align-items:flex-start}
     /* Năm đẹp làm nhà: giao diện điện thoại riêng theo bản vẽ đã duyệt */
-    .tk-nam-desktop{display:none}
-    .tk-who{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:var(--r-ctl);background:var(--gold-tint);border:1px solid var(--gold-ring)}
-    .tk-who b{font:700 15px/1.3 var(--f-head);color:var(--gold-ink)}
-    .tk-who span{font-size:13px;color:var(--ink-2);text-align:right}
-    .tk-yr-wrap{display:flex}
     .tk-out-acts .btn{flex:1 1 auto}
     /* Dự toán sửa nhà: giao diện điện thoại riêng theo bản vẽ đã duyệt */
-    .tk-chips-desktop{display:none}
-    .tk-cnt{display:inline}
-    .tk-ticks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
-    .tk-ticks button{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border:1px solid var(--line-2);border-radius:var(--r-ctl);background:var(--white);font:600 13.5px/1.25 var(--f-head);color:var(--ink-2);text-align:left;cursor:pointer}
-    .tk-ticks i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line-2);display:flex;align-items:center;justify-content:center;color:transparent;background:var(--white)}
-    .tk-ticks i svg{width:14px;height:14px}
-    .tk-ticks [aria-checked=true]{border-color:var(--navy);background:var(--navy-tint);color:var(--ink)}
-    .tk-ticks [aria-checked=true] i{background:var(--navy);border-color:var(--navy);color:#fff}
-    .tk-er1{flex-wrap:wrap;gap:8px}
-    .tk-er1>b{flex:1 1 100%}
-    .seg.tk-mseg{flex:1 1 100%;display:flex;width:100%}
-    .seg.tk-mseg button{flex:1 1 0;width:auto;min-width:0}
-    .tk-er2{flex-wrap:wrap;gap:6px}
     .tk-ein{height:40px;padding:0 8px}
     .tk-ein.q{flex:0 0 112px}
     .tk-ein.p{flex:1 1 0;min-width:0}
-    .tk-er2>b{flex:1 1 100%;width:auto;text-align:right;font-size:15px}
-    .tk-er2 .x:last-of-type{display:none}
-    .tk-prog-time div{grid-template-columns:minmax(0,1fr)}
-    .tk-prog-time i{margin-top:-6px}
     /* Gợi ý giá cho thuê: 9 loại căn vuốt ngang trên điện thoại */
     .tk-types{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -18px;padding:2px 18px 4px;scroll-padding:0 18px}
     .tk-types::-webkit-scrollbar{display:none}
@@ -269,13 +174,6 @@
     .prog.tk-progw b{position:absolute;right:0;top:1px;width:auto;font-size:13px}
     .prog.tk-progw i{width:100%}
     /* Lịch sử giá theo quý: bộ lọc 3 hàng gọn + bảng gọn ghim cột Quý */
-    .tk-maptop{display:none}
-    .tk-filt{display:block;padding:6px 14px;margin-bottom:16px}
-    .tk-fr{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
-    .tk-fr:first-child{border-top:0}
-    .tk-fr>span{flex:none;width:68px;font:600 13px/1.3 var(--f-head);color:var(--ink-2)}
-    .tk-fr .seg{flex:1 1 auto;min-width:0;display:flex;height:40px}
-    .tk-fr .seg button{flex:1 1 0;min-width:0;padding:0 4px;font-size:13px;white-space:nowrap}
     .tk-lsg-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     .tk-lsg-desktop{display:none}
     .tk-lsg-mobile{display:flex;flex-direction:column;gap:14px}

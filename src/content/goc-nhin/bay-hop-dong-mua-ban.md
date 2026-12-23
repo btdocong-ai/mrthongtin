@@ -8,7 +8,6 @@ mucDich: [de-o, giu-tien]
 tamTien: [4-8, tren-8]
 khu: [khu-nam]
 date: 2026-12-05
-readingTime: 7
 summary:
   - Điều khoản phạt chậm bàn giao thường lệch về phía chủ đầu tư
   - Diện tích thông thuỷ và tim tường chênh nhau 5–8%

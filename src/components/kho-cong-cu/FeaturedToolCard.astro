@@ -8,7 +8,10 @@ interface FeaturedExample {
   dong_tien_thang: string;
   tong_phai_tra: string;
   tien_goc: string;
-  tien_lai_25_nam: string;
+  tien_lai: string;
+  /** Phần gốc trong tổng phải trả, 0–1 (vẽ vòng tròn) */
+  phan_goc: number;
+  so_nam: number;
   ghi_chu: string;
 }
 
@@ -32,7 +35,7 @@ const { name, example, buttons, id } = Astro.props;
     <div class="kcc-donut">
       <svg
         role="img"
-        aria-label={`Tổng phải trả ${example.tong_phai_tra}: gốc ${example.tien_goc}, lãi ${example.tien_lai_25_nam}`}
+        aria-label={`Tổng phải trả ${example.tong_phai_tra}: gốc ${example.tien_goc}, lãi ${example.tien_lai}`}
         viewBox="0 0 100 100"
       >
         <circle cx="50" cy="50" r="40" fill="none" stroke="#C89B2B" stroke-width="11" />
@@ -43,7 +46,7 @@ const { name, example, buttons, id } = Astro.props;
           fill="none"
           stroke="#0F172A"
           stroke-width="11"
-          stroke-dasharray="114.9 251.3"
+          stroke-dasharray={`${(example.phan_goc * 251.3).toFixed(1)} 251.3`}
           transform="rotate(-90 50 50)"
         />
       </svg>
@@ -57,7 +60,7 @@ const { name, example, buttons, id } = Astro.props;
       <h2>{name}</h2>
       <div class="kcc-legend">
         <span><i class="kcc-dot" style="background:#0F172A"></i>Gốc {example.tien_goc}</span>
-        <span><i class="kcc-dot" style="background:#C89B2B"></i>Lãi 25 năm {example.tien_lai_25_nam}</span>
+        <span><i class="kcc-dot" style="background:#C89B2B"></i>Lãi {example.so_nam} năm {example.tien_lai}</span>
       </div>
     </div>
   </div>
@@ -76,7 +79,7 @@ const { name, example, buttons, id } = Astro.props;
         <path d="M5 12h14M13 6l6 6-6 6" />
       </svg>
     </a>
-    <a href={routes.tinhDongTien({ cachTra: 'nien-kim' })} class="kcc-btn-line">
+    <a href={routes.tinhDongTien({ cachTra: 'goc-deu' })} class="kcc-btn-line">
       {buttons[1]}
     </a>
   </div>

@@ -23,9 +23,7 @@ const posts = isDocBao
   : allPosts.filter((p) => p.data.chuyenDe.id === topic.slug);
 
 const topicCount = (slug: string) =>
-  slug === 'doc-bao-cung-toi'
-    ? allPosts.length
-    : allPosts.filter((p) => p.data.chuyenDe.id === slug).length;
+  slug === 'doc-bao-cung-toi' ? 'Tuyển chọn' : `${allPosts.filter((p) => p.data.chuyenDe.id === slug).length} bài`;
 
 const art = GOC_NHIN_TOPIC_ART[topic.slug] ?? GOC_NHIN_TOPIC_ART['quy-hoach-chu-ky'];
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
@@ -101,7 +99,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
                 <b>{t.title}{t.isNew && <span class="tab-menu-new">Mới</span>}</b>
                 <small>{t.shortDesc}</small>
               </div>
-              <span class="cd-folder-cnt">{topicCount(t.slug)} bài</span>
+              <span class="cd-folder-cnt">{topicCount(t.slug)}</span>
             </a>
           );
         })}
@@ -133,7 +131,8 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     transition:transform .15s,border-color .15s,box-shadow .15s;
   }
   .cd-folder:hover{transform:translateY(-2px);border-color:var(--gold-ring);box-shadow:var(--shadow-pop)}
-  .cd-folder.is-active{border-color:var(--gold);background:var(--gold-tint)}
+  .cd-folder.is-active{border-color:var(--sel-bg);background:var(--sel-bg)}
+  .cd-folder.is-active b,.cd-folder.is-active small{color:var(--sel-ink)}
   .cd-folder.is-dark{background:#0F172A;color:#FFFFFF}
   .cd-folder.is-dark small{color:#CBD5E1}
   .cd-folder .ico{
@@ -148,7 +147,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     flex:none;padding:4px 9px;border-radius:999px;background:var(--bg-2);
     font:700 11.5px/1 var(--f-head);color:var(--ink-2);white-space:nowrap;
   }
-  .cd-folder.is-active .cd-folder-cnt{background:var(--navy);color:#FFFFFF}
+  .cd-folder.is-active .cd-folder-cnt{background:rgba(255,255,255,.16);color:#FFFFFF}
   .cd-folder.is-dark .cd-folder-cnt{background:rgba(255,255,255,.14);color:#FFFFFF}
 
   @media (max-width:960px){

@@ -7,3 +7,14 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
   <a class="call" href={links.tel} aria-label="Gọi điện"><Icon name="phone" /></a>
   <a class="zalo" href={links.zalo} aria-label="Nhắn Zalo" data-zalo {...ext}><b>Zalo</b></a>
 </div>
+
+<script>
+  // Điện thoại: cuộn xuống thì ẩn để không đè lên nội dung, cuộn lên hoặc về đầu trang thì hiện lại
+  const fab = document.querySelector<HTMLElement>('.fab');
+  let truoc = scrollY;
+  addEventListener('scroll', () => {
+    if (!fab || Math.abs(scrollY - truoc) < 8) return;
+    fab.classList.toggle('an', scrollY > truoc && scrollY > 120);
+    truoc = scrollY;
+  }, { passive: true });
+</script>

@@ -9,7 +9,7 @@ Nguồn thiết kế: `_handoff/` (gitignored, chỉ có trên máy anh). Đối
 - `site: 'https://mrthongtin.com'`, KHÔNG `base`. `public/CNAME` = `mrthongtin.com`. `public/robots.txt`.
 - Deploy: `.github/workflows/deploy.yml` → GitHub Pages khi push `main`. Biến tuỳ chọn: `PUBLIC_GA4_ID`, `PUBLIC_CLARITY_ID` (Actions variables).
 - CMS: Pages CMS `.pages.yml` sửa `src/content/**`, `src/data/settings.json`, `src/data/navigation.json`. **Schema `.pages.yml` phải khớp `src/content.config.ts`.** Tham chiếu lưu bằng `slug` (= tên file).
-- Form: Web3Forms (`settings.forms.web3formsAccessKey`), luôn có nút Zalo dự phòng (`LeadForm.astro`).
+- Form: Web3Forms (`settings.forms.web3formsAccessKey`), luôn có nút Zalo dự phòng (`DatLichTuVan.astro`).
 - Dev: `npm run dev` (4321; sau khi thêm collection/đổi config phải khởi động lại). Build: `npm run build`.
 - Dev toolbar tắt (che thanh tab dưới).
 
@@ -19,21 +19,22 @@ Nguồn thiết kế: `_handoff/` (gitignored, chỉ có trên máy anh). Đối
 - **Chữ diễn giải đầu mỗi công cụ** (`.tool-head p`) nhỏ hơn chữ thân 20% (`calc(var(--body) * .8)` trong `site.css`, anh chốt 21/12/2026). Không đặt cỡ riêng cho từng trang.
 - **Phiên bản công cụ** (anh chốt 21/12/2026): bản đầu 1.0.1; mỗi tính năng bổ sung +1 số giữa, mỗi lỗi sửa +1 số cuối (3 tính năng + 4 lỗi = 1.3.4); quá 10 tính năng lên số đầu, về x.0.1. Nhật ký ở `src/data/phien-ban-cong-cu.json` (khoá = đường dẫn trang), tính bằng `src/lib/tool-version.ts`, hiện nhãn `<ToolVersion />` trong h1 mọi trang công cụ. Nâng cấp tool nào thì thêm 1 dòng nhật ký, không sửa tay số bản.
 - Menu 5 tab (sửa trong `navigation.json`): Trang chủ · Góc nhìn Mr.Thông tin · Hub khu vực ▾ · Tra cứu dự án ▾ (Tất cả dự án `/tra-cuu-du-an/`, Phân tích thực tế `/tra-cuu-du-an/bai-phan-tich/`; ô `children`) · Kho công cụ. Tab sáng tự tính theo URL (`lib/nav.ts`). Điện thoại: thanh tab dưới + menu 3 gạch + tìm kiếm toàn màn hình (Ctrl K).
-- Tên mục: "Góc nhìn Mr.Thông tin". Chuyên đề (collection `chuyen-de`): Quy hoạch & Chu kỳ, Bài toán Dòng tiền, Thẩm định Thực địa, Góc khuất & Kinh nghiệm.
+- Tên mục: "Góc nhìn Mr.Thông tin". Chuyên đề (collection `chuyen-de`, tên phải trùng `lib/goc-nhin-topics.ts`): Quy hoạch & Chu kỳ, Tiền đi về đâu?, Mục tận sở thị, Chuyện quanh ta.
 - Route chuẩn theo bản giao diện. Đường dẫn ngắn: `/hub-khu-*`, `/tinh-dong-tien` (redirect config), `/du-an/{slug}`, `/so-sanh/{slug}` (trang redirect noindex).
 - Dòng tiền trang Tính dòng tiền: 3 thẻ KPI (dòng tiền tháng đầu, trả NH tháng đầu, tiền mặt cần có).
 
 ## Màu (`src/styles/tokens.css`)
 navy `#0F172A` · gold `#C89B2B` · champagne `#E0B442` · gold-press `#B8891F` · ink-2 `#475569` · muted `#64748B` · bg `#F8FAFC` · surface `#FFF` · gold-ink `#8A6A1C` · gold-tint `#FBF6E9` · pos `#15803D` / neg `#B42318` · line `rgba(15,23,42,.08)`.
 - Không chữ vàng cỡ nhỏ trên nền trắng. Nền navy: chữ trắng, phụ `#94A3B8`, nhấn `#E0B442`.
-- **Editorial Reading Mode** (`/goc-nhin/**`, BaseLayout `mode="editorial"` → `.mode-editorial`): nền `#F7F6F2`, nhấn `#B85D43`, nền nhạt `#F4E9E4`.
+- **Góc nhìn** (`/goc-nhin/**`, BaseLayout `mode="editorial"` → `.mode-editorial`): từ 23/12/2026 dùng chung màu cả web (`--ed-*` trỏ về `--bg`, `--gold`, `--gold-tint`). Đỏ chỉ dùng cho số âm. Cụm Phong thủy (`.fs-ed`) và trang Về chúng tôi giữ tông riêng.
+- **Trạng thái đang chọn**: navy đặc, chữ trắng, dùng `--sel-bg`, `--sel-ink`. Nút: vàng = hành động chính, `btn-line` viền xám = hành động phụ.
 
 ## Chữ, hình khối
 Plus Jakarta Sans (tiêu đề, số `tabular-nums`) · Be Vietnam Pro (thân 18/17px, 1,7) · Caveat tạm cho chữ ký. h1/h2/h3 44/28/20 → 28/24/18 (<760px). Bo 24/16/12/pill. Container 1200, lề 24/16. Nút ≥44px. Breakpoint duy nhất `max-width:760px`. Lưới dùng `minmax(0,1fr)`. Kiểm 360/390/412 không tràn.
 Logo dùng nguyên file `public/assets/logo/` (không vẽ lại/đổi màu).
 
 ## CSS (`src/styles/global.css`, mọi file trong `layer(components)`)
-`site.css` (port chung-ban-2.css) → `mobile.css` (port dien-thoai-ban-2.css) → `pages.css` (style riêng từng trang Bản 2, trích tự động) → `bangiao.css` (CSS 2 thẻ BanGiao, **chỉ có hiệu lực trong `.bg`**: Hồ sơ dự án, Bài phân tích, ExpertVerdict, ReadingPath) → `extras.css` (drawer, form, prose, editorial, sửa tràn mobile). Dùng lại class có sẵn trước khi viết mới.
+`site.css` (port chung-ban-2.css) → `mobile.css` (port dien-thoai-ban-2.css) → `pages.css` (style riêng từng trang Bản 2, trích tự động) → `extras.css` (form, prose, editorial, sửa tràn mobile). `bangiao.css` (**chỉ có hiệu lực trong `.bg`**) nằm ngoài `global.css`, chỉ Hồ sơ dự án, Bài phân tích, ExpertVerdict import. Dùng lại class có sẵn trước khi viết mới.
 
 ## Cấu trúc
 ```
@@ -45,8 +46,8 @@ src/lib/seo.ts      seoProps (cụm seo), articleLd, faqLd
 src/lib/labels.ts   enum + nhãn (kết luận, mục đích, tầm tiền, trạng thái)
 src/data/settings.json   tác giả/ảnh đại diện, chân trang (hotline, zalo, email), forms, analytics, giả định dòng tiền
 src/data/navigation.json menu chính, CTA, mục menu 3 gạch, cột Khám phá
-src/components/layout   Header, TabBar, MobileMenu, SearchOverlay, FabCallZalo, Footer, Breadcrumb(+BreadcrumbList), Analytics, RedirectPage
-src/components/chung    Icon, Avatar, Signature, SampleBadge, GateDots, ExpertVerdict, LeadForm
+src/components/layout   Header, TabBar, SearchOverlay, FabCallZalo, Footer, Breadcrumb(+BreadcrumbList), Analytics, RedirectPage
+src/components/chung    Icon, Avatar, Signature, SampleBadge, GateDots, ExpertVerdict, DatLichTuVan
 src/components/du-an|bai-viet|cong-cu|home   ProjectCard, ArticleCard, ReadingPath, CashFlowWidget, CashFlowQuick, HomeQuiz
 src/pages/search.json.ts chỉ mục Ctrl K
 ```
@@ -72,6 +73,21 @@ src/pages/search.json.ts chỉ mục Ctrl K
 
 ## SEO
 Title/description/canonical/OG/Twitter tự sinh (BaseLayout). JSON-LD: Organization (mọi trang), BreadcrumbList, Article (bài), FAQPage (Có nên mua). Sitemap loại trừ trang nội bộ/redirect. Ảnh hero `loading=eager fetchpriority=high`, còn lại lazy. Ảnh tải lên: WebP, tên không dấu, có Alt.
+
+## Tốc độ (23/12/2026)
+- GA4, Clarity chỉ tải **sau khi trang tải xong** (hàng đợi có sẵn nên không mất sự kiện). Không đưa script ngoài vào `<head>`.
+- Tải ngầm trang kế tiếp: `src/scripts/tai-ngam.ts` (thay prefetch của Astro). Chạy sau khi trang xong, 2 trang một lúc, tối đa 10 trang (điện thoại) / 24 (máy tính). Link không muốn tải ngầm: `data-prefetch="false"`.
+- Khung kết quả công cụ (`.tool>.out`, `.fs-tool>.fs-out`) ẩn tới khi JS điền xong (class `cho-kq`) để trang không nhảy. Công cụ mới dùng lại 2 khung này.
+- Ảnh đại diện: dùng `avatar(192)` / `avatar(800)` trong `lib/site.ts` (WebP tự tạo lúc build từ ảnh CMS), không dùng thẳng `settings.author.avatar` trong `<img>`.
+- Thư viện nặng (maplibre) dùng `import()` động. Danh sách Kho công cụ có sẵn trong HTML, JS chỉ ẩn/hiện.
+
+## Số liệu (23/12/2026, theo "Danh sách lỗi mrthongtin.com")
+- **Một nguồn giả định**: `settings.cashflow` (lãi, kỳ hạn, `cachTra`, `tySuatThue` 2,6%/năm) dùng cho trang chủ, trang dự án, bài viết, công cụ. Không gõ tay lãi, giá thuê trong component.
+- **Giá thuê**: chưa có giá thật thì để trống `rentPerMonth`, web ước tính bằng `thueUocTinh()` và ghi rõ "ước tính". Có giá thật thì nhập kèm `rentSource`, `rentDate`. Thấp tầng không ước tính tiền thuê, chỉ hiện khoản trả ngân hàng.
+- **Giá căn hộ và thấp tầng tách riêng**: `giaCanHo`, `giaThapTang` (trống thì `lib/gia.ts` đọc từ bảng "Thông số chi tiết" trong hồ sơ). Hiện giá qua `giaTheoLoai()`, `giaChinh()`; không hiện `pricePerM2` trần.
+- **Kiểm tra tự động** `lib/kiem-tra.ts`, chạy trong mỗi lần build: căn mẫu ngoài khoảng giá, dự án gợi ý sai tầm tiền, hạ tầng ghi trạng thái mâu thuẫn → dừng build. Số trong bài lệch giả định → chỉ in NHẮC.
+- Phút đọc tính tự động (200 chữ/phút). Số dự án trên Hub đếm từ kho Tra cứu. Ô nhập số lẻ dùng dấu phẩy (`scripts/dau-phay.ts`).
+- Không tự bịa giá, giá thuê, tiến độ, nguồn: thiếu thì "Đang cập nhật".
 
 ## Đo lường
 `Analytics.astro`: GA4 + Clarity (env → settings.analytics). `window.mrtTrack(name, params)`. Sự kiện: `zalo_click`, `form_submit_click`, `generate_lead`, `form_submit_fallback`, `cashflow_interact`, `price_history_interact`, `fengshui_interact`, `quiz_complete`.

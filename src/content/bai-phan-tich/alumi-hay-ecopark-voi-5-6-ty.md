@@ -6,14 +6,13 @@ duAn: alumi-alluvia-city
 topic: So sánh
 kind: so-sanh
 date: 2026-12-16
-readingTime: 9
 visited: True
 khu: [khu-dong]
 series: { name: Chuỗi Alumi Alluvia City, order: 3, total: 3 }
 summary:
-  - Alumi đắt hơn khoảng 8% mỗi m² nhưng gần cầu hơn
+  - Alumi đắt hơn khoảng 9% mỗi m² nhưng gần cầu hơn
   - Ecopark phí dịch vụ thấp hơn, pháp lý chắc hơn
-  - Cho thuê thì cả hai đều âm nếu vay trên 50%
+  - Cho thuê thì cả hai đều âm, kể cả khi chỉ vay 50%
 verdict:
   quote: Mua ở và cần không gian xanh chọn Ecopark. Cần đi làm trung tâm chọn Alumi, căn 2PN hướng Đông Nam.
   conclusion: nen-mua-o
@@ -26,7 +25,7 @@ sample: true
 
 ## Giá và phí {#gia-phi}
 
-Alumi 62,5 triệu/m², Ecopark 58 triệu/m². Căn 2PN 75 m² chênh khoảng 340 triệu.
+Giá căn hộ tham chiếu ở giữa khoảng: Alumi 76,5 triệu/m², Ecopark 70 triệu/m². Cùng căn 70 m² chênh khoảng 455 triệu.
 
 ## Đường đi {#duong-di}
 
@@ -34,4 +33,4 @@ Alumi đến phố cổ giờ cao điểm khoảng 25 phút khi cầu Trần Hư
 
 ## Dòng tiền cho thuê {#dong-tien}
 
-Với vay 50%, Alumi cho thuê 18 triệu gần hoà dòng tiền, Ecopark cho thuê 16 triệu âm nhẹ. Anh chị tự thử ở [Tính dòng tiền](/kho-cong-cu/tinh-dong-tien/).
+Tôi chưa có giá thuê thật của hai dự án nên tạm tính theo tỷ suất trung bình Hà Nội 2,6%/năm. Vay 50%, căn 2PN Alumi thuê 11,4 triệu, âm khoảng 12,4 triệu mỗi tháng. Căn 2PN Ecopark thuê 9,4 triệu, âm khoảng 10,4 triệu mỗi tháng. Anh chị tự thử ở [Tính dòng tiền](/kho-cong-cu/tinh-dong-tien/).

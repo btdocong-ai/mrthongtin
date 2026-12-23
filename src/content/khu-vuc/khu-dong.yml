@@ -8,21 +8,21 @@ titleEm: giá chọn lọc
 titleTail: theo vị trí
 lede: Gia Lâm, Long Biên và Văn Giang của Hưng Yên. Tôi theo dõi từng cây cầu, từng nút giao, và giá căn hộ theo quý.
 stats:
-  - label: Giá căn hộ trung bình
+  - label: Giá căn hộ TB toàn Hà Nội
     value: ~60 tr/m²
     note: Thứ cấp HN Q3/2026 · -8% YoY
-  - label: Cầu sông Hồng đang làm
+  - label: Cầu sông Hồng đang làm toàn TP
     value: 7 cầu
     note: "Cả TP đang làm (Khu Đông: THĐ, Tứ Liên, Ngọc Hồi, Mễ Sở)"
   - label: Dự án đang theo dõi
     value: 4 dự án
     note: Hưng Yên, Hà Nội, Bắc Ninh
-  - label: Tỷ suất cho thuê
+  - label: Tỷ suất cho thuê TB Hà Nội
     value: 2,4–2,8%/năm
     note: Trung bình HN (Q3–Q4/2026)
 statsNote: Số liệu thị trường tổng hợp đến T12/2026
 homeHub:
-  title: "Khu Đông: Hạ tầng đi trước, giá đi sau"
+  title: "Khu Đông: Hạ tầng tăng tốc, giá chọn lọc theo vị trí"
   desc: "Khu Đông vẫn là nơi hạ tầng chạy thật nhiều nhất, nhưng giá đã đi trước một nhịp."
   color: "#C89B2B"
   soft: "#FBF3E0"
@@ -66,6 +66,6 @@ expert:
   quote: Khu Đông vẫn là nơi hạ tầng chạy thật nhiều nhất, nhưng giá đã đi trước một nhịp.
   points:
     - Ưu tiên dự án gần cầu đã thông xe, không mua theo cầu còn trên giấy
-    - Căn 2 phòng ngủ cho thuê tốt nhất, tỷ suất quanh 4%
+    - Căn 2 phòng ngủ cho thuê tốt nhất
     - Vay không quá 60% nếu mua để cho thuê
 sample: true

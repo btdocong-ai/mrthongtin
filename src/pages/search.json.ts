@@ -1,9 +1,11 @@
 import type { APIRoute } from 'astro';
 import { routes, type KhuSlug } from '@/lib/routes';
 import { getKhuList, getDuAnList, getGocNhinList, getBaiPhanTichList, getHaTangList } from '@/lib/data';
+import { kiemTraSoLieu } from '@/lib/kiem-tra';
 
 /** Chỉ mục cho ô Tìm nhanh (Ctrl K): trang, Hub, dự án, bài, hạ tầng. */
 export const GET: APIRoute = async () => {
+  await kiemTraSoLieu(); // căn mẫu, tầm tiền, trạng thái hạ tầng: sai thì dừng build
   const [khu, duAn, gn, bpt, ht] = await Promise.all([getKhuList(), getDuAnList(), getGocNhinList(), getBaiPhanTichList(), getHaTangList()]);
   const items = [
     { g: 'Trang', t: 'Trang chủ', d: 'Bắt đầu từ con số của anh chị', u: routes.home() },

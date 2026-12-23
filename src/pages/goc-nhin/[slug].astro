@@ -11,7 +11,7 @@ import { settings, links } from '@/lib/site';
 import { getGocNhinList, type GocNhin } from '@/lib/data';
 import { KIND_LABEL } from '@/lib/labels';
 import { seoProps, articleLd } from '@/lib/seo';
-import { GOC_NHIN_TOPICS, getTopicLabel } from '@/lib/goc-nhin-topics';
+import { GOC_NHIN_TOPICS, getTopicLabel, topicArt } from '@/lib/goc-nhin-topics';
 
 export async function getStaticPaths() {
   return (await getGocNhinList()).map((a) => ({ params: { slug: a.data.slug }, props: { a } }));
@@ -59,35 +59,9 @@ const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imag
         {d.cover ? (
           <img src={d.cover} alt={d.coverAlt || d.title} loading="eager" fetchpriority="high" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
         ) : (
-          <>
-            <svg class="sky" viewBox="0 0 960 410" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="960" height="410" fill="#E8EDF3"/>
-              <circle cx="670" cy="110" r="34" fill="#FBF0CE"/>
-              <g fill="#B8C4D4">
-                <rect x="64" y="176" width="94" height="234" rx="4"/>
-                <rect x="176" y="114" width="118" height="296" rx="4"/>
-                <rect x="316" y="156" width="84" height="254" rx="4"/>
-                <rect x="422" y="80" width="132" height="330" rx="4"/>
-                <rect x="576" y="146" width="102" height="264" rx="4"/>
-                <rect x="702" y="106" width="116" height="304" rx="4"/>
-                <rect x="836" y="168" width="76" height="242" rx="4"/>
-              </g>
-              <g fill="#D5DEE9">
-                <rect x="204" y="142" width="60" height="8" rx="2"/>
-                <rect x="204" y="164" width="60" height="8" rx="2"/>
-                <rect x="204" y="186" width="60" height="8" rx="2"/>
-                <rect x="454" y="112" width="68" height="8" rx="2"/>
-                <rect x="454" y="136" width="68" height="8" rx="2"/>
-                <rect x="454" y="160" width="68" height="8" rx="2"/>
-                <rect x="454" y="184" width="68" height="8" rx="2"/>
-                <rect x="728" y="138" width="62" height="8" rx="2"/>
-                <rect x="728" y="162" width="62" height="8" rx="2"/>
-              </g>
-              <path d="M0 364Q480 330 960 364V410H0Z" fill="#CBD5E1" fill-opacity="0.55"/>
-            </svg>
-            <span class="lb">{d.coverLabel || 'Ảnh bìa bài viết'}</span>
-          </>
+          <div class="anh-cm" set:html={topicArt(d.chuyenDe.id)} />
         )}
+        {d.cover && d.coverLabel && <span class="lb">{d.coverLabel}</span>}
       </div>
     </div>
 
@@ -124,7 +98,7 @@ const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imag
           <span class="ico gold"><Icon name="calc" size={18} /></span>
           <h4>Thử với số của anh chị</h4>
           <p>Kéo thanh trượt, xem khoản trả khi hết ưu đãi.</p>
-          <a class="btn btn-navy btn-sm btn-block" href={routes.tinhDongTien()}>Tính dòng tiền</a>
+          <a class="btn btn-gold btn-sm btn-block" href={routes.tinhDongTien()}>Tính dòng tiền</a>
         </div>
         <div class="card art-rcard">
           <h4>Chia sẻ bài</h4>
@@ -133,9 +107,9 @@ const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imag
               <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
             </a>
             <button class="ibtn" type="button" data-share aria-label="Chép đường dẫn"><Icon name="share" size={16} /></button>
-            <a class="ibtn" href={links.zalo} data-zalo aria-label="Gửi qua Zalo" {...ext}><b style="font:800 9px/1 var(--f-head)">Zalo</b></a>
             <button class="ibtn" type="button" data-print aria-label="In bài"><Icon name="print" size={16} /></button>
           </div>
+          <a class="btn btn-line btn-sm btn-block" style="margin-top:12px" href={links.zalo} data-zalo {...ext}>Hỏi tác giả qua Zalo</a>
         </div>
       </aside>
     </div>
@@ -151,14 +125,12 @@ const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imag
       </div>
       <div class="art-fgrid">
         {GOC_NHIN_TOPICS.map((t) => {
-          const cnt = t.slug === 'doc-bao-cung-toi'
-            ? all.length
-            : all.filter((x) => x.data.chuyenDe.id === t.slug).length;
+          const cnt = t.slug === 'doc-bao-cung-toi' ? 'Tuyển chọn' : `${all.filter((x) => x.data.chuyenDe.id === t.slug).length} bài`;
           const active = t.slug === d.chuyenDe.id;
           return (
             <a class:list={['bento art-fpill', { 'is-active': active }]} href={routes.chuyenDe(t.slug)} aria-current={active ? 'page' : undefined}>
               <span class="ico"><Icon name={t.icon} size={16} /></span>
-              <span><b>{t.title}</b><small>{cnt} bài</small></span>
+              <span><b>{t.title}</b><small>{cnt}</small></span>
             </a>
           );
         })}
@@ -296,7 +268,8 @@ const seo = seoProps({ title: d.title, description: d.lede, image: d.cover, imag
   .art-fgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
   .art-fpill{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#FFFFFF;transition:border-color .15s,transform .15s}
   .art-fpill:hover{border-color:var(--gold-ring);transform:translateY(-2px)}
-  .art-fpill.is-active{border-color:var(--gold);background:var(--gold-tint)}
+  .art-fpill.is-active{border-color:var(--sel-bg);background:var(--sel-bg)}
+  .art-fpill.is-active b,.art-fpill.is-active small{color:var(--sel-ink)}
   .art-fpill .ico{flex:none;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#FBF5E6;color:var(--gold)}
   .art-fpill b{display:block;font:700 13px/1.25 var(--f-head);color:var(--ink)}
   .art-fpill small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}

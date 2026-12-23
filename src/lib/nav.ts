@@ -55,7 +55,6 @@ export async function getNav(pathname: string) {
     gocNhinAllCount: gnPosts.length,
     gocNhinAllActive: path === routes.gocNhin(),
     headerCta: nav.headerCta,
-    drawerExtra: nav.drawerExtra.map((d) => ({ ...d, icon: d.icon as NavIcon })),
     footerExplore: nav.footerExplore,
   };
 }

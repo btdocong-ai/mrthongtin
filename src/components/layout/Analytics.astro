@@ -16,24 +16,22 @@ const clarity = (import.meta.env.PUBLIC_CLARITY_ID as string | undefined) || set
 const validGa = /^G-[A-Z0-9]+$/.test(ga);
 const validClarity = /^[a-z0-9]+$/i.test(clarity);
 ---
-{validGa && (
-  <>
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga}`}></script>
-    <script is:inline define:vars={{ ga }}>
+{(validGa || validClarity) && (
+  <script is:inline define:vars={{ ga: validGa ? ga : '', clarity: validClarity ? clarity : '' }}>
+    // Hàng đợi có ngay từ đầu nên không mất sự kiện; file mã (~190KB) chỉ tải khi trang đã tải xong để không tranh băng thông với chữ và CSS.
+    if (ga) {
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () { dataLayer.push(arguments); };
       gtag('js', new Date());
       gtag('config', ga, { anonymize_ip: true });
-    </script>
-  </>
-)}
-{validClarity && (
-  <script is:inline define:vars={{ clarity }}>
-    (function (c, l, a, r, i, t, y) {
-      c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
-      t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
-      y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
-    })(window, document, 'clarity', 'script', clarity);
+    }
+    if (clarity) window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
+    var add = function (src) { var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s); };
+    var run = function () {
+      if (ga) add('https://www.googletagmanager.com/gtag/js?id=' + ga);
+      if (clarity) add('https://www.clarity.ms/tag/' + clarity);
+    };
+    addEventListener('load', function () { window.requestIdleCallback ? requestIdleCallback(run, { timeout: 2000 }) : setTimeout(run, 1000); });
   </script>
 )}
 <script is:inline>
@@ -47,7 +45,7 @@ const validClarity = /^[a-z0-9]+$/i.test(clarity);
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest && e.target.closest('[data-zalo]');
     if (!a) return;
-    var where = a.closest('.hdr') ? 'header' : a.closest('.fab') ? 'fab' : a.closest('.ftr') ? 'footer' : a.closest('.drawer') ? 'menu' : a.closest('form') ? 'form' : 'page';
+    var where = a.closest('.hdr') ? 'header' : a.closest('.fab') ? 'fab' : a.closest('.ftr') ? 'footer' : a.closest('form') ? 'form' : 'page';
     window.mrtTrack('zalo_click', { location: where, page_path: location.pathname, link_text: (a.textContent || '').trim().slice(0, 60) });
   }, true);
 </script>

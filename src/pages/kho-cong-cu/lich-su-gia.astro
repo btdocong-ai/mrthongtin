@@ -205,7 +205,7 @@ const COMPARE_UI: (ZoneId | 'none')[] = ['hanoi_all', 'east', 'west', 'south', '
           <div class="lsg-funnel">
             <a class="btn btn-gold" id="lsg-to-cf" href={routes.tinhDongTien()}><Icon name="calc" /><span>Tính dòng tiền</span></a>
             <a class="btn btn-line" id="lsg-to-pj" href={routes.traCuu()}><Icon name="search" /><span>Xem dự án</span></a>
-            <a class="btn btn-navy" href={links.zalo} data-zalo {...ext}>Nhận bảng giá chi tiết qua Zalo</a>
+            <a class="btn btn-line" href={links.zalo} data-zalo {...ext}>Nhận bảng giá chi tiết qua Zalo</a>
           </div>
         </div>
       </div>
@@ -676,6 +676,9 @@ const COMPARE_UI: (ZoneId | 'none')[] = ['hanoi_all', 'east', 'west', 'south', '
   .lsg-select select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
   .lsg-select svg{position:absolute;right:14px;width:16px;height:16px;pointer-events:none;color:var(--ink-2)}
   @media (prefers-reduced-motion:reduce){.lsg-seg button{transition:none}}  /* KPI */
+  /* Chừa sẵn chỗ khi JS chưa điền số, trang không nhảy */
+  #lsg-kpis:empty{min-height:158px}
+  @media (max-width:760px){#lsg-kpis:empty{min-height:315px}}
   #lsg-kpis .kpi b span{font:inherit;letter-spacing:inherit;display:inline}
   #lsg-kpis .kpi b .pos{color:var(--pos)} #lsg-kpis .kpi b .neg{color:var(--neg)}
   /* Biểu đồ */

@@ -27,7 +27,7 @@ gates:
   dongTien: 3
 units:
   - type: 1PN
-    area: 48
+    area: 47
     pricePerM2: 59
   - type: 2PN
     area: 75
@@ -37,8 +37,13 @@ units:
     pricePerM2: 56
 serviceFee: 13000
 commuteMinutes: 30
-sampleUnitPrice: 5.6
-rentPerMonth: 27
+sampleUnitPrice: 4.35
+giaCanHo:
+  m2Tu: 55
+  m2Den: 85
+giaThapTang:
+  m2Tu: 145
+  m2Den: 280
 progress:
   - label: Phân khu đã bàn giao
     percent: 100
@@ -56,13 +61,6 @@ compare:
   - alumi-alluvia-city
   - vinhomes-ocean-park
 compareArticle: alumi-hay-ecopark-voi-5-6-ty
-gallery:
-  - image: ""
-    label: Phối cảnh tổng
-  - image: ""
-    label: Căn mẫu
-  - image: ""
-    label: Tiện ích
 updated: 2026-12-20
 sample: true
 pros:

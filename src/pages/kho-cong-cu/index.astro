@@ -1,7 +1,9 @@
 ---
+import { CACH_TRA_LABEL, defaultInputFromSettings, fmtPctV, fmtTrV, fmtTyV, simulateCashflow } from '@/lib/cashflow-v3';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import FeaturedToolCard from '@/components/kho-cong-cu/FeaturedToolCard.astro';
 import { routes } from '@/lib/routes';
+import { settings } from '@/lib/site';
 import toolsData from '@/data/kho-cong-cu.json';
 
 type GroupId = 'fin' | 'map' | 'legal' | 'fs' | 'ai' | 'broker';
@@ -102,27 +104,50 @@ const TOOL_META: Record<string, { icon?: string; sub?: string }> = {
   'Gợi ý giá cho thuê': { icon: 'M7.5 16a4.5 4.5 0 1 1 4.2-6.1H21v3.5h-2.5V16H16v-2.6h-4.3A4.5 4.5 0 0 1 7.5 16z M6.5 11.5h.01', sub: 'Đăng giá bao nhiêu để có khách nhanh mà không rẻ' },
   'Mẫu hợp đồng thuê nhà': { icon: 'M13 21H6V3h8l4 4v4 M14 3v4h4 M9 9h3 M9 13h5 M9 17h2 M20.5 13.5L15 19l-2.5.5.5-2.5 5.5-5.5z', sub: 'Điền thông tin hai bên, tải bản Word hoặc PDF' },
 };
-const toolIcon = (name: string, g: GroupId) => TOOL_META[name]?.icon ?? ICONS[g];
+
+/** Ví dụ ở thẻ nổi bật: chạy đúng bộ tính và giả định chung (settings.cashflow) */
+const cf = settings.cashflow;
+const vd = simulateCashflow(defaultInputFromSettings(cf));
+const example = {
+  gia_can: fmtTyV(cf.giaCan * 1e9),
+  vay: `${cf.tyLeVay}%`,
+  tra_thang_dau: fmtTrV(vd.firstRentMonth.totalDebtService),
+  dong_tien_thang: fmtTrV(vd.firstRentMonth.operatingCashflow, true),
+  tong_phai_tra: fmtTyV(vd.actualLoan + vd.totalInterest),
+  tien_goc: fmtTyV(vd.actualLoan),
+  tien_lai: fmtTyV(vd.totalInterest),
+  phan_goc: vd.actualLoan / (vd.actualLoan + vd.totalInterest),
+  so_nam: cf.soNam,
+  ghi_chu: `Căn ${fmtTyV(cf.giaCan * 1e9)}, vay ${cf.tyLeVay}%, ưu đãi ${fmtPctV(cf.laiUuDai)} ${cf.thangUuDai} tháng rồi thả nổi ${fmtPctV(cf.laiThaNoi)}, ${CACH_TRA_LABEL[cf.cachTra]}. Thuê ước tính ${fmtPctV(cf.tySuatThue)}/năm.`,
+};
+const coSapCo = (toolsData.groups as ToolGroup[]).some((g) => g.tools.some(([, b]) => b === 'soon'));
+
+/** Từ khoá tìm thêm, không hiện ra màn hình: cụm khách hay gõ mà tên và mô tả phụ không có */
+const SEARCH_EXTRA: Record<string, string> = {
+  'Tính dòng tiền khi vay mua nhà': 'lãi suất',
+  'So sánh thanh toán sớm vs Vay 0%': 'lãi suất',
+  'Nên thuê nhà hay vay mua nhà?': 'lãi suất',
+  'Đảo nợ & trả nợ trước hạn': 'lãi suất',
+  'Khả năng vay theo thu nhập': 'lãi suất',
+};
 
 const GROUPS = toolsData.groups as ToolGroup[];
 const BADGE_TEXT: Record<Exclude<BadgeKey, ''>, string> = toolsData.badges;
 const TOTAL_TOOLS = GROUPS.reduce((n, g) => n + g.tools.length, 0);
 const QUICK_TERMS = ['lãi suất', 'cho thuê', 'hợp đồng', 'hạ tầng'];
 
-const clientPayload = JSON.stringify({
-  badges: BADGE_TEXT,
-  icons: ICONS,
-  groups: GROUPS.map((g) => ({
-    ...g,
-    tools: g.tools.map(([name, badge]) => ({
-      name,
-      badge,
-      href: badge === 'soon' ? null : (TOOL_HREFS[name] ?? null),
-      icon: toolIcon(name, g.id),
-      sub: TOOL_META[name]?.sub ?? '',
-    })),
+/** Danh sách đã gộp sẵn icon, mô tả, đường dẫn; dùng chung cho bản web và điện thoại */
+const LIST = GROUPS.map((g) => ({
+  ...g,
+  items: g.tools.map(([name, badge]) => ({
+    name,
+    badge,
+    href: badge === 'soon' ? undefined : TOOL_HREFS[name],
+    icon: TOOL_META[name]?.icon ?? ICONS[g.id],
+    sub: TOOL_META[name]?.sub,
+    find: SEARCH_EXTRA[name],
   })),
-});
+}));
 ---
 
 <BaseLayout
@@ -173,7 +198,7 @@ const clientPayload = JSON.stringify({
 
           <FeaturedToolCard
             name={toolsData.featured.name}
-            example={toolsData.featured.example}
+            example={example}
             buttons={toolsData.featured.buttons as [string, string]}
           />
         </div>
@@ -211,13 +236,13 @@ const clientPayload = JSON.stringify({
             <div class="kcc-legend-row">
               <span class="kcc-badge kcc-b-hot">Dùng nhiều</span>
               <span class="kcc-badge kcc-b-new">Mới</span>
-              <span class="kcc-badge kcc-b-soon">Sắp có</span>
+              {coSapCo && <span class="kcc-badge kcc-b-soon">Sắp có</span>}
             </div>
           </div>
 
           <div id="kcc-dlist">
-            {GROUPS.map((g) => (
-              <div class="kcc-group">
+            {LIST.map((g) => (
+              <div class="kcc-group" data-g={g.id}>
                 <div class="kcc-group-head">
                   <span class="kcc-icon" style={`background:${g.tint}`}>
                     <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={g.ink} stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -225,42 +250,38 @@ const clientPayload = JSON.stringify({
                     </svg>
                   </span>
                   <h3>{g.name}</h3>
-                  <span>{g.tools.length} công cụ</span>
+                  <span data-count>{g.items.length} công cụ</span>
                 </div>
                 <div class="kcc-tools">
-                  {g.tools.map(([name, badge]) => {
-                    const href = badge === 'soon' ? null : (TOOL_HREFS[name] ?? null);
-                    const inner = (
-                      <>
+                  {g.items.map((t) => {
+                    const Tag = t.href ? 'a' : 'button';
+                    return (
+                      <Tag href={t.href} type={t.href ? undefined : 'button'} disabled={!t.href} class:list={['kcc-tool', t.href ? 'kcc-tile' : 'kcc-soon']} data-find={t.find}>
                         <span class="kcc-icon" style={`background:${g.tint}`}>
                           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke={g.ink} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <path d={toolIcon(name, g.id)} />
+                            <path d={t.icon} />
                           </svg>
                         </span>
                         <span class="kcc-t">
-                          <b>{name}</b>
-                          {badge && <span class={`kcc-badge kcc-b-${badge}`}>{BADGE_TEXT[badge]}</span>}
-                          {TOOL_META[name]?.sub && <small class="kcc-tsub">{TOOL_META[name].sub}</small>}
+                          <b>{t.name}</b>
+                          {t.badge && <span class={`kcc-badge kcc-b-${t.badge}`}>{BADGE_TEXT[t.badge]}</span>}
+                          {t.sub && <small class="kcc-tsub">{t.sub}</small>}
                         </span>
-                        {badge !== 'soon' && (
+                        {t.href && (
                           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C89B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
                             <path d="M9 6l6 6-6 6" />
                           </svg>
                         )}
-                      </>
-                    );
-                    return href ? (
-                      <a href={href} class="kcc-tool kcc-tile">{inner}</a>
-                    ) : (
-                      <button type="button" class="kcc-tool kcc-soon" disabled>{inner}</button>
+                      </Tag>
                     );
                   })}
                 </div>
               </div>
             ))}
+            <div class="kcc-empty" id="kcc-dempty" hidden></div>
           </div>
 
-          <p class="kcc-note">Nhãn Sắp có là công cụ tôi đang làm. Anh chị muốn dùng cái nào trước, nhắn tôi.</p>
+          {coSapCo && <p class="kcc-note">Nhãn Sắp có là công cụ tôi đang làm. Anh chị muốn dùng cái nào trước, nhắn tôi.</p>}
         </section>
       </div>
     </div>
@@ -291,7 +312,7 @@ const clientPayload = JSON.stringify({
         <div id="kcc-mfeat-wrap">
           <FeaturedToolCard
             name={toolsData.featured.name}
-            example={toolsData.featured.example}
+            example={example}
             buttons={toolsData.featured.buttons as [string, string]}
           />
         </div>
@@ -321,47 +342,40 @@ const clientPayload = JSON.stringify({
               </svg>
             </span>
             <h2 id="kcc-mlist-t">{GROUPS[0].name}</h2>
-            <span>{GROUPS[0].tools.length} công cụ</span>
+            <span data-count>{GROUPS[0].tools.length} công cụ</span>
           </div>
 
-          <div id="kcc-mlist">
-            <div class="kcc-list">
-              {GROUPS[0].tools.map(([name, badge]) => {
-                const href = badge === 'soon' ? null : (TOOL_HREFS[name] ?? null);
-                const inner = (
-                  <>
-                    <span class="kcc-icon" style={`background:${GROUPS[0].tint}`}>
-                      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={GROUPS[0].ink} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d={toolIcon(name, GROUPS[0].id)} />
-                      </svg>
-                    </span>
-                    <span class="kcc-rt">
-                      <b>{name}</b>
-                      {badge && <span class={`kcc-badge kcc-b-${badge}`}>{BADGE_TEXT[badge]}</span>}
-                      {TOOL_META[name]?.sub && <small class="kcc-tsub">{TOOL_META[name].sub}</small>}
-                    </span>
-                    {badge !== 'soon' && (
-                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C89B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
-                        <path d="M9 6l6 6-6 6" />
-                      </svg>
-                    )}
-                  </>
-                );
-                return href ? (
-                  <a href={href} class="kcc-row">{inner}</a>
-                ) : (
-                  <button type="button" class="kcc-row kcc-soon" disabled>{inner}</button>
-                );
-              })}
-            </div>
+          <div class="kcc-list" id="kcc-mlist">
+            {LIST.map((g) => g.items.map((t) => {
+              const Tag = t.href ? 'a' : 'button';
+              return (
+                <Tag href={t.href} type={t.href ? undefined : 'button'} disabled={!t.href} class:list={['kcc-row', { 'kcc-soon': !t.href }]} data-m={g.id} data-find={t.find} hidden={g.id !== GROUPS[0].id}>
+                  <span class="kcc-icon" style={`background:${g.tint}`}>
+                    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={g.ink} stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                      <path d={t.icon} />
+                    </svg>
+                  </span>
+                  <span class="kcc-rt">
+                    <b>{t.name}</b>
+                    {t.badge && <span class={`kcc-badge kcc-b-${t.badge}`}>{BADGE_TEXT[t.badge]}</span>}
+                    {t.sub && <small class="kcc-tsub">{t.sub}</small>}
+                  </span>
+                  {t.href && (
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C89B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none">
+                      <path d="M9 6l6 6-6 6" />
+                    </svg>
+                  )}
+                </Tag>
+              );
+            }))}
           </div>
+          <div class="kcc-empty" id="kcc-mempty" hidden></div>
 
-          <p class="kcc-m-note">Nhãn Sắp có là công cụ tôi đang làm. Anh chị muốn dùng cái nào trước, nhắn tôi.</p>
+          {coSapCo && <p class="kcc-m-note">Nhãn Sắp có là công cụ tôi đang làm. Anh chị muốn dùng cái nào trước, nhắn tôi.</p>}
         </section>
       </div>
     </div>
 
-    <script type="application/json" id="kcc-data" set:html={clientPayload}></script>
   </div>
 </BaseLayout>
 
@@ -556,8 +570,8 @@ const clientPayload = JSON.stringify({
 
     .kcc-m-body{padding:4px 16px 32px;display:flex;flex-direction:column;gap:26px}
     .kcc-feat{padding:18px;border-radius:24px;gap:14px}
-    .kcc-donut{width:82px;height:82px}
-    .kcc-donut b{font-size:14px}
+    .kcc-donut{width:100px;height:100px}
+    .kcc-donut b{font-size:15px}
     .kcc-donut span{font-size:9px}
     .kcc-feat h2{font-size:19px}
     .kcc-stat b{font-size:20px}
@@ -581,14 +595,15 @@ const clientPayload = JSON.stringify({
     .kcc-list-head .kcc-icon{width:30px;height:30px;border-radius:9px}
     .kcc-list-head h2{margin:0;flex:1;font-family:var(--kcc-head);font-size:18px;font-weight:700;color:var(--kcc-navy)}
     .kcc-list-head span{font-size:12px;color:var(--kcc-slate)}
+    .kcc-list-head svg{width:16px;height:16px}
 
     .kcc-list{background:#fff;border-radius:20px;box-shadow:0 0 0 1px var(--kcc-line) inset;padding:4px 14px}
     .kcc-row{
       width:100%;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 0;
-      border:0;border-bottom:1px solid #F1F5F9;background:transparent;
+      border:0;background:transparent;
       text-align:left;cursor:pointer;text-decoration:none;color:var(--kcc-navy);font-family:inherit;
     }
-    .kcc-row:last-child{border-bottom:0}
+    .kcc-row:not([hidden])~.kcc-row{border-top:1px solid #F1F5F9}
     .kcc-row .kcc-icon{width:36px;height:36px;border-radius:11px}
     .kcc-row b{flex:1;min-width:0;font-weight:600;font-size:15px;line-height:1.35}
     .kcc-row.kcc-soon{color:var(--kcc-muted);cursor:default}
@@ -598,163 +613,88 @@ const clientPayload = JSON.stringify({
 </style>
 
 <script>
-  type GroupId = 'fin' | 'map' | 'legal' | 'fs' | 'ai' | 'broker';
-  interface ToolItem { name: string; badge: '' | 'hot' | 'pop' | 'apt' | 'deal' | 'new' | 'soon'; href: string | null; icon: string; sub: string; }
-  interface Group { id: GroupId; short: string; name: string; desc: string; tint: string; ink: string; tools: ToolItem[]; }
-  interface Payload { badges: Record<string, string>; icons: Record<GroupId, string>; groups: Group[]; }
+  const page = document.querySelector<HTMLElement>('.kcc-page');
+  if (page) {
+    const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+    const all = (sel: string) => [...page.querySelectorAll<HTMLElement>(sel)];
+    const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
+    // Chữ để tìm = tên + mô tả phụ + từ khoá thêm (không tính nhãn Mới, Phổ biến…)
+    const index = (el: HTMLElement) => ({ el, text: norm(`${el.querySelector('b')!.textContent} ${el.querySelector('.kcc-tsub')?.textContent ?? ''} ${el.dataset.find ?? ''}`) });
 
-  const dataEl = document.getElementById('kcc-data');
-  if (dataEl) {
-    const { badges, icons, groups }: Payload = JSON.parse(dataEl.textContent || '{}');
-    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
-    const norm = (s: string) => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase().trim();
-    const iconHtml = (g: Group, size: number, path?: string) =>
-      `<span class="kcc-icon" style="background:${g.tint}"><svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${g.ink}" stroke-width="${path ? 1.6 : 1.8}" stroke-linecap="round" stroke-linejoin="round"><path d="${path ?? icons[g.id]}"/></svg></span>`;
-    const subHtml = (t: ToolItem) => (t.sub ? `<small class="kcc-tsub">${esc(t.sub)}</small>` : '');
-    const badgeHtml = (b: string) => (b && badges[b] ? `<span class="kcc-badge kcc-b-${b}">${esc(badges[b])}</span>` : '');
-    const arrowHtml = (size = 18) =>
-      `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#C89B2B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M9 6l6 6-6 6"/></svg>`;
-
-    const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
-    const state = { dGroup: 'all', q: '', mGroup: 'fin', mSearch: false };
-
-    function renderDesktop() {
-      const dclear = $('kcc-dclear');
-      const dall = $('kcc-dall');
-      const allH = $('kcc-all');
-      const dlist = $('kcc-dlist');
-      if (dclear) dclear.hidden = !state.q;
-      if (dall) dall.hidden = state.dGroup === 'all' && !state.q;
-
-      document.querySelectorAll<HTMLButtonElement>('#kcc-cats [data-g]').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b.dataset.g === state.dGroup));
-      });
-
-      const nq = norm(state.q);
-      const filtered = groups
-        .filter((g) => state.dGroup === 'all' || g.id === state.dGroup)
-        .map((g) => ({ g, tools: g.tools.filter((t) => !nq || norm(t.name + ' ' + t.sub).includes(nq)) }))
-        .filter((x) => x.tools.length > 0);
-
-      const cur = groups.find((g) => g.id === state.dGroup);
-      if (allH) allH.textContent = state.q ? `Kết quả cho “${state.q}”` : (cur ? cur.name : 'Tất cả công cụ');
-
-      if (!dlist) return;
-      dlist.innerHTML = filtered.length
-        ? filtered
-            .map(
-              ({ g, tools }) =>
-                `<div class="kcc-group"><div class="kcc-group-head">${iconHtml(g, 17)}<h3>${esc(g.name)}</h3><span>${tools.length} công cụ</span></div><div class="kcc-tools">${tools
-                  .map((t) => {
-                    const inner = `${iconHtml(g, 22, t.icon)}<span class="kcc-t"><b>${esc(t.name)}</b>${badgeHtml(t.badge)}${subHtml(t)}</span>${t.badge === 'soon' ? '' : arrowHtml(18)}`;
-                    return t.href
-                      ? `<a href="${esc(t.href)}" class="kcc-tool kcc-tile">${inner}</a>`
-                      : `<button type="button" class="kcc-tool kcc-soon" disabled>${inner}</button>`;
-                  })
-                  .join('')}</div></div>`
-            )
-            .join('')
-        : `<div class="kcc-empty">Chưa có công cụ khớp “${esc(state.q)}”. Anh chị nhắn tôi qua Zalo, tôi tính giúp.</div>`;
-    }
-
-    function renderMobile() {
-      const msearch = $('kcc-msearch');
-      const mtoggle = $<HTMLButtonElement>('kcc-mtoggle');
-      const mico = $('kcc-mtoggle-ico');
-      const mfeat = $('kcc-mfeat-wrap');
-      const mbrowse = $('kcc-mbrowse');
-      const mhead = $('kcc-mlist-head');
-      const mlist = $('kcc-mlist');
-
-      const q = state.mSearch ? state.q : '';
-      const searching = Boolean(q);
-      if (msearch) msearch.hidden = !state.mSearch;
-      if (mtoggle) {
-        mtoggle.setAttribute('aria-expanded', String(state.mSearch));
-        mtoggle.setAttribute('aria-label', state.mSearch ? 'Đóng tìm kiếm' : 'Tìm công cụ');
-      }
-      if (mico) {
-        mico.innerHTML = state.mSearch
-          ? '<path d="M6 6l12 12M18 6L6 18"/>'
-          : '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>';
-      }
-      if (mfeat) mfeat.hidden = searching;
-      if (mbrowse) mbrowse.hidden = searching;
-
-      document.querySelectorAll<HTMLButtonElement>('#kcc-apps [data-m]').forEach((b) => {
-        b.setAttribute('aria-pressed', String(b.dataset.m === state.mGroup));
-      });
-
-      const nq = norm(q);
-      let rows: Array<[Group, ToolItem]> = [];
-      let headHtml = '';
-      if (searching) {
-        groups.forEach((g) => g.tools.forEach((t) => { if (norm(t.name + ' ' + t.sub).includes(nq)) rows.push([g, t]); }));
-        headHtml = `<h2 id="kcc-mlist-t">Kết quả tìm kiếm</h2><span>${rows.length} công cụ</span>`;
-      } else {
-        const g = groups.find((x) => x.id === state.mGroup) || groups[0];
-        rows = g.tools.map((t) => [g, t]);
-        headHtml = `${iconHtml(g, 16)}<h2 id="kcc-mlist-t">${esc(g.name)}</h2><span>${rows.length} công cụ</span>`;
-      }
-
-      if (mhead) mhead.innerHTML = headHtml;
-      if (!mlist) return;
-      mlist.innerHTML = rows.length
-        ? `<div class="kcc-list">${rows
-            .map(([g, t]) => {
-              const inner = `${iconHtml(g, 20, t.icon)}<span class="kcc-rt"><b>${esc(t.name)}</b>${badgeHtml(t.badge)}${subHtml(t)}</span>${t.badge === 'soon' ? '' : arrowHtml(16)}`;
-              return t.href
-                ? `<a href="${esc(t.href)}" class="kcc-row">${inner}</a>`
-                : `<button type="button" class="kcc-row kcc-soon" disabled>${inner}</button>`;
-            })
-            .join('')}</div>`
-        : `<div class="kcc-empty">Chưa có công cụ khớp “${esc(q)}”. Anh chị nhắn tôi qua Zalo, tôi tính giúp.</div>`;
-    }
-
-    function render() {
-      renderDesktop();
-      renderMobile();
-    }
+    const cats = all('#kcc-cats [data-g]');
+    const apps = all('#kcc-apps [data-m]');
+    const groups = all('#kcc-dlist .kcc-group').map((el) => ({ el, id: el.dataset.g!, count: el.querySelector('[data-count]')!, tools: [...el.querySelectorAll<HTMLElement>('.kcc-tool')].map(index) }));
+    const rows = all('#kcc-mlist .kcc-row').map((el) => ({ ...index(el), id: el.dataset.m! }));
 
     const dq = $<HTMLInputElement>('kcc-dq');
     const mq = $<HTMLInputElement>('kcc-mq');
-    dq?.addEventListener('input', (e) => { state.q = (e.target as HTMLInputElement).value; render(); });
-    mq?.addEventListener('input', (e) => { state.q = (e.target as HTMLInputElement).value; render(); });
+    const mtoggle = $('kcc-mtoggle');
+    const mhead = $('kcc-mlist-head');
+    const state = { dGroup: 'all', q: '', mGroup: rows[0].id, mSearch: false };
 
-    $('kcc-dclear')?.addEventListener('click', () => { state.q = ''; if (dq) dq.value = ''; render(); });
-    $('kcc-dall')?.addEventListener('click', () => { state.q = ''; state.dGroup = 'all'; if (dq) dq.value = ''; render(); });
+    const emptyText = (el: HTMLElement, n: number, q: string) => {
+      el.hidden = n > 0;
+      if (!n) el.textContent = `Chưa có công cụ khớp “${q}”. Anh chị nhắn tôi qua Zalo, tôi tính giúp.`;
+    };
 
-    document.querySelectorAll<HTMLButtonElement>('[data-kcc-quick]').forEach((b) => {
-      b.addEventListener('click', () => {
-        const term = b.dataset.kccQuick || '';
-        state.q = term;
-        state.dGroup = 'all';
-        if (dq) dq.value = term;
-        render();
+    function renderDesktop() {
+      $('kcc-dclear').hidden = !state.q;
+      $('kcc-dall').hidden = state.dGroup === 'all' && !state.q;
+      cats.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.g === state.dGroup)));
+
+      const nq = norm(state.q);
+      let total = 0;
+      let title = 'Tất cả công cụ';
+      groups.forEach((g) => {
+        const on = state.dGroup === 'all' || g.id === state.dGroup;
+        let n = 0;
+        g.tools.forEach((t) => { const hit = on && t.text.includes(nq); t.el.hidden = !hit; if (hit) n++; });
+        g.el.hidden = !n;
+        g.count.textContent = `${n} công cụ`;
+        if (g.id === state.dGroup) title = g.el.querySelector('h3')!.textContent!;
+        total += n;
       });
-    });
+      $('kcc-all').textContent = state.q ? `Kết quả cho “${state.q}”` : title;
+      emptyText($('kcc-dempty'), total, state.q);
+    }
 
-    $('kcc-cats')?.addEventListener('click', (e) => {
-      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-g]');
-      if (!b || !b.dataset.g) return;
-      state.dGroup = state.dGroup === b.dataset.g ? 'all' : b.dataset.g;
-      render();
-    });
+    function renderMobile() {
+      const q = state.mSearch ? state.q : '';
+      const nq = norm(q);
+      const searching = Boolean(q);
+      $('kcc-msearch').hidden = !state.mSearch;
+      mtoggle.setAttribute('aria-expanded', String(state.mSearch));
+      mtoggle.setAttribute('aria-label', state.mSearch ? 'Đóng tìm kiếm' : 'Tìm công cụ');
+      $('kcc-mtoggle-ico').innerHTML = state.mSearch ? '<path d="M6 6l12 12M18 6L6 18"/>' : '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>';
+      $('kcc-mfeat-wrap').hidden = searching;
+      $('kcc-mbrowse').hidden = searching;
+      apps.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.m === state.mGroup)));
 
-    $('kcc-apps')?.addEventListener('click', (e) => {
-      const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-m]');
-      if (!b || !b.dataset.m) return;
-      state.mGroup = b.dataset.m;
-      render();
-    });
+      let n = 0;
+      rows.forEach((r) => { const hit = searching ? r.text.includes(nq) : r.id === state.mGroup; r.el.hidden = !hit; if (hit) n++; });
+      const g = groups.find((x) => x.id === state.mGroup)!.el;
+      const icon = mhead.querySelector<HTMLElement>('.kcc-icon')!;
+      icon.replaceWith(g.querySelector('.kcc-icon')!.cloneNode(true));
+      mhead.querySelector<HTMLElement>('.kcc-icon')!.hidden = searching;
+      mhead.querySelector('h2')!.textContent = searching ? 'Kết quả tìm kiếm' : g.querySelector('h3')!.textContent;
+      mhead.querySelector('[data-count]')!.textContent = `${n} công cụ`;
+      $('kcc-mlist').hidden = !n;
+      emptyText($('kcc-mempty'), n, q);
+    }
 
-    $('kcc-mtoggle')?.addEventListener('click', () => {
+    const setQuery = (q: string) => { state.q = q; dq.value = q; renderDesktop(); };
+    dq.addEventListener('input', () => { state.q = dq.value; renderDesktop(); });
+    mq.addEventListener('input', () => { state.q = mq.value; renderMobile(); });
+    $('kcc-dclear').addEventListener('click', () => setQuery(''));
+    $('kcc-dall').addEventListener('click', () => { state.dGroup = 'all'; setQuery(''); });
+    all('[data-kcc-quick]').forEach((b) => b.addEventListener('click', () => { state.dGroup = 'all'; setQuery(b.dataset.kccQuick!); }));
+    cats.forEach((b) => b.addEventListener('click', () => { state.dGroup = state.dGroup === b.dataset.g ? 'all' : b.dataset.g!; renderDesktop(); }));
+    apps.forEach((b) => b.addEventListener('click', () => { state.mGroup = b.dataset.m!; renderMobile(); }));
+    mtoggle.addEventListener('click', () => {
       state.mSearch = !state.mSearch;
-      state.q = '';
-      if (mq) mq.value = '';
-      if (dq) dq.value = '';
-      render();
-      if (state.mSearch) mq?.focus();
+      state.q = mq.value = '';
+      renderMobile();
+      if (state.mSearch) mq.focus();
     });
   }
 </script>

@@ -26,18 +26,23 @@ gates:
   dongTien: 3
 units:
   - type: 1PN+
-    area: 52
-    pricePerM2: 63
+    area: 48
+    pricePerM2: 76
   - type: 2PN
-    area: 75
-    pricePerM2: 62.5
+    area: 67
+    pricePerM2: 78.5
   - type: 3PN
-    area: 98
-    pricePerM2: 61
+    area: 96
+    pricePerM2: 79.5
 serviceFee: 18000
 commuteMinutes: 25
-sampleUnitPrice: 5.2
-rentPerMonth: 28
+sampleUnitPrice: 5.25
+giaCanHo:
+  m2Tu: 68
+  m2Den: 85
+giaThapTang:
+  m2Tu: 140
+  m2Den: 170
 progress:
   - label: Phần móng toà A1
     percent: 100
@@ -64,20 +69,12 @@ faq:
   - q: Có nên mua Alumi Alluvia City để ở lúc này?
     a: Hợp lý nếu chọn căn 2PN hướng Đông Nam và vay không quá 60%. Giá đã tính phần lớn lợi thế cầu Trần Hưng Đạo.
   - q: Mua để đầu tư thì sao?
-    a: Nên chờ nhịp điều chỉnh sau bàn giao. Dòng tiền cho thuê âm nếu vay trên 50%.
+    a: Nên chờ nhịp điều chỉnh sau bàn giao. Dòng tiền cho thuê âm, kể cả khi chỉ vay 50%.
   - q: Pháp lý đã đủ chưa?
     a: Đã có giấy phép xây dựng. Hợp đồng mua bán cần đọc kỹ điều khoản phạt chậm bàn giao.
 gallery:
   - image: https://img.mrthongtin.com/du-an/alumi-alluvia-city.webp
     label: Phối cảnh tổng
-  - image: ""
-    label: Căn mẫu
-  - image: ""
-    label: Tiện ích
-  - image: ""
-    label: Hồ bơi
-  - image: ""
-    label: Ảnh thực địa
 updated: 2026-12-20
 sample: true
 pros:

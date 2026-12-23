@@ -8,7 +8,6 @@ mucDich: [de-o]
 tamTien: [duoi-4, 4-8]
 khu: [khu-dong]
 date: 2026-12-12
-readingTime: 8
 summary:
   - Đi đúng giờ cao điểm để đo thời gian ra đường lớn
   - Đứng ở căn hướng Tây lúc 15h để cảm nắng chiều

@@ -4,10 +4,10 @@
  * Từ 768px: thẻ lớn có form (Họ tên, SĐT/Zalo, Thời gian tiện gọi, băn khoăn) gửi qua Web3Forms.
  * Dưới 768px: không form, nút "Đặt lịch tư vấn 1-1" mở thẳng Zalo.
  * Link Zalo, ảnh đại diện, chữ ký, chức danh, key Web3Forms đều lấy từ src/data/settings.json (Pages CMS), không viết cứng.
- * Gửi kèm `context` = câu trả lời 3 câu hỏi trang chủ (sessionStorage mrt-answers), như LeadForm.
+ * Gửi kèm `context` = câu trả lời 3 câu hỏi trang chủ (sessionStorage mrt-answers).
  */
 import Signature from '@/components/chung/Signature.astro';
-import { settings, links } from '@/lib/site';
+import { settings, links, avatar } from '@/lib/site';
 import { routes } from '@/lib/routes';
 
 interface Props { id?: string }
@@ -22,7 +22,7 @@ const HUA = [
 ];
 const BUOI = ['Sáng', 'Chiều', 'Tối', 'Cuối tuần'];
 const BUOI_MAC_DINH = 'Tối';
-const QUA = 'Tặng bảng kiểm 12 điểm trước khi đặt cọc';
+const QUA = 'Tặng bảng kiểm 16 việc trước khi đặt cọc';
 ---
 <section class="dlt" id={id} aria-labelledby={`${id}-title`}>
   {/* ===== Bản web (≥ 768px) ===== */}
@@ -35,7 +35,7 @@ const QUA = 'Tặng bảng kiểm 12 điểm trước khi đặt cọc';
             <h2 id={`${id}-title`}>Đặt lịch nói chuyện với tôi!</h2>
           </div>
           <div class="dlt-advisor">
-            {a.avatar && <img class="dlt-avatar" src={a.avatar} alt={`Ảnh ${a.fullName}`} width="68" height="68" loading="lazy" decoding="async" />}
+            {a.avatar && <img class="dlt-avatar" src={avatar(192)} alt={`Ảnh ${a.fullName}`} width="68" height="68" loading="lazy" decoding="async" />}
             <div class="dlt-advisor-txt">
               <Signature />
               <span class="dlt-role">{a.title}</span>
@@ -82,7 +82,7 @@ const QUA = 'Tặng bảng kiểm 12 điểm trước khi đặt cọc';
             <p>Tôi gọi lại trong giờ làm việc. Không chia sẻ số của anh chị cho bên thứ ba. <a href={routes.baoMat()}>Chính sách bảo mật</a></p>
           </div>
         </div>
-        {/* Kết quả gửi: dùng lại câu chữ của LeadForm */}
+        {/* Kết quả gửi: thành công hoặc lỗi */}
         <div class="dlt-ok" role="status" hidden data-dlt-ok>Tôi đã nhận thông tin, tôi sẽ liên hệ anh chị sớm.</div>
         <div class="dlt-fallback" role="alert" hidden data-dlt-fallback>
           <span>Chưa gửi được lúc này. Anh chị nhắn tôi qua Zalo giúp tôi nhé.</span>
@@ -100,7 +100,7 @@ const QUA = 'Tặng bảng kiểm 12 điểm trước khi đặt cọc';
     </div>
     <div class="dlt-m-card">
       <div class="dlt-m-advisor">
-        {a.avatar && <img class="dlt-avatar" src={a.avatar} alt={`Ảnh ${a.fullName}`} width="58" height="58" loading="lazy" decoding="async" />}
+        {a.avatar && <img class="dlt-avatar" src={avatar(192)} alt={`Ảnh ${a.fullName}`} width="58" height="58" loading="lazy" decoding="async" />}
         <div class="dlt-m-advisor-txt">
           <Signature />
           <span class="dlt-role">{a.title}</span>
@@ -208,7 +208,7 @@ const QUA = 'Tặng bảng kiểm 12 điểm trước khi đặt cọc';
 
 <script>
   // Form đặt lịch (bản web): chọn nhiều buổi, kiểm tra 2 ô bắt buộc, gửi qua Web3Forms (chỗ nhận khách sẵn có của web).
-  // Gửi lỗi hoặc chưa có key: hiện nút mở Zalo để khách không bị kẹt. Sự kiện đo lường giống LeadForm.
+  // Gửi lỗi hoặc chưa có key: hiện nút mở Zalo để khách không bị kẹt.
   document.querySelectorAll<HTMLFormElement>('form[data-dlt-form]').forEach((form) => {
     const slots = [...form.querySelectorAll<HTMLButtonElement>('.dlt-slot')];
     const thoiGian = form.querySelector<HTMLInputElement>('[data-dlt-thoi-gian]')!;

@@ -8,17 +8,17 @@
  * Bấm Mở công cụ đầy đủ sẽ ra đúng con số đang thấy ở đây.
  */
 import { settings } from '@/lib/site';
-import type { CashflowSettings } from '@/lib/cashflow-v3';
+import { mucLaiNhanh, thueUocTinh, type CashflowSettings } from '@/lib/cashflow-v3';
 import { routes } from '@/lib/routes';
 
 const c = settings.cashflow;
 const uid = `cfq-${Math.random().toString(36).slice(2, 7)}`;
-const LAI_NHANH = [6.5, 8.5, 10.5, 12];
+const LAI_NHANH = mucLaiNhanh(c.laiNhanh);
 const vn = (x: number) => x.toLocaleString('vi-VN');
 const sliders = [
   { k: 'gia', label: 'Giá căn', min: 1, max: 15, step: 0.1, value: c.giaCan, lo: '1 tỷ', hi: '15 tỷ' },
-  { k: 'vay', label: 'Vay ngân hàng', min: 0, max: 80, step: 5, value: 65, lo: '0%', hi: '80%' },
-  { k: 'thue', label: 'Tiền thuê mỗi tháng', min: 0, max: 60, step: 0.5, value: 28, lo: '0 tr', hi: '60 tr' },
+  { k: 'vay', label: 'Vay ngân hàng', min: 0, max: 80, step: 5, value: c.tyLeVay, lo: '0%', hi: '80%' },
+  { k: 'thue', label: 'Tiền thuê mỗi tháng', min: 0, max: 60, step: 0.1, value: thueUocTinh(c.giaCan, c.tySuatThue), lo: '0 tr', hi: '60 tr' },
 ];
 ---
 <div class="cfq rounded-3xl bg-white border border-slate-200/80 shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12" data-cfq data-full-base={routes.tinhDongTien()} data-cf-settings={JSON.stringify(c satisfies CashflowSettings)}>
@@ -54,7 +54,7 @@ const sliders = [
       ))}
     </div>
 
-    <p class="cfq-note lg:text-xs lg:leading-snug text-slate-500" data-note>*Thuê ròng đã trừ tháng trống, sửa chữa, môi giới, bảo hiểm, thuế (như công cụ đầy đủ).<span class="hidden lg:inline"> Trả ngân hàng tính đều hằng tháng (gốc + lãi). Kết quả để tham khảo.</span></p>
+    <p class="cfq-note lg:text-xs lg:leading-snug text-slate-500" data-note>*Thuê ròng đã trừ tháng trống, sửa chữa, môi giới, bảo hiểm, thuế. Trả đều hằng tháng.<span class="hidden lg:inline"> Tiền thuê ban đầu ước tính theo tỷ suất {vn(c.tySuatThue)}%/năm (trung bình Hà Nội). Kết quả để tham khảo.</span></p>
     </div>
   </div>
 

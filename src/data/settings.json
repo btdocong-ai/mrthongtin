@@ -4,13 +4,13 @@
   "description": "Phân tích dự án và thị trường bất động sản Hà Nội bằng số liệu thật: Pháp lý, hạ tầng và dòng tiền, để anh chị tự ra quyết định.",
   "author": {
     "name": "Minh Thông",
-    "fullName": "MR Minh Thông",
+    "fullName": "Minh Thông",
     "title": "Giám Đốc Dự Án",
     "bio": "Tôi phân tích dự án Hà Nội bằng ba cửa: Pháp lý, hạ tầng, dòng tiền. Có câu hỏi, anh chị nhắn tôi qua Zalo.",
     "avatar": "/uploads/1782294066404_1854612931458033470_4219817236667954957_f8210402c53919a2a805a2bd51f10457.jpg"
   },
   "footer": {
-    "intro": "Mr. Minh Thông gần 10 năm lăn lộn trong lĩnh vực Bất Động Sản. Phân tích dự án bằng ba cửa: Pháp lý, hạ tầng và dòng tiền để anh chị tự ra quyết định.",
+    "intro": "Minh Thông gần 10 năm lăn lộn trong lĩnh vực Bất Động Sản. Phân tích dự án bằng ba cửa: Pháp lý, hạ tầng và dòng tiền để anh chị tự ra quyết định.",
     "hotline": "0964 847 338",
     "zalo": "0964 847 338",
     "email": "lienhe@mrthongtin.com",
@@ -31,7 +31,8 @@
     "soNam": 25,
     "tyLeVay": 60,
     "giaCan": 5.2,
-    "tienThue": 18,
+    "tySuatThue": 2.6,
+    "cachTra": "nien-kim",
     "chiPhiVanHanh": 8,
     "thangTrong": 1,
     "tangGiaThue": 3,

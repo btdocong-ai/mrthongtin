@@ -4,7 +4,8 @@
     "/kho-cong-cu/tinh-dong-tien/": [
       { "date": "2026-12-20", "base": "3.0.1", "note": "Bộ tính Dòng tiền 3.0 theo đặc tả anh chốt" },
       { "date": "2026-12-21", "features": 2, "note": "Hướng dẫn nhanh, file hướng dẫn tải về" },
-      { "date": "2026-12-21", "fixes": 1, "note": "Sửa thanh Loại hình vỡ trên điện thoại (trùng class nút), làm lại 3 ô có icon; bỏ nhãn Bản 3.0 cũ" }
+      { "date": "2026-12-21", "fixes": 1, "note": "Sửa thanh Loại hình vỡ trên điện thoại (trùng class nút), làm lại 3 ô có icon; bỏ nhãn Bản 3.0 cũ" },
+      { "date": "2026-12-23", "features": 1, "fixes": 2, "note": "Cảnh báo năm phải chi lớn; sửa giá thuê mặc định quá cao và cách trả nợ về giả định chung, ô số dùng dấu phẩy" }
     ],
     "/kho-cong-cu/lich-su-gia/": [
       { "date": "2026-12-21", "base": "2.1.0", "note": "Anh chốt giữ Bản 2.1.0 (10 tính năng + 6 lỗi so với bản cũ)" }
@@ -17,6 +18,48 @@
     ],
     "/kho-cong-cu/du-toan-sua-nha/": [
       { "date": "2026-12-21", "features": 4, "note": "4 loại công trình, 3 gói đầu tư, % so với giá căn, nút sang Tính dòng tiền" }
+    ],
+    "/kho-cong-cu/so-sanh-hai-du-an/": [
+      { "date": "2026-12-23", "fixes": 1, "note": "Tách đơn giá căn hộ và thấp tầng, khác loại thì không so hơn kém" }
+    ],
+    "/kho-cong-cu/dinh-gia-can-ho/": [
+      { "date": "2026-12-23", "fixes": 1, "note": "Chỉ lấy đơn giá căn hộ, bỏ dự án chỉ có giá thấp tầng" }
+    ],
+    "/kho-cong-cu/goi-y-gia-cho-thue/": [
+      { "date": "2026-12-23", "fixes": 1, "note": "Giá thuê ước tính theo tỷ suất chung" }
+    ],
+    "/kho-cong-cu/tro-ly-hoi-dap-du-an/": [
+      { "date": "2026-12-23", "fixes": 1, "note": "Trả góp theo giả định chung, đơn giá ghi rõ loại" }
+    ],
+    "/kho-cong-cu/thue-hay-mua-nha/": [
+      { "date": "2026-12-23", "fixes": 2, "note": "Lãi, kỳ hạn, tiền thuê theo giả định chung; ô số dùng dấu phẩy" }
+    ],
+    "/kho-cong-cu/kha-nang-vay-theo-thu-nhap/": [
+      { "date": "2026-12-23", "fixes": 2, "note": "Lãi mặc định theo giả định chung; ô số dùng dấu phẩy" }
+    ],
+    "/kho-cong-cu/dao-no-tra-truoc-han/": [
+      { "date": "2026-12-23", "fixes": 1, "note": "Ô số dùng dấu phẩy" }
+    ],
+    "/kho-cong-cu/thue-phi-mua-ban/": [
+      { "date": "2026-12-23", "fixes": 1, "note": "Ô số dùng dấu phẩy" }
+    ],
+    "/kho-cong-cu/chi-phi-mua-nha-ngoai-gia-ban/": [
+      { "date": "2026-12-23", "fixes": 1, "note": "Ô số dùng dấu phẩy" }
+    ],
+    "/kho-cong-cu/so-sanh-thanh-toan-som-va-vay-0-phan-tram/": [
+      { "date": "2026-12-23", "fixes": 1, "note": "Ô số dùng dấu phẩy" }
+    ],
+    "/kho-cong-cu/ban-do-ha-tang-khu-dong/": [
+      { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" }
+    ],
+    "/kho-cong-cu/ban-do-ha-tang-khu-tay/": [
+      { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" }
+    ],
+    "/kho-cong-cu/ban-do-ha-tang-khu-nam/": [
+      { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" }
+    ],
+    "/kho-cong-cu/ban-do-ha-tang-khu-bac/": [
+      { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" }
     ]
   }
 }

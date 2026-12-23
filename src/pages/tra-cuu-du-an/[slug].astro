@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
 import SampleBadge from '@/components/chung/SampleBadge.astro';
+import '@/styles/bangiao.css';
 import ExpertVerdict from '@/components/chung/ExpertVerdict.astro';
 import ReadingPath from '@/components/bai-viet/ReadingPath.astro';
 import ProjectModule from '@/components/du-an/ProjectModule.astro';
@@ -12,6 +13,7 @@ import { getDuAnList, getKhu, resolveMany, readingPathFor, getBaiPhanTichList, t
 import { STATUS_LABEL } from '@/lib/labels';
 import { fmtNum } from '@/lib/cashflow';
 import { seoProps, faqLd } from '@/lib/seo';
+import { giaChinh } from '@/lib/gia';
 import { buildProjectModuleData, toCompareDTO } from '@/lib/project-module';
 
 export async function getStaticPaths() {
@@ -45,8 +47,9 @@ const same = all
   .sort((x, y) => Number(x.data.district !== d.district) - Number(y.data.district !== d.district))
   .slice(0, 6);
 
-const giaText = (x: DuAn) =>
-  x.data.pricePerM2 ? `${fmtNum(x.data.pricePerM2)} tr/m²` : x.data.priceFrom != null ? `${fmtNum(x.data.priceFrom)} tỷ` : 'Đang cập nhật';
+/** Giá ở "Dự án cùng khu": luôn kèm loại (căn hộ / thấp tầng) để không so nhầm */
+const giaText = (x: DuAn) => giaChinh(x) ?? { nhan: '', gia: x.data.priceFrom != null ? `từ ${fmtNum(x.data.priceFrom)} tỷ` : 'Đang cập nhật' };
+const anh = d.gallery.filter((g) => g.image).slice(0, 5);
 const giaKhoang = d.priceFrom != null ? `${fmtNum(d.priceFrom)}${d.priceTo ? `–${fmtNum(d.priceTo)}` : ''} tỷ` : 'Đang cập nhật';
 const coBan = !d.gates;
 const steps = await readingPathFor(p);
@@ -108,7 +111,6 @@ const seo = seoProps({
 <BaseLayout {...seo} jsonLd={faq.length ? [faqLd(faq)] : []} modifiedTime={d.updated}>
   <div class="bg wrap page">
     <Breadcrumb
-      sep="›"
       items={[
         { label: 'Trang chủ', href: routes.home() },
         { label: khu?.data.name ?? 'Khu vực', href: hubHref },
@@ -120,6 +122,7 @@ const seo = seoProps({
       <div class="p-head">
         <div>
           <h1>{d.name}</h1>
+          <SampleBadge show={d.sample} />
           <span class="loc"><Icon name="pin" />{d.district}, {d.province} · Chủ đầu tư: {d.developer}</span>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -127,8 +130,9 @@ const seo = seoProps({
           <a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Hỏi qua Zalo</a>
         </div>
       </div>
-      <div class:list={['gal', { one: d.gallery.length === 1 }]}>
-        {(d.gallery.length ? d.gallery : [{ image: '', label: 'Phối cảnh tổng', alt: '' }]).slice(0, 5).map((g, i) => (
+      <div class:list={['gal', `n${Math.max(1, anh.length)}`]}>
+        {!anh.length && <div class="ph anh-logo"><img src="/assets/logo/header-logo-nen-toi.svg" alt="" width="260" height="53" /><span class:list={['badge', d.status]}>{STATUS_LABEL[d.status]}</span></div>}
+        {anh.map((g, i) => (
           <div class="ph">
             {g.image && (
               <img
@@ -153,7 +157,6 @@ const seo = seoProps({
           ? <div class="bento"><span class="ico"><Icon name="calendar" /></span><div><span>Bàn giao</span><b>{d.handover || '—'}</b></div></div>
           : <div class="bento"><span class="ico"><Icon name="calendar" /></span><div><span>Quy mô</span><b>{d.scale}</b></div></div>}
       </div>
-      {d.sample && <div style="margin-top:10px"><SampleBadge /></div>}
     </div>
 
     {d.verdict && <ExpertVerdict id="nhan-dinh" quote={d.verdict.quote} conclusion={d.verdict.conclusion} updated={d.verdict.updated} />}
@@ -183,7 +186,7 @@ const seo = seoProps({
               {same.map((x) => (
                 <a class="pd-side-row" href={routes.duAn(x.data.slug)}>
                   <span class="pd-side-name">{x.data.name}</span>
-                  <span class="pd-side-price">{giaText(x)}</span>
+                  <span class="pd-side-price">{giaText(x).gia}{giaText(x).nhan && <small>{giaText(x).nhan}</small>}</span>
                 </a>
               ))}
             </div>
@@ -311,6 +314,13 @@ const seo = seoProps({
     line-height: 1.35;
     color: #0F172A;
     min-width: 0;
+  }
+
+  .pd-side-price small {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    text-align: right;
   }
 
   .pd-side-price {

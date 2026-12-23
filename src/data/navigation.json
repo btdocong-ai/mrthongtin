@@ -11,9 +11,6 @@
     { "label": "Kho công cụ", "mobileLabel": "Công cụ", "href": "/kho-cong-cu/", "icon": "calc", "type": "link" }
   ],
   "headerCta": "Liên hệ",
-  "drawerExtra": [
-    { "label": "Tính dòng tiền", "href": "/kho-cong-cu/tinh-dong-tien/", "icon": "calc" }
-  ],
   "footerExplore": [
     { "label": "Về chúng tôi", "href": "/ve-chung-toi/" },
     { "label": "Trang chủ", "href": "/" },

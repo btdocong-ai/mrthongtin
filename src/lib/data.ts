@@ -2,7 +2,7 @@
 import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
 import { routes, type KhuSlug } from './routes';
 import settings from '@/data/settings.json';
-import { quickCashflow } from './cashflow-v3';
+import { quickCashflow, thueUocTinh } from './cashflow-v3';
 import { isExcludedSlug } from './timeline-data';
 
 export type DuAn = CollectionEntry<'du-an'>;
@@ -28,8 +28,14 @@ export const giaSapXep = (p: DuAn) => p.data.sampleUnitPrice ?? p.data.priceFrom
 export const getHaTangList = async () => (await getCollection('ha-tang')).sort((a, b) => a.data.order - b.data.order);
 export const getChuyenDeList = async () => (await getCollection('chuyen-de')).sort((a, b) => a.data.order - b.data.order);
 export const getChuyenDeMap = async () => new Map((await getCollection('chuyen-de')).map((c) => [c.id, c.data]));
-export const getGocNhinList =async () => (await getCollection('goc-nhin')).sort(byDateDesc);
-export const getBaiPhanTichList = async () => (await getCollection('bai-phan-tich')).sort(byDateDesc);
+/** Số phút đọc = số chữ trong bài / 200 (không nhập tay). Bỏ qua thẻ HTML, hình SVG, dấu Markdown. */
+const phutDoc = (body = '') => {
+  const chu = body.replace(/<svg[\s\S]*?<\/svg>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/\{#[\w-]+\}|\]\([^)]*\)|[#*|>_[\]-]/g, ' ').split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(chu / 200));
+};
+const coPhutDoc = <T extends { body?: string; data: { readingTime: number } }>(a: T): T => ({ ...a, data: { ...a.data, readingTime: phutDoc(a.body) } });
+export const getGocNhinList = async () => (await getCollection('goc-nhin')).map(coPhutDoc).sort(byDateDesc);
+export const getBaiPhanTichList = async () => (await getCollection('bai-phan-tich')).map(coPhutDoc).sort(byDateDesc);
 
 /** Giải danh sách tham chiếu {collection,id}[] thành bản ghi, bỏ bản ghi không còn tồn tại. */
 export async function resolveMany<C extends 'du-an' | 'ha-tang' | 'khu-vuc' | 'goc-nhin' | 'bai-phan-tich'>(refs: { collection: C; id: string }[] | undefined) {
@@ -41,14 +47,16 @@ export async function resolveMany<C extends 'du-an' | 'ha-tang' | 'khu-vuc' | 'g
 /**
  * Dòng tiền căn mẫu của dự án ở 1 mức vay (trang dự án, bài phân tích, quiz trang chủ).
  * Dùng bộ tính 3.0 với đúng giả định của công cụ Tính dòng tiền đầy đủ (lãi nhanh cố định, trả đều).
+ * Chưa có giá thuê thật (rentPerMonth) thì ước tính theo tỷ suất chung settings.cashflow.tySuatThue, `uocTinh` = true để giao diện ghi rõ.
  * Đơn vị: tiền tháng TRIỆU, tienMat TRIỆU (vốn tự có, chưa gồm phí).
  */
 export function projectCashflow(p: DuAn, ltv: number) {
   const gia = p.data.sampleUnitPrice ?? p.data.priceFrom ?? 0;
-  const thue = p.data.rentPerMonth ?? 0;
   const c = settings.cashflow;
+  const uocTinh = p.data.rentPerMonth == null;
+  const thue = p.data.rentPerMonth ?? thueUocTinh(gia, c.tySuatThue);
   const r = quickCashflow(c, gia, ltv, c.laiNhanh, c.soNam, thue);
-  return { gia, thue, dongTien: r.dongTien, tra: r.tra, thueRong: r.thueRong, tienMat: gia * 1000 * (1 - ltv / 100), namDuong: r.namDuong };
+  return { gia, thue, uocTinh, dongTien: r.dongTien, tra: r.tra, thueRong: r.thueRong, tienMat: gia * 1000 * (1 - ltv / 100), namDuong: r.namDuong };
 }
 
 /** Lộ trình đọc 5 bước dựa trên một dự án: Hồ sơ → So sánh → Hub → Bài toán tiền → Nhận định. */
@@ -81,12 +89,12 @@ export async function readingPathFor(p: DuAn) {
   return steps;
 }
 
-/** Trả góp mỗi tháng cho bảng giá dự án: Vay 70%, 20 năm, lãi 9%, trả đều (theo ghi chú bản vẽ). */
+/** Trả góp mỗi tháng cho bảng giá dự án: vay 70%, trả đều, lãi và kỳ hạn lấy từ giả định chung (settings.cashflow). */
 export function unitRow(u: { type: string; area: number; pricePerM2: number }) {
   const tong = (u.area * u.pricePerM2) / 1000; // tỷ
   const vay = tong * 1000 * 0.7;
-  const r = 0.09 / 12;
-  const n = 240;
+  const r = settings.cashflow.laiNhanh / 100 / 12;
+  const n = settings.cashflow.soNam * 12;
   const thang = (vay * r) / (1 - Math.pow(1 + r, -n));
   return { ...u, tong, traTruoc: tong * 0.3, thang };
 }

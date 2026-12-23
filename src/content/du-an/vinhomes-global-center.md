@@ -29,6 +29,12 @@ gates:
   haTang: 5
   dongTien: 2
 serviceFee: 14000
+giaCanHo:
+  m2Tu: 68
+  m2Den: 85
+giaThapTang:
+  m2Tu: 140
+  m2Den: 190
 pros:
   - >-
     Tầm vóc siêu đô thị quy hoạch ~9.171 ha (Sport Core 520 ha, SVĐ 135.000 chỗ,

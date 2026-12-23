@@ -6,7 +6,7 @@ import { KIND_LABEL } from '@/lib/labels';
 import AnhBia from '@/components/bai-viet/AnhBia.astro';
 import { nhanOf } from '@/lib/anh-bia';
 import { getEntry } from 'astro:content';
-import { getTopicLabel } from '@/lib/goc-nhin-topics';
+import { getTopicLabel, topicArt } from '@/lib/goc-nhin-topics';
 import type { GocNhin, BaiPhanTich } from '@/lib/data';
 
 interface Props { a: GocNhin | BaiPhanTich }
@@ -29,6 +29,8 @@ const fmt = (d: Date) => d.toLocaleDateString('vi-VN', { day: '2-digit', month: 
       <AnhBia nhan={nhan} soDiem={soDiem} />
     ) : a.data.cover ? (
       <img src={a.data.cover} alt="" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />
+    ) : isGN ? (
+      <div class="anh-cm" set:html={topicArt((a as GocNhin).data.chuyenDe.id)} />
     ) : (
       <svg class="sky" viewBox="0 0 360 225" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="360" height="225" fill="#E8EDF3"/>

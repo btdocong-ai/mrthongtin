@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
+import '@/styles/bangiao.css';
 import ExpertVerdict from '@/components/chung/ExpertVerdict.astro';
 import Avatar from '@/components/chung/Avatar.astro';
 import SampleBadge from '@/components/chung/SampleBadge.astro';
@@ -15,6 +16,7 @@ import { getBaiPhanTichList, getKhu, readingPathFor, projectCashflow, type BaiPh
 import { getEntry } from 'astro:content';
 import { fmtNum, fmtTr } from '@/lib/cashflow';
 import { seoProps, articleLd } from '@/lib/seo';
+import { giaChinh } from '@/lib/gia';
 
 export async function getStaticPaths() {
   return (await getBaiPhanTichList()).map((a) => ({ params: { slug: a.data.slug }, props: { a } }));
@@ -49,14 +51,14 @@ const seo = seoProps({ title: d.title, description: d.lede, image: ogNhan ?? d.c
 <BaseLayout {...seo} type="article" publishedTime={d.date} modifiedTime={d.updated} jsonLd={[articleLd({ title: d.title, description: seo.description, url, image: d.seo.ogImage || ogNhan || d.cover, date: d.date, updated: d.updated })]}>
   <div class="readbar" aria-hidden="true" data-readbar></div>
   <div class="bg wrap page">
-    <Breadcrumb sep="›" items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Tra cứu dự án', href: routes.traCuu() }, { label: 'Phân tích thực tế', href: routes.baiPhanTichList() }, { label: p.data.name, href: routes.duAn(p.data.slug) }, { label: d.title }]} />
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Tra cứu dự án', href: routes.traCuu() }, { label: 'Phân tích thực tế', href: routes.baiPhanTichList() }, { label: p.data.name, href: routes.duAn(p.data.slug) }, { label: d.title }]} />
     <div class="art" style="margin-top:-24px">
       <div class="toc-col">
         <nav class="toc" aria-label="Trong bài" data-toc>
           <span class="eyebrow">Trong bài</span>
           <a href="#tom-tat">Tóm tắt 30 giây</a>
           {toc.map((h) => <a href={`#${h.slug}`}>{h.text}</a>)}
-          {d.verdict && <a href="#nhan-dinh">Nhận định của anh</a>}
+          {d.verdict && <a href="#nhan-dinh">Nhận định của tôi</a>}
           {series.length > 1 && (
             <div class="series"><span class="eyebrow plain" style="color:var(--muted)">{d.series!.name} · bài {d.series!.order}/{d.series!.total}</span>
               {series.map((s) => <a href={routes.baiPhanTich(s.data.slug)} aria-current={s.id === a.id ? 'true' : undefined}>{s.data.series!.order}. {s.data.title}</a>)}</div>
@@ -75,7 +77,7 @@ const seo = seoProps({ title: d.title, description: d.lede, image: ogNhan ?? d.c
         <div class="prose"><Content /></div>
         {d.takeaways.length > 0 && <div class="takeaway"><h4>Điều cần nhớ</h4><ul>{d.takeaways.map((t) => <li>{t}</li>)}</ul></div>}
         <div id="nhan-dinh" style="margin-top:32px">
-          <div class="cta" style="padding:24px"><div><h2 style="font-size:20px">Muốn tôi tính cho căn {p.data.name} của anh chị?</h2><p>Gửi tầng, hướng và số vốn, tôi gửi lại bảng dòng tiền qua Zalo.</p></div><a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Nhắn Zalo cho anh</a></div>
+          <div class="cta" style="padding:24px"><div><h2 style="font-size:20px">Muốn tôi tính cho căn {p.data.name} của anh chị?</h2><p>Gửi tầng, hướng và số vốn, tôi gửi lại bảng dòng tiền qua Zalo.</p></div><a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Nhắn Zalo cho tôi</a></div>
         </div>
         {readNext.length > 0 && (
           <section style="margin-top:32px"><span class="eyebrow">Đọc tiếp</span>
@@ -89,18 +91,18 @@ const seo = seoProps({ title: d.title, description: d.lede, image: ogNhan ?? d.c
         <section class="card" style="padding:20px">
           <span class="eyebrow">Dự án trong bài</span>
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px"><b style="font-family:var(--font-head);font-size:18px">{p.data.name}</b>{p.data.score && <span class="score">{fmtNum(p.data.score)}<small>/10</small></span>}</div>
-          <p class="muted" style="font-size:14px;margin-top:6px">{khu?.data.name} · giá từ <span class="num" style="color:var(--ink);font-weight:700">{p.data.priceFrom != null ? `${fmtNum(p.data.priceFrom)} tỷ` : 'đang cập nhật'}</span>{p.data.pricePerM2 && <> · {fmtNum(p.data.pricePerM2)} tr/m²</>}</p>
+          <p class="muted" style="font-size:14px;margin-top:6px">{khu?.data.name} · giá từ <span class="num" style="color:var(--ink);font-weight:700">{p.data.priceFrom != null ? `${fmtNum(p.data.priceFrom)} tỷ` : 'đang cập nhật'}</span>{giaChinh(p) && <> · {giaChinh(p)!.nhan.toLowerCase()} {giaChinh(p)!.gia}</>}</p>
           <a class="more" href={routes.duAn(p.data.slug)} style="display:inline-block;margin-top:12px">Mở hồ sơ dự án</a>
         </section>
         <section class="card calc" style="padding:20px">
           <span class="eyebrow">Tính vay căn này</span>
           <label>Giá căn (tỷ)</label><div class="field">{fmtNum(cf.gia)}</div>
-          <label>Vay</label><div class="field">70% · {settings.cashflow.soNam} năm · {fmtNum(settings.cashflow.laiNhanh)}%/năm</div>
+          <label>Vay</label><div class="field">70% · {settings.cashflow.soNam} năm · {fmtNum(settings.cashflow.laiNhanh)}%/năm · trả đều</div>
           <div class="out">Mỗi tháng khoảng<b class="num">{fmtTr(cf.tra)}</b><a href={routes.tinhDongTien()} class="more">Tính với số của anh chị</a></div>
         </section>
         <section class="cta" style="padding:22px;flex-direction:column;align-items:flex-start">
           <h2 style="font-size:18px">Muốn đi xem {p.data.name} cùng tôi?</h2>
-          <a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Nhắn Zalo cho anh</a>
+          <a class="btn btn-gold" href={links.zalo} data-zalo {...ext}>Nhắn Zalo cho tôi</a>
         </section>
       </aside>
     </div>

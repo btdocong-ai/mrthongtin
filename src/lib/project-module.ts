@@ -6,6 +6,7 @@
 import type { DuAn } from './data';
 import { STATUS_LABEL } from './labels';
 import { fmtNum } from './cashflow';
+import { giaTheoLoai, fmtKhoang } from './gia';
 import {
   getTimelineBySlug,
   parseProsCons,
@@ -76,7 +77,9 @@ export interface CompareProjectDTO {
   locationFull: string;
   priceFrom: string;
   priceFromNum: number | null;
-  avgPrice: string;
+  /** Đơn giá tách riêng: căn hộ và thấp tầng, không trộn thành một số trung bình */
+  aptPrice: string;
+  lowPrice: string;
   serviceFee: string;
   oldQuarter: string;
   threeDoors: string;
@@ -288,6 +291,8 @@ function parseUnitPriceDisplay(rawUnitPrice: string, pricePerM2?: number): { mai
         ? `${fmtNum(pricePerM2)} tr/m²`
         : '—';
     const subParts: string[] = [];
+    const nhan = rawUnitPrice.match(/^([^:·(]+):/)?.[1].trim();
+    if (nhan) subParts.push(nhan === 'CC' ? 'Căn hộ' : nhan);
     if (restSegs.length) subParts.push(restSegs.join(' · '));
     if (noteMatch) subParts.push(noteMatch[1].trim());
     return {
@@ -523,7 +528,7 @@ export function toCompareDTO(p: DuAn): CompareProjectDTO {
   const { detailMap } = parseBodyDetails(p.body);
   const units = parseUnitPrices(detailMap['Tổng tiền dự kiến'] || '', d.units);
   const priceFromText = d.priceFrom != null ? `${fmtNum(d.priceFrom)} tỷ` : '—';
-  const avgPriceText = d.pricePerM2 != null ? `${fmtNum(d.pricePerM2)} tr` : '—';
+  const g = giaTheoLoai(p);
   const serviceFeeText = d.serviceFee != null ? `${d.serviceFee.toLocaleString('vi-VN')} đ` : '—';
   const oldQuarterText = d.commuteMinutes != null ? `${d.commuteMinutes} phút` : '—';
   const threeDoorsText = d.gates
@@ -542,7 +547,8 @@ export function toCompareDTO(p: DuAn): CompareProjectDTO {
     locationFull: [d.district, d.province].filter(Boolean).join(', ') || '—',
     priceFrom: priceFromText,
     priceFromNum: d.priceFrom ?? null,
-    avgPrice: avgPriceText,
+    aptPrice: g.canHo ? fmtKhoang(g.canHo, ' tr') : g.chung ? `${fmtKhoang(g.chung, ' tr')} (chưa tách loại)` : '—',
+    lowPrice: g.thapTang ? fmtKhoang(g.thapTang, ' tr') : '—',
     serviceFee: serviceFeeText,
     oldQuarter: oldQuarterText,
     threeDoors: threeDoorsText,

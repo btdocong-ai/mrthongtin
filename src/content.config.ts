@@ -115,7 +115,14 @@ const duAn = defineCollection({
     serviceFee: z.number().optional(),
     commuteMinutes: z.number().optional(),
     sampleUnitPrice: z.number().optional(),
+    /** Giá thuê THẬT của căn mẫu. Để trống thì web ước tính theo tỷ suất chung và ghi rõ là ước tính */
     rentPerMonth: z.number().optional(),
+    /** Nguồn và ngày của giá thuê, hiện cạnh con số */
+    rentSource: str,
+    rentDate: date.optional(),
+    /** Đơn giá tr/m² tách riêng căn hộ và thấp tầng */
+    giaCanHo: z.object({ m2Tu: z.number(), m2Den: z.number() }).optional(),
+    giaThapTang: z.object({ m2Tu: z.number(), m2Den: z.number() }).optional(),
     pros: z.array(z.string()).default([]),
     cons: z.array(z.string()).default([]),
     progress: z.array(z.object({ label: z.string(), percent: z.number().min(0).max(100) })).default([]),
@@ -142,7 +149,8 @@ const articleBase = z.object({
   kind: z.enum(['bai-tru-cot', 'case-study', 'phan-tich', 'phuong-phap', 'so-sanh', 'diem-tru', 'bang-gia']).default('phan-tich'),
   date: date,
   updated: date.optional(),
-  readingTime: z.number().default(5),
+  /** Web tự tính theo số chữ (lib/data.ts), không nhập tay */
+  readingTime: z.number().default(1),
   cover: str,
   coverLabel: str,
   coverAlt: str,

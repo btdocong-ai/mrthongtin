@@ -8,6 +8,8 @@
  *   "năm 1" với kịch bản HTLS vì 24 tháng đầu dòng tiền = 0.
  * - Năm thoát hàng không vượt quá thời hạn vay.
  */
+import { cashflow as GIA_DINH } from '@/data/settings.json';
+
 export type ScenarioPresetId = 'secondary_rent_now' | 'primary_htls' | 'exit_5y';
 export type PropertyTypeId = 'apartment' | 'shophouse_townhouse' | 'serviced_house';
 export type RepaymentMethod = 'equal_principal' | 'annuity';
@@ -93,7 +95,7 @@ export interface PropertyPreset {
 export const PROPERTY_PRESETS: Record<PropertyTypeId, PropertyPreset> = {
   apartment: {
     label: 'Chung cư cao tầng',
-    defaultRentYieldPct: 4.2,
+    defaultRentYieldPct: GIA_DINH.tySuatThue, // cùng một nguồn với trang chủ, trang dự án
     realismWarningYieldPct: 5.8,
     vacancyMonthsPerYear: 1.0,
     operatingCostPct: 8,
@@ -750,12 +752,20 @@ export function readResult(input: CashflowInput, sim: SimResult, exitStats: Exit
 
   // 3. Quỹ đệm & sinh tồn
   if (sim.maxCashBurn < 1e6) {
-    out.push(`Dòng tiền luỹ kế không âm, anh chị không cần quỹ đệm bù dòng tiền. Vẫn nên giữ Quỹ sinh tồn 6 tháng trống phòng ${fmtMoneyV(sim.survivalFund6Months)}.`);
+    out.push(`Dòng tiền luỹ kế không âm nên không phải bù tiền hằng tháng. Vẫn nên giữ Quỹ sinh tồn 6 tháng trống phòng ${fmtMoneyV(sim.survivalFund6Months)}.`);
   } else {
     const pos = sim.firstPositiveYear ? `Trước khi chuyển dương từ năm ${sim.firstPositiveYear}` : 'Dòng tiền chưa chuyển dương trong kỳ vay';
     const be = sim.cumulativeBreakEvenYear ? ` (và hoàn lỗ luỹ kế ở năm ${sim.cumulativeBreakEvenYear})` : '';
     out.push(
       `${pos}${be}, anh chị cần chuẩn bị sẵn Quỹ đệm bù dòng tiền ${fmtMoneyV(sim.maxCashBurn)} + Quỹ sinh tồn 6 tháng trống phòng ${fmtMoneyV(sim.survivalFund6Months)}.`,
+    );
+  }
+
+  // Năm có khoản chi lớn một lần (làm mới nhà, trả bớt gốc) mà tiền thuê không bù nổi
+  const namChiLon = yearlyRows(sim).filter((r) => r.oneOff > 0 && r.totalNetCashflow < 0);
+  if (namChiLon.length) {
+    out.push(
+      `Có ${namChiLon.length} năm phải chi lớn một lần (làm mới nhà, trả bớt gốc): ${namChiLon.slice(0, 4).map((r) => `năm ${r.year} âm ${fmtMoneyV(-r.totalNetCashflow)}`).join(', ')}. Anh chị để dành trước cho các năm này, đừng chỉ nhìn dòng tiền hằng tháng.`,
     );
   }
 
@@ -769,8 +779,18 @@ export function readResult(input: CashflowInput, sim: SimResult, exitStats: Exit
 /** Số liệu cấu hình chung trong CMS (mục Giả định Tính dòng tiền, settings.cashflow) */
 export interface CashflowSettings {
   giaCan: number; tyLeVay: number; laiUuDai: number; thangUuDai: number; laiThaNoi: number; soNam: number;
-  tienThue: number; thangTrong: number; chiPhiVanHanh: number; tangGiaThue: number; phiMua: number;
+  /** Tỷ suất thuê gộp trung bình (%/năm): dùng để ước tính tiền thuê khi chưa có giá thuê thật */
+  tySuatThue: number;
+  /** Cách trả nợ mặc định của mọi phép tính: 'nien-kim' (trả đều) hoặc 'goc-deu' */
+  cachTra: string;
+  thangTrong: number; chiPhiVanHanh: number; tangGiaThue: number; phiMua: number;
 }
+
+/** Tiền thuê ước tính (triệu/tháng) của căn giá `giaTy` theo tỷ suất gộp %/năm */
+export const thueUocTinh = (giaTy: number, tySuat: number) => Math.round((giaTy * 1000 * tySuat) / 100 / 12 * 10) / 10;
+/** Bốn mức lãi bấm nhanh, dùng chung mọi ô ở trang chủ */
+export const mucLaiNhanh = (laiNhanh: number) => [...new Set([6.5, 7.5, laiNhanh, 10])].sort((a, b) => a - b);
+export const CACH_TRA_LABEL: Record<string, string> = { 'nien-kim': 'trả đều hằng tháng', 'goc-deu': 'trả gốc đều' };
 
 /**
  * Bộ số mặc định DÙNG CHUNG cho công cụ đầy đủ, ô Tính nhanh và dòng tiền trang dự án:
@@ -794,13 +814,13 @@ export function defaultInputFromSettings(c: CashflowSettings): CashflowInput {
     promoMonths: c.thangUuDai,
     floatingRate: c.laiThaNoi,
     loanYears: c.soNam,
-    repaymentMethod: 'equal_principal',
+    repaymentMethod: c.cachTra === 'goc-deu' ? 'equal_principal' : 'annuity',
     shockMode: 'flat_post_promo',
     shockRateDelta: 0,
     shockStartMonth: c.thangUuDai + 1,
     shockDurationMonths: 24,
     lumpSumPrepayments: [],
-    monthlyRent: c.tienThue * 1e6,
+    monthlyRent: thueUocTinh(c.giaCan, c.tySuatThue) * 1e6,
     rentGrowthRate: c.tangGiaThue,
     vacancyMonthsPerYear: c.thangTrong,
     operatingCostPct: c.chiPhiVanHanh,
@@ -828,7 +848,7 @@ export function defaultInputFromSettings(c: CashflowSettings): CashflowInput {
     promoMonths: c.thangUuDai,
     floatingRate: c.laiThaNoi,
     loanYears: c.soNam,
-    monthlyRent: c.tienThue * 1e6,
+    monthlyRent: thueUocTinh(c.giaCan, c.tySuatThue) * 1e6,
     vacancyMonthsPerYear: c.thangTrong,
     operatingCostPct: c.chiPhiVanHanh,
     rentGrowthRate: c.tangGiaThue,

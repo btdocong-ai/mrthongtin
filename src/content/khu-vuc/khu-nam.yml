@@ -17,7 +17,7 @@ stats:
   - label: Dự án đang theo dõi
     value: 1 dự án
     note: Hoàng Mai
-  - label: Tỷ suất cho thuê
+  - label: Tỷ suất cho thuê TB Hà Nội
     value: 2,4–2,8%/năm
     note: Trung bình HN (Q3–Q4/2026)
 statsNote: Số liệu thị trường tổng hợp đến T12/2026
@@ -36,7 +36,7 @@ capitalTiers:
   - tamTien: 4-8
     title: Căn hộ lớn, liền kề nhỏ
     desc: Ở thật, gần trường và bệnh viện hiện có.
-    projects: [the-manor-central-park]
+    projects: []
   - tamTien: tren-8
     title: Liền kề, biệt thự
     desc: Đất rộng ở Thường Tín, chờ cầu Ngọc Hồi.
