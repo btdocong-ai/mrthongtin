@@ -217,7 +217,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.08)}
 .ftr-bot-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
 /* ===== Tiện ích nổi ===== */
-.fab{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+/* Nút nổi gọi điện, Zalo: chỉ hiện trên điện thoại (mobile.css), anh chốt bỏ trên máy tính 23/12/2026 */ .fab{position:fixed;right:24px;bottom:24px;z-index:60;display:none;flex-direction:column;align-items:flex-end;gap:10px}
 .fab a,.fab button{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;box-shadow:0 8px 24px rgba(15,23,42,.18)}
 .fab .zalo{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;background:var(--gold);color:#fff}
 .fab .zalo b{font:800 12px/1 var(--f-head)}

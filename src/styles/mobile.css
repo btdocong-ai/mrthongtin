@@ -34,7 +34,7 @@
   .tb-sheet .ico{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#FBF5E6;color:var(--gold)}
   .tb-sheet .ico svg{width:19px;height:19px;color:var(--gold)}
   .tb-sheet b{display:block;font:700 15px/1.25 var(--f-head);white-space:normal}
-  .fab{right:14px;bottom:94px} /* chừa chỗ cho hàng bản quyền cuối chân trang */
+  .fab{display:flex;right:14px;bottom:94px} /* chừa chỗ cho hàng bản quyền cuối chân trang */
   .fab{transition:transform .2s,opacity .2s}
   .fab.an{transform:translateX(72px);opacity:0;pointer-events:none}
   .fab .zalo{width:44px;height:44px}
