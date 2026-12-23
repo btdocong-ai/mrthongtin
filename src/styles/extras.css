@@ -69,7 +69,6 @@ a.pa-row:hover{border-color:rgba(224,180,66,.6)}
   .tool,.cf,.pa-hero .in,.pa-two{grid-template-columns:minmax(0,1fr)!important}
   .duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .inp,.duo>*,.out,.inputs{min-width:0}
-  .pa-vcs{grid-template-columns:minmax(0,1fr)}
   .pa-row{grid-template-columns:56px minmax(0,1fr) auto}
   .hdr .acts{margin-left:auto;gap:6px}
   .brand{flex-shrink:1;min-width:0}

@@ -27,8 +27,8 @@ const { name, example, buttons, id } = Astro.props;
 
 <section class="kcc-feat" id={id} aria-label="Công cụ dùng nhiều nhất" data-kcc-feat>
   <div class="kcc-feat-top">
-    <span class="kcc-badge kcc-b-hot" style="font-size:12px;padding:5px 10px">Dùng nhiều nhất</span>
-    <span>Miễn phí</span>
+    <h2>{name}</h2>
+    <span class="kcc-badge kcc-b-hot">Dùng nhiều nhất</span>
   </div>
 
   <div class="kcc-feat-row">
@@ -56,20 +56,17 @@ const { name, example, buttons, id } = Astro.props;
       </div>
     </div>
 
-    <div class="kcc-feat-info">
-      <h2>{name}</h2>
-      <div class="kcc-legend">
-        <span><i class="kcc-dot" style="background:#0F172A"></i>Gốc {example.tien_goc}</span>
-        <span><i class="kcc-dot" style="background:#C89B2B"></i>Lãi {example.so_nam} năm {example.tien_lai}</span>
-      </div>
+    <div class="kcc-stats">
+      <div class="kcc-stat"><small>Giá căn</small><b>{example.gia_can}</b></div>
+      <div class="kcc-stat"><small>Vay</small><b>{example.vay}</b></div>
+      <div class="kcc-stat"><small>Trả tháng đầu</small><b>{example.tra_thang_dau}</b></div>
+      <div class="kcc-stat kcc-neg"><small>Dòng tiền / tháng</small><b>{example.dong_tien_thang}</b></div>
     </div>
   </div>
 
-  <div class="kcc-stats">
-    <div class="kcc-stat"><small>Giá căn</small><b>{example.gia_can}</b></div>
-    <div class="kcc-stat"><small>Vay</small><b>{example.vay}</b></div>
-    <div class="kcc-stat"><small>Trả tháng đầu</small><b>{example.tra_thang_dau}</b></div>
-    <div class="kcc-stat kcc-neg"><small>Dòng tiền / tháng</small><b>{example.dong_tien_thang}</b></div>
+  <div class="kcc-legend">
+    <span><i class="kcc-dot" style="background:#0F172A"></i>Gốc {example.tien_goc}</span>
+    <span><i class="kcc-dot" style="background:#C89B2B"></i>Lãi {example.so_nam} năm {example.tien_lai}</span>
   </div>
 
   <div class="kcc-feat-btns">

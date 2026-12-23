@@ -70,7 +70,7 @@ const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
     <div class="r">
       <div class="pa-res">
         <div class="hd"><span class="pa-live"><i></i>Kết quả xem trước</span><span class="ch" data-chip>Chưa chọn</span></div>
-        <h3 data-res-title>3 dự án để anh chị tham khảo</h3>
+        <h3 data-res-title>Gợi ý 3 dự án tham khảo</h3>
         <p class="pa-note" data-res-note hidden></p>
         <div data-rows></div>
         <div class="pa-more" data-more></div>
@@ -164,7 +164,7 @@ const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
       const dots = (n: number) => `<span class="dots">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>`;
       const cls = (x: number) => (x >= 0 ? 'pos' : 'neg');
       const tamTen = ans.tam ? label(qs.find((q) => q.key === 'tam')!, ans.tam).toLowerCase() : '';
-      $('[data-res-title]').textContent = !top.length ? 'Chưa có dự án phù hợp' : ans.tam ? `${top.length} dự án có căn tầm ${tamTen}` : `${top.length} dự án để anh chị tham khảo`;
+      $('[data-res-title]').textContent = !top.length ? 'Chưa có dự án phù hợp' : ans.tam ? `${top.length} dự án có căn tầm ${tamTen}` : `Gợi ý ${top.length} dự án tham khảo`;
       const note = $('[data-res-note]');
       const thieuKhu = chonKhu() && !top.some((p) => p.khu === chonKhu());
       note.hidden = !!top.length && !thieuKhu;
@@ -181,10 +181,13 @@ const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
         <div class="cf${x.thue == null ? ' tra' : ''}"><span>${pre} 65%</span>${so(x, 'cf65')}<span>${pre} 50%</span>${so(x, 'cf50')}</div></a>`;
       }).join('');
       const t = top[0] && canOf(top[0]);
-      const duong = (x: Can, n: number | null) => (x.thue == null ? '<dd>chưa có giá thuê</dd>' : `<dd class="${n === 1 ? 'pos' : 'neg'}">${n === 1 ? 'ngay năm đầu' : n ? `từ năm thứ ${n}` : `chưa dương trong ${loan.nam} năm`}</dd>`);
-      const cot = (x: Can, ltv: 65 | 50, on: boolean, goiY: boolean) => `<div class="pa-vc${on ? ' on' : ''}"><div class="t"><b>Vay ${ltv}%</b>${goiY ? '<span class="tg">Tôi gợi ý</span>' : ''}</div><dl><div><dt>Vốn tự có</dt><dd>${fmtTyFromTr(x.gia * 1000 * (1 - ltv / 100))}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(ltv === 65 ? x.tra65 : x.tra50)}/tháng</dd></div><div><dt>Dòng tiền dương</dt>${duong(x, ltv === 65 ? x.nam65 : x.nam50)}</div></dl></div>`;
+      // Hai mức vay cạnh nhau: thanh vốn tự có (xanh than) – vay (vàng), 2 con số chính; năm dòng tiền dương gộp 1 dòng ở dưới
+      const cot = (x: Can, ltv: 65 | 50, on: boolean) => `<div class="pa-vc${on ? ' on' : ''}">${on ? '<span class="tg">Tôi gợi ý</span>' : ''}<div class="t"><b>Vay ${ltv}%</b><span>${fmtTyFromTr(x.gia * 10 * ltv)}</span></div><div class="vb" aria-hidden="true"><i style="width:${100 - ltv}%"></i></div><dl><div><dt class="von">Vốn tự có</dt><dd>${fmtTyFromTr(x.gia * 10 * (100 - ltv))}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(ltv === 65 ? x.tra65 : x.tra50)}<small>/tháng</small></dd></div></dl></div>`;
+      const duong = (n: number | null) => `<b class="${n === 1 ? 'pos' : 'neg'}">${n === 1 ? 'dương ngay năm đầu' : n ? `dương từ năm thứ ${n}` : `chưa dương trong ${loan.nam} năm`}</b>`;
+      const dongTien = (x: Can) => (x.thue == null ? 'Dòng tiền: chưa có giá thuê' : x.nam65 === x.nam50 ? `Cả hai mức: dòng tiền ${duong(x.nam65)}` : `Dòng tiền: vay 65% ${duong(x.nam65)}, vay 50% ${duong(x.nam50)}`);
+      const goi65 = !!t && t.thue != null && t.cf65 >= 0;
       $('[data-more]').innerHTML = t
-        ? `<div class="pa-sub"><span>Nên vay bao nhiêu? Ví dụ căn ${fmtNum(t.gia, 2)} tỷ</span></div><div class="pa-vcs">${cot(t, 65, t.thue != null && t.cf65 >= 0, false)}${cot(t, 50, t.thue == null || t.cf65 < 0, t.thue == null || t.cf65 < 0)}</div>`
+        ? `<div class="pa-sub"><span>Nên vay bao nhiêu? Ví dụ căn ${fmtNum(t.gia, 2)} tỷ</span></div><div class="pa-vcs">${cot(t, 65, goi65)}${cot(t, 50, !goi65)}</div><p class="pa-dt">${dongTien(t)}</p>`
         : '';
       document.dispatchEvent(new CustomEvent('mrt:quiz', { detail: { ...ans } }));
     }
