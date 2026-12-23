@@ -4,7 +4,7 @@ import { getNav } from '@/lib/nav';
 const nav = await getNav(Astro.url.pathname);
 const on = nav.main.findIndex((m) => m.active);
 ---
-{/* Viên nang như menu bản web: nền xám, viên trắng (.tb-ind) trượt sang mục được bấm (anh chốt 22/12/2026) */}
+{/* Dải xanh than nổi, ngôi nhà vàng (.tb-ind) trượt sang mục được bấm (23/12/2026) */}
 <nav class="tabbar" aria-label="Chuyên mục chính (điện thoại)" data-tabbar data-on={on} style={`--n:${nav.main.length};--i:${Math.max(on, 0)}`}>
   <span class:list={["tb-ind", { off: on < 0 }]} aria-hidden="true"></span>
   {nav.main.map((m) =>
@@ -77,7 +77,7 @@ const on = nav.main.findIndex((m) => m.active);
       if (i >= 0) bar.style.setProperty('--i', String(i));
       items.forEach((el, k) => el.classList.toggle('is-on', k === i));
     };
-    // Bảng sổ đang mở thì viên trắng đứng ở mục đó, đóng bảng thì về mục của trang
+    // Bảng sổ đang mở thì ngôi nhà vàng đứng ở mục đó, đóng bảng thì về mục của trang
     const sync = () => { const i = items.findIndex((el) => el.classList.contains('open')); move(i >= 0 ? i : home); };
     const mo = new MutationObserver(sync);
     items.forEach((el, k) => {

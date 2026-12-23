@@ -8,6 +8,12 @@ const year = new Date().getFullYear();
 
 const hanoiHubs = nav.hubs.filter((h) => h.group === 'Hà Nội');
 const regionalHubs = nav.hubs.filter((h) => h.group !== 'Hà Nội');
+
+/** Điện thoại: nhãn ngắn xếp 3 nút một hàng, nhãn dài 2 nút một hàng, lấp kín bề ngang.
+ *  Số nhãn không chia hết (sửa menu trong CMS) thì các nút tự giãn theo hàng. */
+const nhanDai = (s: string) => s.length > 12;
+const soDai = nav.footerExplore.filter((f) => nhanDai(f.label)).length;
+const chiaDeu = soDai % 2 === 0 && (nav.footerExplore.length - soDai) % 3 === 0;
 ---
 <footer class="ftr ftr-v2" id="lien-he">
   <div class="wrap">
@@ -26,8 +32,8 @@ const regionalHubs = nav.hubs.filter((h) => h.group !== 'Hà Nội');
       {/* Cột 2: Khám phá */}
       <div class="ftr-col">
         <h4>Khám phá</h4>
-        <ul class="ftr-explore">
-          {nav.footerExplore.map((f) => <li><a href={f.href}>{f.label}</a></li>)}
+        <ul class:list={['ftr-explore', { deu: chiaDeu }]}>
+          {nav.footerExplore.map((f) => <li class:list={[{ dai: nhanDai(f.label) }]}><a href={f.href}>{f.label}</a></li>)}
         </ul>
       </div>
 

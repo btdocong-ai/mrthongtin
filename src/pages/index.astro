@@ -10,7 +10,8 @@ import HubKhuVuc from '@/components/home/HubKhuVuc.astro';
 import { routes } from '@/lib/routes';
 import { settings, links } from '@/lib/site';
 import { getGocNhinList } from '@/lib/data';
-import { TAM_TIEN_LABEL } from '@/lib/labels';
+import { TAM_TIEN, TAM_TIEN_LABEL } from '@/lib/labels';
+import { topicArt } from '@/lib/goc-nhin-topics';
 
 const posts = await getGocNhinList();
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
@@ -26,7 +27,10 @@ const reads = posts.slice(0, 6);
         <div data-reads>
           {reads.map((p, i) => (
             <a class="pa-rd" href={routes.baiViet(p.data.slug)} data-tam={p.data.tamTien.join(' ')} data-md={p.data.mucDich.join(' ')}>
-              <span class="n">{i + 1}</span><div><b>{p.data.title}</b><span>{p.data.readingTime} phút đọc · {p.data.tamTien.map((t) => TAM_TIEN_LABEL[t]).join(', ') || 'Mọi tầm tiền'}</span></div><Icon name="arrow" />
+              <span class="n">{i + 1}</span>
+              {/* Ảnh nhỏ chỉ hiện trên điện thoại */}
+              <span class="th" aria-hidden="true">{p.data.cover ? <img src={p.data.cover} alt="" loading="lazy" decoding="async" /> : <span class="anh-cm" set:html={topicArt(p.data.chuyenDe.id)} />}</span>
+              <div><b>{p.data.title}</b><span>{p.data.readingTime} phút đọc · {p.data.tamTien.length === TAM_TIEN.length ? 'Mọi tầm tiền' : p.data.tamTien.map((t) => TAM_TIEN_LABEL[t]).join(', ') || 'Mọi tầm tiền'}</span></div><Icon name="arrow" />
             </a>
           ))}
         </div>

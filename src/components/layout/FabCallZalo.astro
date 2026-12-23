@@ -9,12 +9,14 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 </div>
 
 <script>
-  // Điện thoại: cuộn xuống thì ẩn để không đè lên nội dung, cuộn lên hoặc về đầu trang thì hiện lại
+  // Điện thoại: cuộn xuống thì ẩn để không đè lên nội dung, cuộn lên hoặc về đầu trang thì hiện lại. Đang ở chân trang thì ẩn để không đè lên các nút Khám phá
   const fab = document.querySelector<HTMLElement>('.fab');
+  const khamPha = document.querySelector<HTMLElement>('.ftr-explore');
   let truoc = scrollY;
   addEventListener('scroll', () => {
     if (!fab || Math.abs(scrollY - truoc) < 8) return;
-    fab.classList.toggle('an', scrollY > truoc && scrollY > 120);
+    const oChanTrang = !!khamPha && khamPha.getBoundingClientRect().top < innerHeight - 80;
+    fab.classList.toggle('an', oChanTrang || (scrollY > truoc && scrollY > 120));
     truoc = scrollY;
   }, { passive: true });
 </script>
