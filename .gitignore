@@ -23,6 +23,9 @@ Thumbs.db
 # Gói bàn giao (chỉ để tham khảo, không đưa lên GitHub)
 _handoff/
 
+# Danh sách số liệu cần xác minh (chỉ giữ trên máy)
+/so-lieu-can-xac-minh.md
+
 # Cấu hình máy cục bộ của Claude Code
 .claude/settings.local.json
 
