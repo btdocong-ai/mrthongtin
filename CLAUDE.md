@@ -90,6 +90,8 @@ Title/description/canonical/OG/Twitter tự sinh (BaseLayout). JSON-LD: Organiza
 - **Kiểm tra tự động** `lib/kiem-tra.ts`, chạy trong mỗi lần build: căn mẫu ngoài khoảng giá, dự án gợi ý sai tầm tiền, hạ tầng ghi trạng thái mâu thuẫn → dừng build. Số trong bài lệch giả định → chỉ in NHẮC.
 - Phút đọc tính tự động (200 chữ/phút). Số dự án trên Hub đếm từ kho Tra cứu. Ô nhập số lẻ dùng dấu phẩy (`scripts/dau-phay.ts`).
 - Không tự bịa giá, giá thuê, tiến độ, nguồn: thiếu thì "Đang cập nhật".
+- **Bán hết hoặc chuyển nhượng** (24/12/2026): `laChuyenNhuong()` trong `lib/uu-dai.ts` ẩn vay 0%, chiết khấu, câu "từng đợt mở bán". Dự án ghi "Sơ cấp & Chuyển nhượng" vẫn giữ. Tình trạng có thêm `dang-giao` (Đang bàn giao).
+- **Số liệu mẫu**: danh sách cần xác minh ở `so-lieu-can-xac-minh.md`. Không gỡ nhãn khi chưa có nguồn.
 
 ## Đo lường
 `Analytics.astro`: GA4 + Clarity (env → settings.analytics). `window.mrtTrack(name, params)`. Sự kiện: `zalo_click`, `form_submit_click`, `generate_lead`, `form_submit_fallback`, `cashflow_interact`, `price_history_interact`, `fengshui_interact`, `quiz_complete`.

@@ -1,4 +1,6 @@
 ---
+/** Bảng kiểm hợp đồng mua bán (anh chốt 24/12/2026, thay "Đọc nhanh hợp đồng"): khách tự đọc, tự tích.
+ *  Chỉ có câu hỏi, không có kết quả viết sẵn, không số liệu, không tải tệp. Giữ đường dẫn cũ. */
 import ToolVersion from '@/components/cong-cu/ToolVersion.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
@@ -16,143 +18,55 @@ const projects = (await getCollection('du-an')).map((p) => ({
 }));
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 
-type Status = 'bad' | 'warn' | 'ok';
-interface ClauseItem {
-  id: string;
-  title: string;
-  desc: string;
-  tip?: string;
-  defaultStatus: Status;
-  critical?: boolean;
-  keywords: string[];
-}
-
-const cdtClauses: ClauseItem[] = [
-  {
-    id: 'cdt-1',
-    title: 'Điều 6.3 · Chậm bàn giao',
-    desc: 'Chủ đầu tư chỉ chịu phạt khi chậm quá 180 ngày, mức 0,01%/ngày. Thường gặp là 90 ngày và 0,05%/ngày.',
-    tip: 'Gợi ý: Đề nghị rút về 90 ngày và ghi rõ quyền chấm dứt hợp đồng nếu quá hạn.',
-    defaultStatus: 'bad',
-    critical: true,
-    keywords: ['chậm bàn giao', 'bàn giao', '180 ngày', 'phạt chậm'],
-  },
-  {
-    id: 'cdt-2',
-    title: 'Điều 4.2 · Chênh lệch diện tích',
-    desc: 'Diện tích thông thủy lệch dưới 3% không điều chỉnh giá. Lệch 3% của căn 75 m² là 2,25 m², khoảng 140 triệu.',
-    tip: 'Gợi ý: Đề nghị tính lại theo diện tích thông thủy thực tế khi nhận nhà.',
-    defaultStatus: 'bad',
-    critical: true,
-    keywords: ['diện tích', 'thông thủy', 'chênh lệch'],
-  },
-  {
-    id: 'cdt-3',
-    title: 'Điều 8.1 · Phí quản lý',
-    desc: 'Ghi "theo quy định của ban quản lý", chưa có mức trần hoặc con số cụ thể năm đầu.',
-    tip: 'Gợi ý: Hỏi mức phí năm đầu và biên độ điều chỉnh tối đa hàng năm.',
-    defaultStatus: 'warn',
-    keywords: ['phí quản lý', 'phí dịch vụ', 'ban quản lý'],
-  },
-  {
-    id: 'cdt-4',
-    title: 'Điều 5.4 · Tiến độ thanh toán',
-    desc: 'Đợt 3 phải trả 30% khi xong móng, trước khi xây thô. Cần đối chiếu giới hạn theo luật.',
-    tip: 'Gợi ý: So với tiến độ xây dựng thực tế và điều kiện mở bán.',
-    defaultStatus: 'warn',
-    critical: true,
-    keywords: ['tiến độ thanh toán', 'thanh toán', 'đợt'],
-  },
-  {
-    id: 'cdt-5',
-    title: 'Điều 9 · Bảo hành',
-    desc: 'Bảo hành kết cấu 60 tháng, thiết bị 24 tháng kể từ ngày nghiệm thu đưa vào sử dụng.',
-    defaultStatus: 'ok',
-    keywords: ['bảo hành', '60 tháng', 'kết cấu'],
-  },
-  {
-    id: 'cdt-6',
-    title: 'Điều 11 · Chấm dứt hợp đồng',
-    desc: 'Hai bên có quyền chấm dứt và nghĩa vụ hoàn tiền, bồi thường ngang nhau.',
-    defaultStatus: 'ok',
-    keywords: ['chấm dứt', 'hủy hợp đồng', 'đơn phương'],
-  },
-  {
-    id: 'cdt-7',
-    title: 'Điều 3 · Giá bán',
-    desc: 'Ghi rõ đã gồm VAT, chưa gồm phí bảo trì 2% (đóng riêng vào tài khoản quỹ bảo trì).',
-    defaultStatus: 'ok',
-    keywords: ['giá bán', 'vat', 'bảo trì', '2%'],
-  },
+const chuDe: { id: string; ten: string; hoi: string[] }[] = [
+  { id: 'gia', ten: 'Giá bán', hoi: [
+    'Giá ghi trong hợp đồng có đúng giá đã chốt không?',
+    'Giá đã gồm thuế VAT và phí bảo trì chưa, hay phải đóng riêng?',
+    'Giá tính theo diện tích thông thủy hay tim tường?',
+  ] },
+  { id: 'tien-do', ten: 'Tiến độ thanh toán', hoi: [
+    'Mỗi đợt đóng bao nhiêu, theo ngày cố định hay theo mốc xây dựng?',
+    'Đóng chậm thì bị tính lãi hoặc phạt thế nào?',
+    'Nếu vay ngân hàng, ngày giải ngân có khớp với lịch đóng tiền không?',
+  ] },
+  { id: 'ban-giao', ten: 'Chậm bàn giao', hoi: [
+    'Ngày bàn giao có ghi cụ thể không? Bên bán được chậm tối đa bao lâu?',
+    'Quá hạn thì bên bán bị phạt bao nhiêu, tính từ ngày nào?',
+    'Chậm tới mức nào thì anh chị được chấm dứt hợp đồng và lấy lại tiền?',
+  ] },
+  { id: 'dien-tich', ten: 'Chênh lệch diện tích', hoi: [
+    'Diện tích thực tế lệch bao nhiêu thì tính lại tiền?',
+    'Lệch thừa và lệch thiếu có được tính như nhau không?',
+    'Khi nhận nhà, ai đo và đo theo cách nào?',
+  ] },
+  { id: 'phi', ten: 'Phí quản lý', hoi: [
+    'Mức phí có ghi con số cụ thể không, hay chỉ ghi "theo quy định"?',
+    'Phí bắt đầu tính từ ngày nào?',
+    'Ai được quyền tăng phí, có mức trần không?',
+  ] },
+  { id: 'bao-hanh', ten: 'Bảo hành', hoi: [
+    'Những hạng mục nào được bảo hành, mỗi hạng mục bao lâu?',
+    'Thời gian bảo hành tính từ ngày nào?',
+    'Có lỗi thì báo cho ai, bao lâu phải sửa xong?',
+  ] },
+  { id: 'cham-dut', ten: 'Chấm dứt hợp đồng', hoi: [
+    'Mỗi bên được chấm dứt hợp đồng trong trường hợp nào?',
+    'Khi chấm dứt, anh chị được hoàn bao nhiêu tiền, trong bao lâu?',
+    'Mức phạt của hai bên có ngang nhau không?',
+  ] },
 ];
-
-const muaLaiClauses: ClauseItem[] = [
-  {
-    id: 'ml-1',
-    title: 'Điều 1 · Tình trạng sổ hồng và thế chấp',
-    desc: 'Cần xác nhận bản gốc sổ hồng đang do người bán giữ hay đang thế chấp ngân hàng, có bị ngăn chặn giao dịch không.',
-    tip: 'Gợi ý: Kiểm tra tại văn phòng công chứng và ghi rõ lộ trình giải chấp nếu có vay.',
-    defaultStatus: 'bad',
-    critical: true,
-    keywords: ['thế chấp', 'sổ hồng', 'giải chấp', 'ngăn chặn'],
-  },
-  {
-    id: 'ml-2',
-    title: 'Điều 3 · Giá ghi hợp đồng và thuế, phí',
-    desc: 'Phải ghi đúng giá thực tế và phân định rõ ai đóng thuế TNCN 2%, lệ phí trước bạ 0,5%, phí công chứng.',
-    tip: 'Gợi ý: Tránh ghi giá thấp hơn thực tế vì gây rủi ro khi phát sinh tranh chấp hoặc vay ngân hàng.',
-    defaultStatus: 'bad',
-    critical: true,
-    keywords: ['thuế', 'trước bạ', 'công chứng', 'giá chuyển nhượng'],
-  },
-  {
-    id: 'ml-3',
-    title: 'Điều 4 · Danh mục nội thất và công nợ',
-    desc: 'Chưa chốt danh sách đồ đạc để lại và xác nhận không nợ phí quản lý, điện, nước, internet.',
-    tip: 'Gợi ý: Đính kèm biên bản bàn giao có ảnh chụp và yêu cầu hóa đơn chốt phí đến ngày giao nhà.',
-    defaultStatus: 'warn',
-    keywords: ['nội thất', 'bàn giao', 'công nợ', 'điện', 'nước'],
-  },
-  {
-    id: 'ml-4',
-    title: 'Điều 5 · Thời hạn công chứng và sang tên',
-    desc: 'Cần ghi rõ ngày công chứng, số ngày giữ lại tiền chờ nhận sổ mới và điều kiện giải ngân.',
-    tip: 'Gợi ý: Có thể thỏa thuận giữ lại 5–10% đến khi có giấy hẹn hoặc sổ hồng sang tên.',
-    defaultStatus: 'warn',
-    critical: true,
-    keywords: ['sang tên', 'công chứng', 'giải ngân', 'hẹn'],
-  },
-  {
-    id: 'ml-5',
-    title: 'Điều 2 · Nhân thân và đồng sở hữu',
-    desc: 'Đầy đủ căn cước của vợ/chồng người bán hoặc giấy xác nhận tình trạng hôn nhân, ủy quyền công chứng nếu ký thay.',
-    defaultStatus: 'ok',
-    critical: true,
-    keywords: ['vợ chồng', 'hôn nhân', 'ủy quyền', 'căn cước'],
-  },
-  {
-    id: 'ml-6',
-    title: 'Điều 6 · Phạt vi phạm và giải quyết tranh chấp',
-    desc: 'Ghi rõ mức phạt nếu một bên không thực hiện công chứng đúng hẹn và cơ quan giải quyết khi có tranh chấp.',
-    defaultStatus: 'ok',
-    keywords: ['phạt cọc', 'vi phạm', 'tranh chấp', 'tòa án'],
-  },
-];
-
-const datasets = {
-  cdt: cdtClauses,
-  'mua-lai': muaLaiClauses,
-};
+const tong = chuDe.reduce((n, c) => n + c.hoi.length, 0);
+const TEN = 'Bảng kiểm hợp đồng mua bán';
 ---
-<BaseLayout title="Đọc nhanh hợp đồng mua bán" description="Tải hợp đồng mua bán lên hoặc rà nhanh từng điều khoản theo checklist tương tác: tự tính % hoàn thành, mức độ rủi ro và xuất PDF.">
+<BaseLayout title={TEN} description="7 chủ đề cần đối chiếu trước khi ký hợp đồng mua bán nhà: giá bán, thanh toán, chậm bàn giao, diện tích, phí quản lý, bảo hành, chấm dứt hợp đồng. Tự tích, tự lưu trên máy.">
   <div class="wrap hd-page">
-    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: 'Đọc nhanh hợp đồng mua bán' }]} />
+    <Breadcrumb items={[{ label: 'Trang chủ', href: routes.home() }, { label: 'Kho công cụ', href: routes.khoCongCu() }, { label: TEN }]} />
 
     <div class="tool-head">
       <div>
         <span class="tag">Pháp lý và hồ sơ</span>
-        <h1 style="margin-top:12px">Đọc nhanh hợp đồng mua bán <ToolVersion /></h1>
-        <p>Chọn tệp hợp đồng để rà ngay trên máy và đánh dấu từng điều khoản cần hỏi lại trước khi ký.</p>
+        <h1 style="margin-top:12px">{TEN} <ToolVersion /></h1>
+        <p>Mở hợp đồng của anh chị, đọc tới đâu tích tới đó. Câu nào hợp đồng chưa trả lời rõ thì để trống và hỏi lại trước khi ký.</p>
       </div>
       <div class="out-acts">
         <button class="btn btn-line" type="button" data-share><Icon name="share" />Chép đường dẫn</button>
@@ -160,7 +74,7 @@ const datasets = {
     </div>
 
     <div class="hd-print-head" aria-hidden="true">
-      <b>BẢNG RÀ SOÁT HỢP ĐỒNG MUA BÁN · mrthongtin.com</b>
+      <b>BẢNG KIỂM HỢP ĐỒNG MUA BÁN · mrthongtin.com</b>
       <div id="hd-print-meta"></div>
     </div>
 
@@ -172,111 +86,37 @@ const datasets = {
       <a class="btn btn-line btn-sm" id="hd-proj-link" href={routes.traCuu()}>Xem hồ sơ dự án <Icon name="arrow" /></a>
     </div>
 
-    <div class="tool">
-      <div class="bento inputs">
-        <h3>Hợp đồng của anh chị</h3>
-
-        <div class="tk-drop" id="hd-drop" role="region" aria-label="Tải tệp hợp đồng lên">
-          <Icon name="doc" />
-          <b>Kéo tệp vào đây hoặc bấm để chọn</b>
-          <small>PDF, ảnh chụp từng trang hoặc TXT. Tối đa 40 trang.</small>
-          <input id="hd-file-input" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,.txt" hidden />
-          <button class="btn btn-line" type="button" id="hd-pick-btn">Chọn tệp</button>
-        </div>
-
-        <div class="tk-file" id="hd-file-card">
-          <Icon name="doc" />
-          <div>
-            <b id="hd-file-name">Hop-dong-mua-ban-can-mau.pdf</b>
-            <small id="hd-file-meta">24 trang · dữ liệu mẫu</small>
-          </div>
-          <span class="tk-st ok" id="hd-file-status">Mẫu</span>
-          <button class="hd-clear" type="button" id="hd-file-clear" title="Quay về tệp mẫu" aria-label="Bỏ tệp đã chọn" hidden>×</button>
-        </div>
-
-        <div class="ig">
-          <span class="lab">Loại hợp đồng</span>
-          <div class="seg" role="group" aria-label="Loại hợp đồng" style="width:100%" id="hd-type">
-            <button type="button" data-val="cdt" aria-pressed="true" style="flex:1">Mua của chủ đầu tư</button>
-            <button type="button" data-val="mua-lai" aria-pressed="false" style="flex:1">Mua lại</button>
-          </div>
-        </div>
-
-        <div class="hd-prog-box">
-          <div class="hd-prog-top">
-            <span id="hd-prog-label">Tiến độ đã rà: 3/7 (43%)</span>
-            <span class="tk-st bad" id="hd-risk">Rủi ro: Cao</span>
-          </div>
-          <div class="tk-pbar"><i id="hd-bar" style="width:43%"></i></div>
-          <button type="button" class="btn btn-text tk-reset" id="hd-reset">Đặt lại về mặc định</button>
-        </div>
-
-        <p class="hint">Tệp chỉ được xử lý ngay trên trình duyệt của anh chị, không tải lên máy chủ và không chia sẻ cho ai. Trạng thái tick chọn tự lưu trên máy.</p>
+    <div class="tk-ckgrid">
+      <div class="tk-cklist">
+        {chuDe.map((c, i) => (
+          <section class="bento tk-card hd-card" aria-labelledby={`hd-${c.id}`}>
+            <div class="hd-ten"><h3 id={`hd-${c.id}`}>{i + 1}. {c.ten}</h3><span class="hd-dem" data-dem>0/{c.hoi.length}</span></div>
+            <ul class="tk-ck">
+              {c.hoi.map((h, k) => (
+                <li>
+                  <button type="button" class="tk-box" role="checkbox" aria-checked="false" aria-labelledby={`hd-${c.id}-${k + 1}`} data-cau={`${c.id}-${k + 1}`}><Icon name="check" /></button>
+                  <b id={`hd-${c.id}-${k + 1}`} data-chu>{h}</b>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
       </div>
 
-      <div class="out">
-        <div class="kpis">
-          <div class="bento kpi hero-k" id="kpi-bad-wrap">
-            <span>Cần hỏi lại</span>
-            <b class="neg" id="kpi-bad">2 điều</b>
-            <small>Ảnh hưởng tới tiền</small>
-          </div>
-          <div class="bento kpi">
-            <span>Lưu ý</span>
-            <b id="kpi-warn">2 điều</b>
-            <small>Nên hỏi rõ trước khi ký</small>
-          </div>
-          <div class="bento kpi hero-k ok">
-            <span>Tốt / Đã chốt</span>
-            <b class="pos" id="kpi-ok">3 điều</b>
-            <small>Theo mẫu an toàn</small>
-          </div>
-          <div class="bento kpi">
-            <span>Đã hoàn thành</span>
-            <b id="kpi-pct">43%</b>
-            <small id="kpi-pages">24 trang</small>
-          </div>
+      <aside class="tk-side">
+        <div class="bento tk-big">
+          <span class="r">Đã đối chiếu</span>
+          <b class="v" id="hd-so" aria-live="polite">0/{tong}</b>
+          <div class="tk-pbar"><i id="hd-bar" style="width:0%"></i></div>
+          <span class="r" id="hd-con">Còn {tong} câu cần xem</span>
+          <button type="button" class="btn btn-text tk-reset" id="hd-reset">Xoá hết dấu tích</button>
         </div>
-
-        <div class="bento tk-card">
-          <div class="tk-ch">
-            <div>
-              <h3>Điều khoản cần xem</h3>
-              <p>Xếp theo mức ảnh hưởng tới tiền. Bấm ô vuông để chốt, bấm nhãn để đổi mức độ.</p>
-            </div>
-            <span class="tk-sample" id="hd-badge">Số liệu mẫu</span>
-          </div>
-
-          <div class="pills" id="hd-filters" role="group" aria-label="Lọc điều khoản">
-            <button type="button" class="pill pill-sm" data-filter="all" aria-pressed="true">Tất cả</button>
-            <button type="button" class="pill pill-sm" data-filter="bad" aria-pressed="false">Cần hỏi lại</button>
-            <button type="button" class="pill pill-sm" data-filter="warn" aria-pressed="false">Lưu ý</button>
-            <button type="button" class="pill pill-sm" data-filter="ok" aria-pressed="false">Tốt / Đã chốt</button>
-          </div>
-
-          <div class="tk-flags" id="hd-list"></div>
-          <p class="hd-empty" id="hd-empty" hidden>Không có điều khoản nào ở nhóm này.</p>
-        </div>
-
-        <div class="bento expert-read">
-          <span class="ico gold"><Icon name="sparkle" /></span>
-          <div>
-            <b class="h">Tôi gợi ý</b>
-            <p id="hd-tip">Còn điều khoản "Cần hỏi lại" ảnh hưởng trực tiếp tới tiền. Anh chị nên yêu cầu bên bán hoặc chủ đầu tư làm rõ bằng văn bản trước khi đặt bút ký.</p>
-          </div>
-        </div>
-
-        <div class="out-acts hd-acts">
-          <button class="btn btn-gold" type="button" data-print><Icon name="print" />In / Lưu PDF kết quả</button>
-          <a class="btn btn-line" href={links.zalo} data-zalo {...ext}>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /><path d="M8 9.5h8M8 12.5h5" /></svg>
-            Gửi tôi xem kỹ qua Zalo
-          </a>
-        </div>
-
-        <p class="disclaim">Kết quả rà soát và bảng kiểm giúp anh chị biết nên hỏi gì, không thay cho ý kiến của luật sư. Xử lý hoàn toàn trên thiết bị của anh chị.</p>
-      </div>
+        <button class="btn btn-gold btn-lg btn-block" type="button" data-print><Icon name="print" />In hoặc lưu PDF</button>
+        <a class="btn btn-line btn-lg btn-block" href={links.zalo} data-zalo {...ext}>Gửi tôi xem kỹ qua Zalo</a>
+      </aside>
     </div>
+
+    <p class="disclaim">Bảng kiểm giúp anh chị biết nên hỏi gì, không thay cho ý kiến của luật sư. Dấu tích chỉ lưu trên máy của anh chị.</p>
 
     <section class="sec tk-more">
       <div class="sec-hl">
@@ -301,383 +141,91 @@ const datasets = {
     </section>
   </div>
 
-  <script type="application/json" id="hd-data" set:html={JSON.stringify({ projects, datasets })}></script>
+  <script type="application/json" id="hd-data" set:html={JSON.stringify({ projects })}></script>
 </BaseLayout>
 
 <style>
-  .tk-drop{border:1.5px dashed rgba(200,155,43,.6);border-radius:20px;background:var(--gold-tint);padding:26px 18px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;transition:border-color .15s,background .15s}
-  .tk-drop.drag{border-color:var(--navy);background:#F5ECD2}
-  .tk-drop :global(svg){width:30px;height:30px;color:var(--gold-ink)}
-  .tk-drop b{font:700 15px/1.3 var(--f-head)}
-  .tk-drop small{font-size:13px;color:var(--ink-2)}
-  .tk-file{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--white)}
-  .tk-file :global(svg){width:22px;height:22px;color:var(--navy);flex:none}
-  .tk-file b{display:block;font:700 14px/1.3 var(--f-head);overflow-wrap:anywhere}
-  .tk-file small{font-size:12.5px;color:var(--muted)}
-  .hd-clear{width:28px;height:28px;border-radius:50%;border:1px solid var(--line-2);background:var(--white);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;font:700 16px/1 var(--f-head);padding:0}
-  .hd-clear:hover{border-color:var(--neg);color:var(--neg)}
-  .hd-prog-box{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-  .hd-prog-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font:600 13px/1.3 var(--f-head);color:var(--ink-2)}
-  .tk-flags{display:flex;flex-direction:column;gap:12px}
-  :global(.hd-flag){display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:18px;border-radius:16px;border:1px solid var(--line);background:#fff;transition:border-color .15s,background .15s}
-  :global(.hd-flag.bad){border-color:rgba(180,35,24,.28);background:#FFFBFA}
-  :global(.hd-flag.warn){border-color:var(--gold-ring);background:#FFFDF7}
-  :global(.hd-flag.ok){border-color:rgba(21,128,61,.22);background:#FBFEFC}
-  :global(.hd-flag-top){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  :global(.hd-flag-top .tk-st){border:0;cursor:pointer;transition:filter .15s}
-  :global(.hd-flag-top .tk-st:hover){filter:brightness(.95)}
-  :global(.hd-flag-match){display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;background:var(--navy-tint);color:var(--navy);font:700 11px/1 var(--f-head)}
-  :global(.hd-flag-title){background:none;border:0;padding:0;text-align:left;cursor:pointer;width:100%;margin-top:8px}
-  :global(.hd-flag-title b){display:block;font:700 16px/1.35 var(--f-head);color:var(--ink)}
-  :global(.hd-flag p){font-size:15px;line-height:1.55;margin:6px 0 0;color:var(--ink-2)}
-  :global(.hd-flag small.hd-tip){display:block;margin-top:8px;font:600 13px/1.4 var(--f-head);color:var(--gold-ink)}
-  .hd-empty{font-size:14px;color:var(--muted);padding:18px 0;text-align:center}
-  .hd-acts{display:flex;gap:10px;flex-wrap:wrap}
+  .hd-card{gap:8px}
+  .hd-ten{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .hd-dem{flex:none;font:700 13px/1 var(--f-head);color:var(--muted);font-variant-numeric:tabular-nums}
+  .hd-dem.du{color:var(--pos)}
+  .hd-card .tk-ck li{cursor:pointer;align-items:center;padding:0;min-height:52px}
+  .hd-card .tk-ck b{padding:10px 0;font-weight:500}
+  .hd-card .tk-box :global(svg){visibility:hidden}
+  .hd-card .tk-box.on :global(svg){visibility:visible}
   .hd-print-head{display:none;margin-bottom:16px;padding-bottom:12px;border-bottom:2px solid #0F172A}
   .hd-print-head b{display:block;font:800 16px/1.3 var(--f-head);color:#0F172A}
   .hd-print-head div{font-size:13px;color:#334155;margin-top:4px}
 
-  @media (max-width:760px){
-    :global(.hd-flag){padding:14px;gap:10px}
-    :global(.hd-flag p){font-size:14px}
-    :global(.hd-flag-title b){font-size:15px}
-    .hd-acts .btn{flex:1 1 auto}
-  }
-
   @media print{
-    :global(body:has(.hd-page) .hdr),:global(body:has(.hd-page) .ftr),:global(body:has(.hd-page) .fab),:global(body:has(.hd-page) .tabbar),:global(.hd-page .crumb),:global(.hd-page .tool-head),:global(.hd-page .inputs),:global(.hd-page .tk-more),:global(.hd-acts),:global(#hd-filters),:global(.hd-page .disclaim),:global(.hd-page .tk-sample){display:none!important}
+    :global(body:has(.hd-page) .hdr),:global(body:has(.hd-page) .ftr),:global(body:has(.hd-page) .fab),:global(body:has(.hd-page) .tabbar),:global(.hd-page .crumb),:global(.hd-page .tool-head),:global(.hd-page .tk-more),:global(.hd-page .tk-side),:global(.hd-page .disclaim){display:none!important}
     .hd-print-head{display:block!important}
-    :global(.hd-page .tool){display:block!important}
-    :global(.hd-page .kpis){grid-template-columns:repeat(4,1fr)!important;gap:8px!important;margin-bottom:14px!important}
-    :global(.hd-page .kpis .bento){padding:10px!important;box-shadow:none!important;border:1px solid #CBD5E1!important}
-    :global(.hd-page .tk-card){border:0!important;box-shadow:none!important;padding:0!important}
-    :global(.hd-flag){break-inside:avoid;padding:12px!important;border:1px solid #CBD5E1!important;box-shadow:none!important}
+    :global(.hd-page .tk-ckgrid){display:block!important}
+    :global(.hd-page .tk-card){box-shadow:none!important;border:1px solid #CBD5E1!important;break-inside:avoid;margin-bottom:10px!important;padding:12px 16px!important}
+    .hd-card .tk-ck li{min-height:0}
+    .hd-card .tk-ck b{padding:6px 0}
     :global(.hd-page .tk-box){border-color:#0F172A!important}
     :global(.hd-page .tk-box.on){background:#15803D!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    :global(.hd-page .tk-st){-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 </style>
 
 <script>
-  type Status = 'bad' | 'warn' | 'ok';
-  type ContractType = 'cdt' | 'mua-lai';
-  interface ProjectInfo { slug: string; name: string; legal: string; handover: string; }
-  interface ClauseItem {
-    id: string;
-    title: string;
-    desc: string;
-    tip?: string;
-    defaultStatus: Status;
-    critical?: boolean;
-    keywords: string[];
+  interface ProjectInfo { slug: string; name: string; legal: string; handover: string }
+  const { projects } = JSON.parse(document.getElementById('hd-data')!.textContent!) as { projects: ProjectInfo[] };
+  const $ = (id: string) => document.getElementById(id)!;
+
+  const slug = new URLSearchParams(location.search).get('du-an') ?? '';
+  const duAn = slug ? projects.find((p) => p.slug === slug) : undefined;
+  if (duAn) {
+    $('hd-proj-name').textContent = `Đang rà hợp đồng dự án: ${duAn.name}`;
+    $('hd-proj-meta').textContent = [duAn.legal && `Pháp lý: ${duAn.legal}`, duAn.handover && `Bàn giao: ${duAn.handover}`].filter(Boolean).join(' · ');
+    ($('hd-proj-link') as HTMLAnchorElement).href = `/tra-cuu-du-an/${duAn.slug}/`;
+    $('hd-proj').hidden = false;
+    ($('sib-bk') as HTMLAnchorElement).href = `/kho-cong-cu/bang-kiem-dat-coc/?du-an=${encodeURIComponent(duAn.slug)}`;
   }
 
-  const raw = document.getElementById('hd-data')?.textContent;
-  const parsed = raw
-    ? (JSON.parse(raw) as { projects: ProjectInfo[]; datasets: Record<ContractType, ClauseItem[]> })
-    : { projects: [], datasets: { cdt: [], 'mua-lai': [] } };
+  // Khoá mới, không đọc lại trạng thái có sẵn của bản cũ: lần đầu mở mọi ô đều trống
+  const KHOA = `mrt_bangkiem_hd_${duAn ? duAn.slug : 'chung'}`;
+  let da = new Set<string>();
+  try {
+    const luu = JSON.parse(localStorage.getItem(KHOA) ?? '[]');
+    if (Array.isArray(luu)) da = new Set(luu);
+  } catch { /* trình duyệt chặn lưu */ }
 
-  const params = new URLSearchParams(location.search);
-  const duAnSlug = params.get('du-an') ?? '';
-  const matched = duAnSlug ? parsed.projects.find((p) => p.slug === duAnSlug) : undefined;
-
-  if (matched) {
-    document.getElementById('hd-proj-name')!.textContent = `Đang rà hợp đồng dự án: ${matched.name}`;
-    document.getElementById('hd-proj-meta')!.textContent = [
-      matched.legal && `Pháp lý: ${matched.legal}`,
-      matched.handover && `Bàn giao: ${matched.handover}`,
-    ].filter(Boolean).join(' · ');
-    (document.getElementById('hd-proj-link') as HTMLAnchorElement).href = `/tra-cuu-du-an/${matched.slug}/`;
-    document.getElementById('hd-proj')!.hidden = false;
-    const sibBk = document.getElementById('sib-bk') as HTMLAnchorElement | null;
-    if (sibBk) sibBk.href = `/kho-cong-cu/bang-kiem-dat-coc/?du-an=${encodeURIComponent(matched.slug)}`;
-  }
-
-  const LABEL: Record<Status, string> = { bad: 'Cần hỏi lại', warn: 'Lưu ý', ok: 'Tốt / Đã chốt' };
-  const CYCLE: Record<Status, Status> = { bad: 'warn', warn: 'ok', ok: 'bad' };
-  const CHECK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
-
-  let activeType: ContractType = params.get('loai') === 'mua-lai' ? 'mua-lai' : 'cdt';
-  let activeFilter: 'all' | Status = 'all';
-  let fileLabel = 'Hop-dong-mua-ban-can-mau.pdf';
-  let pagesText = '24 trang';
-  let matchedIds = new Set<string>();
-  let stateMap: Record<ContractType, Record<string, Status>> = { cdt: {}, 'mua-lai': {} };
-
-  const storageKey = (t: ContractType) => `mrt_hopdong_${t}_${matched ? matched.slug : 'chung'}`;
-
-  const loadState = (t: ContractType) => {
-    const def: Record<string, Status> = {};
-    parsed.datasets[t].forEach((c) => { def[c.id] = c.defaultStatus; });
-    try {
-      const saved = localStorage.getItem(storageKey(t));
-      if (saved) {
-        const obj = JSON.parse(saved) as Record<string, Status>;
-        Object.keys(def).forEach((k) => {
-          if (obj[k] === 'bad' || obj[k] === 'warn' || obj[k] === 'ok') def[k] = obj[k];
-        });
-      }
-    } catch { /* ignore */ }
-    stateMap[t] = def;
-  };
-  loadState('cdt');
-  loadState('mua-lai');
-
-  const saveState = (t: ContractType) => {
-    try { localStorage.setItem(storageKey(t), JSON.stringify(stateMap[t])); } catch { /* ignore */ }
-  };
-
-  const listEl = document.getElementById('hd-list')!;
-  const emptyEl = document.getElementById('hd-empty')!;
-  const kpiBadEl = document.getElementById('kpi-bad')!;
-  const kpiBadWrap = document.getElementById('kpi-bad-wrap')!;
-  const kpiWarnEl = document.getElementById('kpi-warn')!;
-  const kpiOkEl = document.getElementById('kpi-ok')!;
-  const kpiPctEl = document.getElementById('kpi-pct')!;
-  const kpiPagesEl = document.getElementById('kpi-pages')!;
-  const progLabelEl = document.getElementById('hd-prog-label')!;
-  const riskEl = document.getElementById('hd-risk')!;
-  const barEl = document.getElementById('hd-bar') as HTMLElement;
-  const tipEl = document.getElementById('hd-tip')!;
-  const printMetaEl = document.getElementById('hd-print-meta')!;
-  const fileNameEl = document.getElementById('hd-file-name')!;
-  const fileMetaEl = document.getElementById('hd-file-meta')!;
-  const fileStatusEl = document.getElementById('hd-file-status')!;
-  const fileClearBtn = document.getElementById('hd-file-clear')!;
-  const badgeEl = document.getElementById('hd-badge')!;
-
-  const esc = (s: string) =>
-    s.replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]!));
-
-  const render = () => {
-    const items = parsed.datasets[activeType];
-    const stObj = stateMap[activeType];
-
-    let bad = 0, warn = 0, ok = 0, critBad = 0;
-    items.forEach((item) => {
-      const st = stObj[item.id] ?? item.defaultStatus;
-      if (st === 'bad') { bad++; if (item.critical) critBad++; }
-      else if (st === 'warn') warn++;
-      else ok++;
+  const nut = [...document.querySelectorAll<HTMLButtonElement>('[data-cau]')];
+  const ve = () => {
+    nut.forEach((b) => {
+      const on = da.has(b.dataset.cau!);
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', String(on));
     });
-
-    const total = items.length;
-    const pct = total ? Math.round((ok / total) * 100) : 0;
-
-    let riskLabel = 'Thấp';
-    let riskCls: Status = 'ok';
-    if (critBad > 0 || bad >= 2) {
-      riskLabel = 'Cao';
-      riskCls = 'bad';
-    } else if (bad > 0 || warn >= 2) {
-      riskLabel = 'Trung bình';
-      riskCls = 'warn';
-    }
-
-    kpiBadEl.textContent = `${bad} điều`;
-    kpiBadWrap.classList.toggle('hero-k', bad > 0);
-    kpiBadEl.className = bad > 0 ? 'neg' : 'pos';
-    kpiWarnEl.textContent = `${warn} điều`;
-    kpiOkEl.textContent = `${ok} điều`;
-    kpiPctEl.textContent = `${pct}%`;
-    kpiPagesEl.textContent = `${ok}/${total} điều · ${pagesText}`;
-
-    progLabelEl.textContent = `Tiến độ đã rà: ${ok}/${total} (${pct}%)`;
-    barEl.style.width = `${pct}%`;
-    barEl.style.background = riskCls === 'bad' ? 'var(--neg)' : riskCls === 'warn' ? 'var(--gold)' : 'var(--pos)';
-    riskEl.className = `tk-st ${riskCls}`;
-    riskEl.textContent = `Rủi ro: ${riskLabel}`;
-
-    const typeLabel = activeType === 'cdt' ? 'Mua của chủ đầu tư' : 'Mua lại';
-    printMetaEl.textContent = [
-      `Tệp: ${fileLabel}`,
-      `Loại: ${typeLabel}`,
-      matched ? `Dự án: ${matched.name}` : '',
-      `Hoàn thành: ${ok}/${total} (${pct}%)`,
-      `Rủi ro: ${riskLabel}`,
+    document.querySelectorAll<HTMLElement>('.hd-card').forEach((the) => {
+      const o = [...the.querySelectorAll('[data-cau]')], n = o.filter((b) => b.classList.contains('on')).length;
+      const dem = the.querySelector<HTMLElement>('[data-dem]')!;
+      dem.textContent = `${n}/${o.length}`;
+      dem.classList.toggle('du', n === o.length);
+    });
+    const n = nut.filter((b) => b.classList.contains('on')).length, con = nut.length - n;
+    $('hd-so').textContent = `${n}/${nut.length}`;
+    $('hd-bar').style.width = `${(n / nut.length) * 100}%`;
+    $('hd-con').textContent = con ? `Còn ${con} câu cần xem` : 'Đã xem hết các câu';
+    $('hd-print-meta').textContent = [
+      duAn ? `Dự án: ${duAn.name}` : '',
+      `Đã đối chiếu: ${n}/${nut.length}`,
+      'Câu chưa tích là câu cần hỏi lại',
       `Ngày in: ${new Date().toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' })}`,
     ].filter(Boolean).join(' · ');
-
-    if (bad === 0 && warn === 0) {
-      tipEl.textContent = `Anh chị đã rà và chốt đủ ${total}/${total} điều khoản. Trước khi ký vẫn nên chụp lại các phụ lục bảng giá, tiến độ và biên bản bàn giao.`;
-    } else if (bad > 0) {
-      tipEl.textContent = `Còn ${bad} điều khoản "Cần hỏi lại" ảnh hưởng trực tiếp tới tiền. Nên yêu cầu bên bán giải thích hoặc sửa lại bằng văn bản trước khi ký.`;
-    } else {
-      tipEl.textContent = `Không còn điểm rủi ro cao, chỉ còn ${warn} điều khoản "Lưu ý". Hỏi rõ mức phí và thời hạn cụ thể để tránh phát sinh sau khi nhận nhà.`;
-    }
-
-    const filtered = activeFilter === 'all'
-      ? items
-      : items.filter((item) => (stObj[item.id] ?? item.defaultStatus) === activeFilter);
-
-    emptyEl.hidden = filtered.length > 0;
-    listEl.innerHTML = filtered.map((item) => {
-      const st = stObj[item.id] ?? item.defaultStatus;
-      const isChecked = st === 'ok';
-      const isMatched = matchedIds.has(item.id);
-      return `
-        <article class="hd-flag ${st}" data-clause="${esc(item.id)}">
-          <button type="button" class="tk-box ${isChecked ? 'on' : ''}" data-toggle="${esc(item.id)}" aria-label="Đánh dấu đã chốt: ${esc(item.title)}" aria-pressed="${isChecked}">
-            ${isChecked ? CHECK_SVG : ''}
-          </button>
-          <div>
-            <div class="hd-flag-top">
-              <button type="button" class="tk-st ${st}" data-cycle="${esc(item.id)}" title="Bấm để đổi trạng thái">${LABEL[st]}</button>
-              ${isMatched ? '<span class="hd-flag-match">Có trong tệp tải lên</span>' : ''}
-            </div>
-            <button type="button" class="hd-flag-title" data-toggle="${esc(item.id)}"><b>${esc(item.title)}</b></button>
-            <p>${esc(item.desc)}</p>
-            ${item.tip ? `<small class="hd-tip">${esc(item.tip)}</small>` : ''}
-          </div>
-        </article>`;
-    }).join('');
-
-    listEl.querySelectorAll<HTMLButtonElement>('[data-toggle]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.toggle!;
-        const def = parsed.datasets[activeType].find((c) => c.id === id)?.defaultStatus ?? 'warn';
-        const cur = stateMap[activeType][id] ?? def;
-        stateMap[activeType][id] = cur === 'ok' ? (def === 'ok' ? 'warn' : def) : 'ok';
-        saveState(activeType);
-        render();
-      });
-    });
-
-    listEl.querySelectorAll<HTMLButtonElement>('[data-cycle]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const id = btn.dataset.cycle!;
-        const cur = stateMap[activeType][id] ?? 'warn';
-        stateMap[activeType][id] = CYCLE[cur];
-        saveState(activeType);
-        render();
-      });
-    });
   };
+  const luu = () => { try { localStorage.setItem(KHOA, JSON.stringify([...da])); } catch { /* trình duyệt chặn lưu */ } };
 
-  // Segmented contract type
-  const typeBtns = document.querySelectorAll<HTMLButtonElement>('#hd-type button');
-  const syncTypeUI = () => {
-    typeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.val === activeType)));
-  };
-  typeBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeType = btn.dataset.val === 'mua-lai' ? 'mua-lai' : 'cdt';
-      syncTypeUI();
-      render();
-    });
-  });
-  syncTypeUI();
-
-  // Filters
-  const filterBtns = document.querySelectorAll<HTMLButtonElement>('#hd-filters button');
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      activeFilter = (btn.dataset.filter as 'all' | Status) || 'all';
-      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      render();
-    });
-  });
-
-  // Reset
-  document.getElementById('hd-reset')?.addEventListener('click', () => {
-    const def: Record<string, Status> = {};
-    parsed.datasets[activeType].forEach((c) => { def[c.id] = c.defaultStatus; });
-    stateMap[activeType] = def;
-    saveState(activeType);
-    render();
-  });
-
-  // File handling (100% browser-side, zero upload)
-  const dropZone = document.getElementById('hd-drop')!;
-  const fileInput = document.getElementById('hd-file-input') as HTMLInputElement;
-  const pickBtn = document.getElementById('hd-pick-btn')!;
-
-  const fmtBytes = (n: number) => (n >= 1024 * 1024 ? `${(n / (1024 * 1024)).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
-
-  const handleFile = async (file: File) => {
-    fileLabel = file.name;
-    fileNameEl.textContent = file.name;
-    fileClearBtn.hidden = false;
-    badgeEl.textContent = 'Tệp trên máy';
-    fileStatusEl.className = 'tk-st ok';
-    fileStatusEl.textContent = 'Sẵn sàng';
-    matchedIds = new Set();
-
-    let extra = fmtBytes(file.size);
-    const lower = file.name.toLowerCase();
-
-    if (lower.endsWith('.pdf')) {
-      try {
-        const buf = await file.arrayBuffer();
-        const text = new TextDecoder('latin1').decode(buf.slice(0, Math.min(buf.byteLength, 2_000_000)));
-        const m = text.match(/\/Type\s*\/Page\b/g);
-        if (m && m.length > 0) {
-          pagesText = `${m.length} trang`;
-          extra = `${m.length} trang · ${fmtBytes(file.size)}`;
-        } else {
-          pagesText = 'PDF';
-        }
-      } catch {
-        pagesText = 'PDF';
-      }
-      fileMetaEl.textContent = `${extra} · xử lý trên máy, rà theo bảng kiểm bên phải`;
-    } else if (lower.endsWith('.txt')) {
-      try {
-        const content = (await file.text()).toLowerCase();
-        (['cdt', 'mua-lai'] as ContractType[]).forEach((t) => {
-          parsed.datasets[t].forEach((clause) => {
-            if (clause.keywords.some((kw) => content.includes(kw.toLowerCase()))) {
-              matchedIds.add(clause.id);
-            }
-          });
-        });
-        pagesText = `${matchedIds.size} từ khóa khớp`;
-        fileMetaEl.textContent = `${extra} · phát hiện ${matchedIds.size} nhóm điều khoản liên quan`;
-      } catch {
-        pagesText = 'TXT';
-        fileMetaEl.textContent = `${extra} · xử lý trên máy`;
-      }
-    } else {
-      pagesText = 'Ảnh chụp';
-      fileMetaEl.textContent = `${extra} · đối chiếu ảnh chụp với bảng kiểm bên phải`;
-    }
-
-    render();
-  };
-
-  pickBtn.addEventListener('click', () => fileInput.click());
-  dropZone.addEventListener('click', (e) => {
-    if (e.target !== pickBtn) fileInput.click();
-  });
-  fileInput.addEventListener('change', () => {
-    const f = fileInput.files?.[0];
-    if (f) void handleFile(f);
-  });
-  ['dragenter', 'dragover'].forEach((ev) =>
-    dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.add('drag'); })
-  );
-  ['dragleave', 'drop'].forEach((ev) =>
-    dropZone.addEventListener(ev, (e) => { e.preventDefault(); dropZone.classList.remove('drag'); })
-  );
-  dropZone.addEventListener('drop', (e) => {
-    const f = e.dataTransfer?.files?.[0];
-    if (f) void handleFile(f);
-  });
-
-  fileClearBtn.addEventListener('click', () => {
-    fileInput.value = '';
-    fileLabel = 'Hop-dong-mua-ban-can-mau.pdf';
-    pagesText = '24 trang';
-    matchedIds = new Set();
-    fileNameEl.textContent = fileLabel;
-    fileMetaEl.textContent = '24 trang · dữ liệu mẫu';
-    fileStatusEl.className = 'tk-st ok';
-    fileStatusEl.textContent = 'Mẫu';
-    badgeEl.textContent = 'Số liệu mẫu';
-    fileClearBtn.hidden = true;
-    render();
-  });
-
+  // Bấm cả dòng đều tích được
+  document.querySelectorAll<HTMLElement>('.hd-card li').forEach((li) => li.addEventListener('click', () => {
+    const cau = li.querySelector<HTMLElement>('[data-cau]')!.dataset.cau!;
+    if (!da.delete(cau)) da.add(cau);
+    luu();
+    ve();
+  }));
+  $('hd-reset').addEventListener('click', () => { da.clear(); luu(); ve(); });
   document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
   document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((b) =>
     b.addEventListener('click', async () => {
@@ -685,6 +233,5 @@ const datasets = {
       catch { prompt('Chép đường dẫn này:', location.href); }
     })
   );
-
-  render();
+  ve();
 </script>

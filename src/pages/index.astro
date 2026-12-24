@@ -15,7 +15,6 @@ import { topicArt } from '@/lib/goc-nhin-topics';
 
 const posts = await getGocNhinList();
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
-const reads = posts.slice(0, 6);
 ---
 <BaseLayout title="Mr Thông tin" description={settings.description}>
   <HomeQuiz />
@@ -23,11 +22,10 @@ const reads = posts.slice(0, 6);
   <section class="h3-sec"><div class="wrap">
     <div class="pa-two">
       <div>
-        <div class="h3-h"><h2 data-read-title>Bài người mua nhà đọc nhiều nhất tuần này</h2></div>
+        <div class="h3-h"><h2 data-read-title>Nên đọc trước</h2></div>
         <div data-reads>
-          {reads.map((p, i) => (
-            <a class="pa-rd" href={routes.baiViet(p.data.slug)} data-tam={p.data.tamTien.join(' ')} data-md={p.data.mucDich.join(' ')}>
-              <span class="n">{i + 1}</span>
+          {posts.map((p, i) => (
+            <a class="pa-rd" href={routes.baiViet(p.data.slug)} data-tam={p.data.tamTien.join(' ')} data-md={p.data.mucDich.join(' ')} hidden={i >= 3}>
               {/* Ảnh nhỏ chỉ hiện trên điện thoại */}
               <span class="th" aria-hidden="true">{p.data.cover ? <img src={p.data.cover} alt="" loading="lazy" decoding="async" /> : <span class="anh-cm" set:html={topicArt(p.data.chuyenDe.id)} />}</span>
               <div><b>{p.data.title}</b><span>{p.data.readingTime} phút đọc · {p.data.tamTien.length === TAM_TIEN.length ? 'Mọi tầm tiền' : p.data.tamTien.map((t) => TAM_TIEN_LABEL[t]).join(', ') || 'Mọi tầm tiền'}</span></div><Icon name="arrow" />
@@ -72,18 +70,16 @@ const reads = posts.slice(0, 6);
 </BaseLayout>
 
 <script>
-  // Đổi khối "người cùng tầm tài chính đang đọc" theo câu trả lời
-  const labels: Record<string, string> = { 'duoi-4': 'dưới 4 tỷ', '4-8': '4 đến 8 tỷ', 'tren-8': 'trên 8 tỷ' };
+  // Khối "Nên đọc trước": đã chọn tầm tiền thì chỉ hiện bài đúng tầm đó hoặc bài Mọi tầm tiền, tối đa 3 bài
   function applyQuiz(a: Record<string, string>) {
     const items = [...document.querySelectorAll<HTMLElement>('[data-reads] .pa-rd')];
-    const score = (el: HTMLElement) => ((el.dataset.tam ?? '').split(' ').includes(a.tam) ? 2 : 0) + ((el.dataset.md ?? '').split(' ').includes(a.md) ? 1 : 0);
-    items.sort((x, y) => score(y) - score(x)).forEach((el, i) => {
+    const dungTam = (el: HTMLElement) => !a.tam || !el.dataset.tam || el.dataset.tam.split(' ').includes(a.tam);
+    const dungMucDich = (el: HTMLElement) => Number((el.dataset.md ?? '').split(' ').includes(a.md));
+    let n3 = 0;
+    items.sort((x, y) => dungMucDich(y) - dungMucDich(x)).forEach((el) => {
       el.parentElement!.appendChild(el);
-      el.hidden = i >= 3;
-      el.querySelector('.n')!.textContent = String(i + 1);
+      el.hidden = !dungTam(el) || n3++ >= 3;
     });
-    const t = document.querySelector('[data-read-title]');
-    if (t) t.textContent = a.tam ? `3 bài người có ${labels[a.tam]} đọc nhiều nhất tuần này` : 'Bài người mua nhà đọc nhiều nhất tuần này';
     const n = ['tam', 'md', 'khu'].filter((k) => k in a).length;
     const s = document.querySelector('[data-cta-state]');
     if (s) s.textContent = n === 0 ? 'Quà tặng • Trả lời 3 câu ở trên' : `Quà tặng • ${n === 3 ? 'Đã hoàn thành' : 'Đã trả lời'} ${n}/3 câu`;

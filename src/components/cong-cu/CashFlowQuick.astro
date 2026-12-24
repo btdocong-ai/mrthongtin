@@ -171,11 +171,12 @@ const sliders = [
           <b class="cfq-num w-24 flex-none text-right ${x.cf >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${fmtTr(x.cf, true)}</b></div>`).join('');
 
       // Kết luận ngắn (desktop)
-      // Khuyên mức vay cao nhất vẫn dương (đỡ phải bỏ thêm vốn), không phải mức thấp nhất
-      const duMuc = [...muc].reverse().find((x) => x.cf >= 0 && x.m < vay);
+      // Mức vay cao nhất (số nguyên %) mà dòng tiền chưa âm; vay càng ít dòng tiền càng cao nên dò từ trên xuống
+      let nguong = duong ? 0 : Math.ceil(vay) - 1;
+      while (nguong > 0 && tinh(gia, nguong, thue, lai, nam).cf < 0) nguong--;
       v('read').textContent = duong
         ? `Tiền thuê đủ trả ngân hàng, dư ${fmtTr(r.cf)} mỗi tháng. Vẫn nên giữ quỹ dự phòng 12 tháng trả nợ.`
-        : `Anh chị phải bù ${fmtTr(-r.cf)} mỗi tháng. ${duMuc ? `Giảm vay xuống ${duMuc.m}% thì dòng tiền dương.` : (vay > 0 ? `Cần giá thuê cao hơn hoặc vay ít hơn ${Math.min(vay, 40)}% để dòng tiền dương.` : 'Cần giá thuê cao hơn để dòng tiền dương.')}`;
+        : `Anh chị phải bù ${fmtTr(-r.cf)} mỗi tháng. ${nguong > 0 ? `Vay khoảng ${nguong}% trở xuống thì dòng tiền dương.` : 'Cần giá thuê cao hơn để dòng tiền dương.'}`;
 
       // Giữ nguyên đường dẫn công cụ đầy đủ, mang theo số vừa nhập
       full.href = `${root.dataset.fullBase}?gia=${gia}&tyLeVay=${vay}&tienThue=${thue}&cachTra=nien-kim&laiUuDai=${lai}&laiThaNoi=${lai}&thangUuDai=0&soNam=${nam}`;

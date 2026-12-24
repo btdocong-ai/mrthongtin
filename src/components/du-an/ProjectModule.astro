@@ -9,6 +9,7 @@ import { links, settings } from '@/lib/site';
 import { unitRow, projectCashflow, type DuAn, type HaTang, type KhuVuc, type BaiPhanTich } from '@/lib/data';
 import { HA_TANG_STATUS } from '@/lib/labels';
 import { fmtNum, fmtTr } from '@/lib/cashflow';
+import { laChuyenNhuong, boUuDai } from '@/lib/uu-dai';
 import { CACH_TRA_LABEL } from '@/lib/cashflow-v3';
 import { UNIT_TYPE_DEFS, type ProjectModuleData, type CompareProjectDTO } from '@/lib/project-module';
 
@@ -24,6 +25,9 @@ interface Props {
 
 const { project, moduleData: m, initialCompare, khu, infra, faq, cmpArticle } = Astro.props;
 const d = project.data;
+/** Bán hết hoặc chuyển nhượng: không còn vay 0%, chiết khấu, đợt mở bán của chủ đầu tư */
+const banLai = laChuyenNhuong(project);
+const uuDiem = banLai ? boUuDai(d.pros) : d.pros;
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 const hubHref = routes.hub(d.khu.id as KhuSlug);
 const rows = d.units.map(unitRow);
@@ -55,6 +59,7 @@ const initPayload = {
   unitDefs: UNIT_TYPE_DEFS,
   sliderRanges: m.sliderRanges,
   coCanHo,
+  banLai,
   initialCompare,
 };
 ---
@@ -493,9 +498,9 @@ const initPayload = {
             <h2 class="pm-pc-title">Ưu điểm nổi bật</h2>
           </div>
         </div>
-        {d.pros.length > 0 ? (
+        {uuDiem.length > 0 ? (
           <ul class="pm-bullet-list">
-            {d.pros.map((item) => (
+            {uuDiem.map((item) => (
               <li><span class="pm-dot is-emerald"></span><span>{item}</span></li>
             ))}
           </ul>
@@ -760,8 +765,8 @@ const initPayload = {
           </div>
         </div>
 
-        <!-- Step 2: Payment Plan -->
-        <div>
+        <!-- Step 2: Payment Plan (chỉ khi chủ đầu tư còn bán) -->
+        {!banLai && <div>
           <label class="pm-fin-label">2. Phương thức thanh toán</label>
           <div class="pm-plan-grid">
             <button type="button" class="pm-plan-btn is-active" data-pm-plan="loan">
@@ -777,7 +782,7 @@ const initPayload = {
               <div class="pm-plan-sub">Chiết khấu dự kiến ~4%</div>
             </button>
           </div>
-        </div>
+        </div>}
 
         <!-- Loan Sliders -->
         <div class="pm-fin-box pm-fin-loan-grid" data-pm-fin-loan-controls>
@@ -790,10 +795,10 @@ const initPayload = {
           </div>
           <div>
             <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:6px">
-              <span>Lãi suất sau HTLS</span>
+              <span>{banLai ? 'Lãi suất vay' : 'Lãi suất sau HTLS'}</span>
               <span style="color:var(--pm-gold);font-weight:700" data-pm-rate-val>{fmtNum(gd.laiThaNoi)}%/năm</span>
             </div>
-            <input type="range" min="8" max="12" step="0.5" value={gd.laiThaNoi} class="pm-slider" data-pm-rate-slider aria-label="Lãi suất sau HTLS" />
+            <input type="range" min="8" max="12" step="0.5" value={gd.laiThaNoi} class="pm-slider" data-pm-rate-slider aria-label={banLai ? 'Lãi suất vay' : 'Lãi suất sau HTLS'} />
           </div>
         </div>
 
@@ -809,7 +814,7 @@ const initPayload = {
               <div class="pm-fin-out-val" data-pm-out2-val>—</div>
             </div>
             <div class="pm-fin-out is-navy">
-              <div class="pm-fin-out-label" data-pm-out3-label>Gốc + Lãi/tháng (sau HTLS)</div>
+              <div class="pm-fin-out-label" data-pm-out3-label>{banLai ? 'Gốc + Lãi/tháng' : 'Gốc + Lãi/tháng (sau HTLS)'}</div>
               <div class="pm-fin-out-val" data-pm-out3-val>—</div>
             </div>
           </div>
@@ -833,7 +838,7 @@ const initPayload = {
       </div>
 
       <div class="pm-modal-foot">
-        <span style="font-size:11.5px;color:var(--pm-slate)">*Số liệu ước tính tham khảo, thay đổi theo từng đợt mở bán</span>
+        <span style="font-size:11.5px;color:var(--pm-slate)">*Số liệu ước tính tham khảo{!banLai && ', thay đổi theo từng đợt mở bán'}</span>
         <a class="pm-btn pm-btn-gold" style="padding:10px 20px;font-size:13px" href={links.zalo} data-zalo {...ext}>
           Nhận bảng tính Excel qua Zalo
         </a>
@@ -887,6 +892,7 @@ const initPayload = {
     unitDefs: UnitDef[];
     sliderRanges: Record<'studio' | '1pn' | '2pn' | '3pn', SliderRange>;
     coCanHo: boolean;
+    banLai: boolean;
     initialCompare: CompareProject[];
   }
 
@@ -1259,7 +1265,7 @@ const initPayload = {
         if (out1V) out1V.textContent = `${fmtVi(equity, 2)} tỷ`;
         if (out2L) out2L.textContent = 'Số tiền vay (70%)';
         if (out2V) out2V.textContent = `${fmtVi(loan, 2)} tỷ`;
-        if (out3L) out3L.textContent = 'Gốc + Lãi/tháng (sau HTLS)';
+        if (out3L) out3L.textContent = data.banLai ? 'Gốc + Lãi/tháng' : 'Gốc + Lãi/tháng (sau HTLS)';
         if (out3V) out3V.textContent = `~${fmtVi(payM, 1)} tr`;
         if (barEq) barEq.style.width = '30%';
         if (barEqL) barEqL.textContent = 'Vốn tự có: 30%';

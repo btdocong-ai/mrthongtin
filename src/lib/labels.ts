@@ -39,8 +39,8 @@ export const KIND_LABEL = {
 } as const;
 
 export const LOAI_HINH = ['Chung cư', 'Thấp tầng', 'Liền kề', 'Biệt thự', 'Shophouse'] as const;
-export const TINH_TRANG = ['mo', 'sap', 'het', 'giao'] as const;
-export const STATUS_LABEL = { mo: 'Đang mở bán', sap: 'Sắp mở bán', het: 'Đã bán hết', giao: 'Đã bàn giao' } as const;
+export const TINH_TRANG = ['mo', 'sap', 'het', 'dang-giao', 'giao'] as const;
+export const STATUS_LABEL = { mo: 'Đang mở bán', sap: 'Sắp mở bán', het: 'Đã bán hết', 'dang-giao': 'Đang bàn giao', giao: 'Đã bàn giao' } as const;
 export const HA_TANG_STATUS = {
   'da-xong': { label: 'Đã xong', cls: 'done', dot: '✓' },
   'dang-lam': { label: 'Đang làm', cls: 'doing', dot: '…' },

@@ -47,7 +47,7 @@
       "ink": "#0F172A",
       "tools": [
         ["Bảng kiểm trước khi đặt cọc", ""],
-        ["Đọc nhanh hợp đồng mua bán", ""],
+        ["Bảng kiểm hợp đồng mua bán", ""],
         ["Thuế và phí khi mua bán", ""],
         ["Checklist Nghiệm thu nhận bàn giao nhà", "new"]
       ]

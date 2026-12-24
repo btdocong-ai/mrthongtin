@@ -22,7 +22,7 @@ const devShort = d.developer && d.developer.length > 26 ? `${d.developer.slice(0
 const metaLine = [locationLine, devShort].filter(Boolean).join(' · ');
 // Đơn giá luôn kèm loại (căn hộ / thấp tầng), không dùng một số trung bình chung
 const gia = giaChinh(p);
-const hienGia = gia && d.status !== 'giao';
+const hienGia = gia && d.status !== 'giao' && d.status !== 'dang-giao';
 const secondaryLabel = hienGia ? `Đơn giá ${gia.nhan.toLowerCase()}`.trim() : d.handover || !d.scale ? 'Bàn giao' : 'Quy mô';
 const secondaryValue = hienGia ? gia.gia : d.handover || !d.scale ? d.handover || '—' : d.scale;
 ---
@@ -116,7 +116,7 @@ const secondaryValue = hienGia ? gia.gia : d.handover || !d.scale ? d.handover |
   .pcard .ph .badge::before{content:"";width:6px;height:6px;border-radius:999px;background:#10B981;flex:none}
   .pcard .ph .badge.sap::before{background:#C89B2B}
   .pcard .ph .badge.het::before{background:#94A3B8}
-  .pcard .ph .badge.giao::before{background:#0284C7}
+  .pcard .ph .badge.giao::before,.pcard .ph .badge.dang-giao::before{background:#0284C7}
 
   .pcard .in{padding:14px!important;display:flex!important;flex-direction:column!important;flex:1!important;gap:0!important;min-width:0}
   .pc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
@@ -185,7 +185,7 @@ const secondaryValue = hienGia ? gia.gia : d.handover || !d.scale ? d.handover |
     .pc-mstatus.sap{background:#FBF6E9;color:#8A6818}
     .pc-mstatus.sap::before{background:#C89B2B}
     .pc-mstatus.het::before{background:#94A3B8}
-    .pc-mstatus.giao::before{background:#0284C7}
+    .pc-mstatus.giao::before,.pc-mstatus.dang-giao::before{background:#0284C7}
     .pcard .in h3{margin:0!important;font-size:14px!important;line-height:1.3!important}
     .pc-mmeta{
       display:block;font:400 12px/1.3 var(--f-body);color:#64748B;

@@ -7,12 +7,15 @@ import { routes } from '@/lib/routes';
 import { links, settings } from '@/lib/site';
 import { getCollection } from 'astro:content';
 import { getDuAnDanhGia } from '@/lib/data';
+import { laChuyenNhuong } from '@/lib/uu-dai';
 import './_tk.css';
 
 const aiWorkerUrl = (import.meta.env.PUBLIC_AI_WORKER_URL ?? '').trim().replace(/\/+$/, '');
 const rawProjects = await getDuAnDanhGia();
 
+// Bán hết hoặc chuyển nhượng thì không còn bảng giá, chiết khấu của chủ đầu tư
 const projects = rawProjects
+  .filter((p) => !laChuyenNhuong(p))
   .map((p) => {
     const d = p.data;
     return {

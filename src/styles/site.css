@@ -87,7 +87,7 @@ a:hover .go svg,.go:hover svg{transform:translateX(3px)}
 .tag.navy{background:var(--navy-tint);color:var(--navy)}
 .badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:var(--r-pill);font:600 12px/1 var(--f-head);background:rgba(255,255,255,.92);color:var(--ink);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--muted)}
-.badge.mo::before{background:var(--pos)} .badge.sap::before{background:var(--gold)} .badge.giao::before{background:var(--slate)}
+.badge.mo::before{background:var(--pos)} .badge.sap::before{background:var(--gold)} .badge.giao::before,.badge.dang-giao::before{background:var(--slate)}
 .pill{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 15px;border-radius:var(--r-pill);border:1px solid var(--line-2);background:var(--white);font:600 14px/1 var(--f-head);color:var(--ink-2);cursor:pointer;white-space:nowrap;transition:all .15s}
 .pill:hover,.pill.is-hover{border-color:var(--ink);color:var(--ink)}
 .pill[aria-pressed=true],.pill.on{background:var(--sel-bg);border-color:var(--sel-bg);color:var(--sel-ink)}

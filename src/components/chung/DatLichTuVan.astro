@@ -21,7 +21,6 @@ const HUA = [
   'Nói thẳng điểm trừ, không ép xuống cọc',
 ];
 const BUOI = ['Sáng', 'Chiều', 'Tối', 'Cuối tuần'];
-const BUOI_MAC_DINH = 'Tối';
 const QUA = 'Tặng bảng kiểm 16 việc trước khi đặt cọc';
 ---
 <section class="dlt" id={id} aria-labelledby={`${id}-title`}>
@@ -53,7 +52,7 @@ const QUA = 'Tặng bảng kiểm 16 việc trước khi đặt cọc';
         <input type="hidden" name="access_key" value={key} />
         <input type="hidden" name="subject" value="Đặt lịch tư vấn 1-1" />
         <input type="hidden" name="from_name" value="mrthongtin.com" />
-        <input type="hidden" name="thoi_gian" value={BUOI_MAC_DINH} data-dlt-thoi-gian />
+        <input type="hidden" name="thoi_gian" value="" data-dlt-thoi-gian />
         <input type="hidden" name="context" value="" data-dlt-context />
         <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <div class="dlt-body">
@@ -65,7 +64,7 @@ const QUA = 'Tặng bảng kiểm 16 việc trước khi đặt cọc';
             <div class="dlt-field dlt-f-time" role="group" aria-labelledby={`${id}-time`}>
               <span id={`${id}-time`}>Thời gian tiện gọi</span>
               <div class="dlt-slots">
-                {BUOI.map((b) => <button type="button" class="dlt-slot" aria-pressed={b === BUOI_MAC_DINH ? 'true' : 'false'} data-slot={b}>{b}</button>)}
+                {BUOI.map((b) => <button type="button" class="dlt-slot" aria-pressed="false" data-slot={b}>{b}</button>)}
               </div>
             </div>
           </div>

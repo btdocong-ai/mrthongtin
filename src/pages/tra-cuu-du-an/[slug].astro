@@ -14,6 +14,7 @@ import { STATUS_LABEL } from '@/lib/labels';
 import { fmtNum } from '@/lib/cashflow';
 import { seoProps, faqLd } from '@/lib/seo';
 import { giaChinh } from '@/lib/gia';
+import { laChuyenNhuong } from '@/lib/uu-dai';
 import { buildProjectModuleData, toCompareDTO } from '@/lib/project-module';
 
 export async function getStaticPaths() {
@@ -52,6 +53,7 @@ const giaText = (x: DuAn) => giaChinh(x) ?? { nhan: '', gia: x.data.priceFrom !=
 const anh = d.gallery.filter((g) => g.image).slice(0, 5);
 const giaKhoang = d.priceFrom != null ? `${fmtNum(d.priceFrom)}${d.priceTo ? `–${fmtNum(d.priceTo)}` : ''} tỷ` : 'Đang cập nhật';
 const coBan = !d.gates;
+const banLai = laChuyenNhuong(p);
 const steps = await readingPathFor(p);
 const bpt = (await getBaiPhanTichList()).filter((b) => b.data.duAn.id === p.id);
 const cmpArticle = d.compareArticle
@@ -70,7 +72,7 @@ const faq = d.faq.length
         q: `Giá ${d.name} bao nhiêu?`,
         a:
           d.priceFrom != null
-            ? `Giá chào bán đang từ khoảng ${giaKhoang} một căn, tuỳ loại căn, tầng và hướng. Giá thay đổi theo từng đợt mở bán, anh chị nhắn Zalo để nhận bảng giá mới nhất.`
+            ? `Giá chào bán đang từ khoảng ${giaKhoang} một căn, tuỳ loại căn, tầng và hướng. ${banLai ? 'Anh chị' : 'Giá thay đổi theo từng đợt mở bán, anh chị'} nhắn Zalo để nhận bảng giá mới nhất.`
             : `Giá ${d.name} đang cập nhật. Anh chị nhắn Zalo để nhận bảng giá ngay khi chủ đầu tư công bố.`,
       },
       ...(d.legal
@@ -101,7 +103,7 @@ const initialCompare = [p, ...compare].map(toCompareDTO);
 const seo = seoProps({
   title: `${d.name}: bảng giá, pháp lý, có nên mua?`,
   description: coBan
-    ? `${d.name} ở ${d.district}, ${d.province}${d.developer !== 'Đang cập nhật' ? ` của ${d.developer}` : ''}. ${d.priceFrom != null ? `Giá từ ${giaKhoang}` : 'Giá đang cập nhật'}${d.scale ? `, ${d.scale}` : ''}${d.legal ? `, ${d.legal}` : ''}. Nhắn Zalo nhận bảng giá và chính sách mới nhất.`
+    ? `${d.name} ở ${d.district}, ${d.province}${d.developer !== 'Đang cập nhật' ? ` của ${d.developer}` : ''}. ${d.priceFrom != null ? `Giá từ ${giaKhoang}` : 'Giá đang cập nhật'}${d.scale ? `, ${d.scale}` : ''}${d.legal ? `, ${d.legal}` : ''}. Nhắn Zalo nhận bảng giá ${banLai ? '' : 'và chính sách '}mới nhất.`
     : `${d.name} ở ${d.district}, ${d.province}. Giá từ ${giaKhoang}, ${d.legal}. Bảng giá theo loại căn, dòng tiền khi vay, ưu nhược điểm và nhận định có nên mua.`,
   image: hero?.image,
   imageAlt: hero?.alt || hero?.label,

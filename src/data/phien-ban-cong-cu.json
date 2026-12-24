@@ -49,6 +49,12 @@
     "/kho-cong-cu/so-sanh-thanh-toan-som-va-vay-0-phan-tram/": [
       { "date": "2026-12-23", "fixes": 1, "note": "Ô số dùng dấu phẩy" }
     ],
+    "/kho-cong-cu/doc-nhanh-hop-dong/": [
+      { "date": "2026-12-24", "features": 1, "note": "Đổi thành Bảng kiểm hợp đồng mua bán: 7 chủ đề tự tích, bỏ tải tệp và kết quả viết sẵn" }
+    ],
+    "/kho-cong-cu/tom-tat-bang-gia/": [
+      { "date": "2026-12-24", "fixes": 1, "note": "Bỏ dự án đã bán hết hoặc chỉ còn chuyển nhượng khỏi danh sách" }
+    ],
     "/kho-cong-cu/ban-do-ha-tang-khu-dong/": [
       { "date": "2026-12-23", "fixes": 1, "note": "Một bộ lọc cho cả bản đồ và danh sách, mô tả thẻ không bị cắt" },
       { "date": "2026-12-23", "fixes": 3, "note": "Thanh chọn khu và loại hình không còn tràn ngang trên điện thoại; ô thông tin dự án hiện trọn trong bản đồ; giá lấy theo hồ sơ dự án" }

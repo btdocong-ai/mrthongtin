@@ -246,6 +246,7 @@ content:
             - { value: mo, label: Đang mở bán }
             - { value: sap, label: Sắp mở bán }
             - { value: het, label: Đã bán hết }
+            - { value: dang-giao, label: Đang bàn giao }
             - { value: giao, label: Đã bàn giao }
       - { name: priceFrom, label: Giá từ (tỷ) · để trống = Đang cập nhật, type: number }
       - { name: priceTo, label: Giá đến (tỷ), type: number }

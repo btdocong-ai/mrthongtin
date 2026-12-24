@@ -15,7 +15,7 @@ status: het
 priceFrom: 1.7
 priceTo: 80
 pricePerM2: 70.5
-handover: Đã bàn giao & vận hành 2020–2025
+handover: Phần lớn đã bàn giao, cụm cuối 2026–2027
 scale: 420 ha; 66 tòa chung cư & ~2.300 căn thấp tầng; mật độ XD ~19%
 area: 420 ha
 density: ~19%
@@ -49,13 +49,13 @@ giaThapTang:
   m2Den: 350
 progress:
   - label: Bàn giao căn hộ
-    percent: 100
+    percent: 95
   - label: Tiện ích nội khu
     percent: 95
 progressNote: Đã vận hành. Tôi đi xem ngày 05/12/2026.
 siteVisit: 2026-12-05
 verdict:
-  quote: Dòng tiền cho thuê dễ nhất khu Đông.
+  quote: Dễ cho thuê nhất khu Đông, nhưng tiền thuê chưa đủ trả khoản vay.
   conclusion: nen-mua-o
   updated: 2026-12-05
 infra:
@@ -72,14 +72,14 @@ sample: true
 pros:
   - "Hệ sinh thái all-in-one (biển hồ, hồ Ngọc Trai 24,5 ha, VinUni, Vincom, Vinmec) vận hành hoàn chỉnh nhất Ocean City"
   - "Cộng đồng cư dân đông đúc, thanh khoản mua bán và cho thuê thực tốt nhất khu Đông"
-  - "Dải sản phẩm cực rộng từ Studio (~1–1,4 tỷ) đến biệt thự cao cấp đáp ứng mọi phân khúc"
+  - "Dải sản phẩm cực rộng từ Studio đến biệt thự cao cấp đáp ứng mọi phân khúc"
 cons:
   - "Ùn tắc giao thông giờ cao điểm tại cầu Vĩnh Tuy, đường Cổ Linh và nút ra cao tốc Hà Nội – Hải Phòng"
   - "Chi phí sinh hoạt, gửi xe và phí quản lý (~13.000 đ/m² dòng Sapphire) cao hơn chung cư vùng ven thông thường"
   - "Nguồn cung nội khu lớn nên tốc độ tăng giá vốn ngắn hạn diễn ra chậm"
 ---
 
-Vinhomes Ocean Park ở Gia Lâm đã bàn giao, có sổ hồng, cư dân đông.
+Vinhomes Ocean Park ở Gia Lâm phần lớn đã bàn giao, có sổ hồng, cư dân đông.
 
 ### Thông số chi tiết & Phân tích tham chiếu
 
