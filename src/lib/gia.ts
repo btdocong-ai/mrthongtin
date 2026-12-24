@@ -5,7 +5,7 @@
  */
 import type { CollectionEntry } from 'astro:content';
 import { fmtNum } from './cashflow';
-import { tamTienOf, type TamTien } from './labels';
+import { TAM_TIEN, tamTienOf, type TamTien } from './labels';
 
 type DuAn = CollectionEntry<'du-an'>;
 export type LoaiGia = 'canHo' | 'thapTang';
@@ -127,3 +127,7 @@ export function canTheoTam(p: DuAn, tam: TamTien): { label: string; gia: number;
   const t = ds.find((x) => x.loai === 'thapTang' && tamTienOf(x.tong.tu) === tam);
   return t ? { label: `${t.label}, từ`, gia: t.tong.tu, loai: 'thapTang' } : null;
 }
+
+/** Các tầm giá của dự án: theo "Giá từ"; dự án đã chấm có thêm tầm của căn đại diện. Bộ lọc Tra cứu và gợi ý trang chủ dùng chung để khớp nhau. */
+export const tamGiaCua = (p: DuAn): TamTien[] =>
+  TAM_TIEN.filter((t) => (p.data.priceFrom != null && tamTienOf(p.data.priceFrom) === t) || (!!p.data.gates && !!canTheoTam(p, t)));

@@ -19,7 +19,10 @@ Nguồn thiết kế: `_handoff/` (gitignored, chỉ có trên máy anh). Đối
 - **Chữ diễn giải đầu mỗi công cụ** (`.tool-head p`) nhỏ hơn chữ thân 20% (`calc(var(--body) * .8)` trong `site.css`, anh chốt 21/12/2026). Không đặt cỡ riêng cho từng trang.
 - **Phiên bản công cụ** (anh chốt 21/12/2026): bản đầu 1.0.1; mỗi tính năng bổ sung +1 số giữa, mỗi lỗi sửa +1 số cuối (3 tính năng + 4 lỗi = 1.3.4); quá 10 tính năng lên số đầu, về x.0.1. Nhật ký ở `src/data/phien-ban-cong-cu.json` (khoá = đường dẫn trang), tính bằng `src/lib/tool-version.ts`, hiện nhãn `<ToolVersion />` trong h1 mọi trang công cụ. Nâng cấp tool nào thì thêm 1 dòng nhật ký, không sửa tay số bản.
 - Menu 5 tab (sửa trong `navigation.json`): Trang chủ · Góc nhìn Mr.Thông tin · Hub khu vực ▾ · Tra cứu dự án ▾ (Tất cả dự án `/tra-cuu-du-an/`, Phân tích thực tế `/tra-cuu-du-an/bai-phan-tich/`; ô `children`) · Kho công cụ. Tab sáng tự tính theo URL (`lib/nav.ts`). Điện thoại: thanh tab dưới + menu 3 gạch + tìm kiếm toàn màn hình (Ctrl K).
-- Nút nổi gọi điện, Zalo (`.fab`) chỉ có trên điện thoại, máy tính bỏ (anh chốt 23/12/2026).
+- Nút nổi (`.fab`): **1 nút**, bấm mở ra Gọi điện và Nhắn Zalo, chỉ có trên điện thoại (anh chốt 24/12/2026). Tự ẩn khi đè lên ô nhập, nút bản đồ.
+- **Mọi nút Zalo** chép sẵn tin nhắn rồi mới mở Zalo (`src/scripts/zalo-nhan.ts`, 24/12/2026): tin ghép từ `mrt-answers` + tên dự án (`data-zalo-du-an` trên khung trang hoặc trên `<select>`). Câu riêng: `data-zalo-msg`.
+- **Bộ 3 câu trang chủ** (24/12/2026): khu và tầm giá là điều kiện bắt buộc, dự án đã chấm trước, rồi tới kho chưa chấm (`/goi-y.json`, chỉ tải khi khách trả lời). Bỏ dự án bán hết, không chèn khu khác, thiếu thì hiện ít hơn 3. Dự án chưa chấm: nhãn "Chưa thẩm định", chỉ giá từ và tình trạng.
+- **Trang dự án** (24/12/2026): mở sẵn tab Tổng quan và Pháp lý; ẩn dòng, ô chỉ có "—" hoặc "Chưa chấm". So sánh mặc định khi `compare` trống: cùng khu, cùng loại hình, giá gần nhất.
 - Tên mục: "Góc nhìn Mr.Thông tin". Chuyên đề (collection `chuyen-de`, tên phải trùng `lib/goc-nhin-topics.ts`): Quy hoạch & Chu kỳ, Tiền đi về đâu?, Mục tận sở thị, Chuyện quanh ta.
 - Route chuẩn theo bản giao diện. Đường dẫn ngắn: `/hub-khu-*`, `/tinh-dong-tien` (redirect config), `/du-an/{slug}`, `/so-sanh/{slug}` (trang redirect noindex).
 - Dòng tiền trang Tính dòng tiền: 3 thẻ KPI (dòng tiền tháng đầu, trả NH tháng đầu, tiền mặt cần có).
@@ -84,7 +87,7 @@ Title/description/canonical/OG/Twitter tự sinh (BaseLayout). JSON-LD: Organiza
 
 ## Số liệu (23/12/2026, theo "Danh sách lỗi mrthongtin.com")
 - **Một nguồn giả định**: `settings.cashflow` (lãi, kỳ hạn, `cachTra`, `tySuatThue` 2,6%/năm) dùng cho trang chủ, trang dự án, bài viết, công cụ. Không gõ tay lãi, giá thuê trong component.
-- **Giá thuê**: chưa có giá thật thì để trống `rentPerMonth`, web ước tính bằng `thueUocTinh()` và ghi rõ "ước tính". Có giá thật thì nhập kèm `rentSource`, `rentDate`. Thấp tầng không ước tính tiền thuê, chỉ hiện khoản trả ngân hàng.
+- **Giá thuê**: giá thật nhập `rentFrom`, `rentTo` (triệu/tháng) kèm `rentSource`, `rentDate`; đọc qua `giaThueThat()`, tính theo mức giữa. Trống thì web ước tính bằng `thueUocTinh()`, ghi `UOC_TINH_CHUNG` và **không dùng dòng tiền để chấm "Hợp với anh chị"**. Thấp tầng không ước tính tiền thuê, chỉ hiện khoản trả ngân hàng.
 - **Giá căn hộ và thấp tầng tách riêng**: `giaCanHo`, `giaThapTang` (trống thì `lib/gia.ts` đọc từ bảng "Thông số chi tiết" trong hồ sơ). Hiện giá qua `giaTheoLoai()`, `giaChinh()`; không hiện `pricePerM2` trần.
 - **Giá trên bản đồ Hub** (thẻ, ghim, ô thông tin): dự án có `detailUrl` thì lấy từ hồ sơ qua `giaBanDo()` (tổng tiền theo loại, dòng "Tổng tiền dự kiến"). Giá trong `src/data/maps/*.json` chỉ dùng cho dự án chưa có hồ sơ.
 - **Kiểm tra tự động** `lib/kiem-tra.ts`, chạy trong mỗi lần build: căn mẫu ngoài khoảng giá, dự án gợi ý sai tầm tiền, hạ tầng ghi trạng thái mâu thuẫn → dừng build. Số trong bài lệch giả định → chỉ in NHẮC.
@@ -94,7 +97,7 @@ Title/description/canonical/OG/Twitter tự sinh (BaseLayout). JSON-LD: Organiza
 - **Số liệu mẫu**: danh sách cần xác minh ở `so-lieu-can-xac-minh.md` (gitignored, chỉ có trên máy anh, vì repo công khai). Không gỡ nhãn khi chưa có nguồn.
 
 ## Đo lường
-`Analytics.astro`: GA4 + Clarity (env → settings.analytics). `window.mrtTrack(name, params)`. Sự kiện: `zalo_click`, `form_submit_click`, `generate_lead`, `form_submit_fallback`, `cashflow_interact`, `price_history_interact`, `fengshui_interact`, `quiz_complete`.
+`Analytics.astro`: GA4 + Clarity (env → settings.analytics), chỉ chạy trên tên miền thật, không gửi khi mở ở localhost. `window.mrtTrack(name, params)`. Sự kiện: `zalo_click`, `form_submit_click`, `generate_lead`, `form_submit_fallback`, `cashflow_interact`, `price_history_interact`, `fengshui_interact`, `quiz_complete`.
 
 ## Kiểm tra trước khi đẩy
 `npm run build` · dò link chết trong `dist` (mọi href/src nội bộ + neo) · quét tràn ngang 360/390/412.

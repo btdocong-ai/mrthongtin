@@ -3,10 +3,10 @@
 import Icon from '@/components/chung/Icon.astro';
 import GateDots from '@/components/chung/GateDots.astro';
 import { routes } from '@/lib/routes';
-import { STATUS_LABEL, tamTienOrEmpty } from '@/lib/labels';
+import { STATUS_LABEL } from '@/lib/labels';
 import { fmtNum } from '@/lib/cashflow';
 import { giaSapXep, type DuAn } from '@/lib/data';
-import { giaChinh } from '@/lib/gia';
+import { giaChinh, tamGiaCua } from '@/lib/gia';
 import { getTimelineBySlug } from '@/lib/timeline-data';
 
 interface Props { p: DuAn }
@@ -30,7 +30,7 @@ const secondaryValue = hienGia ? gia.gia : d.handover || !d.scale ? d.handover |
   data-p={d.slug} data-name={d.name} data-search={`${d.name} ${d.district} ${d.province} ${d.developer} ${d.address}`}
   data-khu={d.khu.id} data-tinh={d.province} data-cdt={d.developer} data-loai={d.types.join('|')} data-tt={d.status}
   data-verif={needsVerif ? 'can-xac-minh' : 'da-doi-chieu'} data-conflict={conflictText ? '1' : '0'}
-  data-tu={giaSapXep(p)} data-gia={tamTienOrEmpty(d.priceFrom)} data-score={score} data-updated={d.updated?.getTime() ?? 0}>
+  data-tu={giaSapXep(p)} data-gia={tamGiaCua(p).join(' ')} data-score={score} data-updated={d.updated?.getTime() ?? 0}>
   <div class="ph">
     {img ? (
       <img src={img} alt={`Ảnh dự án ${d.name}`} loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" />

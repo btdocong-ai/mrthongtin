@@ -231,6 +231,7 @@ const initialState = Object.fromEntries(groups.flatMap((g) => g.items.map((it) =
     nameEl.textContent = `Đang rà cọc cho dự án: ${matched.name}`;
     metaEl.textContent = [matched.legal && `Pháp lý: ${matched.legal}`, matched.handover && `Bàn giao: ${matched.handover}`].filter(Boolean).join(' · ');
     linkEl.href = `/tra-cuu-du-an/${matched.slug}/`;
+    bar.dataset.zaloDuAn = matched.name;
     bar.hidden = false;
     const sibHd = document.getElementById('sib-hd') as HTMLAnchorElement | null;
     if (sibHd) sibHd.href = `/kho-cong-cu/doc-nhanh-hop-dong/?du-an=${encodeURIComponent(matched.slug)}`;

@@ -49,5 +49,3 @@ export const HA_TANG_STATUS = {
 
 /** Tầm tiền theo giá căn (tỷ) */
 export const tamTienOf = (ty: number): TamTien => (ty < 4 ? 'duoi-4' : ty <= 8 ? '4-8' : 'tren-8');
-/** Như tamTienOf nhưng chấp nhận giá trống (đang cập nhật) */
-export const tamTienOrEmpty = (ty?: number) => (ty == null ? '' : tamTienOf(ty));

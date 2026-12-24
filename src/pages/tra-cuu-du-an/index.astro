@@ -6,7 +6,8 @@ import ProjectCard from '@/components/du-an/ProjectCard.astro';
 import { routes } from '@/lib/routes';
 import { links } from '@/lib/site';
 import { getDuAnList, getKhuList } from '@/lib/data';
-import { TAM_TIEN, TAM_TIEN_LABEL, STATUS_LABEL, LOAI_HINH, TINH_TRANG, tamTienOf } from '@/lib/labels';
+import { tamGiaCua } from '@/lib/gia';
+import { TAM_TIEN, TAM_TIEN_LABEL, STATUS_LABEL, LOAI_HINH, TINH_TRANG } from '@/lib/labels';
 
 const projects = await getDuAnList();
 const khu = await getKhuList();
@@ -14,9 +15,9 @@ const khu = await getKhuList();
 const has = (f: (p: (typeof projects)[number]) => boolean) => projects.some(f);
 type P = (typeof projects)[number];
 const cnt = (f: (p: P) => boolean) => projects.filter(f).length;
-const giaOf = (p: P) => (p.data.priceFrom == null ? 'cap-nhat' : tamTienOf(p.data.priceFrom));
+const giaOf = (p: P): string[] => { const t = tamGiaCua(p); return t.length ? t : ['cap-nhat']; };
 const loaiOpts = LOAI_HINH.filter((t) => has((p) => p.data.types.includes(t))).map((t) => [t, t, cnt((p) => p.data.types.includes(t))] as [string, string, number]);
-const giaOpts = ([...TAM_TIEN.map((t) => [t, TAM_TIEN_LABEL[t]]), ['cap-nhat', 'Đang cập nhật']] as [string, string][]).map(([v, l]) => [v, l, cnt((p) => giaOf(p) === v)] as [string, string, number]).filter((o) => o[2] > 0);
+const giaOpts = ([...TAM_TIEN.map((t) => [t, TAM_TIEN_LABEL[t]]), ['cap-nhat', 'Đang cập nhật']] as [string, string][]).map(([v, l]) => [v, l, cnt((p) => giaOf(p).includes(v))] as [string, string, number]).filter((o) => o[2] > 0);
 const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s) => [s, STATUS_LABEL[s], cnt((p) => p.data.status === s)] as [string, string, number]);
 ---
 <BaseLayout title="Tra cứu dự án bất động sản Hà Nội và toàn quốc" description={`${projects.length} dự án Hà Nội, miền Bắc, miền Trung, miền Nam: lọc theo khu vực, tỉnh thành, chủ đầu tư, loại hình, khoảng giá, tình trạng mở bán. Dự án đã thẩm định có điểm ba cửa: Pháp lý, hạ tầng, dòng tiền.`}>
@@ -233,7 +234,7 @@ const ttOpts = TINH_TRANG.filter((s) => has((p) => p.data.status === s)).map((s)
         (!sel.tinh || d.tinh === sel.tinh) &&
         (!sel.cdt || d.cdt === sel.cdt) &&
         (!sel.loai || (d.loai ?? '').split('|').includes(sel.loai)) &&
-        (!sel.gia || (sel.gia === 'cap-nhat' ? !d.gia : d.gia === sel.gia)) &&
+        (!sel.gia || (sel.gia === 'cap-nhat' ? !d.gia : (d.gia ?? '').split(' ').includes(sel.gia))) &&
         (!sel.tt || d.tt === sel.tt) &&
         (!sel.verif || (sel.verif === 'lech-trang-thai' ? d.conflict === '1' : d.verif === sel.verif)) &&
         words.every((w) => norm(d.search ?? '').includes(w));

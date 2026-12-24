@@ -7,7 +7,7 @@ import Icon from '@/components/chung/Icon.astro';
 import { routes } from '@/lib/routes';
 import { links } from '@/lib/site';
 import { getCollection } from 'astro:content';
-import { getDuAnDanhGia } from '@/lib/data';
+import { getDuAnDanhGia, giaThueThat } from '@/lib/data';
 import { STATUS_LABEL, KET_LUAN_LABEL } from '@/lib/labels';
 import './_tk.css';
 
@@ -32,9 +32,10 @@ const projects = rawProjects
       ? Number(((unit2pn.area * unit2pn.pricePerM2) / 1000).toFixed(2))
       : (d.sampleUnitPrice ?? d.priceFrom);
     const rentBasisTy = d.sampleUnitPrice ?? est2pnTotal;
+    const thue = giaThueThat(p);
     const rentalYield =
-      d.rentPerMonth && rentBasisTy > 0
-        ? Number((((d.rentPerMonth * 12) / (rentBasisTy * 1000)) * 100).toFixed(2))
+      thue && rentBasisTy > 0
+        ? Number((((thue.giua * 12) / (rentBasisTy * 1000)) * 100).toFixed(2))
         : null;
     const infraNames = d.infra
       .map((ref) => haTangMap.get(typeof ref === 'string' ? ref : ref.id) ?? '')
@@ -69,7 +70,7 @@ const projects = rawProjects
       handover: d.handover || 'Đang cập nhật',
       score: d.score ?? null,
       gates: d.gates,
-      rentPerMonth: d.rentPerMonth ?? null,
+      thue: thue && { giua: thue.giua, chu: `${thue.tu.toLocaleString('vi-VN')}${thue.den > thue.tu ? `–${thue.den.toLocaleString('vi-VN')}` : ''} tr/tháng` },
       rentalYield,
       verdictQuote: d.verdict?.quote ?? '',
       verdictConclusion: d.verdict ? KET_LUAN_LABEL[d.verdict.conclusion] : '',
@@ -417,7 +418,7 @@ const latestDate = projects.map((p) => p.updated).find(Boolean) ?? '18/12/2026';
     handover: string;
     score: number | null;
     gates: { phapLy: number; haTang: number; dongTien: number };
-    rentPerMonth: number | null;
+    thue: { giua: number; chu: string } | null;
     rentalYield: number | null;
     verdictQuote: string;
     verdictConclusion: string;
@@ -511,6 +512,7 @@ const latestDate = projects.map((p) => p.updated).find(Boolean) ?? '18/12/2026';
   };
 
   const render = () => {
+    document.querySelector<HTMLElement>('.ss-page')!.dataset.zaloDuAn = [projA?.name, projB?.name].filter(Boolean).join(' và ');
     if (!projA || !projB) return;
     syncURL();
 
@@ -618,9 +620,9 @@ const latestDate = projects.map((p) => p.updated).find(Boolean) ?? '18/12/2026';
           },
           {
             label: 'Giá thuê tham khảo',
-            a: projA.rentPerMonth != null ? `${fmtVN(projA.rentPerMonth, 0)} tr/tháng` : 'Chưa bàn giao / chưa có',
-            b: projB.rentPerMonth != null ? `${fmtVN(projB.rentPerMonth, 0)} tr/tháng` : 'Chưa bàn giao / chưa có',
-            win: cmpNumHigher(projA.rentPerMonth, projB.rentPerMonth),
+            a: projA.thue?.chu ?? 'Chưa bàn giao / chưa có',
+            b: projB.thue?.chu ?? 'Chưa bàn giao / chưa có',
+            win: cmpNumHigher(projA.thue?.giua ?? null, projB.thue?.giua ?? null),
           },
         ],
       },

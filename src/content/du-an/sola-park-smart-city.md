@@ -51,8 +51,7 @@ verdict:
   updated: 2026-12-02
 infra:
   - metro-nhon-ga-ha-noi
-compare:
-  - the-manor-central-park
+compare: []
 updated: 2026-12-20
 sample: true
 pros:

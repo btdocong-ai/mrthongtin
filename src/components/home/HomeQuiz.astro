@@ -1,28 +1,35 @@
 ---
 /**
  * Trang chủ · Phương án A "Bắt đầu từ con số của anh chị": 3 câu (tầm tiền, mục đích, khu vực), bỏ qua được,
- * kết quả 3 dự án hợp tầm tiền kèm dòng tiền ở 2 mức vay 65% và 50%. Câu trả lời lưu sessionStorage để
- * các form tư vấn gửi kèm (anh biết khách trước khi gọi).
+ * kết quả tối đa 3 dự án đúng khu, đúng tầm giá. Câu trả lời lưu sessionStorage để
+ * các form tư vấn và nút Zalo gửi kèm (anh biết khách trước khi gọi).
+ * Thứ tự gợi ý (anh chốt 24/12/2026): dự án đã chấm trước (có dòng tiền ở 2 mức vay 65% và 50%), rồi tới kho dự án chưa chấm
+ * (/goi-y.json, chỉ tải khi khách trả lời, chỉ hiện giá từ và tình trạng). Bỏ dự án đã bán hết, không chèn khu khác, ít hơn 3 thì hiện ít hơn.
+ * Chưa có giá thuê thật thì không dùng cửa dòng tiền để chấm "Hợp với anh chị".
  * Khách chọn được lãi suất và thời gian vay (mặc định theo settings.cashflow), dòng tiền tính lại ngay trên trình duyệt.
  */
 import SampleBadge from '@/components/chung/SampleBadge.astro';
-import { getDuAnDanhGia, getKhuList } from '@/lib/data';
+import { getDuAnDanhGia, getKhuList, giaThueThat, UOC_TINH_CHUNG } from '@/lib/data';
+import { routes } from '@/lib/routes';
 import { canTheoTam } from '@/lib/gia';
 import { mucLaiNhanh, thueUocTinh } from '@/lib/cashflow-v3';
 import { TAM_TIEN, TAM_TIEN_LABEL, MUC_DICH, MUC_DICH_LABEL, STATUS_LABEL } from '@/lib/labels';
-import { settings } from '@/lib/site';
+import { settings, links } from '@/lib/site';
 
 const khu = await getKhuList();
 const c = settings.cashflow;
 /** Mỗi dự án có một căn đại diện cho từng tầm tiền (đúng dòng sản phẩm trong hồ sơ). Không có căn ở tầm đó thì không gợi ý.
  *  Thấp tầng chưa có tỷ suất thuê đáng tin nên thue = null: chỉ hiện khoản trả ngân hàng. */
 const data = (await getDuAnDanhGia())
-  .filter((p) => p.data.status !== 'sap')
+  .filter((p) => p.data.status !== 'het')
   .map((p) => {
-    const can: Record<string, { label: string; gia: number; thue: number | null }> = {};
+    const can: Record<string, { label: string; gia: number; thue: number | null; that: boolean }> = {};
+    const thueThat = giaThueThat(p);
     for (const t of TAM_TIEN) {
       const x = canTheoTam(p, t);
-      if (x) can[t] = { label: x.label, gia: x.gia, thue: x.loai === 'thapTang' ? null : x.gia === p.data.sampleUnitPrice && p.data.rentPerMonth ? p.data.rentPerMonth : thueUocTinh(x.gia, c.tySuatThue) };
+      if (!x) continue;
+      const that = !!thueThat && x.gia === p.data.sampleUnitPrice; // giá thuê thật là của căn mẫu
+      can[t] = { label: x.label, gia: x.gia, that, thue: that ? thueThat.giua : x.loai === 'thapTang' ? null : thueUocTinh(x.gia, c.tySuatThue) };
     }
     return {
       slug: p.data.slug, name: p.data.name, khu: p.data.khu.id, district: p.data.district, status: STATUS_LABEL[p.data.status].toLowerCase(),
@@ -31,15 +38,16 @@ const data = (await getDuAnDanhGia())
   })
   .filter((p) => Object.keys(p.can).length);
 const questions = [
-  { key: 'tam', title: 'Tầm tài chính', q: 'Anh chị dự định xuống tiền khoảng bao nhiêu?', opts: TAM_TIEN.map((t) => ({ v: t, b: TAM_TIEN_LABEL[t], s: t === 'duoi-4' ? 'Căn 1–2 phòng ngủ' : t === '4-8' ? 'Căn 2–3 phòng ngủ, liền kề nhỏ' : 'Liền kề, biệt thự, shophouse' })) },
+  { key: 'tam', title: 'Tầm giá', q: 'Anh chị định mua căn giá khoảng bao nhiêu?', opts: TAM_TIEN.map((t) => ({ v: t, b: TAM_TIEN_LABEL[t], s: t === 'duoi-4' ? 'Căn 1–2 phòng ngủ' : t === '4-8' ? 'Căn 2–3 phòng ngủ, liền kề nhỏ' : 'Liền kề, biệt thự, shophouse' })) },
   { key: 'md', title: 'Mua để làm gì', q: 'Anh chị mua để làm gì?', opts: MUC_DICH.map((m) => ({ v: m, b: MUC_DICH_LABEL[m], s: m === 'de-o' ? 'Trường, đường đi làm, khoản trả' : m === 'cho-thue' ? 'Giá thuê thật, tỷ suất, dòng tiền' : 'Hạ tầng thật, dư địa tăng giá' })) },
   { key: 'khu', title: 'Khu vực', q: 'Anh chị quan tâm khu nào?', opts: khu.map((k) => ({ v: k.data.slug, b: k.data.name, s: k.data.districts })) },
 ];
 const khuName = Object.fromEntries(khu.map((k) => [k.data.slug, k.data.name]));
+const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 const LAI = mucLaiNhanh(c.laiNhanh);
 const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
 ---
-<div class="pa-hero" data-quiz data-projects={JSON.stringify(data)} data-questions={JSON.stringify(questions)} data-khu={JSON.stringify(khuName)} data-cf-settings={JSON.stringify(c)}>
+<div class="pa-hero" data-quiz data-projects={JSON.stringify(data)} data-questions={JSON.stringify(questions)} data-khu={JSON.stringify(khuName)} data-cf-settings={JSON.stringify(c)} data-uoc={UOC_TINH_CHUNG} data-tra-cuu={routes.traCuu()}>
   <div class="wrap in">
     <div class="l">
       <h1>Bắt đầu từ <em>con số của anh chị</em>, không phải từ dự án</h1>
@@ -69,12 +77,14 @@ const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
     </div>
     <div class="r">
       <div class="pa-res">
-        <div class="hd"><span class="pa-live"><i></i>Kết quả xem trước</span><span class="ch trong" data-chip>Chưa chọn</span></div>
+        <div class="hd"><span class="pa-live"><i></i><span data-live>Kết quả xem trước</span></span><span class="ch trong" data-chip>Chưa chọn</span></div>
         <h3 data-res-title>Gợi ý 3 dự án tham khảo</h3>
         <p class="pa-note" data-res-note hidden></p>
         <div data-rows></div>
+        <a class="pa-tc" data-tc href={routes.traCuu()} hidden></a>
         <div class="pa-more" data-more></div>
-        <p class="pa-src"><SampleBadge />Tiền thuê ước tính theo tỷ suất {c.tySuatThue.toLocaleString('vi-VN')}%/năm, trung bình Hà Nội. Trả đều hằng tháng.</p>
+        <a class="btn btn-gold btn-block pa-nhan" href={links.zalo} data-zalo data-nhan {...ext} hidden>Nhận bảng tính các dự án này</a>
+        <p class="pa-src" data-src><SampleBadge />Tiền thuê: {UOC_TINH_CHUNG.toLowerCase()}, trung bình Hà Nội. Trả đều hằng tháng.</p>
       </div>
     </div>
   </div>
@@ -83,8 +93,10 @@ const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
 <script>
   import { fmtTr, fmtTyFromTr, fmtNum } from '@/lib/cashflow';
   import { quickCashflow, type CashflowSettings } from '@/lib/cashflow-v3';
-  type Can = { label: string; gia: number; thue: number | null; cf65: number; cf50: number; tra65: number; tra50: number; nam65: number | null; nam50: number | null };
+  type Can = { label: string; gia: number; thue: number | null; that: boolean; cf65: number; cf50: number; tra65: number; tra50: number; nam65: number | null; nam50: number | null };
   type P = { slug: string; name: string; khu: string; district: string; status: string; gates: { phapLy: number; haTang: number; dongTien: number }; img: string; can: Record<string, Can> };
+  /** Dự án chưa chấm từ /goi-y.json: slug, tên, khu, quận, tình trạng, tầm giá, giá từ, ảnh */
+  type Kho = [string, string, string, string, string, string, number, string];
   type Q = { key: 'tam' | 'md' | 'khu'; title: string; q: string; opts: { v: string; b: string; s: string }[] };
   const root = document.querySelector<HTMLElement>('[data-quiz]');
   if (root) {
@@ -126,16 +138,32 @@ const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
     const label = (q: Q, v: string) => (v === '' ? 'Bỏ qua' : v === 'chua-biet' ? 'Chưa biết khu nào' : q.opts.find((o) => o.v === v)?.b ?? v);
     const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-    /** Căn đang xét của dự án: đúng tầm tiền đã chọn; chưa chọn thì lấy căn tầm giữa */
+    /** Kho dự án chưa chấm: null = chưa tải, chỉ tải khi khách bắt đầu trả lời để trang chủ không nặng thêm */
+    let kho: Kho[] | null = null;
+    let dangTai = false, loiTai = false;
+    function taiKho() {
+      if (kho || dangTai) return;
+      dangTai = true;
+      fetch('/goi-y.json').then((r) => { if (!r.ok) throw r; return r.json(); })
+        .then((x) => { kho = x; loiTai = false; }, () => { loiTai = true; })
+        .finally(() => { dangTai = false; renderRes(); });
+    }
+
+    /** Căn đang xét của dự án: đúng tầm giá đã chọn; chưa chọn thì lấy căn tầm giữa */
     const canOf = (p: P): Can | undefined => (ans.tam ? p.can[ans.tam] : p.can['4-8'] ?? Object.values(p.can)[0]);
     const chonKhu = () => (ans.khu && ans.khu !== 'chua-biet' ? ans.khu : '');
-    // Tầm tiền là điều kiện bắt buộc. Trong tầm đó: khu đã chọn lên trước, rồi tới cửa thẩm định theo mục đích
+    /** Điểm hợp theo mục đích (1–5). Cửa dòng tiền chỉ tính khi có giá thuê thật, không thì chấm bằng pháp lý và hạ tầng */
     function rank(p: P) {
-      const g = ans.md === 'cho-thue' ? p.gates.dongTien : ans.md === 'de-o' ? p.gates.phapLy : ans.md === 'giu-tien' ? p.gates.haTang : (p.gates.phapLy + p.gates.haTang + p.gates.dongTien) / 3;
-      return (chonKhu() && p.khu === chonKhu() ? 5 : 0) + g;
+      const g = p.gates, that = !!canOf(p)?.that;
+      if (ans.md === 'cho-thue' && that) return g.dongTien;
+      if (ans.md === 'de-o') return g.phapLy;
+      if (ans.md === 'giu-tien') return g.haTang;
+      return that ? (g.phapLy + g.haTang + g.dongTien) / 3 : (g.phapLy + g.haTang) / 2;
     }
-    const fit = (p: P) => Math.max(1, Math.min(5, Math.round((rank(p) / (chonKhu() ? 10 : 5)) * 5)));
-    const pick = () => projects.filter(canOf).sort((a, b) => rank(b) - rank(a) || canOf(b)!.cf50 - canOf(a)!.cf50).slice(0, 3);
+    const fit = (p: P) => Math.max(1, Math.min(5, Math.round(rank(p))));
+    /** Khu và tầm giá đều là điều kiện bắt buộc: không chèn dự án khu khác */
+    const pick = () => projects.filter((p) => canOf(p) && (!chonKhu() || p.khu === chonKhu())).sort((a, b) => rank(b) - rank(a)).slice(0, 3);
+    const pickKho = (n: number) => (kho ?? []).filter((x) => (!chonKhu() || x[2] === chonKhu()) && (!ans.tam || x[5] === ans.tam)).slice(0, n);
     function renderQuiz() {
       const done = qs.filter((q) => q.key in ans);
       $('[data-done]').innerHTML = done.map((q) => `<div class="pa-qd"><span class="ck">✓</span><div><span>${q.title}</span><b>${esc(label(q, ans[q.key]))}</b></div><a href="#" data-edit="${q.key}">Sửa</a></div>`).join('');
@@ -158,29 +186,47 @@ const NAM = [...new Set([15, 20, c.soNam, 30, 35])].sort((a, b) => a - b);
       renderRes();
     }
     function renderRes() {
-      const top = pick();
+      if (Object.values(ans).some(Boolean)) taiKho();
+      const top = pick(), them = pickKho(3 - top.length), so3 = top.length + them.length;
+      const xong = qs.every((q) => q.key in ans);
+      $('[data-live]').textContent = xong ? 'Kết quả của anh chị' : 'Kết quả xem trước';
       const chip = qs.filter((q) => ans[q.key]).map((q) => label(q, ans[q.key]).replace('Cho thuê lấy dòng tiền', 'Cho thuê')).join(' · ');
       $('[data-chip]').textContent = chip || 'Chưa chọn';
       $('[data-chip]').classList.toggle('trong', !chip);
       const dots = (n: number) => `<span class="dots">${[1, 2, 3, 4, 5].map((i) => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}</span>`;
       const cls = (x: number) => (x >= 0 ? 'pos' : 'neg');
       const tamTen = ans.tam ? label(qs.find((q) => q.key === 'tam')!, ans.tam).toLowerCase() : '';
-      $('[data-res-title]').textContent = !top.length ? 'Chưa có dự án phù hợp' : ans.tam ? `${top.length} dự án có căn tầm ${tamTen}` : `Gợi ý ${top.length} dự án tham khảo`;
+      const khuTen = chonKhu() ? khuName[chonKhu()] ?? '' : '';
+      const trong = !so3 && !dangTai && !loiTai;
+      $('[data-res-title]').textContent = trong ? 'Chưa có dự án phù hợp' : !so3 ? 'Đang tìm dự án phù hợp' : ans.tam ? `${so3} dự án có căn tầm ${tamTen}` : `Gợi ý ${so3} dự án tham khảo`;
       const note = $('[data-res-note]');
-      const thieuKhu = chonKhu() && !top.some((p) => p.khu === chonKhu());
-      note.hidden = !!top.length && !thieuKhu;
-      note.textContent = !top.length
-        ? `Tôi chưa thẩm định dự án nào ở tầm ${tamTen}. Anh chị nhắn Zalo, tôi tìm riêng.`
-        : `${khuName[chonKhu()] ?? 'Khu này'} chưa có dự án tôi đã thẩm định${tamTen ? ` ở tầm ${tamTen}` : ''}. Dưới đây là dự án ở khu khác.`;
+      note.hidden = !trong && !loiTai;
+      note.textContent = trong
+        ? `Kho dự án chưa có dự án nào${khuTen ? ` ở ${khuTen}` : ''}${tamTen ? ` tầm ${tamTen}` : ''} còn bán. Anh chị nhắn Zalo, tôi tìm riêng.`
+        : 'Chưa tải được đủ kho dự án. Anh chị bấm link Tra cứu bên dưới để xem tiếp.';
+      const tc = $('[data-tc]') as HTMLAnchorElement;
+      const loc = new URLSearchParams();
+      if (chonKhu()) loc.set('khu', chonKhu());
+      if (ans.tam && !trong) loc.set('tam-tien', ans.tam);
+      tc.hidden = !loc.size;
+      tc.href = `${root!.dataset.traCuu}?${loc}`;
+      tc.textContent = `Xem tất cả dự án ${[khuTen, ans.tam && !trong ? `tầm ${tamTen}` : ''].filter(Boolean).join(', ')} →`;
+      const nhan = $('[data-nhan]');
+      nhan.hidden = !xong || !so3;
+      nhan.dataset.zaloMsg = `tôi muốn nhận bảng tính các dự án: ${[...top.map((p) => p.name), ...them.map((x) => x[1])].join(', ')}.`;
+      $('[data-src]').hidden = !top.some((p) => { const x = canOf(p)!; return x.thue != null && !x.that; });
+      const anh = (src: string) => `<div class="ph pa-th${src ? '' : ' anh-logo'}">${src ? `<img src="${src}" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;border-radius:12px">` : '<img src="/assets/logo/dau-hieu-nen-toi.svg" alt="" loading="lazy">'}</div>`;
       const so = (x: Can, k: 'cf65' | 'cf50') => (x.thue == null ? `<b>${fmtTr(k === 'cf65' ? x.tra65 : x.tra50)}</b>` : `<b class="${cls(x[k])}">${fmtTr(x[k], true)}</b>`);
       $('[data-rows]').innerHTML = top.map((p, i) => {
         const x = canOf(p)!;
         const pre = x.thue == null ? 'Trả NH, vay' : 'Vay';
         return `<a class="pa-row${i === 0 ? ' top' : ''}" href="/tra-cuu-du-an/${p.slug}/">
-        <div class="ph pa-th${p.img ? '' : ' anh-logo'}">${p.img ? `<img src="${p.img}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:12px">` : '<img src="/assets/logo/dau-hieu-nen-toi.svg" alt="" loading="lazy">'}</div>
+        ${anh(p.img)}
         <div class="nm"><b>${esc(p.name)}</b><span>${esc(p.district)} · ${p.status}</span><span>${esc(x.label)} ${fmtNum(x.gia, 2)} tỷ</span><span class="fit">Hợp với anh chị ${dots(fit(p))}</span></div>
-        <div class="cf${x.thue == null ? ' tra' : ''}"><span>${pre} 65%</span>${so(x, 'cf65')}<span>${pre} 50%</span>${so(x, 'cf50')}</div></a>`;
-      }).join('');
+        <div class="cf${x.thue == null ? ' tra' : ''}"><span>${pre} 65%</span>${so(x, 'cf65')}<span>${pre} 50%</span>${so(x, 'cf50')}${x.thue != null && !x.that ? `<small class="uoc">${root!.dataset.uoc}</small>` : ''}</div></a>`;
+      }).join('') + them.map(([slug, ten, , quan, tinhTrang, , giaTu, hinh]) => `<a class="pa-row" href="/tra-cuu-du-an/${slug}/">
+        ${anh(hinh && (/^(https?:)?\//.test(hinh) ? hinh : `https://img.mrthongtin.com/${hinh}`))}
+        <div class="nm"><b>${esc(ten)}</b><span>${esc(quan)} · ${esc(tinhTrang)}</span><span>Giá từ ${fmtNum(giaTu, 2)} tỷ</span><span class="pa-cham">Chưa thẩm định</span></div></a>`).join('');
       const t = top[0] && canOf(top[0]);
       // Hai mức vay cạnh nhau: thanh vốn tự có (xanh than) – vay (vàng), 2 con số chính; năm dòng tiền dương gộp 1 dòng ở dưới
       const cot = (x: Can, ltv: 65 | 50, on: boolean) => `<div class="pa-vc${on ? ' on' : ''}">${on ? '<span class="tg">Tôi gợi ý</span>' : ''}<div class="t"><b>Vay ${ltv}%</b><span>${fmtTyFromTr(x.gia * 10 * ltv)}</span></div><div class="vb" aria-hidden="true"><i style="width:${100 - ltv}%"></i></div><dl><div><dt class="von">Vốn tự có</dt><dd>${fmtTyFromTr(x.gia * 10 * (100 - ltv))}</dd></div><div><dt>Trả ngân hàng</dt><dd>${fmtTr(ltv === 65 ? x.tra65 : x.tra50)}<small>/tháng</small></dd></div></dl></div>`;

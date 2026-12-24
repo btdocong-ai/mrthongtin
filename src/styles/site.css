@@ -217,13 +217,19 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.08)}
 .ftr-bot-links a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
 
 /* ===== Tiện ích nổi ===== */
-/* Nút nổi gọi điện, Zalo: chỉ hiện trên điện thoại (mobile.css), anh chốt bỏ trên máy tính 23/12/2026 */ .fab{position:fixed;right:24px;bottom:24px;z-index:60;display:none;flex-direction:column;align-items:flex-end;gap:10px}
-.fab a,.fab button{display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;box-shadow:0 8px 24px rgba(15,23,42,.18)}
-.fab .zalo{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;background:var(--gold);color:#fff}
-.fab .zalo b{font:800 12px/1 var(--f-head)}
-.fab .call,.fab .bot{width:48px;height:48px;border-radius:50%;justify-content:center;background:var(--white);color:var(--navy)}
-.fab .bot{border:1.5px dashed var(--gold);box-shadow:none;background:rgba(255,255,255,.9);color:var(--gold-ink)}
-.fab svg{width:20px;height:20px}
+/* Nút liên hệ nổi (1 nút, bấm mở Gọi điện và Zalo): chỉ hiện trên điện thoại (mobile.css) */
+.fab{position:fixed;right:14px;z-index:60;display:none;flex-direction:column;align-items:flex-end;gap:10px}
+.fab-btn{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:var(--gold);color:#fff;cursor:pointer;box-shadow:0 8px 24px rgba(15,23,42,.18)}
+.fab-btn svg{width:23px;height:23px}
+.fab-btn[aria-expanded="true"]{background:var(--navy)}
+.fab-menu{display:grid;gap:4px;padding:6px;border-radius:16px;background:var(--white);box-shadow:0 12px 32px rgba(15,23,42,.22)}
+.fab-menu a{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px 0 10px;border-radius:11px;font:700 14.5px/1 var(--f-head);color:var(--navy)}
+.fab-menu svg,.fab-menu b{flex:none;width:28px;height:28px;border-radius:50%;box-sizing:border-box}
+.fab-menu svg{padding:5px;background:var(--gold-tint);color:var(--gold-ink)}
+.fab-menu b{display:grid;place-items:center;background:var(--gold);color:#fff;font:800 9px/1 var(--f-head)}
+/* Báo đã chép tin nhắn khi bấm nút Zalo (scripts/zalo-nhan.ts) */
+.zalo-bao{position:fixed;left:50%;bottom:28px;z-index:200;width:max-content;max-width:calc(100vw - 32px);padding:13px 18px;border-radius:14px;background:var(--navy);color:#fff;font:600 14.5px/1.45 var(--f-body);text-align:center;box-shadow:0 12px 32px rgba(15,23,42,.3);opacity:0;visibility:hidden;transform:translate(-50%,10px);transition:opacity .2s,transform .2s,visibility .2s}
+.zalo-bao.hien{opacity:1;visibility:visible;transform:translate(-50%,0)}
 
 /* ===== Thanh tab dưới cho điện thoại ===== */
 .tabbar{display:none}

@@ -32,10 +32,10 @@
   .tb-sheet .ico{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#FBF5E6;color:var(--gold)}
   .tb-sheet .ico svg{width:19px;height:19px;color:var(--gold)}
   .tb-sheet b{display:block;font:700 15px/1.25 var(--f-head);white-space:normal}
-  .fab{display:flex;right:14px;bottom:94px} /* chừa chỗ cho hàng bản quyền cuối chân trang */
+  .fab{display:flex;bottom:94px} /* chừa chỗ cho hàng bản quyền cuối chân trang */
+  .zalo-bao{bottom:96px}
   .fab{transition:transform .2s,opacity .2s}
   .fab.an{transform:translateX(72px);opacity:0;pointer-events:none}
-  .fab .zalo{width:44px;height:44px}
   .ftr{margin-top:20px;padding:22px 0 calc(88px + env(safe-area-inset-bottom,0px))} /* chừa thanh tab nổi và phần nhà vàng nhô lên */
   .ftr-main{grid-template-columns:minmax(0,1fr);gap:18px}
   .ftr-contact-inline{display:none}
@@ -111,8 +111,6 @@
   .kit .type-row{grid-template-columns:1fr;gap:6px}
   .tool-head img{display:none}
   .rail .card{padding:18px}
-  .fab .bot{display:none}
-  .fab .call{display:flex;width:44px;height:44px}
   input[type=range]{height:44px}
   input[type=range]::-webkit-slider-thumb{width:28px;height:28px;margin-top:-11px}
   .pill{height:40px}

@@ -7,7 +7,7 @@ import Icon from '@/components/chung/Icon.astro';
 import { routes } from '@/lib/routes';
 import { links } from '@/lib/site';
 import { getCollection } from 'astro:content';
-import { getDuAnDanhGia } from '@/lib/data';
+import { getDuAnDanhGia, giaThueThat } from '@/lib/data';
 import { STATUS_LABEL, KET_LUAN_LABEL } from '@/lib/labels';
 import './_tk.css';
 
@@ -42,6 +42,7 @@ const projects = rawProjects
       .filter((a) => (typeof a.data.duAn === 'string' ? a.data.duAn : a.data.duAn.id) === d.slug)
       .map((a) => ({ slug: a.data.slug, title: a.data.title, lede: a.data.lede }));
     const coverImg = d.gallery.find((g) => g.image && g.image.trim().length > 0)?.image ?? '';
+    const thue = giaThueThat(p);
 
     return {
       slug: d.slug,
@@ -64,7 +65,7 @@ const projects = rawProjects
       serviceFee: d.serviceFee ?? null,
       commuteMinutes: d.commuteMinutes ?? null,
       sampleUnitPrice: d.sampleUnitPrice ?? null,
-      rentPerMonth: d.rentPerMonth ?? null,
+      thue: thue && { giua: thue.giua, chu: `${thue.tu.toLocaleString('vi-VN')}${thue.den > thue.tu ? `–${thue.den.toLocaleString('vi-VN')}` : ''} tr/tháng`, nguon: [thue.nguon, thue.ngay && fmtDate(thue.ngay)].filter(Boolean).join(', ') },
       pros: d.pros,
       cons: d.cons,
       progress: d.progress,
@@ -140,7 +141,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 
         <div class="ig" style="gap:6px">
           <label class="lab" for="qa-proj-sel" style="font-size:13px">Đổi dự án</label>
-          <select class="tk-sel" id="qa-proj-sel">
+          <select class="tk-sel" id="qa-proj-sel" data-zalo-du-an>
             {projects.map((p) => (
               <option value={p.slug}>{p.name} ({p.district})</option>
             ))}
@@ -289,7 +290,7 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     serviceFee: number | null;
     commuteMinutes: number | null;
     sampleUnitPrice: number | null;
-    rentPerMonth: number | null;
+    thue: { giua: number; chu: string; nguon: string } | null;
     pros: string[];
     cons: string[];
     progress: ProgressItem[];
@@ -438,12 +439,12 @@ const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
     }
 
     if (q.includes('thue') || q.includes('dong tien') || q.includes('loi suat')) {
-      if (p.rentPerMonth != null) {
+      if (p.thue) {
         const basisTy = p.sampleUnitPrice ?? p.priceFrom;
-        const yld = basisTy > 0 ? ((p.rentPerMonth * 12) / (basisTy * 1000)) * 100 : null;
+        const yld = basisTy > 0 ? ((p.thue.giua * 12) / (basisTy * 1000)) * 100 : null;
         return {
           role: 'ai',
-          html: `Giá thuê tham khảo trên hồ sơ: <b>${fmtVN(p.rentPerMonth, 0)} tr/tháng</b>${yld != null ? `, tương đương tỷ suất gộp khoảng <b>${fmtVN(yld)}%/năm</b> (tính trên giá căn tham khảo ${fmtVN(basisTy)} tỷ)` : ''}. Điểm cửa Dòng tiền: <b>${p.gates.dongTien}/5</b>.`,
+          html: `Giá thuê tham khảo trên hồ sơ: <b>${p.thue.chu}</b>${p.thue.nguon ? ` (nguồn: ${esc(p.thue.nguon)})` : ''}${yld != null ? `, tương đương tỷ suất gộp khoảng <b>${fmtVN(yld)}%/năm</b> (tính trên giá căn tham khảo ${fmtVN(basisTy)} tỷ)` : ''}. Điểm cửa Dòng tiền: <b>${p.gates.dongTien}/5</b>.`,
           source: `Hồ sơ dự án ${p.name} · Dòng tiền cho thuê · cập nhật ${p.updated}${p.sample ? ' (số liệu mẫu)' : ''}`,
           link: { label: 'Mở máy tính Tính dòng tiền', href: '/kho-cong-cu/tinh-dong-tien/' },
         };

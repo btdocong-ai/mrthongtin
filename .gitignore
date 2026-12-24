@@ -25,6 +25,7 @@ _handoff/
 
 # Danh sách số liệu cần xác minh (chỉ giữ trên máy)
 /so-lieu-can-xac-minh.md
+/anh-du-an-can-bo-sung.md
 
 # Cấu hình máy cục bộ của Claude Code
 .claude/settings.local.json

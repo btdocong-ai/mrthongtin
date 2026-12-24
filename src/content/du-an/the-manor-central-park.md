@@ -40,8 +40,7 @@ verdict:
 infra:
   - vanh-dai-3-5
   - cau-ngoc-hoi
-compare:
-  - sola-park-smart-city
+compare: []
 updated: 2026-12-20
 sample: true
 pros:

@@ -6,7 +6,7 @@
 import '@/styles/project-module.css';
 import { routes, type KhuSlug } from '@/lib/routes';
 import { links, settings } from '@/lib/site';
-import { unitRow, projectCashflow, type DuAn, type HaTang, type KhuVuc, type BaiPhanTich } from '@/lib/data';
+import { unitRow, projectCashflow, giaThueThat, UOC_TINH_CHUNG, type DuAn, type HaTang, type KhuVuc, type BaiPhanTich } from '@/lib/data';
 import { HA_TANG_STATUS } from '@/lib/labels';
 import { fmtNum, fmtTr } from '@/lib/cashflow';
 import { laChuyenNhuong, boUuDai } from '@/lib/uu-dai';
@@ -47,9 +47,30 @@ const othersText =
 /** Dự án đang xem có căn hộ hay chỉ có thấp tầng (khi đó không hỏi "loại căn hộ") */
 const coCanHo = UNIT_TYPE_DEFS.some((u) => m.unitPrices[u.key] !== '—');
 /** Đủ căn mẫu hoặc giá thuê thật mới tính dòng tiền, thiếu thì ghi "Đang cập nhật" */
-const coDongTien = rows.length > 0 || d.rentPerMonth != null;
+const thueThat = giaThueThat(project);
+const coDongTien = rows.length > 0 || thueThat != null;
 const gd = settings.cashflow;
 const colCountClass = initialCompare.length === 2 ? 'is-2col' : '';
+/** Bảng so sánh: dòng mà mọi cột đều trống ("—", "Chưa chấm") thì bỏ. Danh sách dòng phải khớp `metrics` trong script bên dưới */
+const TRONG = ['', '—', 'Chưa chấm'];
+const dongSoSanh = [
+  { nhan: 'Vị trí', o: initialCompare.map((x) => x.location) },
+  { nhan: 'Giá từ', o: initialCompare.map((x) => x.priceFrom) },
+  { nhan: 'Đơn giá căn hộ/m²', o: initialCompare.map((x) => x.aptPrice) },
+  { nhan: 'Đơn giá thấp tầng/m²', o: initialCompare.map((x) => x.lowPrice) },
+  { nhan: `Tổng tiền căn ${defaultUnitDef.label}`, o: initialCompare.map((x) => x.units[m.defaultUnitKey] || '—'), canHo: true },
+  { nhan: 'Phí dịch vụ/m²/tháng', o: initialCompare.map((x) => x.serviceFee) },
+  { nhan: 'Đến phố cổ giờ cao điểm', o: initialCompare.map((x) => x.oldQuarter) },
+  { nhan: 'Ba cửa (pháp lý · hạ tầng · dòng tiền)', o: initialCompare.map((x) => x.threeDoors) },
+].filter((r) => r.o.some((v) => !TRONG.includes(v)));
+/** Ô số liệu đầu tab: ô chỉ có "—" thì bỏ, ô thiếu số chính nhưng có dòng diễn giải thì vẫn giữ dòng đó */
+const oChinh = [
+  { nhan: 'Quy mô', so: m.scaleMain, phu: m.scaleSub === 'Đang cập nhật' ? '' : m.scaleSub, kieu: '' },
+  { nhan: 'Mật độ xây dựng', so: m.densityValue, phu: m.densityValue === '—' ? '' : m.densitySub, kieu: 'is-emerald' },
+  { nhan: 'Đơn giá tham chiếu', so: m.unitPriceMain, phu: m.unitPriceSub === 'Đang cập nhật' ? '' : m.unitPriceSub, kieu: 'is-gold' },
+  { nhan: 'Trạng thái bán', so: m.statusMain, phu: m.statusSub, kieu: '' },
+].map((x) => ({ ...x, so: x.so === '—' ? '' : x.so, phu: x.phu === '—' ? '' : x.phu })).filter((x) => x.so || x.phu);
+const coXuHuong = m.historyBadge !== 'Đang cập nhật xu hướng';
 const initPayload = {
   currentSlug: d.slug,
   currentName: d.name,
@@ -69,12 +90,12 @@ const initPayload = {
   <div class="pm-tabs-wrap">
     <div class="pm-tabs-bar">
       <nav class="pm-tabs-nav" role="tablist" aria-label="Thông tin chi tiết dự án">
-        <button type="button" role="tab" aria-selected="false" data-pm-tab="overview" class="pm-tab-btn">
+        <button type="button" role="tab" aria-selected="true" data-pm-tab="overview" class="pm-tab-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></svg>
           <span>Tổng quan và Pháp lý</span>
         </button>
 
-        <button type="button" role="tab" aria-selected="true" data-pm-tab="pricing" class="pm-tab-btn">
+        <button type="button" role="tab" aria-selected="false" data-pm-tab="pricing" class="pm-tab-btn">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
           <span>Bảng giá và Dòng tiền</span>
         </button>
@@ -98,38 +119,22 @@ const initPayload = {
   </div>
 
   <!-- ===================================================================== -->
-  <!-- TAB 1: TỔNG QUAN VÀ PHÁP LÝ                                           -->
+  <!-- TAB 1: TỔNG QUAN VÀ PHÁP LÝ (MỞ SẴN)                                  -->
   <!-- ===================================================================== -->
-  <section id="tong-quan" data-pm-panel="overview" class="pm-panel" hidden>
+  <section id="tong-quan" data-pm-panel="overview" class="pm-panel">
     <!-- 4 KPI Bento Row -->
-    <div class="pm-kpi-grid">
-      <div class="pm-kpi">
-        <div class="pm-kpi-label">Quy mô</div>
-        <div class="pm-kpi-val">{m.scaleMain}</div>
-        <div class="pm-kpi-sub">{m.scaleSub}</div>
-      </div>
-
-      <div class="pm-kpi is-emerald">
-        <div class="pm-kpi-label">Mật độ xây dựng</div>
-        <div class="pm-kpi-val">{m.densityValue}</div>
-        <div class="pm-kpi-sub">{m.densitySub}</div>
-      </div>
-
-      <div class="pm-kpi is-gold">
-        <div class="pm-kpi-label">Đơn giá tham chiếu</div>
-        <div class="pm-kpi-val">{m.unitPriceMain}</div>
-        <div class="pm-kpi-sub">{m.unitPriceSub}</div>
-      </div>
-
-      <div class="pm-kpi">
-        <div class="pm-kpi-label">Trạng thái bán</div>
-        <div class="pm-kpi-val">{m.statusMain}</div>
-        <div class="pm-kpi-sub">{m.statusSub}</div>
-      </div>
+    <div class:list={['pm-kpi-grid', `n${oChinh.length}`]}>
+      {oChinh.map((x) => (
+        <div class:list={['pm-kpi', x.kieu]}>
+          <div class="pm-kpi-label">{x.nhan}</div>
+          {x.so && <div class="pm-kpi-val">{x.so}</div>}
+          {x.phu && <div class="pm-kpi-sub">{x.phu}</div>}
+        </div>
+      ))}
     </div>
 
     <!-- Cơ cấu diện tích & Tổng tiền dự kiến -->
-    <div class="pm-card">
+    {m.productCards.length > 0 && <div class="pm-card">
       <div class="pm-card-head">
         <div>
           <div class="pm-eyebrow-plain">Cơ cấu sản phẩm</div>
@@ -143,26 +148,26 @@ const initPayload = {
           <div class:list={['pm-unit-card', { 'is-hl': card.highlight }]}>
             <div class="pm-unit-top">
               <span class="pm-unit-type">{card.label}</span>
-              <span class="pm-unit-area">{card.areaBadge}</span>
+              {card.areaBadge !== '—' && <span class="pm-unit-area">{card.areaBadge}</span>}
             </div>
             <div class="pm-unit-price">{card.priceText}</div>
             <div class="pm-unit-note">{card.note}</div>
           </div>
         ))}
       </div>
-    </div>
+    </div>}
 
     <!-- Biến động giá & Xu hướng hiện tại -->
-    <div class="pm-card">
+    {(m.historyNodes.length > 0 || coXuHuong) && <div class="pm-card">
       <div class="pm-card-head">
         <div>
           <div class="pm-eyebrow-plain">Diễn biến thị trường (2–5 năm)</div>
           <h2 class="pm-h2" style="margin-top:4px">Biến động giá &amp; Xu hướng hiện tại</h2>
         </div>
-        <span class="pm-pill-amber">{m.historyBadge}</span>
+        {coXuHuong && <span class="pm-pill-amber">{m.historyBadge}</span>}
       </div>
 
-      {m.historyNodes.length > 0 ? (
+      {m.historyNodes.length > 0 && (
         <div class="pm-trend-box">
           {m.historyNodes.map((node, idx) => (
             <>
@@ -179,23 +184,21 @@ const initPayload = {
             </>
           ))}
         </div>
-      ) : (
-        <p class="pm-body-text">—</p>
       )}
-    </div>
+    </div>}
 
     <!-- 2 cột Tiện ích nổi bật & Môi trường sống / Ban quản lý -->
-    <div class="pm-two-col">
-      <div class="pm-card">
+    <div class:list={['pm-two-col', { n1: !m.amenitiesText && !m.connectivityText }]}>
+      {(m.amenitiesText || m.connectivityText) && <div class="pm-card">
         <div class="pm-eyebrow-plain">Tiện ích nổi bật</div>
         <h3 class="pm-living-title">Hệ tiện ích &amp; Không gian</h3>
-        <p class="pm-body-text">{m.amenitiesText || '—'}</p>
+        {m.amenitiesText && <p class="pm-body-text">{m.amenitiesText}</p>}
         {m.connectivityText && (
           <div class="pm-meta-strip">
             <div><b>Kết nối đi lại:</b> {m.connectivityText}</div>
           </div>
         )}
-      </div>
+      </div>}
 
       <div class="pm-card">
         <div class="pm-eyebrow-plain">Môi trường sống &amp; Quản lý</div>
@@ -204,7 +207,7 @@ const initPayload = {
           {m.livingText && (
             <li><span class="pm-dot"></span><span>{m.livingText}</span></li>
           )}
-          <li><span class="pm-dot"></span><span><b>Ban quản lý &amp; Phí dịch vụ:</b> {m.managementText || '—'}</span></li>
+          {m.managementText && <li><span class="pm-dot"></span><span><b>Ban quản lý &amp; Phí dịch vụ:</b> {m.managementText}</span></li>}
           <li><span class="pm-dot"></span><span><b>Pháp lý:</b> {m.legalText}</span></li>
           <li><span class="pm-dot"></span><span><b>Mốc bàn giao:</b> {m.handoverText}</span></li>
         </ul>
@@ -213,13 +216,13 @@ const initPayload = {
   </section>
 
   <!-- ===================================================================== -->
-  <!-- TAB 2: BẢNG GIÁ VÀ DÒNG TIỀN (DEFAULT ACTIVE)                         -->
+  <!-- TAB 2: BẢNG GIÁ VÀ DÒNG TIỀN                                          -->
   <!-- ===================================================================== -->
-  <section id="bang-gia" data-pm-panel="pricing" class="pm-panel">
+  <section id="bang-gia" data-pm-panel="pricing" class="pm-panel" hidden>
     <!-- Top 3-column summary strip -->
     <div class="pm-summary-card">
-      <div class="pm-summary-grid">
-        <div class="pm-summary-item">
+      <div class:list={['pm-summary-grid', { n2: m.unitPriceMain === '—' }]}>
+        {m.unitPriceMain !== '—' && <div class="pm-summary-item">
           <div class="pm-summary-ico is-gold" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
           </div>
@@ -227,7 +230,7 @@ const initPayload = {
             <div class="pm-summary-label">Đơn giá tham chiếu</div>
             <div class="pm-summary-val is-gold">{m.unitPriceMain}</div>
           </div>
-        </div>
+        </div>}
 
         <div class="pm-summary-item">
           <div class="pm-summary-ico is-navy" aria-hidden="true">
@@ -267,6 +270,7 @@ const initPayload = {
               <button
                 type="button"
                 data-pm-unit-btn={u.key}
+                hidden={initialCompare.every((x) => x.units[u.key] === '—')}
                 class:list={['pm-unit-pill', { 'is-active': u.key === m.defaultUnitKey }]}
               >
                 {u.label}
@@ -288,54 +292,12 @@ const initPayload = {
             </tr>
           </thead>
           <tbody data-pm-compare-tbody>
-            <tr>
-              <td>Vị trí</td>
-              {initialCompare.map((proj, idx) => (
-                <td class:list={{ 'is-hl': idx === 0 }}>{proj.location}</td>
-              ))}
-            </tr>
-            <tr>
-              <td>Giá từ</td>
-              {initialCompare.map((proj, idx) => (
-                <td class:list={{ 'is-hl': idx === 0 }}>{proj.priceFrom}</td>
-              ))}
-            </tr>
-            <tr>
-              <td>Đơn giá căn hộ/m²</td>
-              {initialCompare.map((proj, idx) => (
-                <td class:list={{ 'is-hl': idx === 0 }}>{proj.aptPrice}</td>
-              ))}
-            </tr>
-            <tr>
-              <td>Đơn giá thấp tầng/m²</td>
-              {initialCompare.map((proj, idx) => (
-                <td class:list={{ 'is-hl': idx === 0 }}>{proj.lowPrice}</td>
-              ))}
-            </tr>
-            <tr>
-              <td>Tổng tiền căn {defaultUnitDef.label}</td>
-              {initialCompare.map((proj, idx) => (
-                <td class:list={['is-unit-val', { 'is-hl': idx === 0 }]}>{proj.units[m.defaultUnitKey] || '—'}</td>
-              ))}
-            </tr>
-            <tr>
-              <td>Phí dịch vụ/m²/tháng</td>
-              {initialCompare.map((proj, idx) => (
-                <td class:list={{ 'is-hl': idx === 0 }}>{proj.serviceFee}</td>
-              ))}
-            </tr>
-            <tr>
-              <td>Đến phố cổ giờ cao điểm</td>
-              {initialCompare.map((proj, idx) => (
-                <td class:list={{ 'is-hl': idx === 0 }}>{proj.oldQuarter}</td>
-              ))}
-            </tr>
-            <tr>
-              <td>Ba cửa (pháp lý · hạ tầng · dòng tiền)</td>
-              {initialCompare.map((proj, idx) => (
-                <td class:list={{ 'is-hl': idx === 0 }}>{proj.threeDoors}</td>
-              ))}
-            </tr>
+            {dongSoSanh.map((r) => (
+              <tr>
+                <td>{r.nhan}</td>
+                {r.o.map((v, idx) => <td class:list={{ 'is-unit-val': r.canHo, 'is-hl': idx === 0 }}>{v}</td>)}
+              </tr>
+            ))}
           </tbody>
         </table>
       </div>
@@ -351,70 +313,14 @@ const initPayload = {
           ))}
         </div>
         <div data-pm-cm-body>
-          <div class="pm-cm-row">
-            <div class="pm-cm-label">Vị trí</div>
-            <div class:list={['pm-cm-vals', colCountClass]}>
-              {initialCompare.map((proj, idx) => (
-                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.location}</div>
-              ))}
+          {dongSoSanh.map((r) => (
+            <div class="pm-cm-row">
+              <div class="pm-cm-label">{r.nhan}</div>
+              <div class:list={['pm-cm-vals', colCountClass]}>
+                {r.o.map((v, idx) => <div class:list={['pm-cm-val-cell', { 'is-unit': r.canHo, 'is-hl': idx === 0 }]}>{v}</div>)}
+              </div>
             </div>
-          </div>
-          <div class="pm-cm-row">
-            <div class="pm-cm-label">Giá từ</div>
-            <div class:list={['pm-cm-vals', colCountClass]}>
-              {initialCompare.map((proj, idx) => (
-                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.priceFrom}</div>
-              ))}
-            </div>
-          </div>
-          <div class="pm-cm-row">
-            <div class="pm-cm-label">Đơn giá căn hộ/m²</div>
-            <div class:list={['pm-cm-vals', colCountClass]}>
-              {initialCompare.map((proj, idx) => (
-                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.aptPrice}</div>
-              ))}
-            </div>
-          </div>
-          <div class="pm-cm-row">
-            <div class="pm-cm-label">Đơn giá thấp tầng/m²</div>
-            <div class:list={['pm-cm-vals', colCountClass]}>
-              {initialCompare.map((proj, idx) => (
-                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.lowPrice}</div>
-              ))}
-            </div>
-          </div>
-          <div class="pm-cm-row">
-            <div class="pm-cm-label">Tổng tiền căn {defaultUnitDef.label}</div>
-            <div class:list={['pm-cm-vals', colCountClass]}>
-              {initialCompare.map((proj, idx) => (
-                <div class:list={['pm-cm-val-cell', 'is-unit', { 'is-hl': idx === 0 }]}>{proj.units[m.defaultUnitKey] || '—'}</div>
-              ))}
-            </div>
-          </div>
-          <div class="pm-cm-row">
-            <div class="pm-cm-label">Phí dịch vụ/m²/tháng</div>
-            <div class:list={['pm-cm-vals', colCountClass]}>
-              {initialCompare.map((proj, idx) => (
-                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.serviceFee}</div>
-              ))}
-            </div>
-          </div>
-          <div class="pm-cm-row">
-            <div class="pm-cm-label">Đến phố cổ giờ cao điểm</div>
-            <div class:list={['pm-cm-vals', colCountClass]}>
-              {initialCompare.map((proj, idx) => (
-                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.oldQuarter}</div>
-              ))}
-            </div>
-          </div>
-          <div class="pm-cm-row">
-            <div class="pm-cm-label">Ba cửa (pháp lý · hạ tầng · dòng tiền)</div>
-            <div class:list={['pm-cm-vals', colCountClass]}>
-              {initialCompare.map((proj, idx) => (
-                <div class:list={['pm-cm-val-cell', { 'is-hl': idx === 0 }]}>{proj.threeDoors}</div>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 
@@ -452,7 +358,7 @@ const initPayload = {
           </div>
         )}
         {rows.length > 0 && <p class="pm-src">Căn mẫu lấy ở giữa khoảng diện tích và tổng tiền tham chiếu của dự án. Trả mỗi tháng tính khi vay 70% trong {gd.soNam} năm, lãi {fmtNum(gd.laiNhanh)}%/năm, trả đều.</p>}
-        <p class="pm-src"><b>Căn mẫu {fmtNum(cf65.gia, 2)} tỷ, thuê {fmtNum(cf65.thue)} tr/tháng{cf65.uocTinh && ' (ước tính)'}</b></p>
+        <p class="pm-src"><b>Căn mẫu {fmtNum(cf65.gia, 2)} tỷ, thuê {fmtNum(cf65.thue)} tr/tháng{cf65.uocTinh && ` (${UOC_TINH_CHUNG})`}</b></p>
         {(
           <div class="pm-sub-table-wrap">
             <table class="tbl">
@@ -466,13 +372,13 @@ const initPayload = {
           </div>
         )}
         <p class="pm-src">
-          {cf65.uocTinh
-            ? `Giá thuê thật đang cập nhật. Tạm ước tính theo tỷ suất ${fmtNum(gd.tySuatThue)}%/năm, trung bình Hà Nội.`
-            : `Giá thuê: ${d.rentSource || 'nguồn đang cập nhật'}${d.rentDate ? `, ngày ${d.rentDate.toLocaleDateString('vi-VN')}` : ''}.`}
+          {thueThat
+            ? `Giá thuê thật ${fmtNum(thueThat.tu)}${thueThat.den > thueThat.tu ? `–${fmtNum(thueThat.den)}` : ''} tr/tháng${thueThat.den > thueThat.tu ? ', tính theo mức giữa' : ''}. Nguồn: ${thueThat.nguon || 'đang cập nhật'}${thueThat.ngay ? `, ngày ${thueThat.ngay.toLocaleDateString('vi-VN')}` : ''}.`
+            : `Chưa có giá thuê thật của dự án. Tiền thuê là ${UOC_TINH_CHUNG.toLowerCase()}, trung bình Hà Nội.`}
           {' '}Lãi {fmtNum(gd.laiNhanh)}%/năm, {gd.soNam} năm, {CACH_TRA_LABEL['nien-kim']}.
         </p>
         <div class="pm-cta-row" style="margin-top:14px">
-          <a class="pm-btn pm-btn-outline" href={d.rentPerMonth && cf50.gia ? routes.tinhDongTien({ gia: cf50.gia, tyLeVay: 50, tienThue: cf50.thue, cachTra: 'nien-kim', lai: settings.cashflow.laiNhanh, soNam: settings.cashflow.soNam }) : routes.tinhDongTien()}>Mở công cụ tính dòng tiền đầy đủ</a>
+          <a class="pm-btn pm-btn-outline" href={thueThat && cf50.gia ? routes.tinhDongTien({ gia: cf50.gia, tyLeVay: 50, tienThue: cf50.thue, cachTra: 'nien-kim', lai: settings.cashflow.laiNhanh, soNam: settings.cashflow.soNam }) : routes.tinhDongTien()}>Mở công cụ tính dòng tiền đầy đủ</a>
         </div>
       </div>
     ) : d.gates ? (
@@ -951,20 +857,22 @@ const initPayload = {
 
     tabBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const tabId = btn.dataset.pmTab || 'pricing';
+        const tabId = btn.dataset.pmTab || 'overview';
         switchTab(tabId, true);
         const panel = root.querySelector<HTMLElement>(`[data-pm-panel="${tabId}"]`);
         if (panel?.id) history.replaceState(null, '', `#${panel.id}`);
       });
     });
 
-    // External jump links (e.g. #so-sanh, #nhan-dinh)
-    if (window.location.hash && HASH_TO_TAB[window.location.hash]) {
-      switchTab(HASH_TO_TAB[window.location.hash], true);
-      if (window.location.hash === '#so-sanh') {
-        requestAnimationFrame(() => document.getElementById('so-sanh')?.scrollIntoView({ behavior: 'smooth' }));
-      }
-    }
+    // Link có #tab (từ trang khác hoặc trong trang): mở đúng tab rồi cuộn tới
+    const moTheoLink = () => {
+      const tab = HASH_TO_TAB[window.location.hash];
+      if (!tab) return;
+      switchTab(tab, true);
+      requestAnimationFrame(() => document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }));
+    };
+    moTheoLink();
+    window.addEventListener('hashchange', moTheoLink);
     document.querySelectorAll<HTMLAnchorElement>('a[href="#so-sanh"]').forEach((a) => {
       a.addEventListener('click', (e) => {
         e.preventDefault();
@@ -1000,6 +908,7 @@ const initPayload = {
       // Sync top unit pills
       root.querySelectorAll<HTMLButtonElement>('[data-pm-unit-btn]').forEach((btn) => {
         btn.classList.toggle('is-active', btn.dataset.pmUnitBtn === selectedUnitKey);
+        btn.hidden = activeProjects.every((p) => p.units[btn.dataset.pmUnitBtn as InitPayload['defaultUnitKey']] === '—');
       });
 
       const metrics: { label: string; key: keyof CompareProject | 'unitPrice'; isUnit?: boolean; isProsCons?: boolean }[] = [
@@ -1011,7 +920,7 @@ const initPayload = {
         { label: 'Phí dịch vụ/m²/tháng', key: 'serviceFee' },
         { label: 'Đến phố cổ giờ cao điểm', key: 'oldQuarter' },
         { label: 'Ba cửa (pháp lý · hạ tầng · dòng tiền)', key: 'threeDoors' },
-      ];
+      ].filter((m) => activeProjects.some((p) => !['', '—', 'Chưa chấm'].includes(String((m.isUnit ? p.units[selectedUnitKey] : p[m.key as keyof CompareProject]) ?? '')))) as typeof metrics;
 
       // Desktop 4-col table
       const thead = root.querySelector<HTMLElement>('[data-pm-compare-thead]');

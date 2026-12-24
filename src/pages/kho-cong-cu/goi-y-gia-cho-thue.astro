@@ -6,7 +6,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Breadcrumb from '@/components/layout/Breadcrumb.astro';
 import Icon from '@/components/chung/Icon.astro';
 import { getCollection } from 'astro:content';
-import { getDuAnDanhGia } from '@/lib/data';
+import { getDuAnDanhGia, giaThueThat } from '@/lib/data';
 import { routes } from '@/lib/routes';
 import { links, settings } from '@/lib/site';
 import extraData from '@/data/cong-cu-gia.json';
@@ -34,7 +34,7 @@ const projectsPayload = allProjects.map((p) => {
   // Giá thuê căn 2PN: giá thật nếu có, không thì ước tính theo tỷ suất chung settings.cashflow.tySuatThue
   const kg = giaTheoLoai(p).canHo!;
   const gia2PN = p.data.sampleUnitPrice ?? ((kg.tu + kg.den) / 2) * 0.068;
-  const base2PN = Math.round((p.data.rentPerMonth ?? thueUocTinh(gia2PN, settings.cashflow.tySuatThue)) * 2) / 2;
+  const base2PN = Math.round((giaThueThat(p)?.giua ?? thueUocTinh(gia2PN, settings.cashflow.tySuatThue)) * 2) / 2;
   const meta = rentMap[slug];
   const tiLe = meta ? base2PN / meta.base2PN : 1;
   return {
@@ -78,7 +78,7 @@ const clientPayload = {
 
         <div class="ig">
           <div class="lab"><label for="rt-da">Dự án</label></div>
-          <select class="tk-sel" id="rt-da">
+          <select class="tk-sel" id="rt-da" data-zalo-du-an>
             {projectsPayload.map((p, idx) => (
               <option value={p.slug} selected={idx === 0}>{p.displayName}</option>
             ))}

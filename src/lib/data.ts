@@ -44,17 +44,27 @@ export async function resolveMany<C extends 'du-an' | 'ha-tang' | 'khu-vuc' | 'g
   return out.filter(Boolean) as CollectionEntry<C>[];
 }
 
+/** Giá thuê thật trong hồ sơ (triệu/tháng). `giua` là mức giữa khoảng, dùng để tính dòng tiền. Chưa có thì null. */
+export function giaThueThat(p: DuAn) {
+  const { rentFrom, rentTo, rentSource, rentDate } = p.data;
+  const tu = rentFrom ?? rentTo, den = rentTo ?? rentFrom;
+  return tu == null || den == null ? null : { tu, den, giua: (tu + den) / 2, nguon: rentSource, ngay: rentDate };
+}
+/** Nhãn cho mọi dòng tiền chưa có giá thuê thật */
+export const UOC_TINH_CHUNG = `Ước tính chung ${settings.cashflow.tySuatThue.toLocaleString('vi-VN')}%/năm`;
+
 /**
  * Dòng tiền căn mẫu của dự án ở 1 mức vay (trang dự án, bài phân tích, quiz trang chủ).
  * Dùng bộ tính 3.0 với đúng giả định của công cụ Tính dòng tiền đầy đủ (lãi nhanh cố định, trả đều).
- * Chưa có giá thuê thật (rentPerMonth) thì ước tính theo tỷ suất chung settings.cashflow.tySuatThue, `uocTinh` = true để giao diện ghi rõ.
+ * Có giá thuê thật (rentFrom, rentTo) thì dùng mức giữa. Chưa có thì ước tính theo tỷ suất chung settings.cashflow.tySuatThue, `uocTinh` = true để giao diện ghi rõ.
  * Đơn vị: tiền tháng TRIỆU, tienMat TRIỆU (vốn tự có, chưa gồm phí).
  */
 export function projectCashflow(p: DuAn, ltv: number) {
   const gia = p.data.sampleUnitPrice ?? p.data.priceFrom ?? 0;
   const c = settings.cashflow;
-  const uocTinh = p.data.rentPerMonth == null;
-  const thue = p.data.rentPerMonth ?? thueUocTinh(gia, c.tySuatThue);
+  const that = giaThueThat(p);
+  const uocTinh = !that;
+  const thue = that?.giua ?? thueUocTinh(gia, c.tySuatThue);
   const r = quickCashflow(c, gia, ltv, c.laiNhanh, c.soNam, thue);
   return { gia, thue, uocTinh, dongTien: r.dongTien, tra: r.tra, thueRong: r.thueRong, tienMat: gia * 1000 * (1 - ltv / 100), namDuong: r.namDuong };
 }

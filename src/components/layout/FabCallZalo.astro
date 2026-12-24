@@ -1,22 +1,57 @@
 ---
+/** Nút liên hệ nổi, chỉ hiện trên điện thoại: 1 nút, bấm mở ra Gọi điện và Zalo (anh chốt 24/12/2026).
+ *  Tự ẩn khi: cuộn xuống, tới chân trang, đang gõ, hoặc phía dưới nút là ô nhập số, thanh kéo, nút của bản đồ. */
 import Icon from '@/components/chung/Icon.astro';
 import { links } from '@/lib/site';
 const ext = links.isZaloExternal ? { target: '_blank', rel: 'noopener' } : {};
 ---
-<div class="fab" aria-label="Liên hệ nhanh">
-  <a class="call" href={links.tel} aria-label="Gọi điện"><Icon name="phone" /></a>
-  <a class="zalo" href={links.zalo} aria-label="Nhắn Zalo" data-zalo {...ext}><b>Zalo</b></a>
+<div class="fab" role="group" aria-label="Liên hệ nhanh">
+  <div class="fab-menu" id="fab-menu" hidden>
+    <a href={links.tel}><Icon name="phone" />Gọi điện</a>
+    <a href={links.zalo} data-zalo {...ext}><b>Zalo</b>Nhắn Zalo</a>
+  </div>
+  <button type="button" class="fab-btn" aria-expanded="false" aria-controls="fab-menu" aria-label="Liên hệ: gọi điện hoặc nhắn Zalo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z" /><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6" /></svg>
+  </button>
 </div>
 
 <script>
-  // Điện thoại: cuộn xuống thì ẩn để không đè lên nội dung, cuộn lên hoặc về đầu trang thì hiện lại. Đang ở chân trang thì ẩn để không đè lên các nút Khám phá
   const fab = document.querySelector<HTMLElement>('.fab');
-  const khamPha = document.querySelector<HTMLElement>('.ftr-explore');
-  let truoc = scrollY;
-  addEventListener('scroll', () => {
-    if (!fab || Math.abs(scrollY - truoc) < 8) return;
-    const oChanTrang = !!khamPha && khamPha.getBoundingClientRect().top < innerHeight - 80;
-    fab.classList.toggle('an', oChanTrang || (scrollY > truoc && scrollY > 120));
-    truoc = scrollY;
-  }, { passive: true });
+  if (fab) {
+    const nut = fab.querySelector<HTMLButtonElement>('.fab-btn')!;
+    const menu = fab.querySelector<HTMLElement>('.fab-menu')!;
+    const khamPha = document.querySelector<HTMLElement>('.ftr-explore');
+    const TRANH = 'input,select,textarea,.rmap-root button,.rmap-root .maplibregl-ctrl';
+    let truoc = scrollY, xuong = false, cho = 0;
+
+    const mo = (on: boolean) => { menu.hidden = !on; nut.setAttribute('aria-expanded', String(on)); };
+    /** Dò các điểm trong ô 56x56px chỗ đặt nút (tính từ mép màn hình nên vẫn đúng lúc nút đang trượt đi) */
+    const de = () => {
+      const cs = getComputedStyle(fab), phai = innerWidth - parseFloat(cs.right) + 4, duoi = innerHeight - parseFloat(cs.bottom) + 4;
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++)
+        if (document.elementsFromPoint(phai - i * 8, duoi - j * 8).some((e) => !fab.contains(e) && e.closest(TRANH))) return true;
+      return false;
+    };
+    const xet = () => {
+      cho = 0;
+      if (getComputedStyle(fab).display === 'none') return;
+      const an = !!document.activeElement?.matches('input:not([type=range]):not([type=checkbox]),textarea') ||
+        (!!khamPha && khamPha.getBoundingClientRect().top < innerHeight - 80) || (xuong && scrollY > 120) || de();
+      fab.classList.toggle('an', an);
+      if (an) mo(false);
+    };
+    const hen = () => { cho ||= requestAnimationFrame(xet); };
+
+    addEventListener('scroll', () => {
+      if (Math.abs(scrollY - truoc) >= 8) { xuong = scrollY > truoc; truoc = scrollY; }
+      hen();
+    }, { passive: true });
+    addEventListener('resize', hen);
+    document.addEventListener('focusin', hen);
+    document.addEventListener('focusout', hen);
+    new ResizeObserver(hen).observe(document.body); // nội dung dài ra, ngắn lại
+    nut.addEventListener('click', () => mo(menu.hidden));
+    document.addEventListener('click', (e) => { if (!(e.target as Element).closest?.('.fab-btn')) mo(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') mo(false); });
+  }
 </script>

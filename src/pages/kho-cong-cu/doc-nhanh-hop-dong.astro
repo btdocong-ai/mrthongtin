@@ -180,6 +180,7 @@ const TEN = 'Bảng kiểm hợp đồng mua bán';
     $('hd-proj-name').textContent = `Đang rà hợp đồng dự án: ${duAn.name}`;
     $('hd-proj-meta').textContent = [duAn.legal && `Pháp lý: ${duAn.legal}`, duAn.handover && `Bàn giao: ${duAn.handover}`].filter(Boolean).join(' · ');
     ($('hd-proj-link') as HTMLAnchorElement).href = `/tra-cuu-du-an/${duAn.slug}/`;
+    $('hd-proj').dataset.zaloDuAn = duAn.name;
     $('hd-proj').hidden = false;
     ($('sib-bk') as HTMLAnchorElement).href = `/kho-cong-cu/bang-kiem-dat-coc/?du-an=${encodeURIComponent(duAn.slug)}`;
   }

@@ -275,9 +275,10 @@ content:
       - { name: serviceFee, label: Phí dịch vụ (đồng/m²/tháng), type: number }
       - { name: commuteMinutes, label: Đến phố cổ giờ cao điểm (phút), type: number }
       - { name: sampleUnitPrice, label: Giá căn mẫu để tính dòng tiền (tỷ), type: number }
-      - { name: rentPerMonth, label: "Giá thuê THẬT căn mẫu (triệu/tháng), để trống thì web ước tính", type: number }
+      - { name: rentFrom, label: "Giá thuê THẬT căn mẫu, từ (triệu/tháng) · để trống = web ghi Ước tính chung", type: number }
+      - { name: rentTo, label: "Giá thuê THẬT căn mẫu, đến (triệu/tháng)", type: number }
       - { name: rentSource, label: Nguồn giá thuê, type: string }
-      - { name: rentDate, label: Ngày ghi nhận giá thuê, type: date }
+      - { name: rentDate, label: Ngày cập nhật giá thuê, type: date, options: { format: yyyy-MM-dd } }
       - name: giaCanHo
         label: Đơn giá CĂN HỘ (triệu/m²)
         type: object

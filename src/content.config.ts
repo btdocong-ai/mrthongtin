@@ -115,9 +115,10 @@ const duAn = defineCollection({
     serviceFee: z.number().optional(),
     commuteMinutes: z.number().optional(),
     sampleUnitPrice: z.number().optional(),
-    /** Giá thuê THẬT của căn mẫu. Để trống thì web ước tính theo tỷ suất chung và ghi rõ là ước tính */
-    rentPerMonth: z.number().optional(),
-    /** Nguồn và ngày của giá thuê, hiện cạnh con số */
+    /** Giá thuê THẬT của căn mẫu, từ – đến (triệu/tháng). Để trống thì web ghi "Ước tính chung" và không dùng dòng tiền để chấm */
+    rentFrom: z.number().positive().optional(),
+    rentTo: z.number().positive().optional(),
+    /** Nguồn và ngày cập nhật giá thuê, hiện cạnh con số */
     rentSource: str,
     rentDate: date.optional(),
     /** Đơn giá tr/m² tách riêng căn hộ và thấp tầng */

@@ -8,6 +8,7 @@ import mapDong from '@/data/maps/khu-dong.json';
 import mapTay from '@/data/maps/khu-tay.json';
 import mapNam from '@/data/maps/khu-nam.json';
 import mapBac from '@/data/maps/khu-bac.json';
+import { giaThueThat } from './data';
 import { cacLoaiCan, canTheoTam, giaTheoLoai } from './gia';
 import { defaultInputFromSettings, simulateCashflow } from './cashflow-v3';
 import { TAM_TIEN, tamTienOf } from './labels';
@@ -39,10 +40,12 @@ export async function kiemTraSoLieu() {
       const c = canTheoTam(p, t);
       if (c && tamTienOf(c.gia) !== t) loi.push(`${d.name}: căn gợi ý ${vn(c.gia)} tỷ không thuộc tầm "${t}".`);
     }
-    if (d.rentPerMonth != null) {
+    const thue = giaThueThat(p);
+    if (thue) {
+      if (thue.tu > thue.den) loi.push(`${d.name}: giá thuê từ ${vn(thue.tu)} tr lớn hơn đến ${vn(thue.den)} tr.`);
       if (!d.rentSource || !d.rentDate) nhac.push(`${d.name}: có giá thuê nhưng thiếu nguồn hoặc ngày.`);
-      const ty = d.sampleUnitPrice ? (d.rentPerMonth * 12) / (d.sampleUnitPrice * 10) : 0;
-      if (ty > 5) nhac.push(`${d.name}: giá thuê ${vn(d.rentPerMonth)} tr tương đương ${vn(ty)}%/năm, cao bất thường.`);
+      const ty = d.sampleUnitPrice ? (thue.giua * 12) / (d.sampleUnitPrice * 10) : 0;
+      if (ty > 5) nhac.push(`${d.name}: giá thuê ${vn(thue.giua)} tr tương đương ${vn(ty)}%/năm, cao bất thường.`);
     }
   }
 

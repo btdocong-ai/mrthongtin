@@ -10,7 +10,7 @@ import ProjectModule from '@/components/du-an/ProjectModule.astro';
 import { routes, type KhuSlug } from '@/lib/routes';
 import { links } from '@/lib/site';
 import { getDuAnList, getKhu, resolveMany, readingPathFor, getBaiPhanTichList, type DuAn } from '@/lib/data';
-import { STATUS_LABEL } from '@/lib/labels';
+import { STATUS_LABEL, isMien } from '@/lib/labels';
 import { fmtNum } from '@/lib/cashflow';
 import { seoProps, faqLd } from '@/lib/seo';
 import { giaChinh } from '@/lib/gia';
@@ -27,20 +27,19 @@ const infra = await resolveMany(d.infra);
 const all = await getDuAnList();
 const picked = await resolveMany(d.compare);
 
-// Chưa chọn dự án so sánh trong CMS thì tự lấy 2 dự án gần giá nhất, ưu tiên cùng loại hình & cùng khu
+// Chưa chọn dự án so sánh trong CMS thì tự lấy 2 dự án: cùng khu, cùng loại hình, giá gần nhất. Thiếu mới lấy khu khác (Hà Nội trước vùng miền)
 const giaDay = d.priceFrom;
-const coGia = all.filter((x) => x.id !== p.id && x.data.priceFrom != null);
-const cungLoai = coGia.filter((x) => x.data.types.some((t) => d.types.includes(t)));
+const loaiChinh = (x: DuAn) => (x.data.types.includes('Chung cư') ? 'can-ho' : 'thap-tang');
+const bac = (x: DuAn) =>
+  (loaiChinh(x) === loaiChinh(p) ? 0 : 10) +
+  (x.data.khu.id === d.khu.id ? 0 : isMien(x.data.khu.id) === isMien(d.khu.id) ? 1 : 2);
 const compare = picked.length
   ? picked.slice(0, 2)
   : giaDay == null
   ? []
-  : (cungLoai.length >= 2 ? cungLoai : coGia)
-      .sort((x, y) => {
-        const diff = Math.abs(x.data.priceFrom! - giaDay) - Math.abs(y.data.priceFrom! - giaDay);
-        if (diff !== 0) return diff;
-        return Number(x.data.khu.id !== d.khu.id) - Number(y.data.khu.id !== d.khu.id);
-      })
+  : all
+      .filter((x) => x.id !== p.id && x.data.priceFrom != null)
+      .sort((x, y) => bac(x) - bac(y) || Math.abs(x.data.priceFrom! - giaDay) - Math.abs(y.data.priceFrom! - giaDay))
       .slice(0, 2);
 
 const same = all
@@ -99,6 +98,13 @@ const faq = d.faq.length
 
 const moduleData = buildProjectModuleData(p);
 const initialCompare = [p, ...compare].map(toCompareDTO);
+/** 4 ô thông số dưới ảnh: ô nào chưa có số liệu thì ẩn */
+const thongSo = [
+  { icon: 'ruler', nhan: 'Tổng diện tích', so: d.area },
+  { icon: 'building', nhan: 'Mật độ xây dựng', so: d.density },
+  { icon: 'shield', nhan: 'Pháp lý', so: d.legal, vang: true },
+  d.handover ? { icon: 'calendar', nhan: 'Bàn giao', so: d.handover } : { icon: 'calendar', nhan: 'Quy mô', so: d.scale },
+].filter((x) => x.so && x.so !== '—') as { icon: 'ruler' | 'building' | 'shield' | 'calendar'; nhan: string; so: string; vang?: boolean }[];
 
 const seo = seoProps({
   title: `${d.name}: bảng giá, pháp lý, có nên mua?`,
@@ -111,7 +117,7 @@ const seo = seoProps({
 });
 ---
 <BaseLayout {...seo} jsonLd={faq.length ? [faqLd(faq)] : []} modifiedTime={d.updated}>
-  <div class="bg wrap page">
+  <div class="bg wrap page" data-zalo-du-an={d.name}>
     <Breadcrumb
       items={[
         { label: 'Trang chủ', href: routes.home() },
@@ -151,14 +157,11 @@ const seo = seoProps({
           </div>
         ))}
       </div>
-      <div class="spec">
-        <div class="bento"><span class="ico"><Icon name="ruler" /></span><div><span>Tổng diện tích</span><b>{d.area || '—'}</b></div></div>
-        <div class="bento"><span class="ico"><Icon name="building" /></span><div><span>Mật độ xây dựng</span><b>{d.density || '—'}</b></div></div>
-        <div class="bento"><span class="ico gold"><Icon name="shield" /></span><div><span>Pháp lý</span><b>{d.legal || '—'}</b></div></div>
-        {d.handover || !d.scale
-          ? <div class="bento"><span class="ico"><Icon name="calendar" /></span><div><span>Bàn giao</span><b>{d.handover || '—'}</b></div></div>
-          : <div class="bento"><span class="ico"><Icon name="calendar" /></span><div><span>Quy mô</span><b>{d.scale}</b></div></div>}
-      </div>
+      {thongSo.length > 0 && (
+        <div class:list={['spec', `n${thongSo.length}`]}>
+          {thongSo.map((x) => <div class="bento"><span class:list={['ico', { gold: x.vang }]}><Icon name={x.icon} /></span><div><span>{x.nhan}</span><b>{x.so}</b></div></div>)}
+        </div>
+      )}
     </div>
 
     {d.verdict && <ExpertVerdict id="nhan-dinh" quote={d.verdict.quote} conclusion={d.verdict.conclusion} updated={d.verdict.updated} />}
@@ -214,6 +217,12 @@ const seo = seoProps({
 </BaseLayout>
 
 <style>
+  @media (min-width: 761px) {
+    .v2h .spec.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .v2h .spec.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .v2h .spec.n1 { grid-template-columns: minmax(0, 1fr); }
+  }
+
   /* Bố cục 2 cột tối ưu cho trang chi tiết dự án: mở rộng cột chính lên ~900px, thu gọn sidebar 276px */
   .pd-layout {
     display: grid;

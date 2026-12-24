@@ -96,6 +96,11 @@
   box-shadow: var(--pm-shadow-sm);
 }
 
+.pm-panel,
+#so-sanh {
+  scroll-margin-top: 64px; /* chừa thanh tab dính, đầu trang đã chừa ở html */
+}
+
 .pm-panel {
   display: flex;
   flex-direction: column;
@@ -1755,6 +1760,17 @@
   height: 100%;
   background: var(--pm-gold);
   transition: width 0.25s ease;
+}
+
+/* Ẩn ô chưa có số liệu thì dàn các ô còn lại cho đầy hàng */
+.pm-two-col.n1 { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1025px) {
+  .pm-kpi-grid.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pm-kpi-grid.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pm-kpi-grid.n1 { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 641px) {
+  .pm-summary-grid.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 /* ===== RESPONSIVE ===== */
