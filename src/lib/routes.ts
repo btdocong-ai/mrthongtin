@@ -83,7 +83,7 @@ export const routes = {
     return '/kho-cong-cu/tinh-dong-tien/' + (s ? `?${s}` : '');
   },
   /** File hướng dẫn công cụ Tính dòng tiền (public/tai-lieu/) */
-  huongDanTinhDongTien: () => '/tai-lieu/huong-dan-tinh-dong-tien-v3.docx',
+  huongDanTinhDongTien: () => '/tai-lieu/huong-dan-tinh-dong-tien.pdf',
   heThongGiaoDien: () => '/he-thong-giao-dien/',
   veChungToi: () => '/ve-chung-toi/',
   mienTru: () => '/mien-tru-trach-nhiem/',
