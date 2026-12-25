@@ -212,7 +212,7 @@ const propIcon: Record<string, string> = {
 <script>
   import { dauPhay } from '@/scripts/dau-phay';
   import {
-    simulateCashflow, yearlyRows, calculateExitStrategy, compareEarlyDiscountVsHTLS, buildActionableSolutions, readResult, refMonthOf,
+    simulateCashflow, yearlyRows, calculateExitStrategy, compareEarlyDiscountVsHTLS, buildActionableSolutions, readResult, refMonthOf, earlyPositiveLabel,
     applyPropertyPreset, applyScenarioPreset, PROPERTY_PRESETS, SCENARIO_PRESETS,
     fmtTrV, fmtTyV, fmtMoneyV, fmtPctV,
     type CashflowInput, type ScenarioPresetId, type PropertyTypeId, type LumpSumPrepayment,
@@ -466,7 +466,10 @@ const propIcon: Record<string, string> = {
 
       // Bảng năm
       const fp = sim.firstPositiveYear;
-      out('npos').innerHTML = fp ? `<span class="chip-pos">Dương từ năm ${fp}</span>` : '<span class="chip-neg">Chưa dương</span>';
+      const early = sim.earlyPositive;
+      out('npos').innerHTML = fp
+        ? `<span class="chip-pos">Dương ${early ? 'ổn định ' : ''}từ năm ${fp}</span>`
+        : `<span class="chip-neg">${early ? `Chỉ dương ${earlyPositiveLabel(early)}` : 'Chưa dương'}</span>`;
       out('rows').innerHTML = rows
         .filter((y) => showAll || y.year <= 10 || y.year === fp)
         .map((y) => `<tr${y.year === fp ? ' class="hl"' : ''}><td>Năm ${y.year}</td><td>${fmtTyV(y.endBalance)}</td><td>${fmtTrV(y.principal)}</td><td>${fmtTrV(y.interest)}</td><td>${fmtTrV(y.netRent)}</td><td>${y.oneOff > 0 ? fmtMoneyV(-y.oneOff) : '–'}</td><td class="${y.totalNetCashflow >= 0 ? 'pos' : 'neg'}">${fmtMoneyV(y.totalNetCashflow, true)}</td><td class="${y.cumulative >= 0 ? 'pos' : 'neg'}">${fmtTyV(y.cumulative, true)}</td></tr>`)

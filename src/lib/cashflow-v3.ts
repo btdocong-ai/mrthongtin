@@ -5,7 +5,8 @@
  *
  * Khác đặc tả có chủ đích (sửa lỗi logic):
  * - firstPositiveYear chỉ xét năm có tháng đã cho thuê (m > handoverMonths). Đặc tả gốc trả về
- *   "năm 1" với kịch bản HTLS vì 24 tháng đầu dòng tiền = 0.
+ *   "năm 1" với kịch bản HTLS vì 24 tháng đầu dòng tiền = 0. Từ năm đó dòng tiền phải dương tới hết
+ *   kỳ vay (25/12/2026): dương lúc ưu đãi rồi âm lại thì không tính, xem earlyPositive.
  * - Năm thoát hàng không vượt quá thời hạn vay.
  */
 import { cashflow as GIA_DINH } from '@/data/settings.json';
@@ -156,10 +157,11 @@ export const SCENARIO_PRESETS: Record<
       handoverMonths: 0,
       fitoutAndLeaseUpMonths: 0,
       gracePeriodMonths: 0,
-      promoRate: 6.5,
-      promoMonths: 24,
-      floatingRate: 8.5,
-      buyFeeRate: 2.5,
+      // Cùng một nguồn với số lúc mới mở trang (settings.cashflow), bấm lại thẻ không đổi lãi
+      promoRate: GIA_DINH.laiUuDai,
+      promoMonths: GIA_DINH.thangUuDai,
+      floatingRate: GIA_DINH.laiThaNoi,
+      buyFeeRate: GIA_DINH.phiMua,
       maintenanceFundRate: 0,
       earlyPaymentDiscountPct: 0,
     },
@@ -215,10 +217,18 @@ export function applyPropertyPreset(input: CashflowInput, type: PropertyTypeId):
   };
 }
 
-/** Kịch bản chỉ ghi đè tham số cấu trúc giao dịch. */
+/**
+ * Kịch bản chỉ ghi đè tham số cấu trúc giao dịch.
+ * Rời kịch bản "Dự án đang xây" thì trả về cấu trúc nhà có sẵn (không chờ bàn giao, lãi thường, định giá theo
+ * loại hình), để "Đầu tư 5 năm" không giữ nhầm 24 tháng chờ và lãi 0%.
+ */
 export function applyScenarioPreset(input: CashflowInput, id: ScenarioPresetId): CashflowInput {
   const s = SCENARIO_PRESETS[id];
-  const next = { ...input, ...s.overrides, scenarioPreset: id };
+  const roiHtls: Partial<CashflowInput> =
+    input.scenarioPreset === 'primary_htls' && id !== 'primary_htls'
+      ? { ...SCENARIO_PRESETS.secondary_rent_now.overrides, bankValuationRatio: PROPERTY_PRESETS[input.propertyType].bankValuationRatio }
+      : {};
+  const next = { ...input, ...roiHtls, ...s.overrides, scenarioPreset: id };
   next.shockStartMonth = next.promoMonths + 1;
   return next;
 }
@@ -418,14 +428,20 @@ export function simulateCashflow(input: CashflowInput) {
   // 2. Các mốc quan trọng
   const firstRentMonth = monthlyRecords[Math.min(rentStartAfter, totalMonths - 1)];
   const postPromoMonth = monthlyRecords[Math.min(input.promoMonths, totalMonths - 1)];
-  const firstPositiveYear = (() => {
-    for (let y = 1; y <= years; y++) {
-      const ys = monthlyRecords.filter((r) => r.year === y);
-      if (!ys.some((r) => r.month > rentStartAfter)) continue; // chưa có tiền thuê thì không tính
-      const yearSum = ys.reduce((acc, cur) => acc + cur.operatingCashflow, 0);
-      if (yearSum >= 0) return y;
-    }
-    return null;
+  /** Các năm đã có tiền thuê, kèm dấu của dòng tiền năm */
+  const rentYears: { year: number; ok: boolean }[] = [];
+  for (let y = 1; y <= years; y++) {
+    const ys = monthlyRecords.filter((r) => r.year === y);
+    if (!ys.some((r) => r.month > rentStartAfter)) continue; // chưa có tiền thuê thì không tính
+    rentYears.push({ year: y, ok: ys.reduce((acc, cur) => acc + cur.operatingCashflow, 0) >= 0 });
+  }
+  const lastNegative = rentYears.map((r) => r.ok).lastIndexOf(false);
+  /** Năm đầu tiên dương và giữ dương tới hết kỳ vay */
+  const firstPositiveYear = rentYears[lastNegative + 1]?.year ?? null;
+  /** Dương ở những năm đầu (thường nhờ lãi ưu đãi) rồi âm trở lại */
+  const earlyPositive = (() => {
+    const firstNegative = rentYears.findIndex((r) => !r.ok);
+    return firstNegative > 0 ? { from: rentYears[0].year, to: rentYears[firstNegative - 1].year } : null;
   })();
   const cumulativeBreakEvenYear = (() => {
     let sawNegative = false;
@@ -458,6 +474,7 @@ export function simulateCashflow(input: CashflowInput) {
     firstRentMonth,
     postPromoMonth,
     firstPositiveYear,
+    earlyPositive,
     cumulativeBreakEvenYear,
     monthlyRecords,
   };
@@ -713,6 +730,10 @@ export function buildActionableSolutions(input: CashflowInput, sim: SimResult, e
   };
 }
 
+/** "2 năm đầu" hoặc "năm 3 đến năm 5": quãng dương sớm rồi âm trở lại */
+export const earlyPositiveLabel = (e: { from: number; to: number }) =>
+  e.from === 1 ? (e.to === 1 ? 'năm đầu' : `${e.to} năm đầu`) : e.from === e.to ? `năm ${e.from}` : `năm ${e.from} đến năm ${e.to}`;
+
 /* ===== Hộp "Tôi đọc kết quả": 4 gạch đầu dòng ===== */
 export function readResult(input: CashflowInput, sim: SimResult, exitStats: ExitResult): string[] {
   const ref = refMonthOf(input, sim);
@@ -754,7 +775,12 @@ export function readResult(input: CashflowInput, sim: SimResult, exitStats: Exit
   if (sim.maxCashBurn < 1e6) {
     out.push(`Dòng tiền luỹ kế không âm nên không phải bù tiền hằng tháng. Vẫn nên giữ Quỹ sinh tồn 6 tháng trống phòng ${fmtMoneyV(sim.survivalFund6Months)}.`);
   } else {
-    const pos = sim.firstPositiveYear ? `Trước khi chuyển dương từ năm ${sim.firstPositiveYear}` : 'Dòng tiền chưa chuyển dương trong kỳ vay';
+    const early = sim.earlyPositive;
+    const pos = early
+      ? `Dòng tiền chỉ dương ${earlyPositiveLabel(early)} rồi âm trở lại, ${sim.firstPositiveYear ? `đến năm ${sim.firstPositiveYear} mới dương ổn định` : 'chưa dương ổn định trong kỳ vay'}`
+      : sim.firstPositiveYear
+        ? `Trước khi chuyển dương từ năm ${sim.firstPositiveYear}`
+        : 'Dòng tiền chưa chuyển dương trong kỳ vay';
     const be = sim.cumulativeBreakEvenYear ? ` (và hoàn lỗ luỹ kế ở năm ${sim.cumulativeBreakEvenYear})` : '';
     out.push(
       `${pos}${be}, anh chị cần chuẩn bị sẵn Quỹ đệm bù dòng tiền ${fmtMoneyV(sim.maxCashBurn)} + Quỹ sinh tồn 6 tháng trống phòng ${fmtMoneyV(sim.survivalFund6Months)}.`,

@@ -5,7 +5,8 @@
       { "date": "2026-12-20", "base": "3.0.1", "note": "Bộ tính Dòng tiền 3.0 theo đặc tả anh chốt" },
       { "date": "2026-12-21", "features": 2, "note": "Hướng dẫn nhanh, file hướng dẫn tải về" },
       { "date": "2026-12-21", "fixes": 1, "note": "Sửa thanh Loại hình vỡ trên điện thoại (trùng class nút), làm lại 3 ô có icon; bỏ nhãn Bản 3.0 cũ" },
-      { "date": "2026-12-23", "features": 1, "fixes": 2, "note": "Cảnh báo năm phải chi lớn; sửa giá thuê mặc định quá cao và cách trả nợ về giả định chung, ô số dùng dấu phẩy" }
+      { "date": "2026-12-23", "features": 1, "fixes": 2, "note": "Cảnh báo năm phải chi lớn; sửa giá thuê mặc định quá cao và cách trả nợ về giả định chung, ô số dùng dấu phẩy" },
+      { "date": "2026-12-25", "fixes": 3, "note": "Bấm lại thẻ Mua cho thuê ngay không đổi lãi sau ưu đãi; rời Dự án đang xây trả về nhà có sẵn; Dương từ năm chỉ tính khi dương tới hết kỳ vay" }
     ],
     "/kho-cong-cu/lich-su-gia/": [
       { "date": "2026-12-21", "base": "2.1.0", "note": "Anh chốt giữ Bản 2.1.0 (10 tính năng + 6 lỗi so với bản cũ)" }
